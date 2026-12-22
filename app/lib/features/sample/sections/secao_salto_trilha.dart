@@ -10,12 +10,12 @@ import '../../../core/widgets/componentes.dart';
 import 'secao_amostra.dart';
 
 /// Atalhos para testar a trilha no telemóvel sem jogar as lições todas:
-/// põem o convidado num nível e passo e abrem a aba Trilha.
+/// põem a pessoa num nível e passo e abrem a aba Trilha.
 class SecaoSaltoTrilha extends ConsumerWidget {
   const SecaoSaltoTrilha({super.key});
 
   static const _jumps = [
-    ('T02 · Iniciante, lição 2', PosicaoTrilha(step: 1)),
+    ('T04 · Iniciante, lição 2', PosicaoTrilha(step: 1)),
     ('T01 · Médio, lição 3', PosicaoTrilha(level: NivelTrilha.medio, step: 2)),
     (
       'T01 · Médio, teste final (→ X02)',

@@ -1,25 +1,23 @@
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
 import '../../app/rotas.dart';
 import '../../core/imagens.dart';
-import '../../core/progress/controlador_progresso.dart';
 import '../../core/widgets/componentes.dart';
 import 'widgets/fundo_foto.dart';
 
-/// A06 · Entrada: foto de fundo, a promessa e os dois botões.
-/// É a capa: a app abre sempre aqui. «Começar» leva à escolha do tema
-/// (J02) na primeira vez; depois, continua na trilha.
-class EcraEntrada extends ConsumerWidget {
+/// A06 · Entrada: foto de fundo, a promessa e «Começar».
+/// É a capa de quem ainda não entrou. «Começar» abre o A05, onde se entra
+/// ou cria conta (Google, Facebook ou o número com código SMS).
+class EcraEntrada extends StatelessWidget {
   const EcraEntrada({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final bottom = math.max(
       Espacos.xl,
       MediaQuery.viewPaddingOf(context).bottom + Espacos.s,
@@ -49,15 +47,10 @@ class EcraEntrada extends ConsumerWidget {
                     const Spacer(),
                     const _Promessa(),
                     const SizedBox(height: Espacos.xxl),
+                    // Um só caminho: entrar ou criar conta é o mesmo (A05).
                     Botao(
                       label: 'Começar',
                       variant: TipoBotao.white,
-                      onPressed: () => _start(context, ref),
-                    ),
-                    const SizedBox(height: 10),
-                    Botao(
-                      label: 'Já tenho conta',
-                      variant: TipoBotao.ghost,
                       onPressed: () => context.push(Rotas.entrar),
                     ),
                   ],
@@ -68,16 +61,6 @@ class EcraEntrada extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  /// Quem já fez a primeira lição continua na trilha; quem chega pela
-  /// primeira vez escolhe o tema.
-  void _start(BuildContext context, WidgetRef ref) {
-    if (ref.read(progressoProvider).firstLessonDone) {
-      context.go(Rotas.trilha);
-    } else {
-      context.push(Rotas.categorias);
-    }
   }
 }
 
@@ -105,7 +88,7 @@ class _Marca extends StatelessWidget {
   }
 }
 
-/// Título 32/600 e a nota «A primeira lição é sem conta.».
+/// Título 32/600 e a nota «Cria a tua conta grátis e começa já.».
 class _Promessa extends StatelessWidget {
   const _Promessa();
 
@@ -129,7 +112,7 @@ class _Promessa extends StatelessWidget {
           ),
         ),
         Text(
-          'A primeira lição é sem conta.',
+          'Cria a tua conta grátis e começa já.',
           style: Tipografia.body.copyWith(
             fontSize: 15,
             height: 1.5,

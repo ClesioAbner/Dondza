@@ -10,7 +10,8 @@ import '../../core/widgets/componentes.dart';
 import 'rascunho_conta.dart';
 import 'widgets/passo_codigo.dart';
 
-/// A08 · Código para entrar: os 6 números do SMS e «Entrar» (trilha).
+/// A08 · Código: os 6 números do SMS. Conta que já existe entra na
+/// trilha; número novo segue para o nome (A04).
 class EcraCodigoEntrar extends ConsumerStatefulWidget {
   const EcraCodigoEntrar({super.key});
 
@@ -47,8 +48,8 @@ class _EstadoCodigoEntrar extends ConsumerState<EcraCodigoEntrar> {
     final profile = await repository.findByPhone(_phone);
     if (!mounted) return;
     if (profile == null) {
-      // Ainda não há perfil com este número: cria-se um.
-      context.pushReplacement(Rotas.criarConta);
+      // Número novo: cria-se a conta (nome e meta).
+      context.pushReplacement(Rotas.nome);
       return;
     }
     ref.read(contaProvider.notifier).signIn(profile);

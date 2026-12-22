@@ -5,7 +5,7 @@ import 'botao_icone.dart';
 import 'icone.dart';
 
 /// Topo dos formulários e ecrãs secundários: seta «Voltar», nos passos de
-/// criar perfil as 3 barras com «Passo N de 3», e uma ação à direita.
+/// criar conta as barras com «Passo N de M», e uma ação à direita.
 class TopoFormulario extends StatelessWidget {
   const TopoFormulario({
     super.key,

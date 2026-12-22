@@ -97,7 +97,7 @@ class SessaoLicao {
   }
 }
 
-/// Resumo de uma lição completa (B13, H42, X01).
+/// Resumo de uma lição completa (B13, X01).
 @immutable
 class ResultadoLicao {
   const ResultadoLicao({

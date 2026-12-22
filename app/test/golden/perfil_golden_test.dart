@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
 /// Capturas do perfil (E21–E29, H43, H44), para comparar com
 /// `dondza-design/screenshots/`. A Ana do design: nível 7 (3320 XP),
@@ -27,7 +27,7 @@ void main() {
     await pumpDondza(
       tester,
       route,
-      overrides: guest(progress: progress, profile: ana),
+      overrides: sessao(progress: progress, profile: ana),
     );
     await settleImages(tester);
   }

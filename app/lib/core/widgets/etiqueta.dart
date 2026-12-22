@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/aparencia.dart';
 import 'icone.dart';
 
-/// Etiqueta pequena com ícone (A03: «Sequência», «Liga», «Amigos»):
+/// Etiqueta pequena com ícone (A05: «Sequência», «Liga», «Amigos»):
 /// 30 dp de altura, branca, borda `outlineVariant`, texto 12/500.
 class Etiqueta extends StatelessWidget {
   const Etiqueta({

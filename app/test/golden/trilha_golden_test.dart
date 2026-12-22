@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
 /// Capturas da trilha nos três níveis e do X02, com o estado dos PNG.
 void main() {
@@ -28,22 +28,10 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.trilha,
-      overrides: guest(progress: progress),
+      overrides: sessao(progress: progress),
     );
     await settleImages(tester);
   }
-
-  testWidgets('T02 Iniciante (convidado)', (tester) async {
-    await pumpTrail(
-      tester,
-      const ProgressoConvidado(
-        xp: 40,
-        firstLessonDone: true,
-        trail: PosicaoTrilha(step: 1),
-      ),
-    );
-    await expectScreen('T02_TrilhaConvidado');
-  });
 
   testWidgets('T01 Médio', (tester) async {
     await pumpTrail(
@@ -73,7 +61,7 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.novoNivel,
-      overrides: guest(
+      overrides: sessao(
         progress: const ProgressoConvidado(
           trail: PosicaoTrilha(level: NivelTrilha.dificil),
         ),

@@ -1,22 +1,19 @@
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã.
 abstract final class Rotas {
-  // Primeira vez
+  // Capa
   static const splash = '/'; // A00
   static const entrada = '/entrada'; // A06
-  static const categorias = '/categorias'; // J02
-  static const guardar = '/guardar'; // H42
 
-  // Entrar
+  // Entrar (um só caminho: A05 → A07 → A08; conta nova → A04 → A09 → H38)
   static const entrar = '/entrar'; // A05
   static const entrarNumero = '/entrar/numero'; // A07
   static const entrarCodigo = '/entrar/codigo'; // A08
+  static const nome = '/entrar/nome'; // A04
+  static const meta = '/entrar/meta'; // A09
+  static const perfilCriado = '/entrar/pronto'; // H38
 
-  // Criar perfil
-  static const criarPerfil = '/criar-perfil'; // A03
-  static const criarConta = '/criar-perfil/conta'; // A04
-  static const criarCodigo = '/criar-perfil/codigo'; // H37
-  static const meta = '/criar-perfil/meta'; // A09
-  static const perfilCriado = '/criar-perfil/pronto'; // H38
+  // Escolher o tema (a partir da trilha ou das estatísticas)
+  static const categorias = '/categorias'; // J02
 
   // Lição (ecrã inteiro, sem barra inferior)
   static const pergunta = '/licao/pergunta'; // B10
@@ -29,7 +26,7 @@ abstract final class Rotas {
   static const sequencia = '/sequencia'; // X01
 
   // Abas
-  static const trilha = '/trilha'; // T01 / T02 / T03
+  static const trilha = '/trilha'; // T04 / T01 / T03
   static const novoNivel = '/trilha/$novoNivelSegment'; // X02
   static const novoNivelSegment = 'novo-nivel';
   static const estudo = '/estudo'; // Z01

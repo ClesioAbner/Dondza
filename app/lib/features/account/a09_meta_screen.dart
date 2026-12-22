@@ -9,10 +9,11 @@ import '../../core/account/controlador_conta.dart';
 import '../../core/account/meta_diaria.dart';
 import '../../core/dondo.dart';
 import '../../core/widgets/componentes.dart';
+import 'a04_nome_screen.dart';
 import 'rascunho_conta.dart';
 
-/// A09 · Criar perfil, passo 3 de 3: a meta diária. «Continuar» cria o
-/// perfil e abre o H38.
+/// A09 · Conta nova, último passo: a meta diária. «Continuar» cria a
+/// conta e abre o H38.
 class EcraMetaDiaria extends ConsumerWidget {
   const EcraMetaDiaria({super.key});
 
@@ -27,10 +28,11 @@ class EcraMetaDiaria extends ConsumerWidget {
     }
 
     return EcraFormulario(
-      step: 3,
+      step: EcraNome.steps,
+      steps: EcraNome.steps,
       title: null,
       lead: const _Pergunta(),
-      onBack: () => context.popOrGo(Rotas.criarPerfil),
+      onBack: () => context.popOrGo(Rotas.entrar),
       actionLabel: 'Continuar',
       onAction: create,
       children: [

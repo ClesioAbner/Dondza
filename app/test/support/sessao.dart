@@ -1,4 +1,4 @@
-/// Progresso de convidado e relógio fixos, para testes repetíveis.
+/// Sessão, progresso e relógio fixos, para testes repetíveis.
 library;
 
 import 'package:dondza/core/account/perfil.dart';
@@ -12,11 +12,12 @@ import 'package:flutter_riverpod/misc.dart';
 final testNow = DateTime(2026, 12, 20, 10);
 
 /// Substitui o progresso guardado por [progress] (em memória) e o relógio
-/// por [now]. Com [profile], a pessoa já tem perfil (senão é convidada).
-List<Override> guest({
+/// por [now]. Por omissão a pessoa já entrou (a Ana dos ecrãs);
+/// `profile: null` é quem ainda não entrou (só vê a capa e o login).
+List<Override> sessao({
   ProgressoConvidado progress = const ProgressoConvidado(),
   DateTime? now,
-  Perfil? profile,
+  Perfil? profile = RepositorioContaFalso.sample,
 }) {
   final time = now ?? testNow;
   return [

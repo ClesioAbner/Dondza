@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
+import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/catalog/repositorio_temas.dart';
 import '../../core/widgets/componentes.dart';
@@ -26,58 +27,81 @@ class EcraBatalhas extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
-          // 24 dp no HTML, que começa 8 dp acima da barra de estado.
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          padding: const EdgeInsets.only(bottom: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TituloAba(
-                title: 'Batalhas',
-                icon: Icones.plus,
-                semanticLabel: 'Desafiar um amigo',
-                onPressed: () => context.push(Rotas.amigos),
+              // Seta ← para voltar ao Jogar (J01), como nos outros ecrãs.
+              TopoFormulario(onBack: () => context.popOrGo(Rotas.desafios)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+                child: _Conteudo(data: data, flow: flow),
               ),
-              if (data == null)
-                const Padding(
-                  padding: EdgeInsets.only(top: 16),
-                  child: ListaEsqueleto(header: true),
-                )
-              else ...[
-                const SizedBox(height: 16),
-                CartaoNumeros(
-                  items: [
-                    (value: '${data.wins}', label: 'vitórias', flame: false),
-                    (value: '${data.losses}', label: 'derrotas', flame: false),
-                    (value: '${data.streak}', label: 'seguidas', flame: true),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  spacing: 10,
-                  children: [
-                    Expanded(
-                      child: Botao(
-                        label: 'Batalha rápida',
-                        compact: true,
-                        onPressed: flow.quick,
-                      ),
-                    ),
-                    Expanded(
-                      child: Botao(
-                        label: 'Desafiar amigo',
-                        compact: true,
-                        variant: TipoBotao.tonal,
-                        onPressed: () => context.push(Rotas.amigos),
-                      ),
-                    ),
-                  ],
-                ),
-                ..._sections(data),
-              ],
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// O título, os números, os botões e as listas (ou o skeleton).
+class _Conteudo extends StatelessWidget {
+  const _Conteudo({required this.data, required this.flow});
+
+  final Desafios? data;
+  final FluxoBatalha flow;
+
+  @override
+  Widget build(BuildContext context) {
+    final data = this.data;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TituloAba(
+          title: 'Batalhas',
+          icon: Icones.plus,
+          semanticLabel: 'Desafiar um amigo',
+          onPressed: () => context.push(Rotas.amigos),
+        ),
+        if (data == null)
+          const Padding(
+            padding: EdgeInsets.only(top: 16),
+            child: ListaEsqueleto(header: true),
+          )
+        else ...[
+          const SizedBox(height: 16),
+          CartaoNumeros(
+            items: [
+              (value: '${data.wins}', label: 'vitórias', flame: false),
+              (value: '${data.losses}', label: 'derrotas', flame: false),
+              (value: '${data.streak}', label: 'seguidas', flame: true),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            spacing: 10,
+            children: [
+              Expanded(
+                child: Botao(
+                  label: 'Batalha rápida',
+                  compact: true,
+                  onPressed: flow.quick,
+                ),
+              ),
+              Expanded(
+                child: Botao(
+                  label: 'Desafiar amigo',
+                  compact: true,
+                  variant: TipoBotao.tonal,
+                  onPressed: () => context.push(Rotas.amigos),
+                ),
+              ),
+            ],
+          ),
+          ..._sections(data),
+        ],
+      ],
     );
   }
 

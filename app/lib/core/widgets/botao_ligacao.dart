@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../app/aparencia.dart';
 import 'tocavel.dart';
 
-/// Ligação em texto, sem fundo (ex.: «Já tenho conta» no H42).
+/// Ligação em texto, sem fundo (ex.: «Alterar número» no A08).
 /// Alvo de toque com 44 dp de altura.
 class BotaoLigacao extends StatelessWidget {
   const BotaoLigacao({

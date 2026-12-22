@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/account/meta_diaria.dart';
 import '../../core/account/perfil.dart';
 
-/// O que já se escreveu ao criar perfil ou entrar, entre ecrãs
-/// (A04 → H37 → A09, A07 → A08). Não é guardado no telemóvel.
+/// O que já se escreveu ao entrar ou criar conta, entre ecrãs
+/// (A07 → A08 → A04 → A09). Não é guardado no telemóvel.
 @immutable
 class RascunhoConta {
   const RascunhoConta({
@@ -53,6 +53,9 @@ class ControladorRascunho extends Notifier<RascunhoConta> {
     email: state.email,
     goal: state.goal,
   );
+
+  /// O nome escolhido no A04 (o número fica o que já foi confirmado).
+  void setName(String name) => state = state.copyWith(name: name);
 
   void setEmail(String? email) => state = RascunhoConta(
     name: state.name,

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/features/challenges/controlador_partida.dart';
 import 'package:dondza/features/challenges/data/repositorio_desafios.dart';
 import 'package:dondza/features/challenges/domain/partida.dart';
@@ -21,8 +20,8 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
-import '../support/convidado.dart';
 import '../support/desafios_teste.dart';
+import '../support/sessao.dart';
 
 /// Os caminhos dos Desafios: a batalha inteira, sem rede, amigos e avisos.
 void main() {
@@ -31,14 +30,7 @@ void main() {
     String route, {
     List<Override> extra = const [],
   }) async {
-    await pumpDondza(
-      tester,
-      route,
-      overrides: [
-        ...guest(profile: RepositorioContaFalso.sample),
-        ...extra,
-      ],
-    );
+    await pumpDondza(tester, route, overrides: [...sessao(), ...extra]);
     await wait(tester);
   }
 

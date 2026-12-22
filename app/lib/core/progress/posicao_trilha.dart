@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../nivel_trilha.dart';
 
-/// Onde o convidado está na trilha: o nível e o passo atual (0 = primeira
+/// Onde a pessoa está na trilha: o nível e o passo atual (0 = primeira
 /// lição; o último passo pode ser o troféu do teste final).
 @immutable
 class PosicaoTrilha {

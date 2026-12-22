@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'perfil.dart';
 import 'repositorio_conta.dart';
 
-/// Quem está a usar a app: convidado ([profile] `null`) ou com perfil.
+/// A sessão: [profile] `null` = ainda não entrou (só vê a capa e o login).
 @immutable
 class EstadoConta {
   const EstadoConta({this.profile, this.justCreated = false});
@@ -14,10 +14,10 @@ class EstadoConta {
   /// O perfil acabou de ser criado: o T04 mostra «Perfil criado…».
   final bool justCreated;
 
-  bool get isGuest => profile == null;
+  bool get signedIn => profile != null;
 }
 
-/// Entrar, criar perfil, mudar o perfil e sair. Cada mudança é guardada.
+/// Entrar, criar conta, mudar o perfil e sair. Cada mudança é guardada.
 class ControladorConta extends Notifier<EstadoConta> {
   RepositorioConta get _repository => ref.read(repositorioContaProvider);
 

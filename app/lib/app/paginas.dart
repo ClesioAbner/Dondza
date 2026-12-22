@@ -27,28 +27,6 @@ NoTransitionPage<void> instantPage(GoRouterState state, Widget child) {
   return NoTransitionPage(key: state.pageKey, child: child);
 }
 
-/// Folha modal que sobe por cima do ecrã anterior (H42).
-class PaginaFolha extends Page<void> {
-  const PaginaFolha({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Route<void> createRoute(BuildContext context) {
-    return ModalBottomSheetRoute(
-      settings: this,
-      builder: (_) => child,
-      isScrollControlled: true,
-      modalBarrierColor: Cores.scrim,
-      backgroundColor: Cores.surface,
-      showDragHandle: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-    );
-  }
-}
-
 /// Volta atrás se houver para onde; senão vai para [fallback].
 extension VoltarOuIr on BuildContext {
   void popOrGo(String fallback) {

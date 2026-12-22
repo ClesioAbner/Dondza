@@ -6,7 +6,7 @@ import '../../../app/aparencia.dart';
 import '../../../core/account/telemovel.dart';
 import '../../../core/widgets/componentes.dart';
 
-/// Corpo comum do A08 e do H37: o texto com o número, os 6 quadrados e
+/// Corpo do A08: o texto com o número, os 6 quadrados e
 /// «Reenviar em 0:45» com «Mudar número».
 class PassoCodigo extends StatefulWidget {
   const PassoCodigo({

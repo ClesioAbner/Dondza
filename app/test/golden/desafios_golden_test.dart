@@ -9,8 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
 import '../support/desafios_teste.dart';
+import '../support/sessao.dart';
 
 /// Capturas dos Desafios (J01, K01–K08, F27, H39), para comparar com
 /// `dondza-design/screenshots/`. A Ana do design: nível 7 (3320 XP),
@@ -44,7 +44,7 @@ void main() {
       tester,
       route,
       overrides: [
-        ...guest(
+        ...sessao(
           progress: ProgressoConvidado(
             xp: 3320,
             firstLessonDone: true,

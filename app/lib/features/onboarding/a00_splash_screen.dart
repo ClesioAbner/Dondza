@@ -4,11 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
+import '../../app/guarda_conta.dart';
 import '../../app/rotas.dart';
 import '../../core/widgets/componentes.dart';
 
 /// A00 · Splash: logótipo com os degraus a subir e o indicador de carga.
-/// Avança sozinho ou com um toque para a capa (A06 Entrada).
+/// Avança sozinho ou com um toque para a capa (A06 Entrada); quem já tem
+/// sessão salta a capa e vai direto à trilha ([GuardaConta]).
 class EcraSplash extends StatefulWidget {
   const EcraSplash({super.key});
 

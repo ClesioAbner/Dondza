@@ -67,7 +67,7 @@ class AvatarPessoa extends StatelessWidget {
   static double initialsFor(double size) => (size * 0.4).roundToDouble();
 }
 
-/// A própria pessoa: a foto do perfil (ou as iniciais; «EU» no convidado).
+/// A própria pessoa: a foto do perfil (ou as iniciais; «EU» sem sessão).
 class AvatarEu extends ConsumerWidget {
   const AvatarEu({super.key, this.size = 44, this.ring, this.ringWidth = 3});
 

@@ -12,8 +12,8 @@ import '../../core/widgets/componentes.dart';
 import '../lesson/fluxo_licao.dart';
 import 'widgets/cartao_tema.dart';
 
-/// J02 · Categoria: o Dondo pergunta por onde começar e o convidado
-/// escolhe um dos quatro temas. O botão começa a primeira lição.
+/// J02 · Mudar de tema: abre-se a partir da trilha (o tema no topo) ou
+/// das estatísticas. O botão começa uma lição do tema escolhido.
 class EcraCategorias extends ConsumerWidget {
   const EcraCategorias({super.key});
 
@@ -40,7 +40,7 @@ class EcraCategorias extends ConsumerWidget {
                   child: BotaoIcone(
                     icon: Icones.back,
                     semanticLabel: 'Voltar',
-                    onPressed: () => context.popOrGo(Rotas.entrada),
+                    onPressed: () => context.popOrGo(Rotas.trilha),
                   ),
                 ),
               ],

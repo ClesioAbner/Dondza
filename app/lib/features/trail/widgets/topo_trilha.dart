@@ -22,8 +22,10 @@ class TopoTrilha extends ConsumerWidget {
     return Row(
       spacing: 10,
       children: [
-        const _ChipTema(),
-        const Spacer(),
+        // O tema encolhe (com «…») se faltar espaço, ex.: letra grande.
+        const Expanded(
+          child: Align(alignment: Alignment.centerLeft, child: _ChipTema()),
+        ),
         ContadorSequencia(
           days: progress.streak.current(now),
           onTap: () => context.push(Rotas.sequencia),
@@ -68,12 +70,16 @@ class _ChipTema extends ConsumerWidget {
               height: 28,
               excludeFromSemantics: true,
             ),
-            Text(
-              category.name,
-              style: Tipografia.body.copyWith(
-                fontSize: 14,
-                height: 1.2,
-                fontWeight: FontWeight.w500,
+            Flexible(
+              child: Text(
+                category.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Tipografia.body.copyWith(
+                  fontSize: 14,
+                  height: 1.2,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
             const Icone(

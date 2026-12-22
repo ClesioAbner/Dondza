@@ -7,12 +7,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'perfil.dart';
 import 'telemovel.dart';
 
-/// Contas sociais aceites no A03 / A05.
+/// Contas sociais aceites no A05.
 enum RedeSocial { google, facebook }
 
 /// Conta e autenticação. Sem backend: [RepositorioContaFalso].
 abstract interface class RepositorioConta {
-  /// O perfil guardado no telemóvel, ou `null` (convidado).
+  /// O perfil guardado no telemóvel, ou `null` (sem sessão).
   Perfil? load();
   Future<void> save(Perfil? profile);
 
@@ -32,8 +32,9 @@ abstract interface class RepositorioConta {
   Future<Perfil?> findBySocial(RedeSocial provider);
 }
 
-/// Sem servidor: qualquer código de 6 números serve e todas as contas
-/// são a «Ana Macuácua» dos ecrãs. O perfil fica em shared_preferences.
+/// Sem servidor: qualquer código de 6 números serve; o número e as redes
+/// sociais da «Ana Macuácua» dos ecrãs já têm conta. O perfil fica em
+/// shared_preferences.
 class RepositorioContaFalso implements RepositorioConta {
   RepositorioContaFalso(this._prefs);
 
@@ -90,9 +91,15 @@ class RepositorioContaFalso implements RepositorioConta {
   Future<bool> checkCode(String phone, String code) async =>
       RegExp(r'^\d{6}$').hasMatch(code);
 
+  /// O número da Ana nos ecrãs (84 123 4567) já tem conta e entra logo;
+  /// qualquer outro é uma conta nova (pede o nome e a meta).
+  static const samplePhone = '841234567';
+
   @override
   Future<Perfil?> findByPhone(String phone) async =>
-      sample.copyWith(phone: Telemovel.digits(phone));
+      Telemovel.digits(phone) == samplePhone
+      ? sample.copyWith(phone: samplePhone)
+      : null;
 
   @override
   Future<Perfil> socialProfile(RedeSocial provider) async => switch (provider) {

@@ -6,9 +6,8 @@ import '../../../core/widgets/componentes.dart';
 import 'nota_termos.dart';
 import 'topo_conta.dart';
 
-/// Estrutura do A03 (criar perfil) e do A05 (entrar): topo com o Dondo,
-/// título, e em baixo Google, Facebook, número, a pergunta com a ligação
-/// para o outro ecrã e os termos.
+/// Estrutura do A05 (entrar): topo com o Dondo, título, e em baixo
+/// Google, Facebook, número e os termos.
 class EstruturaBoasVindas extends StatelessWidget {
   const EstruturaBoasVindas({
     super.key,
@@ -20,9 +19,6 @@ class EstruturaBoasVindas extends StatelessWidget {
     required this.onFacebook,
     required this.phoneLabel,
     required this.onPhone,
-    required this.question,
-    required this.link,
-    required this.onLink,
     this.extra,
   });
 
@@ -35,12 +31,7 @@ class EstruturaBoasVindas extends StatelessWidget {
   final String phoneLabel;
   final VoidCallback onPhone;
 
-  /// Ex.: «Ainda não tens perfil?» + «Criar perfil».
-  final String question;
-  final String link;
-  final VoidCallback onLink;
-
-  /// Por baixo do título (as etiquetas do A03).
+  /// Por baixo do título (ex.: as etiquetas «Sequência», «Liga», «Amigos»).
   final Widget? extra;
 
   @override
@@ -119,7 +110,7 @@ class _Titulos extends StatelessWidget {
   }
 }
 
-/// Os três botões, a pergunta com a ligação e os termos.
+/// Os três botões e os termos.
 class _Acoes extends StatelessWidget {
   const _Acoes({required this.layout});
 
@@ -127,10 +118,6 @@ class _Acoes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final question = Tipografia.body.copyWith(
-      fontSize: 14,
-      color: Cores.onSurfaceVariant,
-    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 10,
@@ -152,22 +139,7 @@ class _Acoes extends StatelessWidget {
           leading: const Icone(Icones.phone, size: 20, color: Cores.onPrimary),
           onPressed: layout.onPhone,
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: 4,
-          children: [
-            Text(layout.question, style: question),
-            BotaoLigacao(
-              label: layout.link,
-              style: question.copyWith(
-                color: Cores.primary,
-                fontWeight: FontWeight.w500,
-              ),
-              onPressed: layout.onLink,
-            ),
-          ],
-        ),
-        const Padding(padding: EdgeInsets.only(top: 2), child: NotaTermos()),
+        const Padding(padding: EdgeInsets.only(top: 6), child: NotaTermos()),
       ],
     );
   }

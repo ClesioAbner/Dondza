@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/aparencia.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
 import '../../core/widgets/componentes.dart';
 import '../profile/data/repositorio_perfil.dart';
 import 'controlador_desafios.dart';
@@ -29,7 +28,6 @@ class _EstadoAmigos extends ConsumerState<EcraAmigos> {
   @override
   Widget build(BuildContext context) {
     final people = ref.watch(desafiosProvider).value?.people;
-    final guest = ref.watch(contaProvider.select((a) => a.isGuest));
     final code = ref.watch(resumoPerfilProvider).value?.friendCode;
     final query = _query.trim().toLowerCase();
     final found = [
@@ -55,7 +53,7 @@ class _EstadoAmigos extends ConsumerState<EcraAmigos> {
                 ),
                 const SizedBox(height: 16),
                 _Procurar(onChanged: (text) => setState(() => _query = text)),
-                if (!guest && code != null) ...[
+                if (code != null) ...[
                   const SizedBox(height: 16),
                   _CodigoAmigo(code: code),
                 ],

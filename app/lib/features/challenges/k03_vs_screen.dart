@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
-import '../../core/account/controlador_conta.dart';
 import '../../core/catalog/repositorio_temas.dart';
 import '../../core/progress/controlador_progresso.dart';
 import '../../core/progress/nivel_xp.dart';
@@ -82,14 +81,13 @@ class _Eu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final level = NivelXp.of(ref.watch(progressoProvider).xp).level;
-    final guest = ref.watch(contaProvider.select((a) => a.isGuest));
     final accuracy = ref.watch(resumoPerfilProvider).value?.accuracy;
     return _Jogador(
       avatar: const AvatarEu(size: 104, ring: Cores.surface, ringWidth: 4),
       name: nomeEu(ref),
       detail: [
         'Nível $level',
-        if (!guest && accuracy != null) '$accuracy% certas',
+        if (accuracy != null) '$accuracy% certas',
       ].join(', '),
     );
   }

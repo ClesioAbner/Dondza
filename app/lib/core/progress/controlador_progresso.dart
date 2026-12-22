@@ -6,7 +6,7 @@ import 'posicao_trilha.dart';
 import 'progresso_convidado.dart';
 import 'repositorio_progresso.dart';
 
-/// Estado do progresso do convidado. Cada mudança é guardada logo.
+/// O progresso de quem está a jogar. Cada mudança é guardada logo.
 class ControladorProgresso extends Notifier<ProgressoConvidado> {
   DateTime get _now => ref.read(relogioProvider)();
 
@@ -39,8 +39,6 @@ class ControladorProgresso extends Notifier<ProgressoConvidado> {
   void addXp(int amount) => _update((p) => p.copyWith(xp: p.xp + amount));
 
   void selectCategory(String id) => _update((p) => p.copyWith(categoryId: id));
-
-  void markSavePromptSeen() => _update((p) => p.copyWith(savePromptSeen: true));
 
   /// Avança um passo na trilha (num nível com [steps] passos). Devolve o
   /// nível novo se este passo o abriu.

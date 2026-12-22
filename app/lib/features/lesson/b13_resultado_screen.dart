@@ -7,7 +7,6 @@ import '../../app/rotas.dart';
 import '../../core/dondo.dart';
 import '../../core/movimento.dart';
 import '../../core/nivel_trilha.dart';
-import '../../core/progress/controlador_progresso.dart';
 import '../../core/widgets/componentes.dart';
 import 'controlador_licao.dart';
 import 'domain/sessao_licao.dart';
@@ -40,15 +39,10 @@ class EcraLicaoCompleta extends ConsumerWidget {
     );
   }
 
-  /// Depois da primeira lição: convite para guardar (H42). Depois: o nível
-  /// novo (X02) se o teste final o abriu, a sequência (X01) na primeira
-  /// lição do dia, ou a trilha.
+  /// O nível novo (X02) se o teste final o abriu, a sequência (X01) na
+  /// primeira lição do dia, ou a trilha.
   void _continue(BuildContext context, WidgetRef ref, ResultadoLicao result) {
-    final progress = ref.read(progressoProvider);
-    if (!progress.savePromptSeen && !result.context.practice) {
-      ref.read(progressoProvider.notifier).markSavePromptSeen();
-      context.push(Rotas.guardar);
-    } else if (result.unlocked == NivelTrilha.dificil) {
+    if (result.unlocked == NivelTrilha.dificil) {
       context.go(Rotas.novoNivel);
     } else if (result.firstToday) {
       context.go(Rotas.sequencia);
@@ -58,7 +52,7 @@ class EcraLicaoCompleta extends ConsumerWidget {
   }
 }
 
-/// Conteúdo do B13 (também fica visível por trás do H42).
+/// Conteúdo do B13.
 class ResumoLicao extends StatelessWidget {
   const ResumoLicao({super.key, required this.result});
 

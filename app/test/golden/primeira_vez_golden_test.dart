@@ -2,13 +2,14 @@ import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/progress/progresso_convidado.dart';
 import 'package:dondza/core/progress/sequencia.dart';
 import 'package:dondza/core/progress/vidas.dart';
+import 'package:dondza/features/lesson/x01_sequencia_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
-/// Capturas do fluxo «Primeira vez, sem conta» e da lição, para comparar
+/// Capturas da capa, da escolha de tema e da lição, para comparar
 /// com `dondza-design/screenshots/`. O fluxo é jogado com toques reais.
 void main() {
   setUpAll(loadAppFonts);
@@ -19,21 +20,21 @@ void main() {
   }
 
   testWidgets('A06 Entrada', (tester) async {
-    await pumpDondza(tester, Rotas.entrada, overrides: guest());
+    await pumpDondza(tester, Rotas.entrada, overrides: sessao(profile: null));
     await settleImages(tester);
     await expectScreen('A06_Entrada');
   });
 
   testWidgets('J02 Categoria', (tester) async {
-    await pumpDondza(tester, Rotas.categorias, overrides: guest());
+    await pumpDondza(tester, Rotas.categorias, overrides: sessao());
     await settleImages(tester);
     await expectScreen('J02_Categorias');
   });
 
-  testWidgets('Lição completa: B10 → B11 → B14 → B12 → B15 → B13 → H42', (
+  testWidgets('Lição completa: B10 → B11 → B14 → B12 → B15 → B13 → X01', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.categorias, overrides: guest());
+    await pumpDondza(tester, Rotas.categorias, overrides: sessao());
     await settleImages(tester);
     await tapText(tester, 'Começar com Cultura geral');
     // A lição carrega de um ficheiro: dá-lhe mais uma volta.
@@ -70,11 +71,9 @@ void main() {
     await tapText(tester, 'Continuar');
 
     await expectScreen('B13_Resultado');
+    // Primeira lição do dia: a sequência (X01) a seguir.
     await tapText(tester, 'Continuar');
-    await expectScreen('H42_Guardar');
-
-    await tapText(tester, 'Agora não, continuar sem guardar');
-    expect(find.text('Trilha'), findsWidgets);
+    expect(find.byType(EcraSequencia), findsOneWidget);
   });
 
   testWidgets('X03 Sem vidas', (tester) async {
@@ -87,7 +86,7 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.semVidas,
-      overrides: guest(progress: progress),
+      overrides: sessao(progress: progress),
     );
     await settleImages(tester);
     await expectScreen('X03_SemVidas');
@@ -101,7 +100,7 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.sequencia,
-      overrides: guest(progress: progress),
+      overrides: sessao(progress: progress),
     );
     await settleImages(tester);
     await expectScreen('X01_Sequencia');

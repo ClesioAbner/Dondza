@@ -15,12 +15,11 @@ import '../geometria_trilha.dart';
 import 'aviso_perfil_criado.dart';
 import 'cartao_unidade.dart';
 import 'faixa_bonus_xp.dart';
-import 'faixa_convidado.dart';
 import 'mapa_trilha.dart';
 import 'proximo_nivel.dart';
 import 'topo_trilha.dart';
 
-/// A trilha de um nível (T02, T01 ou T03): topo, níveis, cartão da
+/// A trilha de um nível (T04, T01 ou T03): topo, níveis, cartão da
 /// unidade, mapa e, no fim, o próximo nível ou a faixa 2× XP.
 ///
 /// As posições vêm dos HTML ([GeometriaTrilha]); o mapa fica centrado se o
@@ -30,8 +29,8 @@ class VistaTrilha extends ConsumerWidget {
 
   final NivelTrilha level;
 
-  /// Iniciante com perfil (T04): sem a faixa do convidado e com o cartão
-  /// da unidade mais acima.
+  /// Iniciante (T04): o cartão da unidade mais acima e o aviso «Perfil
+  /// criado…» logo a seguir a criar conta.
   final bool withProfile;
 
   @override
@@ -77,8 +76,6 @@ class VistaTrilha extends ConsumerWidget {
                   top: y(68),
                   child: PassosNivel(current: level),
                 ),
-                if (level == NivelTrilha.iniciante && !withProfile)
-                  _Faixa(top: y(116), child: const FaixaConvidado()),
                 _Faixa(
                   top: y(unitTop),
                   child: CartaoUnidade(

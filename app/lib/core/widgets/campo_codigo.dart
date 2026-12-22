@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
 
-/// Os 6 quadrados do código por SMS (A08, H37).
+/// Os 6 quadrados do código por SMS (A08).
 ///
 /// Um campo de texto invisível recebe os números; os quadrados mostram-nos.
 /// Preenchido: fundo `surfaceContainerLow`; o seguinte: borda verde de 2 dp.

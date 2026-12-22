@@ -5,7 +5,7 @@ import '../../../core/dondo.dart';
 import '../../../core/imagens.dart';
 import '../../../core/widgets/componentes.dart';
 
-/// Topo do A03 e do A05: painel verde-claro de 322 dp (mais a barra de
+/// Topo do A05: painel verde-claro de 322 dp (mais a barra de
 /// estado) com o Dondo de 220, dois ícones dos temas, a seta e o nome.
 class TopoConta extends StatelessWidget {
   const TopoConta({super.key, required this.pose, required this.onBack});

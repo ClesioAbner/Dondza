@@ -9,17 +9,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
 /// O nó atual abre a lição e, ao acabar, a trilha avança um nó.
 void main() {
   setUpAll(loadAppFonts);
 
-  // Já jogou hoje e já viu o convite: o B13 volta direto à trilha.
+  // Já jogou hoje: o B13 volta direto à trilha.
   final playedToday = ProgressoConvidado(
     xp: 40,
     firstLessonDone: true,
-    savePromptSeen: true,
     streak: Sequencia(
       days: 1,
       best: 1,
@@ -53,7 +52,7 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.trilha,
-      overrides: guest(
+      overrides: sessao(
         progress: playedToday.copyWith(trail: const PosicaoTrilha(step: 1)),
       ),
     );
@@ -78,7 +77,7 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.trilha,
-      overrides: guest(
+      overrides: sessao(
         progress: playedToday.copyWith(
           trail: const PosicaoTrilha(level: NivelTrilha.medio, step: 6),
         ),
@@ -112,7 +111,7 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.trilha,
-      overrides: guest(
+      overrides: sessao(
         progress: playedToday.copyWith(lives: const Vidas(count: 1)),
       ),
     );

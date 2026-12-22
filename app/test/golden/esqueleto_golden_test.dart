@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/challenges/data/repositorio_desafios.dart';
 import 'package:dondza/features/challenges/domain/desafios.dart';
@@ -14,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
 /// Desafios que nunca chegam: o ecrã fica no skeleton.
 class _DesafiosParados implements RepositorioDesafios {
@@ -35,14 +34,7 @@ void main() {
     String route,
     List<Override> overrides,
   ) async {
-    await pumpDondza(
-      tester,
-      route,
-      overrides: [
-        ...guest(profile: RepositorioContaFalso.sample),
-        ...overrides,
-      ],
-    );
+    await pumpDondza(tester, route, overrides: [...sessao(), ...overrides]);
     await settleImages(tester);
   }
 

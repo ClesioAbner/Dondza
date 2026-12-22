@@ -44,6 +44,15 @@ class EcraSemLigacao extends ConsumerWidget {
         height: 600,
         child: Stack(
           children: [
+            // Seta ← para voltar ao Jogar, como nos outros ecrãs.
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              child: TopoFormulario(
+                onBack: () => context.popOrGo(Rotas.desafios),
+              ),
+            ),
             // Posições do HTML, menos os 8 dp acima da barra de estado.
             const Positioned(left: 24, right: 24, top: 122, child: _Aviso()),
             Positioned(

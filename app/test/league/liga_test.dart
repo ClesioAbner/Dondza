@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
 void main() {
   setUpAll(loadAppFonts);
@@ -62,7 +62,7 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.liga,
-      overrides: guest(
+      overrides: sessao(
         profile: RepositorioContaFalso.sample.copyWith(name: 'Rosa Tembe'),
       ),
     );
@@ -71,18 +71,8 @@ void main() {
     expect(find.text('SOBEM PARA DIAMANTE'), findsOneWidget);
   });
 
-  testWidgets('R01: o convidado aparece como «Convidado (tu)»', (tester) async {
-    await pumpDondza(tester, Rotas.liga, overrides: guest());
-    await settleImages(tester);
-    expect(find.text('Convidado (tu)'), findsOneWidget);
-  });
-
   testWidgets('R01: Turma e Escola mudam a lista', (tester) async {
-    await pumpDondza(
-      tester,
-      Rotas.liga,
-      overrides: guest(profile: RepositorioContaFalso.sample),
-    );
+    await pumpDondza(tester, Rotas.liga, overrides: sessao());
     await settleImages(tester);
 
     await tap(tester, find.text('Turma'));
@@ -95,11 +85,7 @@ void main() {
   });
 
   testWidgets('R01 → C15 pelo botão da turma, e volta', (tester) async {
-    await pumpDondza(
-      tester,
-      Rotas.liga,
-      overrides: guest(profile: RepositorioContaFalso.sample),
-    );
+    await pumpDondza(tester, Rotas.liga, overrides: sessao());
     await settleImages(tester);
     await tap(tester, find.bySemanticsLabel('Ranking da turma'));
     expect(find.byType(EcraTurma), findsOneWidget);

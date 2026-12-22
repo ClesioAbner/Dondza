@@ -6,10 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/aparencia.dart';
 
 /// Aviso para funcionalidades que ainda não existem nesta fase
-/// (ex.: criar perfil, entrar, pedir uma vida a um amigo).
+/// (ex.: partilhar, descarregar dados).
 ///
 /// Usa o `Overlay` de raiz (e não um `SnackBar`) para ficar visível também
-/// por cima das folhas modais, como o H42.
+/// por cima de folhas e diálogos modais.
 void showComingSoon(BuildContext context) =>
     mostrarAviso(context, 'Disponível em breve');
 

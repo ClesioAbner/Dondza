@@ -19,6 +19,7 @@ class EcraFormulario extends StatelessWidget {
     this.footer,
     this.subtitle,
     this.step,
+    this.steps = 3,
     this.lead,
     this.trailing,
   });
@@ -28,8 +29,9 @@ class EcraFormulario extends StatelessWidget {
   final Widget? subtitle;
   final VoidCallback onBack;
 
-  /// Passo de criar perfil (1–3), ou `null`.
+  /// Passo de criar conta (1…[steps]), ou `null`.
   final int? step;
+  final int steps;
 
   /// Em vez do título (ex.: o Dondo com a pergunta no A09).
   final Widget? lead;
@@ -63,7 +65,12 @@ class EcraFormulario extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TopoFormulario(onBack: onBack, step: step, trailing: trailing),
+            TopoFormulario(
+              onBack: onBack,
+              step: step,
+              steps: steps,
+              trailing: trailing,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),

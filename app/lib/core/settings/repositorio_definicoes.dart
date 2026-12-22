@@ -37,7 +37,7 @@ class RepositorioDefinicoesLocal implements RepositorioDefinicoes {
       _prefs.setString(key, jsonEncode(settings.toJson()));
 }
 
-/// Em memória (testes e convidado sem armazenamento).
+/// Em memória (testes).
 class RepositorioDefinicoesMemoria implements RepositorioDefinicoes {
   RepositorioDefinicoesMemoria([this._settings = const Definicoes()]);
 

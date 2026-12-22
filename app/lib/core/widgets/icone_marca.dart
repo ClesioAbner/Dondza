@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Logótipos de terceiros, a cores, tal como no H42.
+/// Logótipos de terceiros, a cores (Google e Facebook no A05).
 enum Marca {
   google(
     '<svg viewBox="0 0 48 48">'

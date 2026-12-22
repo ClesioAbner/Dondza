@@ -7,7 +7,7 @@ import '../../core/account/controlador_conta.dart';
 import '../../core/account/repositorio_conta.dart';
 import 'rascunho_conta.dart';
 
-/// As ações partilhadas pelos ecrãs de conta (A03, A05, H42).
+/// As ações de entrar com Google ou Facebook (A05).
 extension AcoesConta on WidgetRef {
   RepositorioConta get _repository => read(repositorioContaProvider);
 
@@ -24,7 +24,7 @@ extension AcoesConta on WidgetRef {
     context.go(Rotas.trilha);
   }
 
-  /// Criar perfil com Google / Facebook (A03, H42): o nome vem da conta,
+  /// Conta nova com Google / Facebook: o nome vem da conta,
   /// falta só a meta (A09).
   Future<void> socialSignUp(BuildContext context, RedeSocial via) async {
     final social = await _repository.socialProfile(via);

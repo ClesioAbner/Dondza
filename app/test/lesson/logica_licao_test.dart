@@ -11,8 +11,8 @@ import 'package:dondza/features/lesson/domain/sessao_licao.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/convidado.dart';
 import '../support/desafios_teste.dart';
+import '../support/sessao.dart';
 
 /// Duas perguntas de escolha múltipla; a certa é sempre a opção 1.
 const _licao = Licao(
@@ -54,7 +54,7 @@ void main() {
   }) {
     final c = ProviderContainer(
       overrides: [
-        ...guest(progress: progress),
+        ...sessao(progress: progress),
         repositorioLicoesProvider.overrideWithValue(const _Licoes()),
       ],
     );

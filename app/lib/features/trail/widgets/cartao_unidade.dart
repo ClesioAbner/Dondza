@@ -128,7 +128,7 @@ class _IconeUnidade extends StatelessWidget {
   }
 }
 
-/// Cores do cartão em cada nível (T02 verde claro, T01 verde, T03 laranja).
+/// Cores do cartão em cada nível (T04 verde claro, T01 verde, T03 laranja).
 class _EstiloUnidade {
   const _EstiloUnidade({
     required this.background,

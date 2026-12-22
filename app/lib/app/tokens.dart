@@ -51,7 +51,7 @@ abstract final class Cores {
   /// Fundo escuro por trás da foto da entrada (A06).
   static const photoBackground = Color(0xFF1B231E);
 
-  /// Véu por trás das folhas modais (H42): preto a 32 %.
+  /// Véu por trás das folhas e diálogos modais: preto a 32 %.
   static const scrim = Color(0x52000000);
 
   /// Linhas entre itens das listas (E21–E29, R01…).

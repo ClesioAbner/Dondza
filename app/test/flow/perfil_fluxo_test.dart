@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
 /// Os caminhos do perfil: abrir, editar, mudar definições e apagar a conta.
 void main() {
@@ -31,17 +31,17 @@ void main() {
     await settleImages(tester);
   }
 
-  testWidgets('Convidado: a aba Perfil convida a criar perfil', (tester) async {
-    await pumpDondza(tester, Rotas.perfil, overrides: guest());
+  testWidgets('sem sessão, abrir o Perfil mostra a capa', (tester) async {
+    await pumpDondza(tester, Rotas.perfil, overrides: sessao(profile: null));
     await settleImages(tester);
-    expect(find.text('Cria o teu perfil'), findsOneWidget);
+    expect(find.byType(EcraEntrada), findsOneWidget);
     expect(find.byType(EcraPerfil), findsNothing);
   });
 
   testWidgets('E21 → E24 → E27 → H43 → H44 → A06 apaga a conta', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.perfil, overrides: guest(profile: ana));
+    await pumpDondza(tester, Rotas.perfil, overrides: sessao(profile: ana));
     await settleImages(tester);
     expect(find.text('Ana Macuácua'), findsOneWidget);
 
@@ -57,7 +57,7 @@ void main() {
     await tap(tester, find.textContaining('Percebo que a conta'));
     await tap(tester, find.text('Apagar a minha conta'));
     expect(find.byType(EcraContaApagada), findsOneWidget);
-    expect(container(tester).read(contaProvider).isGuest, isTrue);
+    expect(container(tester).read(contaProvider).signedIn, isFalse);
 
     await tap(tester, find.text('Voltar ao início'));
     expect(find.byType(EcraEntrada), findsOneWidget);
@@ -66,7 +66,7 @@ void main() {
   testWidgets('E28: mudar o nome e guardar volta ao perfil atualizado', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.perfil, overrides: guest(profile: ana));
+    await pumpDondza(tester, Rotas.perfil, overrides: sessao(profile: ana));
     await settleImages(tester);
 
     await tap(tester, find.bySemanticsLabel('Editar perfil'));
@@ -82,7 +82,7 @@ void main() {
   });
 
   testWidgets('E28: sem nome não se pode guardar', (tester) async {
-    await pumpDondza(tester, Rotas.perfil, overrides: guest(profile: ana));
+    await pumpDondza(tester, Rotas.perfil, overrides: sessao(profile: ana));
     await settleImages(tester);
     await tap(tester, find.bySemanticsLabel('Editar perfil'));
 
@@ -97,7 +97,7 @@ void main() {
   testWidgets('E24 e E26: os interruptores mudam as definições', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.definicoes, overrides: guest(profile: ana));
+    await pumpDondza(tester, Rotas.definicoes, overrides: sessao(profile: ana));
     await settleImages(tester);
     final settings = container(tester).read(definicoesProvider);
     expect(settings.sound, isTrue);
@@ -119,11 +119,11 @@ void main() {
     await pumpDondza(
       tester,
       Rotas.contaSeguranca,
-      overrides: guest(profile: ana),
+      overrides: sessao(profile: ana),
     );
     await settleImages(tester);
     await tap(tester, find.text('Terminar sessão'));
     expect(find.byType(EcraEntrada), findsOneWidget);
-    expect(container(tester).read(contaProvider).isGuest, isTrue);
+    expect(container(tester).read(contaProvider).signedIn, isFalse);
   });
 }

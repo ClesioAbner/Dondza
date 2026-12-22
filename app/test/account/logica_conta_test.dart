@@ -56,21 +56,21 @@ void main() {
       addTearDown(container.dispose);
     });
 
-    test('criar perfil guarda-o e marca «acabado de criar»', () {
+    test('criar conta guarda-a e marca «acabado de criar»', () {
       container
           .read(contaProvider.notifier)
           .create(const Perfil(name: 'Ana Macuácua'));
       final state = container.read(contaProvider);
-      expect(state.isGuest, isFalse);
+      expect(state.signedIn, isTrue);
       expect(state.justCreated, isTrue);
       expect(repository.load()?.name, 'Ana Macuácua');
     });
 
-    test('sair volta a convidado e apaga o perfil guardado', () {
+    test('sair termina a sessão e apaga o perfil guardado', () {
       final account = container.read(contaProvider.notifier)
         ..signIn(const Perfil(name: 'Ana Macuácua'))
         ..signOut();
-      expect(container.read(contaProvider).isGuest, isTrue);
+      expect(container.read(contaProvider).signedIn, isFalse);
       expect(repository.load(), isNull);
       expect(account, isNotNull);
     });

@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'progresso_convidado.dart';
 
-/// Onde o progresso do convidado fica guardado.
+/// Onde o progresso fica guardado (no telemóvel).
 abstract interface class RepositorioProgresso {
   ProgressoConvidado load();
   Future<void> save(ProgressoConvidado progress);

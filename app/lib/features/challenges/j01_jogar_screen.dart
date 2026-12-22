@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
 import '../../core/catalog/repositorio_temas.dart';
 import '../../core/catalog/tema.dart';
 import '../../core/imagens.dart';
@@ -114,11 +113,9 @@ class _PartidaRapida extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final categories = ref.watch(catalogoTemasProvider).value?.categories;
-    final guest = ref.watch(contaProvider.select((a) => a.isGuest));
     final stats = ref.watch(resumoPerfilProvider).value?.stats[Periodo.sempre];
-    int? accuracy(String id) => guest
-        ? null
-        : stats?.where((s) => s.category == id).firstOrNull?.accuracy;
+    int? accuracy(String id) =>
+        stats?.where((s) => s.category == id).firstOrNull?.accuracy;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

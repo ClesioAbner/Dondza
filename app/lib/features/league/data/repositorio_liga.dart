@@ -31,8 +31,8 @@ final ligaProvider = FutureProvider<Liga>(
   (ref) => ref.watch(repositorioLigaProvider).load(),
 );
 
-/// A linha da própria pessoa usa o nome e a foto do perfil dela (o
-/// convidado aparece como «Convidado»). Na escola a linha é a turma: fica igual.
+/// A linha da própria pessoa usa o nome e a foto do perfil dela (sem
+/// sessão, «Convidado»). Na escola a linha é a turma: fica igual.
 final classificacaoProvider = Provider.family<List<Lugar>?, Ambito>((
   ref,
   scope,

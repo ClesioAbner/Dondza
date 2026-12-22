@@ -13,7 +13,6 @@ class ProgressoConvidado {
     this.streak = const Sequencia(),
     this.categoryId = 'cultura',
     this.firstLessonDone = false,
-    this.savePromptSeen = false,
     this.trail = const PosicaoTrilha(),
   });
 
@@ -24,7 +23,6 @@ class ProgressoConvidado {
         streak: Sequencia.fromJson(json['streak']! as Map<String, Object?>),
         categoryId: json['categoryId']! as String,
         firstLessonDone: json['firstLessonDone']! as bool,
-        savePromptSeen: json['savePromptSeen']! as bool,
         // Guardado antes da trilha existir: começa no início.
         trail: switch (json['trail']) {
           final Map<String, Object?> trail => PosicaoTrilha.fromJson(trail),
@@ -39,11 +37,8 @@ class ProgressoConvidado {
   /// Tema escolhido no J02.
   final String categoryId;
 
-  /// Já completou a primeira lição (o splash passa a abrir a trilha).
+  /// Já completou a primeira lição.
   final bool firstLessonDone;
-
-  /// Já viu o convite para criar perfil (H42).
-  final bool savePromptSeen;
 
   /// Nível e passo atuais da trilha.
   final PosicaoTrilha trail;
@@ -54,7 +49,6 @@ class ProgressoConvidado {
     Sequencia? streak,
     String? categoryId,
     bool? firstLessonDone,
-    bool? savePromptSeen,
     PosicaoTrilha? trail,
   }) {
     return ProgressoConvidado(
@@ -63,7 +57,6 @@ class ProgressoConvidado {
       streak: streak ?? this.streak,
       categoryId: categoryId ?? this.categoryId,
       firstLessonDone: firstLessonDone ?? this.firstLessonDone,
-      savePromptSeen: savePromptSeen ?? this.savePromptSeen,
       trail: trail ?? this.trail,
     );
   }
@@ -74,7 +67,6 @@ class ProgressoConvidado {
     'streak': streak.toJson(),
     'categoryId': categoryId,
     'firstLessonDone': firstLessonDone,
-    'savePromptSeen': savePromptSeen,
     'trail': trail.toJson(),
   };
 }

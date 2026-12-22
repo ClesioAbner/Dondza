@@ -2,19 +2,20 @@ import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/progress/posicao_trilha.dart';
 import 'package:dondza/core/progress/progresso_convidado.dart';
 import 'package:dondza/core/progress/sequencia.dart';
+import 'package:dondza/features/trail/t04_trilha_nova_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
-import '../support/convidado.dart';
+import '../support/sessao.dart';
 
-/// Capturas de «Entrar» e «Criar perfil», para comparar com
-/// `dondza-design/screenshots/`. Os formulários são preenchidos a sério.
+/// Capturas do caminho único para entrar: A05 → A07 → A08 e, numa conta
+/// nova, A04 → A09 → H38 → T04. Os formulários são preenchidos a sério.
 void main() {
   setUpAll(loadAppFonts);
 
-  /// O convidado do fim da primeira lição: 40 XP e 1 dia de sequência.
+  /// Já jogou uma lição: 40 XP e 1 dia de sequência.
   final afterFirstLesson = ProgressoConvidado(
     xp: 40,
     firstLessonDone: true,
@@ -48,19 +49,17 @@ void main() {
   }
 
   testWidgets('A05 Entrar', (tester) async {
-    await pumpDondza(tester, Rotas.entrar, overrides: guest());
+    await pumpDondza(tester, Rotas.entrar, overrides: sessao(profile: null));
     await settleImages(tester);
     await expectScreen('A05_Entrar');
   });
 
-  testWidgets('A03 Criar perfil', (tester) async {
-    await pumpDondza(tester, Rotas.criarPerfil, overrides: guest());
-    await settleImages(tester);
-    await expectScreen('A03_CriarPerfil');
-  });
-
   testWidgets('Entrar com o número: A07 → A08', (tester) async {
-    await pumpDondza(tester, Rotas.entrarNumero, overrides: guest());
+    await pumpDondza(
+      tester,
+      Rotas.entrarNumero,
+      overrides: sessao(profile: null),
+    );
     openKeyboard(tester);
     await settleImages(tester);
     await type(tester, '841234567');
@@ -71,31 +70,31 @@ void main() {
     await expectScreen('A08_CodigoEntrar');
   });
 
-  testWidgets('Criar perfil: A04 → H37 → A09 → H38 → T04', (tester) async {
+  testWidgets('Conta nova: A08 → A04 → A09 → H38 → T04', (tester) async {
     await pumpDondza(
       tester,
-      Rotas.criarConta,
-      overrides: guest(progress: afterFirstLesson),
+      Rotas.entrarNumero,
+      overrides: sessao(profile: null, progress: afterFirstLesson),
     );
     openKeyboard(tester);
     await settleImages(tester);
-    await type(tester, 'Ana Macuácua');
-    await type(tester, '841234567', index: 1);
-    await expectScreen('A04_Conta');
-
+    await type(tester, '821112233');
     await tapText(tester, 'Receber código');
-    await type(tester, '85');
-    await expectScreen('H37_Codigo');
-
     await type(tester, '851234');
+    await tapText(tester, 'Entrar');
+
+    await type(tester, 'Ana Macuácua');
+    await expectScreen('A04_Nome');
+
     closeKeyboard(tester);
-    await tapText(tester, 'Confirmar');
+    await tapText(tester, 'Continuar');
     await expectScreen('A09_Meta');
 
     await tapText(tester, 'Continuar');
     await expectScreen('H38_ContaCriada');
 
     await tapText(tester, 'Continuar a trilha');
+    expect(find.byType(EcraTrilhaNova), findsOneWidget);
     await expectScreen('T04_TrilhaNova');
   });
 }
