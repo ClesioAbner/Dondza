@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
 import '../../core/catalog/repositorio_temas.dart';
-import '../../core/imagens.dart';
+import '../../core/dondo.dart';
 import '../../core/widgets/componentes.dart';
 import 'domain/partida.dart';
 import 'fluxo_batalha.dart';
@@ -154,12 +154,10 @@ class _Conteudo extends ConsumerWidget {
   /// «Ganhaste a última ronda!», «O Beto ganhou esta ronda»…
   String _title({required bool mine, required bool theirs}) {
     final which = match.finished ? 'a última ronda' : 'esta ronda';
-    final them = match.opponent.withArticle;
+    final them = match.opponent.withArticleCapitalized;
     return switch ((mine, theirs)) {
       (true, false) => 'Ganhaste $which!',
-      (false, true) =>
-        '${them[0].toUpperCase()}${them.substring(1)} '
-            'ganhou $which',
+      (false, true) => '$them ganhou $which',
       (true, true) => 'Os dois acertaram',
       (false, false) => 'Os dois erraram',
     };
@@ -184,7 +182,7 @@ class _Sabias extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 12,
         children: [
-          Image.asset(Imagens.mascot('boa'), width: 64, height: 64),
+          const Dondo(PoseDondo.boa, size: 64),
           Expanded(
             child: MergeSemantics(
               child: Column(

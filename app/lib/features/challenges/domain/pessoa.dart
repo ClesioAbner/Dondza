@@ -57,5 +57,8 @@ class Pessoa {
   /// «o Beto», «a Cátia».
   String get withArticle => '$article $name';
 
+  /// «O Beto», «A Cátia» (no início da frase).
+  String get withArticleCapitalized => '${article.toUpperCase()} $name';
+
   String get initial => name.characters.first.toUpperCase();
 }

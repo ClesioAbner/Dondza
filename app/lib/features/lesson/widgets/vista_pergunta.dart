@@ -78,7 +78,7 @@ class VistaPergunta extends ConsumerWidget {
           ? 'Muito bem!'
           : 'Quase. A certa é ${question.correctOption}.',
       xpEarned: correct ? session.lastXp : null,
-      explanation: question.explanationFor(session.selected!),
+      explanation: question.explanationFor(session.selected),
       onContinue: flow.next,
     );
   }
@@ -105,13 +105,17 @@ class _DondoReage extends StatelessWidget {
 }
 
 /// Sem lição a decorrer (ex.: a app foi reaberta neste ecrã): volta à trilha.
+///
+/// Se este ecrã já está a sair (a lição acabou e outro ecrã abriu por
+/// cima, ex.: X03 ou K01), não faz nada.
 class _SemLicao extends StatelessWidget {
   const _SemLicao();
 
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (context.mounted) context.go(Rotas.trilha);
+      if (!context.mounted) return;
+      if (ModalRoute.of(context)?.isCurrent ?? true) context.go(Rotas.trilha);
     });
     return const Scaffold();
   }

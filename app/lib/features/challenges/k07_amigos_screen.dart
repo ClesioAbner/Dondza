@@ -191,52 +191,20 @@ class _CodigoAmigo extends StatelessWidget {
               ),
             ),
           ),
-          _BotaoRedondo(
+          BotaoRedondo(
             icon: Icones.copy,
-            label: 'Copiar código',
-            onTap: () {
+            semanticLabel: 'Copiar código',
+            onPressed: () {
               Clipboard.setData(ClipboardData(text: code)).ignore();
               mostrarAviso(context, 'Código copiado');
             },
           ),
-          _BotaoRedondo(
+          BotaoRedondo(
             icon: Icones.share,
-            label: 'Partilhar código',
-            onTap: () => showComingSoon(context),
+            semanticLabel: 'Partilhar código',
+            onPressed: () => showComingSoon(context),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Botão redondo de 44 dp, branco com borda `divider`.
-class _BotaoRedondo extends StatelessWidget {
-  const _BotaoRedondo({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final Icones icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tocavel(
-      onTap: onTap,
-      semanticLabel: label,
-      child: Container(
-        width: Tamanhos.touchMin,
-        height: Tamanhos.touchMin,
-        decoration: BoxDecoration(
-          color: Cores.surface,
-          shape: BoxShape.circle,
-          border: Border.all(color: Cores.divider, width: 1.5),
-        ),
-        alignment: Alignment.center,
-        child: Icone(icon, size: 22, color: Cores.onSurface),
       ),
     );
   }

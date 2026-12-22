@@ -5,6 +5,7 @@ import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/features/challenges/controlador_partida.dart';
 import 'package:dondza/features/challenges/data/repositorio_desafios.dart';
+import 'package:dondza/features/challenges/domain/partida.dart';
 import 'package:dondza/features/challenges/f27_sem_ligacao_screen.dart';
 import 'package:dondza/features/challenges/h39_avisos_screen.dart';
 import 'package:dondza/features/challenges/k01_batalhas_screen.dart';
@@ -13,6 +14,7 @@ import 'package:dondza/features/challenges/k04_batalha_pergunta_screen.dart';
 import 'package:dondza/features/challenges/k05_batalha_resultado_screen.dart';
 import 'package:dondza/features/challenges/k07_amigos_screen.dart';
 import 'package:dondza/features/challenges/k08_ronda_screen.dart';
+import 'package:dondza/features/lesson/b12_errado_screen.dart';
 import 'package:flutter/widgets.dart' show EditableText;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -132,6 +134,42 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('K05 «Rever»: cada erro no B12 e no fim volta ao K01', (
+    tester,
+  ) async {
+    final data = dadosDesafios();
+    final match = jogar(
+      Partida.start(data, opponent: data.person('beto'), category: 'cultura'),
+      [true, true, false, true, false, true, true],
+    );
+    await open(
+      tester,
+      Rotas.batalhaResultado,
+      extra: desafios(data: data, match: match),
+    );
+    await tester.tap(find.text('Rever as 2 que erraste'));
+    await wait(tester);
+    for (final round in [2, 4]) {
+      expect(find.byType(EcraErrado), findsOneWidget);
+      expect(find.text(match.questions[round].text), findsOneWidget);
+      final q = match.questions[round];
+      expect(
+        find.text('Quase. A certa é ${q.options[q.correct]}.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Continuar'));
+      await wait(tester);
+    }
+    expect(find.byType(EcraBatalhas), findsOneWidget);
+  });
+
+  testWidgets('X03 «Pedir a um amigo» abre o K07', (tester) async {
+    await open(tester, Rotas.semVidas, extra: desafios());
+    await tester.tap(find.text('Pedir a um amigo'));
+    await wait(tester);
+    expect(find.byType(EcraAmigos), findsOneWidget);
   });
 
   testWidgets('o sino abre o H39 e uma batalha leva à lista', (tester) async {

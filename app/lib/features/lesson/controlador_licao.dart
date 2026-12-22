@@ -29,6 +29,21 @@ class ControladorLicao extends Notifier<SessaoLicao?> {
     state = SessaoLicao(lesson: lesson, context: context, startedAt: _now);
   }
 
+  /// Revê erros já respondidos (K05 «Rever»): cada pergunta abre logo no
+  /// painel do erro (B12), com a escolha de [choices]. Não custa vidas,
+  /// não dá XP e não conta como lição feita.
+  void review(Licao lesson, List<int?> choices) {
+    if (lesson.questions.isEmpty) return;
+    state = SessaoLicao(
+      lesson: lesson,
+      context: ContextoLicao.review,
+      startedAt: _now,
+      selected: choices.first,
+      phase: FaseResposta.wrong,
+      reviewChoices: choices,
+    );
+  }
+
   /// Escolhe uma opção (só antes de verificar).
   void select(int option) {
     final session = state;
@@ -69,6 +84,16 @@ class ControladorLicao extends Notifier<SessaoLicao?> {
   PassoLicao next() {
     final session = state;
     if (session == null) return PassoLicao.finished;
+
+    if (session.reviewChoices case final choices?) {
+      if (session.isLast) {
+        state = null;
+        return PassoLicao.reviewed;
+      }
+      final index = session.index + 1;
+      state = session.copyWith(index: index, selected: () => choices[index]);
+      return PassoLicao.nextQuestion;
+    }
 
     final outOfLives = ref.read(progressoProvider).lives.isEmpty;
     if (session.phase == FaseResposta.wrong && outOfLives) {

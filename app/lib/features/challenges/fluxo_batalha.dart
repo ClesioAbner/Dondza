@@ -4,9 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
+import '../../core/catalog/repositorio_temas.dart';
+import '../lesson/fluxo_licao.dart';
 import 'controlador_partida.dart';
 import 'data/repositorio_desafios.dart';
 import 'domain/batalha.dart';
+import 'domain/revisao_partida.dart';
 
 /// Liga o [ControladorPartida] à navegação da batalha 1 contra 1:
 /// J01 → K02 → K03 → K04 → K08 → … → K05.
@@ -75,6 +78,23 @@ class FluxoBatalha {
   void next() {
     final finished = ref.read(partidaProvider)?.finished ?? true;
     context.go(finished ? Rotas.batalhaResultado : Rotas.batalhaPergunta);
+  }
+
+  /// K05 «Rever as 2 que erraste»: as perguntas erradas, uma a uma, no
+  /// painel do erro (B12); no fim volta à lista (K01).
+  void review() {
+    final match = ref.read(partidaProvider);
+    if (match == null || match.wrongRounds.isEmpty) return;
+    final topic = ref
+        .read(catalogoTemasProvider)
+        .value
+        ?.byId(match.category)
+        .shortName
+        .toUpperCase();
+    FluxoLicao(
+      context,
+      ref,
+    ).review(match.reviewLesson(topic ?? ''), match.reviewChoices);
   }
 
   /// Sai da batalha para a lista (K01).

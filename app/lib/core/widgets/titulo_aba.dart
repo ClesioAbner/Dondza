@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../app/aparencia.dart';
+import 'botao_redondo.dart';
 import 'icone.dart';
-import 'tocavel.dart';
 
 /// Topo das abas (E21 «Perfil», R01 «Liga»): título 32/600 e um botão
 /// redondo de 44 dp, branco com borda `divider`, à direita.
@@ -41,20 +41,10 @@ class TituloAba extends StatelessWidget {
               ),
             ),
           ),
-          Tocavel(
-            onTap: onPressed,
+          BotaoRedondo(
+            icon: icon,
             semanticLabel: semanticLabel,
-            child: Container(
-              width: Tamanhos.touchMin,
-              height: Tamanhos.touchMin,
-              decoration: BoxDecoration(
-                color: Cores.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: Cores.divider, width: 1.5),
-              ),
-              alignment: Alignment.center,
-              child: Icone(icon, size: 22, color: Cores.onSurface),
-            ),
+            onPressed: onPressed,
           ),
         ],
       ),

@@ -163,7 +163,9 @@ class _EstadoRonda extends ConsumerState<_Ronda>
                     const SizedBox(height: 12),
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: _JaRespondeu(name: match.opponent.withArticle),
+                      child: _JaRespondeu(
+                        name: match.opponent.withArticleCapitalized,
+                      ),
                     ),
                     for (final (i, option) in question.options.indexed) ...[
                       const SizedBox(height: 10),
@@ -245,12 +247,12 @@ class _Rotulo extends StatelessWidget {
 class _JaRespondeu extends StatelessWidget {
   const _JaRespondeu({required this.name});
 
-  /// Com o artigo (ex.: «o Beto»).
+  /// Com o artigo, em maiúscula (ex.: «O Beto»).
   final String name;
 
   @override
   Widget build(BuildContext context) {
-    final text = '${name[0].toUpperCase()}${name.substring(1)} já respondeu';
+    final text = '$name já respondeu';
     return Container(
       height: 32,
       padding: const EdgeInsets.symmetric(horizontal: 12),

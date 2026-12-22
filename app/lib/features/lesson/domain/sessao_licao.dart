@@ -8,7 +8,14 @@ import 'pergunta.dart';
 enum FaseResposta { answering, correct, wrong }
 
 /// O que acontece depois de «Continuar».
-enum PassoLicao { nextQuestion, finished, outOfLives }
+enum PassoLicao {
+  nextQuestion,
+  finished,
+  outOfLives,
+
+  /// Acabou uma revisão (K05 «Rever»): volta de onde veio.
+  reviewed,
+}
 
 /// Uma lição a decorrer.
 @immutable
@@ -24,6 +31,7 @@ class SessaoLicao {
     this.xpEarned = 0,
     this.lastXp = 0,
     this.result,
+    this.reviewChoices,
   });
 
   final Licao lesson;
@@ -44,6 +52,12 @@ class SessaoLicao {
 
   /// Preenchido quando a lição acaba (B13).
   final ResultadoLicao? result;
+
+  /// Só numa revisão de erros já respondidos (K05 «Rever»): a opção
+  /// escolhida em cada pergunta (`null` = tempo esgotado).
+  final List<int?>? reviewChoices;
+
+  bool get isReview => reviewChoices != null;
 
   Pergunta get question => lesson.questions[index];
   int get total => lesson.questions.length;
@@ -78,6 +92,7 @@ class SessaoLicao {
       xpEarned: xpEarned ?? this.xpEarned,
       lastXp: lastXp ?? this.lastXp,
       result: result ?? this.result,
+      reviewChoices: reviewChoices,
     );
   }
 }

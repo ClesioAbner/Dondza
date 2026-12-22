@@ -76,8 +76,9 @@ class Pergunta {
 
   bool isCorrect(int option) => option == answer;
 
-  /// A explicação certa para quem escolheu [option].
-  String explanationFor(int option) => isCorrect(option)
+  /// A explicação certa para quem escolheu [option] (`null` = não chegou a
+  /// escolher, ex.: tempo esgotado numa batalha).
+  String explanationFor(int? option) => option == null || isCorrect(option)
       ? explanation
       : wrongExplanations[option] ?? explanation;
 }

@@ -3,6 +3,7 @@ import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/core/progress/posicao_trilha.dart';
 import 'package:dondza/core/progress/progresso_convidado.dart';
 import 'package:dondza/core/progress/sequencia.dart';
+import 'package:dondza/core/progress/vidas.dart';
 import 'package:dondza/core/relogio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -103,6 +104,24 @@ void main() {
 
     await tap(tester, find.bySemanticsLabel('Fechar'));
     expect(find.text('Grandes nomes da história'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('com a última vida, um erro abre o X03', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpDondza(
+      tester,
+      Rotas.trilha,
+      overrides: guest(
+        progress: playedToday.copyWith(lives: const Vidas(count: 1)),
+      ),
+    );
+    await settleImages(tester);
+    await tap(tester, find.bySemanticsLabel('Lição atual, começar'));
+    await tap(tester, find.text('Limpopo'));
+    await tap(tester, find.text('Verificar'));
+    await tap(tester, find.text('Continuar'));
+    expect(find.text('Ficaste sem vidas'), findsOneWidget);
     semantics.dispose();
   });
 }

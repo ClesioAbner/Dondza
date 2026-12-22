@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/aparencia.dart';
 import '../../core/catalog/repositorio_temas.dart';
-import '../../core/imagens.dart';
+import '../../core/dondo.dart';
 import '../../core/motion/animar.dart';
 import '../../core/motion/efeitos_festa.dart';
 import '../../core/motion/efeitos_mascote.dart';
@@ -146,11 +146,12 @@ class _Mascote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pose = match.won ? 'trofeu' : (match.lost ? 'ups' : 'boa');
-    return Image.asset(
-      Imagens.mascot(pose),
-      width: 170,
-      height: 170,
+    final pose = match.won
+        ? PoseDondo.trofeu
+        : (match.lost ? PoseDondo.ups : PoseDondo.boa);
+    return Dondo(
+      pose,
+      size: 170,
     ).dzAnimate(context, delay: Movimento.mascotJumpDelay).dzJump();
   }
 }
@@ -268,18 +269,18 @@ class _Numeros extends ConsumerWidget {
 }
 
 /// «Rever as 2 que erraste ›».
-class _Rever extends StatelessWidget {
+class _Rever extends ConsumerWidget {
   const _Rever({required this.mistakes});
 
   final int mistakes;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final label = mistakes == 1
         ? 'Rever a que erraste'
         : 'Rever as $mistakes que erraste';
     return Tocavel(
-      onTap: () => showComingSoon(context),
+      onTap: () => FluxoBatalha(context, ref).review(),
       semanticLabel: label,
       child: SizedBox(
         height: Tamanhos.touchMin,

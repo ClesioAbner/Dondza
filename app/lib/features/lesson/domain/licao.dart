@@ -59,6 +59,15 @@ class ContextoLicao {
   /// Nível da trilha de onde veio.
   final NivelTrilha? level;
 
+  /// Revisão de erros de uma batalha (K05 «Rever»): como a prática, não
+  /// custa vidas.
+  static const review = ContextoLicao(
+    unitTitle: 'Rever',
+    number: 1,
+    count: 1,
+    practice: true,
+  );
+
   /// A mesma lição, mas como prática do X03 (não avança a trilha).
   ContextoLicao asPractice() => ContextoLicao(
     unitTitle: unitTitle,

@@ -7,6 +7,7 @@ import '../../app/rotas.dart';
 import '../../core/progress/controlador_progresso.dart';
 import '../trail/providers_trilha.dart';
 import 'controlador_licao.dart';
+import 'domain/licao.dart';
 import 'domain/pergunta.dart';
 import 'domain/sessao_licao.dart';
 
@@ -60,18 +61,31 @@ class FluxoLicao {
     switch (_lesson.next()) {
       case PassoLicao.nextQuestion:
         final session = ref.read(controladorLicaoProvider)!;
-        context.go(routeFor(session.question.type));
+        // Na revisão a pergunta seguinte já vem respondida (B12).
+        context.go(
+          session.answered ? Rotas.errado : routeFor(session.question.type),
+        );
       case PassoLicao.finished:
         context.go(Rotas.resultado);
       case PassoLicao.outOfLives:
         context.go(Rotas.semVidas);
+      case PassoLicao.reviewed:
+        context.go(Rotas.batalhas);
     }
   }
 
-  /// O «x» ou o botão de voltar: sai para a trilha.
+  /// O «x» ou o botão de voltar: sai para a trilha (ou, numa revisão de
+  /// batalha, para a lista de batalhas, K01).
   void exit() {
+    final review = ref.read(controladorLicaoProvider)?.isReview ?? false;
     _lesson.quit();
-    context.go(Rotas.trilha);
+    context.go(review ? Rotas.batalhas : Rotas.trilha);
+  }
+
+  /// K05 «Rever»: abre a revisão já começada no painel do erro (B12).
+  void review(Licao lesson, List<int?> choices) {
+    _lesson.review(lesson, choices);
+    if (ref.read(controladorLicaoProvider) != null) context.go(Rotas.errado);
   }
 
   /// Os corações abrem o X03 por cima da lição.

@@ -12,6 +12,7 @@ export 'botao.dart';
 export 'botao_icone.dart';
 export 'botao_ligacao.dart';
 export 'botao_pequeno.dart';
+export 'botao_redondo.dart';
 export 'caixa_3d.dart';
 export 'caixa_icone.dart';
 export 'campo_codigo.dart';
