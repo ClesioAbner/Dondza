@@ -40,6 +40,7 @@ flutter:
     # Banco de perguntas (formato em assets/data/SCHEMA.md).
     - assets/data/perguntas/matematica/
     - assets/data/perguntas/portugues/
+    - assets/data/perguntas/ingles/
 
   # Inter vem dentro da app (sem download): funciona offline e poupa dados.
   # Licença em assets/fonts/OFL.txt.

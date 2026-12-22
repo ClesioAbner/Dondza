@@ -44,6 +44,28 @@
           { "id": "literatura-mocambicana", "nome": "Literatura moçambicana" }
         ]
       }
+    },
+    {
+      "id": "ingles",
+      "sigla": "ing",
+      "nome": "Inglês",
+      "descricao": "Gramática, leitura, conversa",
+      "icone": null,
+      "sinonimos": [],
+      "niveis": {
+        "iniciante": [
+          { "id": "greetings-and-numbers", "nome": "Greetings and numbers" },
+          { "id": "present-simple", "nome": "Present simple" }
+        ],
+        "medio": [
+          { "id": "past-simple-and-continuous", "nome": "Past simple and continuous" },
+          { "id": "prepositions", "nome": "Prepositions" }
+        ],
+        "dificil": [
+          { "id": "conditionals", "nome": "Conditionals" },
+          { "id": "reading-comprehension", "nome": "Reading comprehension" }
+        ]
+      }
     }
   ]
 }

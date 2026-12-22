@@ -1,0 +1,108 @@
+{
+  "disciplina": "ingles",
+  "nivel": "medio",
+  "licoes": [
+    {
+      "id": "ing-med-l1",
+      "unidade": "past-simple-and-continuous",
+      "titulo": "Past simple and continuous",
+      "perguntas": [
+        {
+          "id": "ing-med-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "What is the past simple of «go»?",
+          "opcoes": ["goed", "gone", "went", "going"],
+          "correta": 2,
+          "explicacao": "«Go» é irregular: o past simple é «went»; «gone» é o particípio passado.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l1-q2",
+          "tipo": "vf",
+          "enunciado": "«I was reading when you called» uses the past continuous.",
+          "correta": true,
+          "explicacao": "«Was reading» é o past continuous: uma ação em curso interrompida por outra.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Yesterday, Tomás ___ a letter to his grandmother.",
+          "opcoes": ["wrote", "writes", "has write", "writing"],
+          "correta": 0,
+          "explicacao": "«Yesterday» marca um tempo já acabado, por isso usa-se o past simple: wrote.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l1-q4",
+          "tipo": "completar",
+          "enunciado": "They ___ watching TV when the lights went out.",
+          "opcoes": ["was", "were", "are", "did"],
+          "correta": 1,
+          "explicacao": "Com «they», o past continuous faz-se com «were» e o verbo em -ing.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Which question is correct?",
+          "opcoes": ["Did you saw the match?", "Do you saw the match?", "Did you seen the match?", "Did you see the match?"],
+          "correta": 3,
+          "explicacao": "Depois de «did», o verbo fica na forma base: Did you see…?",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "ing-med-l2",
+      "unidade": "prepositions",
+      "titulo": "Prepositions",
+      "perguntas": [
+        {
+          "id": "ing-med-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "The book is ___ the table.",
+          "opcoes": ["at", "on", "to", "of"],
+          "correta": 1,
+          "explicacao": "«On» indica algo pousado em cima de uma superfície.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l2-q2",
+          "tipo": "vf",
+          "enunciado": "We say «in Monday».",
+          "correta": false,
+          "explicacao": "Com os dias da semana usa-se «on»: on Monday.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "I was born ___ 2008.",
+          "opcoes": ["on", "at", "in", "by"],
+          "correta": 2,
+          "explicacao": "Com anos, meses e estações do ano usa-se «in»: in 2008.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l2-q4",
+          "tipo": "completar",
+          "enunciado": "The chapa leaves ___ 7 o'clock.",
+          "opcoes": ["at", "in", "on", "for"],
+          "correta": 0,
+          "explicacao": "Com horas exatas usa-se «at»: at 7 o'clock.",
+          "revisto": false
+        },
+        {
+          "id": "ing-med-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Maputo is ___ the south of Mozambique.",
+          "opcoes": ["on", "at", "by", "in"],
+          "correta": 3,
+          "explicacao": "Para um lugar dentro de uma região usa-se «in»: in the south of Mozambique.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}
