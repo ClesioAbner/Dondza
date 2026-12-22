@@ -10,8 +10,12 @@ import '../../app/aparencia.dart';
 ///
 /// Usa o `Overlay` de raiz (e não um `SnackBar`) para ficar visível também
 /// por cima das folhas modais, como o H42.
-void showComingSoon(BuildContext context) {
-  _AvisoEmBreve.show(context, 'Disponível em breve');
+void showComingSoon(BuildContext context) =>
+    mostrarAviso(context, 'Disponível em breve');
+
+/// Mensagem curta no fundo do ecrã (ex.: «Código copiado»).
+void mostrarAviso(BuildContext context, String message) {
+  _AvisoEmBreve.show(context, message);
 }
 
 /// Mensagem curta no fundo do ecrã, que desaparece sozinha.

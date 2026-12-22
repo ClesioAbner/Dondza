@@ -62,6 +62,7 @@ class PacoteOffline {
     required this.name,
     required this.detail,
     required this.downloaded,
+    this.questions = 0,
   });
 
   factory PacoteOffline.fromJson(Map<String, Object?> json) => PacoteOffline(
@@ -69,12 +70,16 @@ class PacoteOffline {
     name: json['name']! as String,
     detail: json['detail']! as String,
     downloaded: json['downloaded']! as bool,
+    questions: json['questions'] as int? ?? 0,
   );
 
   final String category;
   final String name;
   final String detail;
   final bool downloaded;
+
+  /// Quantas perguntas tem (F27).
+  final int questions;
 }
 
 /// O que o servidor diria sobre o perfil: liga, vitórias, medalhas,

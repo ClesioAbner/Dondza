@@ -17,6 +17,9 @@ class Tema {
   final String name;
   final String subtitle;
 
+  /// A primeira palavra do nome (ex.: «Cultura»), para rótulos curtos.
+  String get shortName => name.split(' ').first;
+
   /// Ícone do tema em `assets/img/ic_<id>.png`.
   String get icon => Imagens.category(id);
 }

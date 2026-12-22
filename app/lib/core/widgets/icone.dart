@@ -69,7 +69,18 @@ enum Icones {
   device('M8 3h8v18H8zM11 18h2'),
   logout('M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'),
   chat('M4 5h16v11H9l-5 4z'),
-  camera('M4 8h3l2-3h6l2 3h3v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z');
+  camera('M4 8h3l2-3h6l2 3h3v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'),
+  plus('M12 5v14M5 12h14'),
+  search('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4'),
+  filter('M4 6h16M7 12h10M10 18h4'),
+  hash('M4 9h16M4 15h16M10 3L8 21M16 3l-2 18'),
+  copy('M9 9h11v11H9zM5 15H4V4h11v1'),
+  share('M4 12v8h16v-8M12 3v13M7 8l5-5 5 5'),
+  refresh('M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7'),
+  wifiOff(
+    'M3 3l18 18M5 9a11 11 0 0 1 4-2.5M19 9a11 11 0 0 0-3.5-2.4'
+    'M8.5 13a6 6 0 0 1 2-1.2M15.5 13a6 6 0 0 0-1.5-1M12 18h.01',
+  );
 
   const Icones(this.path);
 

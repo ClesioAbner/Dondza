@@ -18,6 +18,12 @@ enum TipoBotao {
   /// Branco com texto verde-escuro, para fundos escuros (A06).
   white,
 
+  /// Branco com texto verde-escuro 16/500, sobre o verde do K03.
+  onDark,
+
+  /// Verde-claro `secondaryContainer` (K01 «Desafiar amigo»).
+  tonal,
+
   /// Transparente com borda branca a 40 %, para fundos escuros (A06).
   ghost,
 
@@ -36,6 +42,7 @@ class Botao extends StatelessWidget {
     required this.onPressed,
     this.variant = TipoBotao.primary,
     this.leading,
+    this.compact = false,
   });
 
   final String label;
@@ -47,6 +54,9 @@ class Botao extends StatelessWidget {
   /// Ícone antes do texto (ex.: logótipo do Google).
   final Widget? leading;
 
+  /// 48 dp e texto 15 (K01), em vez de 56 e 16.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     final style = onPressed == null ? _disabled : _styles[variant]!;
@@ -54,8 +64,8 @@ class Botao extends StatelessWidget {
       onTap: onPressed,
       semanticLabel: label,
       child: Caixa3D(
-        height: Tamanhos.button,
-        radius: Tamanhos.button / 2,
+        height: compact ? 48 : Tamanhos.button,
+        radius: (compact ? 48 : Tamanhos.button) / 2,
         color: style.background,
         borderColor: style.border,
         borderWidth: style.borderWidth,
@@ -66,11 +76,17 @@ class Botao extends StatelessWidget {
           spacing: 12,
           children: [
             ?leading,
-            Text(
-              label,
-              style: Tipografia.button.copyWith(
-                color: style.foreground,
-                fontWeight: style.weight,
+            // Com letra muito grande o texto encolhe em vez de transbordar.
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Tipografia.button.copyWith(
+                  fontSize: compact ? 15 : null,
+                  color: style.foreground,
+                  fontWeight: style.weight,
+                ),
               ),
             ),
           ],
@@ -131,6 +147,22 @@ const Map<TipoBotao, _Estilo> _styles = {
     borderWidth: 0,
     base: null,
     weight: FontWeight.w600,
+  ),
+  TipoBotao.onDark: (
+    background: Cores.surface,
+    foreground: Cores.primaryDark,
+    border: null,
+    borderWidth: 0,
+    base: null,
+    weight: FontWeight.w500,
+  ),
+  TipoBotao.tonal: (
+    background: Cores.secondaryContainer,
+    foreground: Cores.onSecondaryContainer,
+    border: null,
+    borderWidth: 0,
+    base: null,
+    weight: FontWeight.w500,
   ),
   TipoBotao.ghost: (
     background: Color(0x00000000),

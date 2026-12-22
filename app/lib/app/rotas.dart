@@ -34,6 +34,8 @@ abstract final class Rotas {
   static const novoNivelSegment = 'novo-nivel';
   static const estudo = '/estudo'; // Z01
   static const desafios = '/desafios'; // J01
+  static const batalhas = '/desafios/$batalhasSegment'; // K01
+  static const batalhasSegment = 'batalhas';
   static const liga = '/liga'; // R01
   static const turma = '/liga/turma'; // C15
   static const perfil = '/perfil'; // E21
@@ -49,6 +51,17 @@ abstract final class Rotas {
   static const privacidade = '/perfil/definicoes/privacidade'; // E29
   static const apagarConta = '/perfil/definicoes/conta/apagar'; // H43
   static const contaApagada = '/conta-apagada'; // H44
+
+  // Desafios (ecrã inteiro, por cima das abas)
+  static const procurar = '/batalha/procurar'; // K02
+  static const versus = '/batalha/vs'; // K03
+  static const batalhaPergunta = '/batalha/pergunta'; // K04
+  static const ronda = '/batalha/ronda'; // K08
+  static const batalhaResultado = '/batalha/resultado'; // K05
+  static const turmas = '/desafios/turmas'; // K06
+  static const amigos = '/desafios/amigos'; // K07
+  static const semLigacao = '/sem-ligacao'; // F27
+  static const avisos = '/avisos'; // H39
 
   /// Página de amostra dos componentes (desenvolvimento).
   static const amostra = '/amostra';

@@ -59,6 +59,18 @@ abstract final class Cores {
 
   /// Texto sobre `errorContainer` (H43).
   static const onErrorContainer = Color(0xFF410002);
+
+  /// Texto secundário sobre o verde do cartão «Batalha» (J01).
+  static const onPrimaryMuted = Color(0xFFE3EFE6);
+
+  /// Branco transparente sobre o fundo verde do K03: linhas (30 %), anel do
+  /// «VS» (15 %) e etiquetas (12 %).
+  static const onPrimaryLine = Color(0x4DFFFFFF);
+  static const onPrimaryRing = Color(0x26FFFFFF);
+  static const onPrimaryChip = Color(0x1FFFFFFF);
+
+  /// Confetes amarelos da vitória (K05).
+  static const confettiAmber = Color(0xFFF59E0B);
 }
 
 /// Espaçamento (`tokens.json → spacing`).

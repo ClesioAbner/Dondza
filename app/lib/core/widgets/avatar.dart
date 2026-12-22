@@ -17,6 +17,7 @@ class Avatar extends StatelessWidget {
     this.badgeInset = -2,
     this.badgeLabel,
     this.onBadge,
+    this.initialsSize,
   });
 
   final double size;
@@ -33,6 +34,9 @@ class Avatar extends StatelessWidget {
   final double badgeInset;
   final String? badgeLabel;
   final VoidCallback? onBadge;
+
+  /// Tamanho das iniciais; por omissão 14 nas listas e 36 % do círculo.
+  final double? initialsSize;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +56,7 @@ class Avatar extends StatelessWidget {
                 initials,
                 style: Tipografia.title.copyWith(
                   // 14/500 nas listas (R01), maior nas fotos grandes.
-                  fontSize: size <= 40 ? 14 : size * 0.36,
+                  fontSize: initialsSize ?? (size <= 40 ? 14 : size * 0.36),
                   fontWeight: FontWeight.w500,
                   color: Cores.onSecondaryContainer,
                 ),

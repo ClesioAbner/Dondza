@@ -66,8 +66,8 @@ class EcraPerfil extends ConsumerWidget {
                   leading: const CaixaIcone(icon: Icones.users),
                   title: 'Amigos',
                   subtitle: '${data.friends} amigos, código ${data.friendCode}',
-                  // K07 chega com os Desafios.
-                  onTap: () => showComingSoon(context),
+                  // K07 · Desafiar um amigo.
+                  onTap: () => context.push(Rotas.amigos),
                 ),
                 LinhaLista(
                   leading: const CaixaIcone(icon: Icones.shield),
