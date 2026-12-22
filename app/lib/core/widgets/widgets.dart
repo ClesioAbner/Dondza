@@ -18,6 +18,7 @@ export 'dz_icon_button.dart';
 export 'dz_link_button.dart';
 export 'dz_progress_bar.dart';
 export 'dz_screen.dart';
+export 'dz_spinner.dart';
 export 'dz_tappable.dart';
 export 'feedback_sheet.dart';
 export 'lesson_header.dart';
