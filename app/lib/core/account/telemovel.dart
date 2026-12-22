@@ -25,4 +25,11 @@ abstract final class Telemovel {
 
   /// «841234567» → «+258 84 123 4567».
   static String international(String text) => '$prefix ${format(text)}';
+
+  /// «841230000» → «+258 84 ••• 0000», para mostrar sem expor o número.
+  static String masked(String text) {
+    final d = digits(text);
+    if (d.length < length) return international(d);
+    return '$prefix ${d.substring(0, 2)} ••• ${d.substring(5)}';
+  }
 }

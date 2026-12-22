@@ -54,7 +54,22 @@ enum Icones {
     'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5'
     'a1 1 0 0 1 1-1z',
   ),
-  bell('M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4');
+  bell('M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4'),
+  sliders('M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6'),
+  pencil('M4 20h4L19 9l-4-4L4 16zM14 6l4 4'),
+  shield('M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'),
+  download('M12 4v12M7 11l5 5 5-5M4 20h16'),
+  downloadPack('M12 3v12M7 10l5 5 5-5M5 21h14'),
+  checklist(
+    'M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11'
+    'M4 18l1.2 1.2L7.5 17',
+  ),
+  document('M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5'),
+  file('M6 3h9l4 4v14H6zM14 3v5h5'),
+  device('M8 3h8v18H8zM11 18h2'),
+  logout('M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'),
+  chat('M4 5h16v11H9l-5 4z'),
+  camera('M4 8h3l2-3h6l2 3h3v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z');
 
   const Icones(this.path);
 

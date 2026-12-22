@@ -12,6 +12,9 @@ enum TipoBotao {
   /// Branco com borda `outline` de 1 dp (Google, Facebook).
   outlined,
 
+  /// Branco com borda `outline` de 1 dp e texto verde (H43 «Cancelar»).
+  secondary,
+
   /// Branco com texto verde-escuro, para fundos escuros (A06).
   white,
 
@@ -108,6 +111,14 @@ const Map<TipoBotao, _Estilo> _styles = {
   TipoBotao.outlined: (
     background: Cores.surface,
     foreground: Cores.onSurface,
+    border: Cores.outline,
+    borderWidth: 1,
+    base: null,
+    weight: FontWeight.w500,
+  ),
+  TipoBotao.secondary: (
+    background: Cores.surface,
+    foreground: Cores.primary,
     border: Cores.outline,
     borderWidth: 1,
     base: null,

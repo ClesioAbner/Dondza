@@ -21,6 +21,17 @@ import '../features/onboarding/a00_splash_screen.dart';
 import '../features/onboarding/a06_entrada_screen.dart';
 import '../features/onboarding/h42_guardar_screen.dart';
 import '../features/onboarding/j02_categorias_screen.dart';
+import '../features/profile/aba_perfil.dart';
+import '../features/profile/e22_medalhas_screen.dart';
+import '../features/profile/e23_progresso_screen.dart';
+import '../features/profile/e24_definicoes_screen.dart';
+import '../features/profile/e25_dados_screen.dart';
+import '../features/profile/e26_notificacoes_screen.dart';
+import '../features/profile/e27_conta_screen.dart';
+import '../features/profile/e28_editar_perfil_screen.dart';
+import '../features/profile/e29_privacidade_screen.dart';
+import '../features/profile/h43_apagar_conta_screen.dart';
+import '../features/profile/h44_conta_apagada_screen.dart';
 import '../features/sample/amostra_screen.dart';
 import '../features/shell/abas.dart';
 import '../features/shell/em_breve_screen.dart';
@@ -42,6 +53,7 @@ GoRouter buildRouter({String initialLocation = Rotas.splash}) {
       ..._firstTime(),
       ..._account(),
       ..._lesson(),
+      ..._profile(),
       _fade(Rotas.amostra, const EcraAmostra()),
       _tabs(rootKey),
     ],
@@ -85,6 +97,21 @@ List<RouteBase> _lesson() => [
   _fade(Rotas.sequencia, const EcraSequencia()),
 ];
 
+/// Os ecrãs do perfil (E22–E29, H43, H44), em ecrã inteiro por cima das
+/// abas. O E21 é a raiz da aba Perfil.
+List<RouteBase> _profile() => [
+  _fade(Rotas.medalhas, const EcraMedalhas()),
+  _fade(Rotas.estatisticas, const EcraEstatisticas()),
+  _fade(Rotas.editarPerfil, const EcraEditarPerfil()),
+  _fade(Rotas.definicoes, const EcraDefinicoes()),
+  _fade(Rotas.poupancaDados, const EcraPoupancaDados()),
+  _fade(Rotas.notificacoes, const EcraNotificacoes()),
+  _fade(Rotas.contaSeguranca, const EcraContaSeguranca()),
+  _fade(Rotas.privacidade, const EcraPrivacidade()),
+  _fade(Rotas.apagarConta, const EcraApagarConta()),
+  _fade(Rotas.contaApagada, const EcraContaApagada()),
+];
+
 /// As 5 abas (Trilha, Estudo, Desafios, Liga, Perfil), cada uma com a sua
 /// pilha de navegação.
 StatefulShellRoute _tabs(GlobalKey<NavigatorState> rootKey) {
@@ -95,7 +122,7 @@ StatefulShellRoute _tabs(GlobalKey<NavigatorState> rootKey) {
       _comingSoonTab(Rotas.estudo, 'Estudo'),
       _comingSoonTab(Rotas.desafios, 'Desafios'),
       _comingSoonTab(Rotas.liga, 'Liga'),
-      _comingSoonTab(Rotas.perfil, 'Perfil'),
+      StatefulShellBranch(routes: [_instant(Rotas.perfil, const AbaPerfil())]),
     ],
   );
 }

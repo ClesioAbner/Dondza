@@ -5,20 +5,22 @@ import 'botao.dart';
 import 'ecra.dart';
 import 'topo_formulario.dart';
 
-/// Ecrã de formulário (A04, A07, A08, H37, A09, S03, E28): seta, passo,
-/// título 28/600, texto, campos e o botão principal, que fica 16 dp acima
-/// do teclado quando este está aberto.
+/// Ecrã com seta e título (formulários A04–A09, S03; ecrãs secundários
+/// E22–E29, H43): passo, título 28/600, texto, conteúdo e, em baixo, o
+/// botão principal (16 dp acima do teclado quando este está aberto).
 class EcraFormulario extends StatelessWidget {
   const EcraFormulario({
     super.key,
     required this.title,
     required this.onBack,
-    required this.actionLabel,
-    required this.onAction,
     required this.children,
+    this.actionLabel,
+    this.onAction,
+    this.footer,
     this.subtitle,
     this.step,
     this.lead,
+    this.trailing,
   });
 
   /// Título; `null` quando o ecrã começa com outra coisa ([lead]).
@@ -32,11 +34,25 @@ class EcraFormulario extends StatelessWidget {
   /// Em vez do título (ex.: o Dondo com a pergunta no A09).
   final Widget? lead;
 
-  final String actionLabel;
+  /// Texto do botão principal; `null` (e sem [footer]) não mostra botão.
+  final String? actionLabel;
 
   /// `null` desativa o botão (campos por preencher).
   final VoidCallback? onAction;
+
+  /// Em vez do botão principal (ex.: dois botões no H43).
+  final Widget? footer;
+
+  /// À direita da seta (ex.: «Guardar» no E28).
+  final Widget? trailing;
   final List<Widget> children;
+
+  /// O que fica em baixo: [footer], o botão principal ou nada.
+  Widget? get _bottom {
+    if (footer != null) return footer;
+    final label = actionLabel;
+    return label == null ? null : Botao(label: label, onPressed: onAction);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +63,7 @@ class EcraFormulario extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TopoFormulario(onBack: onBack, step: step),
+            TopoFormulario(onBack: onBack, step: step, trailing: trailing),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
@@ -78,15 +94,18 @@ class EcraFormulario extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                24,
-                12,
-                24,
-                keyboard ? 16 : Ecra.bottomGap(context),
-              ),
-              child: Botao(label: actionLabel, onPressed: onAction),
-            ),
+            if (_bottom case final bottom?)
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  24,
+                  12,
+                  24,
+                  keyboard ? 16 : Ecra.bottomGap(context),
+                ),
+                child: bottom,
+              )
+            else
+              SizedBox(height: MediaQuery.viewPaddingOf(context).bottom),
           ],
         ),
       ),

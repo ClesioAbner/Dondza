@@ -8,6 +8,11 @@ class Perfil {
   const Perfil({
     required this.name,
     this.phone,
+    this.username,
+    this.grade,
+    this.province,
+    this.photo,
+    this.email,
     this.goal = MetaDiaria.normal,
     this.reminder = true,
     this.reminderHour = 19,
@@ -16,6 +21,11 @@ class Perfil {
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
     name: json['name']! as String,
     phone: json['phone'] as String?,
+    username: json['username'] as String?,
+    grade: json['grade'] as String?,
+    province: json['province'] as String?,
+    photo: json['photo'] as String?,
+    email: json['email'] as String?,
     goal: MetaDiaria.fromName(json['goal'] as String?),
     reminder: json['reminder'] as bool? ?? true,
     reminderHour: json['reminderHour'] as int? ?? 19,
@@ -27,6 +37,21 @@ class Perfil {
   /// Só os 9 algarismos, sem +258. `null` se entrou com Google/Facebook.
   final String? phone;
 
+  /// Sem o «@». Se faltar, usa-se [suggestedUsername].
+  final String? username;
+
+  /// Ex.: «10ª classe» (opcional).
+  final String? grade;
+
+  /// Ex.: «Maputo Cidade» (opcional).
+  final String? province;
+
+  /// Foto de exemplo em `assets/img/<photo>.jpg`; `null` mostra as iniciais.
+  final String? photo;
+
+  /// Conta Google ligada (E27).
+  final String? email;
+
   final MetaDiaria goal;
 
   /// Lembrete diário ligado (H38, E26).
@@ -34,18 +59,45 @@ class Perfil {
   final int reminderHour;
 
   /// Primeiro nome (ex.: «Ana»).
-  String get firstName => name.trim().split(RegExp(r'\s+')).first;
+  String get firstName => _words.first;
 
   /// Iniciais para o avatar (ex.: «AM»).
   String get initials {
-    final words = name.trim().split(RegExp(r'\s+'));
-    final letters = [words.first, if (words.length > 1) words.last];
+    final letters = [_words.first, if (_words.length > 1) _words.last];
     return letters.map((w) => w.isEmpty ? '' : w[0].toUpperCase()).join();
   }
+
+  /// «ana.macuacua»: primeiro e último nome, sem acentos.
+  String get suggestedUsername {
+    final parts = [_words.first, if (_words.length > 1) _words.last];
+    return parts.map(_plain).join('.');
+  }
+
+  /// O nome de utilizador a mostrar, sem o «@».
+  String get handle => username ?? suggestedUsername;
+
+  List<String> get _words => name.trim().split(RegExp(r'\s+'));
+
+  static const _accents = {
+    'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'é': 'e', 'ê': 'e', //
+    'í': 'i', 'ó': 'o', 'ô': 'o', 'õ': 'o', 'ú': 'u', 'ç': 'c',
+  };
+
+  static String _plain(String word) => word
+      .toLowerCase()
+      .split('')
+      .map((c) => _accents[c] ?? c)
+      .where((c) => RegExp('[a-z0-9]').hasMatch(c))
+      .join();
 
   Perfil copyWith({
     String? name,
     String? phone,
+    String? username,
+    String? grade,
+    String? province,
+    String? photo,
+    String? email,
     MetaDiaria? goal,
     bool? reminder,
     int? reminderHour,
@@ -53,6 +105,11 @@ class Perfil {
     return Perfil(
       name: name ?? this.name,
       phone: phone ?? this.phone,
+      username: username ?? this.username,
+      grade: grade ?? this.grade,
+      province: province ?? this.province,
+      photo: photo ?? this.photo,
+      email: email ?? this.email,
       goal: goal ?? this.goal,
       reminder: reminder ?? this.reminder,
       reminderHour: reminderHour ?? this.reminderHour,
@@ -62,6 +119,11 @@ class Perfil {
   Map<String, Object?> toJson() => {
     'name': name,
     'phone': phone,
+    'username': username,
+    'grade': grade,
+    'province': province,
+    'photo': photo,
+    'email': email,
     'goal': goal.name,
     'reminder': reminder,
     'reminderHour': reminderHour,

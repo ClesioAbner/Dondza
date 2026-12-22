@@ -12,6 +12,8 @@ class LogoDondza extends StatefulWidget {
     super.key,
     required this.size,
     this.barColor = Cores.onPrimary,
+    this.letterColor = Cores.onPrimary,
+    this.background = Cores.primary,
     this.animated = false,
   });
 
@@ -19,6 +21,12 @@ class LogoDondza extends StatefulWidget {
 
   /// Branco no splash (A00), laranja na entrada (A06).
   final Color barColor;
+
+  /// Cor do «D». Na medalha do E22 é laranja, sem fundo.
+  final Color letterColor;
+
+  /// Quadrado verde por trás; `null` desenha só o «D» e os degraus.
+  final Color? background;
   final bool animated;
 
   @override
@@ -69,7 +77,12 @@ class _EstadoLogo extends State<LogoDondza>
         animation: _controller,
         builder: (_, _) => CustomPaint(
           size: Size.square(widget.size),
-          painter: _PintorLogo(widget.barColor, _barScales),
+          painter: _PintorLogo(
+            barColor: widget.barColor,
+            letterColor: widget.letterColor,
+            background: widget.background,
+            barScales: _barScales,
+          ),
         ),
       ),
     );
@@ -78,9 +91,16 @@ class _EstadoLogo extends State<LogoDondza>
 
 /// Desenha o logótipo na grelha 64 × 64 do SVG original.
 class _PintorLogo extends CustomPainter {
-  _PintorLogo(this.barColor, this.barScales);
+  _PintorLogo({
+    required this.barColor,
+    required this.letterColor,
+    required this.background,
+    required this.barScales,
+  });
 
   final Color barColor;
+  final Color letterColor;
+  final Color? background;
   final List<double> barScales;
 
   /// Degraus (x, y, altura): 4 de largura, base comum em y = 40.
@@ -100,17 +120,19 @@ class _PintorLogo extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 64);
-    canvas.drawRRect(
-      RRect.fromLTRBR(0, 0, 64, 64, const Radius.circular(17.5)),
-      Paint()..color = Cores.primary,
-    );
+    if (background case final background?) {
+      canvas.drawRRect(
+        RRect.fromLTRBR(0, 0, 64, 64, const Radius.circular(17.5)),
+        Paint()..color = background,
+      );
+    }
     canvas.drawPath(
       _letterD,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 7
         ..strokeJoin = StrokeJoin.round
-        ..color = Cores.onPrimary,
+        ..color = letterColor,
     );
     final paint = Paint()..color = barColor;
     for (var i = 0; i < _bars.length; i++) {

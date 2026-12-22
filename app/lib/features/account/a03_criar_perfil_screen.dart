@@ -12,7 +12,11 @@ import 'widgets/estrutura_boas_vindas.dart';
 
 /// A03 · Criar perfil: Google, Facebook ou o número (A04).
 class EcraCriarPerfil extends ConsumerWidget {
-  const EcraCriarPerfil({super.key});
+  const EcraCriarPerfil({super.key, this.onBack});
+
+  /// Seta «Voltar». Por omissão volta atrás (ou à capa, A06); na aba
+  /// Perfil de quem ainda não tem perfil vai para a trilha.
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,7 +27,7 @@ class EcraCriarPerfil extends ConsumerWidget {
           'Guarda os teus pontos e joga com amigos. É grátis e leva '
           '30 segundos.',
       extra: const _Vantagens(),
-      onBack: () => context.popOrGo(Rotas.entrada),
+      onBack: onBack ?? () => context.popOrGo(Rotas.entrada),
       onGoogle: () => ref.socialSignUp(context, RedeSocial.google),
       onFacebook: () => ref.socialSignUp(context, RedeSocial.facebook),
       phoneLabel: 'Usar o número de telemóvel',

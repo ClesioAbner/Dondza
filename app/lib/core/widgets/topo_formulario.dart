@@ -4,14 +4,15 @@ import '../../app/aparencia.dart';
 import 'botao_icone.dart';
 import 'icone.dart';
 
-/// Topo dos formulários (A04, A07, A08, H37, A09): seta «Voltar» e, nos
-/// passos de criar perfil, as 3 barras com «Passo N de 3».
+/// Topo dos formulários e ecrãs secundários: seta «Voltar», nos passos de
+/// criar perfil as 3 barras com «Passo N de 3», e uma ação à direita.
 class TopoFormulario extends StatelessWidget {
   const TopoFormulario({
     super.key,
     required this.onBack,
     this.step,
     this.steps = 3,
+    this.trailing,
   });
 
   final VoidCallback onBack;
@@ -19,6 +20,9 @@ class TopoFormulario extends StatelessWidget {
   /// Passo atual (1…[steps]); `null` esconde o progresso.
   final int? step;
   final int steps;
+
+  /// À direita (ex.: «Guardar» no E28).
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +43,7 @@ class TopoFormulario extends StatelessWidget {
             Expanded(
               child: _BarrasPasso(step: step, steps: steps),
             ),
+          if (trailing case final trailing?) ...[const Spacer(), trailing],
         ],
       ),
     );

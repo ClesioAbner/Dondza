@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
 import '../../core/account/controlador_conta.dart';
-import '../../core/account/perfil.dart';
 import '../../core/account/repositorio_conta.dart';
 import 'rascunho_conta.dart';
 
@@ -14,16 +13,24 @@ extension AcoesConta on WidgetRef {
 
   /// Entrar com Google / Facebook (A05): vai direto para a trilha.
   Future<void> socialSignIn(BuildContext context, RedeSocial via) async {
-    final name = await _repository.socialName(via);
-    read(contaProvider.notifier).signIn(Perfil(name: name));
-    if (context.mounted) context.go(Rotas.trilha);
+    final profile = await _repository.findBySocial(via);
+    if (!context.mounted) return;
+    if (profile == null) {
+      // Ainda não tem perfil com esta conta: cria-o.
+      await socialSignUp(context, via);
+      return;
+    }
+    read(contaProvider.notifier).signIn(profile);
+    context.go(Rotas.trilha);
   }
 
   /// Criar perfil com Google / Facebook (A03, H42): o nome vem da conta,
   /// falta só a meta (A09).
   Future<void> socialSignUp(BuildContext context, RedeSocial via) async {
-    final name = await _repository.socialName(via);
-    read(rascunhoContaProvider.notifier).setNameAndPhone(name, null);
+    final social = await _repository.socialProfile(via);
+    read(rascunhoContaProvider.notifier)
+      ..setNameAndPhone(social.name, null)
+      ..setEmail(social.email);
     if (context.mounted) context.push(Rotas.meta).ignore();
   }
 }

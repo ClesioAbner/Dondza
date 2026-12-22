@@ -53,6 +53,12 @@ abstract final class Cores {
 
   /// Véu por trás das folhas modais (H42): preto a 32 %.
   static const scrim = Color(0x52000000);
+
+  /// Linhas entre itens das listas (E21–E29, R01…).
+  static const divider = Color(0xFFDBE5DC);
+
+  /// Texto sobre `errorContainer` (H43).
+  static const onErrorContainer = Color(0xFF410002);
 }
 
 /// Espaçamento (`tokens.json → spacing`).

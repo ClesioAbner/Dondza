@@ -19,6 +19,7 @@ class Ecra extends StatelessWidget {
     this.backdrop,
     this.background = Cores.surface,
     this.scrollable = true,
+    this.actionGap = 30,
   });
 
   final Widget body;
@@ -33,9 +34,12 @@ class Ecra extends StatelessWidget {
   final Color background;
   final bool scrollable;
 
+  /// Distância mínima do botão ao fundo (30 dp; 34 no H44).
+  final double actionGap;
+
   /// Distância do botão ao fundo do ecrã.
-  static double bottomGap(BuildContext context) =>
-      math.max(30, MediaQuery.viewPaddingOf(context).bottom + Espacos.s);
+  static double bottomGap(BuildContext context, [double gap = 30]) =>
+      math.max(gap, MediaQuery.viewPaddingOf(context).bottom + Espacos.s);
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +60,7 @@ class Ecra extends StatelessWidget {
                       24,
                       12,
                       24,
-                      bottomGap(context),
+                      bottomGap(context, actionGap),
                     ),
                     child: action,
                   ),

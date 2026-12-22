@@ -11,6 +11,9 @@ abstract final class Imagens {
   /// Ícone de um tema (ex.: `cultura` → `ic_cultura.png`).
   static String category(String id) => '$_dir/ic_$id.png';
 
+  /// Foto de perfil de exemplo (ex.: `s_estudo` → `s_estudo.jpg`).
+  static String photo(String name) => '$_dir/$name.jpg';
+
   /// Pose do Dondo (ex.: `boa` → `masc_boa.png`).
   static String mascot(String pose) => '$_dir/masc_$pose.png';
 }

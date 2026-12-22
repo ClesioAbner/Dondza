@@ -37,6 +37,18 @@ abstract final class Rotas {
   static const liga = '/liga'; // R01
   static const perfil = '/perfil'; // E21
 
+  // Perfil (ecrã inteiro, por cima das abas)
+  static const medalhas = '/perfil/medalhas'; // E22
+  static const estatisticas = '/perfil/estatisticas'; // E23
+  static const editarPerfil = '/perfil/editar'; // E28
+  static const definicoes = '/perfil/definicoes'; // E24
+  static const poupancaDados = '/perfil/definicoes/dados'; // E25
+  static const notificacoes = '/perfil/definicoes/notificacoes'; // E26
+  static const contaSeguranca = '/perfil/definicoes/conta'; // E27
+  static const privacidade = '/perfil/definicoes/privacidade'; // E29
+  static const apagarConta = '/perfil/definicoes/conta/apagar'; // H43
+  static const contaApagada = '/conta-apagada'; // H44
+
   /// Página de amostra dos componentes (desenvolvimento).
   static const amostra = '/amostra';
 }

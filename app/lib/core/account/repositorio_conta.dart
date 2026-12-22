@@ -25,8 +25,11 @@ abstract interface class RepositorioConta {
   /// O perfil já criado com este número (entrar), se existir.
   Future<Perfil?> findByPhone(String phone);
 
-  /// Nome da conta Google ou Facebook.
-  Future<String> socialName(RedeSocial provider);
+  /// A conta Google ou Facebook (nome e, no Google, o email).
+  Future<Perfil> socialProfile(RedeSocial provider);
+
+  /// O perfil já criado com esta conta social (entrar), se existir.
+  Future<Perfil?> findBySocial(RedeSocial provider);
 }
 
 /// Sem servidor: qualquer código de 6 números serve e todas as contas
@@ -36,6 +39,17 @@ class RepositorioContaFalso implements RepositorioConta {
 
   static const key = 'dondza.account.v1';
   static const sampleName = 'Ana Macuácua';
+  static const sampleEmail = 'ana.macuacua@gmail.com';
+
+  /// A conta de exemplo dos ecrãs, como se viesse do servidor.
+  static const sample = Perfil(
+    name: sampleName,
+    username: 'ana.macuacua',
+    grade: '10ª classe',
+    province: 'Maputo Cidade',
+    photo: 's_estudo',
+    email: sampleEmail,
+  );
 
   final SharedPreferencesWithCache? _prefs;
   Perfil? _memory;
@@ -78,10 +92,17 @@ class RepositorioContaFalso implements RepositorioConta {
 
   @override
   Future<Perfil?> findByPhone(String phone) async =>
-      Perfil(name: sampleName, phone: Telemovel.digits(phone));
+      sample.copyWith(phone: Telemovel.digits(phone));
 
   @override
-  Future<String> socialName(RedeSocial provider) async => sampleName;
+  Future<Perfil> socialProfile(RedeSocial provider) async => switch (provider) {
+    RedeSocial.google => const Perfil(name: sampleName, email: sampleEmail),
+    RedeSocial.facebook => const Perfil(name: sampleName),
+  };
+
+  /// A conta de exemplo existe com as duas redes.
+  @override
+  Future<Perfil?> findBySocial(RedeSocial provider) async => sample;
 }
 
 /// Tem de ser substituído no arranque (ver `main.dart`).
