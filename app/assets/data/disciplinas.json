@@ -88,6 +88,28 @@
           { "id": "ondas-e-otica", "nome": "Ondas e ótica" }
         ]
       }
+    },
+    {
+      "id": "quimica",
+      "sigla": "qui",
+      "nome": "Química",
+      "descricao": "Matéria, reações, pH",
+      "icone": null,
+      "sinonimos": [],
+      "niveis": {
+        "iniciante": [
+          { "id": "materia-e-misturas", "nome": "Matéria e misturas" },
+          { "id": "tabela-periodica", "nome": "Tabela periódica" }
+        ],
+        "medio": [
+          { "id": "ligacoes-quimicas", "nome": "Ligações químicas" },
+          { "id": "equacoes-e-acerto", "nome": "Equações e acerto" }
+        ],
+        "dificil": [
+          { "id": "mole-e-estequiometria", "nome": "Mole e estequiometria" },
+          { "id": "acidos-bases-e-ph", "nome": "Ácidos, bases e pH" }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,108 @@
+{
+  "disciplina": "quimica",
+  "nivel": "dificil",
+  "licoes": [
+    {
+      "id": "qui-dif-l1",
+      "unidade": "mole-e-estequiometria",
+      "titulo": "Mole e estequiometria",
+      "perguntas": [
+        {
+          "id": "qui-dif-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é a unidade SI de quantidade de matéria?",
+          "opcoes": ["grama", "mole", "litro", "quilograma"],
+          "correta": 1,
+          "explicacao": "A quantidade de matéria mede-se em moles (mol).",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Uma mole de qualquer substância tem cerca de 6,02 × 10²³ partículas.",
+          "correta": true,
+          "explicacao": "É a constante de Avogadro, igual para todas as substâncias.",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual é a massa molar da água (H = 1, O = 16)?",
+          "opcoes": ["17 g/mol", "34 g/mol", "18 g/mol", "16 g/mol"],
+          "correta": 2,
+          "explicacao": "H₂O tem 2 H e 1 O: 2 × 1 + 16 = 18 g/mol.",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l1-q4",
+          "tipo": "completar",
+          "enunciado": "44 g de CO₂, cuja massa molar é 44 g/mol, são ___ mol.",
+          "opcoes": ["44", "2", "0,5", "1"],
+          "correta": 3,
+          "explicacao": "n = m / M = 44 g ÷ 44 g/mol = 1 mol.",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Em 2H₂ + O₂ → 2H₂O, quantas moles de água se formam a partir de 4 mol de H₂?",
+          "opcoes": ["4 mol", "2 mol", "8 mol", "1 mol"],
+          "correta": 0,
+          "explicacao": "A proporção entre H₂ e H₂O é de 2 para 2, ou seja, 1 para 1: 4 mol de H₂ dão 4 mol de água.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "qui-dif-l2",
+      "unidade": "acidos-bases-e-ph",
+      "titulo": "Ácidos, bases e pH",
+      "perguntas": [
+        {
+          "id": "qui-dif-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "A 25 °C, uma solução com pH 7 é:",
+          "opcoes": ["ácida", "neutra", "básica", "salgada"],
+          "correta": 1,
+          "explicacao": "A 25 °C, pH 7 é neutro; abaixo de 7 é ácido e acima é básico.",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l2-q2",
+          "tipo": "vf",
+          "enunciado": "O sumo de limão é ácido.",
+          "correta": true,
+          "explicacao": "O limão contém ácido cítrico, por isso o seu pH é menor do que 7.",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Que cor toma o papel azul de tornesol em contacto com um ácido?",
+          "opcoes": ["azul", "verde", "vermelho", "amarelo"],
+          "correta": 2,
+          "explicacao": "Os ácidos fazem o tornesol azul ficar vermelho.",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l2-q4",
+          "tipo": "completar",
+          "enunciado": "Um ácido reage com uma base e forma um sal e ___.",
+          "opcoes": ["oxigénio", "água", "hidrogénio", "carbono"],
+          "correta": 1,
+          "explicacao": "É a reação de neutralização: ácido + base → sal + água.",
+          "revisto": false
+        },
+        {
+          "id": "qui-dif-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Qual destas substâncias é uma base?",
+          "opcoes": ["ácido clorídrico", "ácido sulfúrico", "cloreto de sódio", "hidróxido de sódio"],
+          "correta": 3,
+          "explicacao": "O hidróxido de sódio (NaOH) liberta iões OH⁻ na água, por isso é uma base.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}
