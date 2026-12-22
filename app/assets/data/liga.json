@@ -1,0 +1,36 @@
+{
+  "league": "Liga Ouro",
+  "nextLeague": "Diamante",
+  "endsInDays": 3,
+  "promoted": 5,
+  "className": "10ª B",
+  "rankings": {
+    "liga": [
+      { "name": "Cátia", "points": 1420 },
+      { "name": "Beto", "points": 1380, "photo": "s_aluno" },
+      { "name": "Hélder", "points": 1290, "photo": "s_splash" },
+      { "name": "Ana", "points": 1140, "me": true },
+      { "name": "Eva", "points": 1090, "photo": "s_livro" },
+      { "name": "Dinis", "points": 980 },
+      { "name": "Fátima", "points": 940 },
+      { "name": "Gil", "points": 870 }
+    ],
+    "turma": [
+      { "name": "Ana", "points": 1140, "me": true },
+      { "name": "Beto", "points": 980, "photo": "s_aluno" },
+      { "name": "Cátia", "points": 910 },
+      { "name": "Dinis", "points": 870 },
+      { "name": "Eva", "points": 820, "photo": "s_livro" },
+      { "name": "Hélder", "points": 790, "photo": "s_splash" },
+      { "name": "Fátima", "points": 760 }
+    ],
+    "escola": [
+      { "name": "10ª B", "points": 6310, "me": true },
+      { "name": "10ª A", "points": 5980 },
+      { "name": "11ª C", "points": 5420 },
+      { "name": "9ª A", "points": 4870 },
+      { "name": "12ª B", "points": 4510 },
+      { "name": "8ª C", "points": 3960 }
+    ]
+  }
+}

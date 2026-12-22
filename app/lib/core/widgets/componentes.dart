@@ -40,6 +40,7 @@ export 'painel_resposta.dart';
 export 'passos_nivel.dart';
 export 'segmentos.dart';
 export 'selo.dart';
+export 'titulo_aba.dart';
 export 'titulo_seccao.dart';
 export 'tocavel.dart';
 export 'topo_formulario.dart';

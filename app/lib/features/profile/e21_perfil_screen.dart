@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/aparencia.dart';
 import '../../app/rotas.dart';
 import '../../core/progress/controlador_progresso.dart';
 import '../../core/relogio.dart';
@@ -30,7 +29,12 @@ class EcraPerfil extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const _Titulo(),
+                TituloAba(
+                  title: 'Perfil',
+                  icon: Icones.sliders,
+                  semanticLabel: 'Definições',
+                  onPressed: () => context.push(Rotas.definicoes),
+                ),
                 const SizedBox(height: 16),
                 IdentidadePerfil(
                   profile: profile,
@@ -75,54 +79,6 @@ class EcraPerfil extends ConsumerWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// «Perfil» 32/600 e o botão redondo das definições (E24).
-class _Titulo extends StatelessWidget {
-  const _Titulo();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: Tamanhos.touchMin,
-      child: Row(
-        children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                'Perfil',
-                style: Tipografia.headline.copyWith(
-                  fontSize: 32,
-                  height: 1,
-                  letterSpacing: -0.64,
-                ),
-              ),
-            ),
-          ),
-          Tocavel(
-            onTap: () => context.push(Rotas.definicoes),
-            semanticLabel: 'Definições',
-            child: Container(
-              width: Tamanhos.touchMin,
-              height: Tamanhos.touchMin,
-              decoration: BoxDecoration(
-                color: Cores.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: Cores.divider, width: 1.5),
-              ),
-              alignment: Alignment.center,
-              child: const Icone(
-                Icones.sliders,
-                size: 22,
-                color: Cores.onSurface,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

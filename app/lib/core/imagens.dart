@@ -5,6 +5,9 @@ abstract final class Imagens {
   /// Foto do ecrã de entrada (A06).
   static const splashPhoto = '$_dir/splash_laranja.jpg';
 
+  /// Escudo da liga (R01).
+  static const league = '$_dir/ic_liga.png';
+
   /// Troféu do teste final de cada nível da trilha.
   static const trophy = '$_dir/ic_trofeu.png';
 

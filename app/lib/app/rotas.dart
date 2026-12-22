@@ -35,6 +35,7 @@ abstract final class Rotas {
   static const estudo = '/estudo'; // Z01
   static const desafios = '/desafios'; // J01
   static const liga = '/liga'; // R01
+  static const turma = '/liga/turma'; // C15
   static const perfil = '/perfil'; // E21
 
   // Perfil (ecrã inteiro, por cima das abas)

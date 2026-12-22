@@ -51,7 +51,9 @@ class Avatar extends StatelessWidget {
               child: Text(
                 initials,
                 style: Tipografia.title.copyWith(
-                  fontSize: size * 0.36,
+                  // 14/500 nas listas (R01), maior nas fotos grandes.
+                  fontSize: size <= 40 ? 14 : size * 0.36,
+                  fontWeight: FontWeight.w500,
                   color: Cores.onSecondaryContainer,
                 ),
               ),

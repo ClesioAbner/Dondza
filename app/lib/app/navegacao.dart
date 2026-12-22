@@ -9,6 +9,8 @@ import '../features/account/a08_codigo_entrar_screen.dart';
 import '../features/account/a09_meta_screen.dart';
 import '../features/account/h37_codigo_screen.dart';
 import '../features/account/h38_conta_criada_screen.dart';
+import '../features/league/c15_turma_screen.dart';
+import '../features/league/r01_ranking_screen.dart';
 import '../features/lesson/b10_pergunta_screen.dart';
 import '../features/lesson/b11_certo_screen.dart';
 import '../features/lesson/b12_errado_screen.dart';
@@ -54,6 +56,7 @@ GoRouter buildRouter({String initialLocation = Rotas.splash}) {
       ..._account(),
       ..._lesson(),
       ..._profile(),
+      _fade(Rotas.turma, const EcraTurma()),
       _fade(Rotas.amostra, const EcraAmostra()),
       _tabs(rootKey),
     ],
@@ -121,7 +124,7 @@ StatefulShellRoute _tabs(GlobalKey<NavigatorState> rootKey) {
       _trailTab(rootKey),
       _comingSoonTab(Rotas.estudo, 'Estudo'),
       _comingSoonTab(Rotas.desafios, 'Desafios'),
-      _comingSoonTab(Rotas.liga, 'Liga'),
+      StatefulShellBranch(routes: [_instant(Rotas.liga, const EcraRanking())]),
       StatefulShellBranch(routes: [_instant(Rotas.perfil, const AbaPerfil())]),
     ],
   );
