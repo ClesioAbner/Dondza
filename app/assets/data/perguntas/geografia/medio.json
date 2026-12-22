@@ -1,0 +1,108 @@
+{
+  "disciplina": "geografia",
+  "nivel": "medio",
+  "licoes": [
+    {
+      "id": "geo-med-l1",
+      "unidade": "clima-e-relevo",
+      "titulo": "Clima e relevo de Moçambique",
+      "perguntas": [
+        {
+          "id": "geo-med-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Que tipo de clima predomina em Moçambique?",
+          "opcoes": ["polar", "temperado frio", "tropical", "desértico"],
+          "correta": 2,
+          "explicacao": "Quase todo o território fica na zona intertropical, com clima tropical quente e húmido.",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Em Moçambique, a época das chuvas coincide com os meses mais quentes.",
+          "correta": true,
+          "explicacao": "No clima tropical do país chove sobretudo na época quente, mais ou menos de novembro a março.",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual é o ponto mais alto de Moçambique?",
+          "opcoes": ["Monte Namuli", "Monte Binga", "Serra da Gorongosa", "Monte Mabu"],
+          "correta": 1,
+          "explicacao": "O Monte Binga, em Manica, junto à fronteira com o Zimbabwe, é o ponto mais alto do país.",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l1-q4",
+          "tipo": "completar",
+          "enunciado": "O litoral e o sul de Moçambique são sobretudo formados por ___.",
+          "opcoes": ["glaciares", "vulcões", "planícies", "desertos"],
+          "correta": 2,
+          "explicacao": "A costa e o sul são baixos e planos; os planaltos e as montanhas ficam no interior.",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Em que província fica o Monte Namuli, perto do Gurué?",
+          "opcoes": ["Niassa", "Tete", "Nampula", "Zambézia"],
+          "correta": 3,
+          "explicacao": "O Monte Namuli ergue-se na Zambézia, numa zona conhecida pelas plantações de chá do Gurué.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "geo-med-l2",
+      "unidade": "africa-e-sadc",
+      "titulo": "África e a SADC",
+      "perguntas": [
+        {
+          "id": "geo-med-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Que oceano banha a costa de Moçambique?",
+          "opcoes": ["Índico", "Atlântico", "Pacífico", "Ártico"],
+          "correta": 0,
+          "explicacao": "Toda a costa moçambicana é banhada pelo oceano Índico.",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l2-q2",
+          "tipo": "vf",
+          "enunciado": "Moçambique é membro da SADC.",
+          "correta": true,
+          "explicacao": "Moçambique faz parte da Comunidade de Desenvolvimento da África Austral (SADC).",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Em que cidade fica a sede da SADC?",
+          "opcoes": ["Pretória", "Gaborone", "Harare", "Lusaka"],
+          "correta": 1,
+          "explicacao": "O secretariado da SADC fica em Gaborone, a capital do Botswana.",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l2-q4",
+          "tipo": "completar",
+          "enunciado": "O país vizinho com capital administrativa em Pretória é a ___.",
+          "opcoes": ["Zâmbia", "Tanzânia", "Namíbia", "África do Sul"],
+          "correta": 3,
+          "explicacao": "A África do Sul faz fronteira com o sul de Moçambique e tem a capital administrativa em Pretória.",
+          "revisto": false
+        },
+        {
+          "id": "geo-med-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Quantos países fazem fronteira terrestre com Moçambique?",
+          "opcoes": ["4", "5", "6", "8"],
+          "correta": 2,
+          "explicacao": "São a Tanzânia, o Malawi, a Zâmbia, o Zimbabwe, a África do Sul e o Eswatini.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}

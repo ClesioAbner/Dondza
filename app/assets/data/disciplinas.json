@@ -110,6 +110,28 @@
           { "id": "acidos-bases-e-ph", "nome": "Ácidos, bases e pH" }
         ]
       }
+    },
+    {
+      "id": "geografia",
+      "sigla": "geo",
+      "nome": "Geografia",
+      "descricao": "Províncias, rios, clima",
+      "icone": null,
+      "sinonimos": [],
+      "niveis": {
+        "iniciante": [
+          { "id": "provincias-e-capitais", "nome": "Províncias e capitais de Moçambique" },
+          { "id": "rios-e-lagos", "nome": "Rios e lagos" }
+        ],
+        "medio": [
+          { "id": "clima-e-relevo", "nome": "Clima e relevo de Moçambique" },
+          { "id": "africa-e-sadc", "nome": "África e a SADC" }
+        ],
+        "dificil": [
+          { "id": "populacao-e-recursos", "nome": "População e recursos naturais" },
+          { "id": "ciclones-queimadas-ambiente", "nome": "Ciclones, queimadas e ambiente" }
+        ]
+      }
     }
   ]
 }

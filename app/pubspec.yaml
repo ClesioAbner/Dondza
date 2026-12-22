@@ -43,6 +43,7 @@ flutter:
     - assets/data/perguntas/ingles/
     - assets/data/perguntas/fisica/
     - assets/data/perguntas/quimica/
+    - assets/data/perguntas/geografia/
 
   # Inter vem dentro da app (sem download): funciona offline e poupa dados.
   # Licença em assets/fonts/OFL.txt.

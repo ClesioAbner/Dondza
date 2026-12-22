@@ -1,0 +1,108 @@
+{
+  "disciplina": "geografia",
+  "nivel": "iniciante",
+  "licoes": [
+    {
+      "id": "geo-ini-l1",
+      "unidade": "provincias-e-capitais",
+      "titulo": "Províncias e capitais",
+      "perguntas": [
+        {
+          "id": "geo-ini-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é a capital de Moçambique?",
+          "opcoes": ["Maputo", "Beira", "Nampula", "Matola"],
+          "correta": 0,
+          "explicacao": "Maputo é a capital do país e fica no extremo sul, junto à baía de Maputo.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Pemba é a capital da província de Cabo Delgado.",
+          "correta": true,
+          "explicacao": "Pemba fica numa grande baía do norte e é a capital de Cabo Delgado.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual é a capital da província de Sofala?",
+          "opcoes": ["Chimoio", "Quelimane", "Beira", "Tete"],
+          "correta": 2,
+          "explicacao": "A Beira é a capital de Sofala; Chimoio é a capital de Manica.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l1-q4",
+          "tipo": "completar",
+          "enunciado": "Lichinga é a capital da província de ___.",
+          "opcoes": ["Nampula", "Niassa", "Zambézia", "Manica"],
+          "correta": 1,
+          "explicacao": "Lichinga fica no planalto do Niassa, a maior província do país em área.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Quantas províncias tem Moçambique, sem contar a cidade de Maputo?",
+          "opcoes": ["11", "9", "12", "10"],
+          "correta": 3,
+          "explicacao": "São 10 províncias; a cidade de Maputo tem também estatuto de província.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "geo-ini-l2",
+      "unidade": "rios-e-lagos",
+      "titulo": "Rios e lagos",
+      "perguntas": [
+        {
+          "id": "geo-ini-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é o maior rio que atravessa Moçambique?",
+          "opcoes": ["Limpopo", "Zambeze", "Save", "Púnguè"],
+          "correta": 1,
+          "explicacao": "O Zambeze é o maior rio do país e desagua no oceano Índico, num grande delta.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l2-q2",
+          "tipo": "vf",
+          "enunciado": "O rio Rovuma faz fronteira entre Moçambique e a Tanzânia.",
+          "correta": true,
+          "explicacao": "O Rovuma corre no extremo norte e separa os dois países.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Em que província fica a barragem de Cahora Bassa?",
+          "opcoes": ["Manica", "Sofala", "Tete", "Niassa"],
+          "correta": 2,
+          "explicacao": "A barragem de Cahora Bassa fica no rio Zambeze, na província de Tete.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l2-q4",
+          "tipo": "completar",
+          "enunciado": "O lago ___ é partilhado por Moçambique, o Malawi e a Tanzânia.",
+          "opcoes": ["Vitória", "Tanganica", "Niassa", "Kariba"],
+          "correta": 2,
+          "explicacao": "O lago Niassa, a que o Malawi chama lago Malawi, banha a província do Niassa.",
+          "revisto": false
+        },
+        {
+          "id": "geo-ini-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Que rio atravessa a província de Gaza e passa por Xai-Xai?",
+          "opcoes": ["Zambeze", "Lúrio", "Rovuma", "Limpopo"],
+          "correta": 3,
+          "explicacao": "O Limpopo atravessa Gaza e desagua no Índico perto de Xai-Xai.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}
