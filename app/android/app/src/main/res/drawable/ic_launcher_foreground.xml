@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primeiro plano do ícone adaptativo: o «D» branco e os três degraus laranja
+     do logótipo (grelha 64 × 64), ampliados para os 72 dp visíveis
+     dos 108 dp do ícone. O fundo verde é @color/ic_launcher_background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.125"
+        android:scaleY="1.125"
+        android:translateX="18"
+        android:translateY="18">
+        <path
+            android:pathData="M18,14 H33 A18,18 0 0 1 33,50 H18 Z"
+            android:strokeColor="@color/dz_on_primary"
+            android:strokeWidth="7"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="@color/dz_accent"
+            android:pathData="M26.5,35 A2,2 0 0 1 30.5,35 V38 A2,2 0 0 1 26.5,38 Z
+                M32,30 A2,2 0 0 1 36,30 V38 A2,2 0 0 1 32,38 Z
+                M37.5,25 A2,2 0 0 1 41.5,25 V38 A2,2 0 0 1 37.5,38 Z" />
+    </group>
+</vector>

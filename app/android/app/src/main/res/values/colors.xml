@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cores da Dondza (tokens.json → color) usadas fora do Flutter:
+     ícone da app e splash nativo. -->
+<resources>
+    <color name="dz_primary">#336A4C</color>
+    <color name="dz_on_primary">#FFFFFF</color>
+    <color name="dz_accent">#EA580C</color>
+    <color name="dz_surface">#FFFFFF</color>
+    <color name="ic_launcher_background">#336A4C</color>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: o sistema desenha o splash. Fundo branco e o logótipo
+         animado (drawable/splash_logo_animated.xml), depois o A00 do Flutter
+         faz subir os degraus. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/dz_surface</item>
+        <item name="android:windowSplashScreenBackground">@color/dz_surface</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo_animated</item>
+        <item name="android:windowSplashScreenAnimationDuration">600</item>
+    </style>
+
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/dz_surface</item>
+    </style>
+</resources>
