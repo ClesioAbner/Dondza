@@ -39,6 +39,7 @@ flutter:
     - assets/data/trilha.json
     # Banco de perguntas (formato em assets/data/SCHEMA.md).
     - assets/data/perguntas/matematica/
+    - assets/data/perguntas/portugues/
 
   # Inter vem dentro da app (sem download): funciona offline e poupa dados.
   # Licença em assets/fonts/OFL.txt.

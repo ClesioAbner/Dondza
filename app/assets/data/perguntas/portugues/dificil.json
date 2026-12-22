@@ -1,0 +1,108 @@
+{
+  "disciplina": "portugues",
+  "nivel": "dificil",
+  "licoes": [
+    {
+      "id": "por-dif-l1",
+      "unidade": "analise-de-texto",
+      "titulo": "Análise de texto",
+      "perguntas": [
+        {
+          "id": "por-dif-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Num texto narrativo, como se chama quem conta a história?",
+          "opcoes": ["autor", "narrador", "leitor", "protagonista"],
+          "correta": 1,
+          "explicacao": "O narrador é a voz que conta a história e não é necessariamente o autor.",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Num texto argumentativo, o autor defende uma opinião com argumentos.",
+          "correta": true,
+          "explicacao": "O texto argumentativo quer convencer o leitor, por isso apresenta uma tese e razões que a sustentam.",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Uma notícia de jornal é sobretudo um texto de que tipo?",
+          "opcoes": ["poético", "dramático", "informativo", "argumentativo"],
+          "correta": 2,
+          "explicacao": "A notícia relata factos atuais de forma objetiva, para informar o leitor.",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l1-q4",
+          "tipo": "completar",
+          "enunciado": "A personagem principal de uma narrativa chama-se ___.",
+          "opcoes": ["antagonista", "figurante", "protagonista", "narrador"],
+          "correta": 2,
+          "explicacao": "O protagonista é a personagem central da ação; o antagonista é quem se lhe opõe.",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Que narrador está fora da história e sabe o que todas as personagens pensam?",
+          "opcoes": ["omnisciente", "participante", "testemunha", "protagonista"],
+          "correta": 0,
+          "explicacao": "O narrador omnisciente não participa na ação e conhece os pensamentos de todas as personagens.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "por-dif-l2",
+      "unidade": "literatura-mocambicana",
+      "titulo": "Literatura moçambicana",
+      "perguntas": [
+        {
+          "id": "por-dif-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Quem escreveu o romance «Terra Sonâmbula»?",
+          "opcoes": ["Mia Couto", "José Craveirinha", "Paulina Chiziane", "Noémia de Sousa"],
+          "correta": 0,
+          "explicacao": "«Terra Sonâmbula» é o primeiro romance de Mia Couto, publicado em 1992.",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l2-q2",
+          "tipo": "vf",
+          "enunciado": "José Craveirinha foi sobretudo poeta.",
+          "correta": true,
+          "explicacao": "Craveirinha é um dos maiores poetas moçambicanos, autor de «Xigubo» e «Karingana ua Karingana».",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual destas obras é de Paulina Chiziane?",
+          "opcoes": ["Ualalapi", "Xigubo", "Niketche", "Terra Sonâmbula"],
+          "correta": 2,
+          "explicacao": "«Niketche: Uma História de Poligamia» é um romance de Paulina Chiziane; «Ualalapi» é de Ungulani Ba Ka Khosa.",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l2-q4",
+          "tipo": "completar",
+          "enunciado": "Em 1991, José Craveirinha foi o primeiro africano a receber o Prémio ___.",
+          "opcoes": ["Nobel", "Pessoa", "Saramago", "Camões"],
+          "correta": 3,
+          "explicacao": "O Prémio Camões distingue autores de língua portuguesa, e Craveirinha foi o primeiro africano a vencê-lo.",
+          "revisto": false
+        },
+        {
+          "id": "por-dif-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Quem recebeu o Prémio Camões em 2021?",
+          "opcoes": ["Mia Couto", "Noémia de Sousa", "Lília Momplé", "Paulina Chiziane"],
+          "correta": 3,
+          "explicacao": "Paulina Chiziane, a primeira moçambicana a publicar um romance, venceu o Camões de 2021.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}

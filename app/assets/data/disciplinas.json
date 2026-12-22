@@ -22,6 +22,28 @@
           { "id": "probabilidades", "nome": "Probabilidades" }
         ]
       }
+    },
+    {
+      "id": "portugues",
+      "sigla": "por",
+      "nome": "Português",
+      "descricao": "Gramática, leitura, autores",
+      "icone": "ic_portugues.png",
+      "sinonimos": [],
+      "niveis": {
+        "iniciante": [
+          { "id": "classes-de-palavras", "nome": "Classes de palavras" },
+          { "id": "acentuacao-e-ortografia", "nome": "Acentuação e ortografia" }
+        ],
+        "medio": [
+          { "id": "tempos-e-modos-verbais", "nome": "Tempos e modos verbais" },
+          { "id": "figuras-de-estilo", "nome": "Figuras de estilo" }
+        ],
+        "dificil": [
+          { "id": "analise-de-texto", "nome": "Análise de texto" },
+          { "id": "literatura-mocambicana", "nome": "Literatura moçambicana" }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,113 @@
+{
+  "disciplina": "portugues",
+  "nivel": "iniciante",
+  "licoes": [
+    {
+      "id": "por-ini-l1",
+      "unidade": "classes-de-palavras",
+      "titulo": "Classes de palavras",
+      "perguntas": [
+        {
+          "id": "por-ini-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Na frase «A Joana corre na praia», qual é o verbo?",
+          "opcoes": ["Joana", "praia", "corre", "na"],
+          "correta": 2,
+          "explicacao": "«Corre» indica a ação feita pela Joana, por isso é o verbo.",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l1-q2",
+          "tipo": "vf",
+          "enunciado": "«Rapidamente» é um advérbio.",
+          "correta": true,
+          "explicacao": "Indica o modo como algo acontece; as palavras em -mente com este sentido são advérbios de modo.",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual destas palavras é um adjetivo?",
+          "opcoes": ["casa", "bonito", "correr", "ontem"],
+          "correta": 1,
+          "explicacao": "«Bonito» caracteriza um nome, que é o papel do adjetivo.",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l1-q4",
+          "tipo": "completar",
+          "enunciado": "Em «O menino comeu a manga», a palavra «manga» é um ___.",
+          "opcoes": ["nome", "verbo", "adjetivo", "advérbio"],
+          "correta": 0,
+          "explicacao": "«Manga» designa um fruto, uma coisa, por isso é um nome (substantivo).",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Na frase «Ele viu-nos ontem», a que classe pertence «nos»?",
+          "opcoes": ["artigo", "preposição", "advérbio", "pronome"],
+          "correta": 3,
+          "explicacao": "«Nos» está no lugar das pessoas que foram vistas: é um pronome pessoal.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "por-ini-l2",
+      "unidade": "acentuacao-e-ortografia",
+      "titulo": "Acentuação e ortografia",
+      "perguntas": [
+        {
+          "id": "por-ini-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual destas palavras está bem escrita?",
+          "opcoes": ["cansaço", "cançaço", "cansasso", "cançasso"],
+          "correta": 0,
+          "explicacao": "Vem de «cansar», com s, e o som de s antes de -o escreve-se com ç: cansaço.",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l2-q2",
+          "tipo": "vf",
+          "enunciado": "A palavra «café» leva acento agudo.",
+          "correta": true,
+          "explicacao": "É uma palavra aguda terminada em -e aberto, por isso leva acento agudo.",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual destas palavras é esdrúxula (acento na antepenúltima sílaba)?",
+          "opcoes": ["janela", "papel", "lâmpada", "caju"],
+          "correta": 2,
+          "explicacao": "Em lâm-pa-da, a sílaba tónica é a antepenúltima, e todas as esdrúxulas levam acento.",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l2-q4",
+          "tipo": "completar",
+          "enunciado": "O plural de «pão» é ___.",
+          "opcoes": ["pãos", "pães", "pões", "pãoes"],
+          "correta": 1,
+          "explicacao": "«Pão» é um dos nomes em -ão que fazem o plural em -ães, como «cão» e «cães».",
+          "revisto": false
+        },
+        {
+          "id": "por-ini-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Qual destas frases está bem escrita?",
+          "opcoes": [
+            "À dois dias que chove.",
+            "Há dois dias que chove.",
+            "A dois dias que chove.",
+            "Ah dois dias que chove."
+          ],
+          "correta": 1,
+          "explicacao": "«Há» é do verbo haver e indica tempo passado; «a» e «à» não são verbos.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "disciplina": "portugues",
+  "nivel": "medio",
+  "licoes": [
+    {
+      "id": "por-med-l1",
+      "unidade": "tempos-e-modos-verbais",
+      "titulo": "Tempos e modos verbais",
+      "perguntas": [
+        {
+          "id": "por-med-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Em «Amanhã viajarei para a Beira», em que tempo está o verbo?",
+          "opcoes": ["futuro", "presente", "pretérito perfeito", "pretérito imperfeito"],
+          "correta": 0,
+          "explicacao": "«Viajarei» é o futuro do indicativo de «viajar»: a ação ainda vai acontecer.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Em «Faz os trabalhos de casa!», o verbo está no modo imperativo.",
+          "correta": true,
+          "explicacao": "O imperativo serve para dar ordens, pedidos ou conselhos, como nesta frase.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual é o pretérito perfeito de «eu faço»?",
+          "opcoes": ["eu fazia", "eu farei", "eu fiz", "eu fizera"],
+          "correta": 2,
+          "explicacao": "O pretérito perfeito indica uma ação acabada no passado: eu fiz.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l1-q4",
+          "tipo": "completar",
+          "enunciado": "Espero que tu ___ a tempo para a aula.",
+          "opcoes": ["chegas", "chegarás", "chegaste", "chegues"],
+          "correta": 3,
+          "explicacao": "Depois de «espero que» usa-se o conjuntivo: que tu chegues.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Em «Se eu tivesse tempo, ia à machamba», em que modo está «tivesse»?",
+          "opcoes": ["indicativo", "conjuntivo", "imperativo", "infinitivo"],
+          "correta": 1,
+          "explicacao": "«Tivesse» é o pretérito imperfeito do conjuntivo, usado em condições hipotéticas.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "por-med-l2",
+      "unidade": "figuras-de-estilo",
+      "titulo": "Figuras de estilo",
+      "perguntas": [
+        {
+          "id": "por-med-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "«Os teus olhos são duas estrelas.» Que figura de estilo é esta?",
+          "opcoes": ["metáfora", "comparação", "hipérbole", "ironia"],
+          "correta": 0,
+          "explicacao": "Diz que os olhos «são» estrelas, sem usar «como»: é uma metáfora.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l2-q2",
+          "tipo": "vf",
+          "enunciado": "«Chorei rios de lágrimas» é um exemplo de hipérbole.",
+          "correta": true,
+          "explicacao": "Exagera de propósito a quantidade de lágrimas, e é isso que faz a hipérbole.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "«Forte como um leão.» Que figura de estilo é esta?",
+          "opcoes": ["metáfora", "comparação", "personificação", "eufemismo"],
+          "correta": 1,
+          "explicacao": "Aproxima duas realidades com a palavra «como»: é uma comparação.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l2-q4",
+          "tipo": "completar",
+          "enunciado": "Em «O vento cantava nas árvores», há uma ___.",
+          "opcoes": ["comparação", "hipérbole", "personificação", "antítese"],
+          "correta": 2,
+          "explicacao": "Dá-se ao vento uma ação humana, cantar, o que é uma personificação.",
+          "revisto": false
+        },
+        {
+          "id": "por-med-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Dizer «Ele partiu desta para melhor» em vez de «morreu» é que figura?",
+          "opcoes": ["ironia", "hipérbole", "antítese", "eufemismo"],
+          "correta": 3,
+          "explicacao": "Suaviza uma ideia dura, a morte, com uma expressão mais leve: é um eufemismo.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}
