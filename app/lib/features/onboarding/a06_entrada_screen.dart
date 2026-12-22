@@ -1,22 +1,25 @@
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/routes.dart';
 import '../../app/theme.dart';
 import '../../core/assets.dart';
+import '../../core/progress/progress_controller.dart';
 import '../../core/widgets/widgets.dart';
 import 'widgets/photo_backdrop.dart';
 
 /// A06 · Entrada: foto de fundo, a promessa e os dois botões.
-/// «Começar» leva à escolha do tema (J02), sem conta.
-class EntradaScreen extends StatelessWidget {
+/// É a capa: a app abre sempre aqui. «Começar» leva à escolha do tema
+/// (J02) na primeira vez; depois, continua na trilha.
+class EntradaScreen extends ConsumerWidget {
   const EntradaScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final bottom = math.max(
       DzSpacing.xl,
       MediaQuery.viewPaddingOf(context).bottom + DzSpacing.s,
@@ -49,7 +52,7 @@ class EntradaScreen extends StatelessWidget {
                     DzButton(
                       label: 'Começar',
                       variant: DzButtonVariant.white,
-                      onPressed: () => context.push(AppRoutes.categorias),
+                      onPressed: () => _start(context, ref),
                     ),
                     const SizedBox(height: 10),
                     DzButton(
@@ -65,6 +68,16 @@ class EntradaScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Quem já fez a primeira lição continua na trilha; quem chega pela
+  /// primeira vez escolhe o tema.
+  void _start(BuildContext context, WidgetRef ref) {
+    if (ref.read(progressProvider).firstLessonDone) {
+      context.go(AppRoutes.trilha);
+    } else {
+      context.push(AppRoutes.categorias);
+    }
   }
 }
 
