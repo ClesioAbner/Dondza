@@ -59,7 +59,11 @@ class _EstadoAmigos extends ConsumerState<EcraAmigos> {
                   const SizedBox(height: 16),
                   _CodigoAmigo(code: code),
                 ],
-                ..._groups(found),
+                if (people == null) ...[
+                  const SizedBox(height: 16),
+                  const ListaEsqueleto(rows: 4),
+                ] else
+                  ..._groups(found),
               ],
             ),
           ),

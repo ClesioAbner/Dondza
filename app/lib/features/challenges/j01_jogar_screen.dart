@@ -32,7 +32,10 @@ class EcraJogar extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: data == null
-            ? const Center(child: IndicadorCarga())
+            ? const Padding(
+                padding: EdgeInsets.fromLTRB(20, 12, 20, 24),
+                child: PaginaEsqueleto(),
+              )
             : SingleChildScrollView(
                 // 20 dp no HTML, que começa 8 dp acima da barra de estado.
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),

@@ -26,7 +26,10 @@ class EcraTurma extends ConsumerWidget {
           children: [
             TopoFormulario(onBack: () => context.popOrGo(Rotas.liga)),
             if (league == null || places == null)
-              const Expanded(child: Center(child: IndicadorCarga()))
+              const Padding(
+                padding: EdgeInsets.fromLTRB(24, 8, 24, 24),
+                child: ListaEsqueleto(rows: 7),
+              )
             else
               Expanded(
                 child: SingleChildScrollView(

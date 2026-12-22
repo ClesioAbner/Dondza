@@ -58,6 +58,7 @@ class EcraCategorias extends ConsumerWidget {
                   mascot: PoseDondo.boa.inHint,
                 ),
                 const SizedBox(height: 18),
+                if (catalog == null) const _GrelhaEsqueleto(),
                 if (catalog != null) ...[
                   _GrelhaTemas(
                     categories: catalog.categories,
@@ -122,6 +123,25 @@ class _GrelhaTemas extends StatelessWidget {
             ],
           ),
       ],
+    );
+  }
+}
+
+/// A grelha 2 × 2 enquanto os temas carregam.
+class _GrelhaEsqueleto extends StatelessWidget {
+  const _GrelhaEsqueleto();
+
+  @override
+  Widget build(BuildContext context) {
+    const tile = Expanded(child: BlocoEsqueleto(height: 156, radius: Raios.xl));
+    return const Esqueleto(
+      child: Column(
+        spacing: Espacos.m,
+        children: [
+          Row(spacing: Espacos.m, children: [tile, tile]),
+          Row(spacing: Espacos.m, children: [tile, tile]),
+        ],
+      ),
     );
   }
 }

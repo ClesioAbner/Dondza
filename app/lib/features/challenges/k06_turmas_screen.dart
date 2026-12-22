@@ -30,8 +30,8 @@ class EcraTurmas extends ConsumerWidget {
           TopoFormulario(onBack: () => context.popOrGo(Rotas.desafios)),
           if (data == null)
             const Padding(
-              padding: EdgeInsets.only(top: 48),
-              child: Center(child: IndicadorCarga()),
+              padding: EdgeInsets.fromLTRB(24, 0, 24, 16),
+              child: ListaEsqueleto(header: true),
             )
           else
             Padding(

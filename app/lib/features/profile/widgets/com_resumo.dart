@@ -8,7 +8,7 @@ import '../data/repositorio_perfil.dart';
 import '../domain/resumo_perfil.dart';
 
 /// Espera pelo perfil e pelo [ResumoPerfil] e só então constrói o ecrã.
-/// Enquanto carrega (ou se a conta acabou de sair) mostra o indicador.
+/// Enquanto carrega (ou se a conta acabou de sair) mostra o skeleton.
 class ComResumo extends ConsumerWidget {
   const ComResumo({super.key, required this.builder});
 
@@ -20,7 +20,14 @@ class ComResumo extends ConsumerWidget {
     final profile = ref.watch(contaProvider.select((a) => a.profile));
     final data = ref.watch(resumoPerfilProvider).value;
     if (profile == null || data == null) {
-      return const Scaffold(body: Center(child: IndicadorCarga()));
+      return const Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(20, 16, 20, 24),
+            child: PaginaEsqueleto(cards: [120, 76, 96, 96]),
+          ),
+        ),
+      );
     }
     return builder(context, profile, data);
   }

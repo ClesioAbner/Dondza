@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/aparencia.dart';
 import '../../../core/account/controlador_conta.dart';
 import '../../../core/nivel_trilha.dart';
 import '../../../core/progress/controlador_progresso.dart';
@@ -38,7 +39,7 @@ class VistaTrilha extends ConsumerWidget {
     final unit = ref.watch(unidadesTrilhaProvider).value?[level];
     final position = ref.watch(progressoProvider.select((p) => p.trail));
     final justCreated = ref.watch(contaProvider.select((a) => a.justCreated));
-    if (unit == null) return const Scaffold();
+    if (unit == null) return const _TrilhaEsqueleto();
 
     final step = _stepIn(unit, position);
     final geometry = GeometriaTrilha.of(level);
@@ -141,6 +142,54 @@ class _Rodape extends StatelessWidget {
       next: next,
       remaining: unit.steps - step,
       onTap: () => showComingSoon(context),
+    );
+  }
+}
+
+/// A trilha enquanto a unidade carrega: o topo, o cartão da unidade e os
+/// nós em zigue-zague.
+class _TrilhaEsqueleto extends StatelessWidget {
+  const _TrilhaEsqueleto();
+
+  /// Desvio de cada nó em relação ao centro.
+  static const _offsets = [0.0, -0.35, -0.5, -0.2, 0.25];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: Esqueleto(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Row(
+                  spacing: 10,
+                  children: [
+                    BlocoEsqueleto(width: 120, height: 36, radius: Raios.pill),
+                    Spacer(),
+                    BlocoEsqueleto(width: 64, height: 36, radius: Raios.pill),
+                    BlocoEsqueleto(width: 64, height: 36, radius: Raios.pill),
+                  ],
+                ),
+                const SizedBox(height: Espacos.l),
+                const BlocoEsqueleto(height: 96, radius: Raios.xl),
+                const SizedBox(height: Espacos.xxl),
+                for (final x in _offsets)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: Espacos.xl),
+                    child: Align(
+                      alignment: Alignment(x, 0),
+                      child: const BlocoEsqueleto.circle(size: 66),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

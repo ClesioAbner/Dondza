@@ -54,8 +54,8 @@ class EcraRanking extends ConsumerWidget {
               ),
               if (league == null || places == null)
                 const Padding(
-                  padding: EdgeInsets.only(top: 48),
-                  child: Center(child: IndicadorCarga()),
+                  padding: EdgeInsets.only(top: 16),
+                  child: ListaEsqueleto(header: true),
                 )
               else ...[
                 if (scope == Ambito.liga) ...[

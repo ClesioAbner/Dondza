@@ -27,6 +27,7 @@ export 'ecra.dart';
 export 'ecra_formulario.dart';
 export 'em_breve.dart';
 export 'escolha_segmentada.dart';
+export 'esqueleto.dart';
 export 'etiqueta.dart';
 export 'etiqueta_plana.dart';
 export 'filtro.dart';
