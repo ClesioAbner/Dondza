@@ -1,25 +1,28 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/routes.dart';
 import '../../app/theme.dart';
+import '../../core/progress/progress_controller.dart';
 import '../../core/widgets/widgets.dart';
 
 /// A00 · Splash: logótipo com os degraus a subir e o indicador de carga.
-/// Avança sozinho ou com um toque.
-class SplashScreen extends StatefulWidget {
+/// Avança sozinho ou com um toque: na primeira vez para a entrada (A06),
+/// depois diretamente para a trilha.
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   /// Tempo no ecrã: o suficiente para os degraus do logótipo subirem.
   static const duration = Duration(milliseconds: 1800);
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends ConsumerState<SplashScreen> {
   Timer? _timer;
 
   @override
@@ -36,7 +39,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
   void _continue() {
     _timer?.cancel();
-    if (mounted) context.go(AppRoutes.trilha);
+    if (!mounted) return;
+    final returning = ref.read(progressProvider).firstLessonDone;
+    context.go(returning ? AppRoutes.trilha : AppRoutes.entrada);
   }
 
   @override

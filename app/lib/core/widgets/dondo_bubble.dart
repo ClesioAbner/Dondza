@@ -32,9 +32,10 @@ class DondoBubble extends StatelessWidget {
     final radius = _hint ? DzRadius.l : 18.0;
     final bubble = Container(
       margin: EdgeInsets.only(bottom: _hint ? 18 : 22),
+      // Padding do HTML menos a borda de 2 dp (lá é uma sombra inset).
       padding: _hint
-          ? const EdgeInsets.symmetric(horizontal: 14, vertical: 12)
-          : const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          ? const EdgeInsets.symmetric(horizontal: 12, vertical: 10)
+          : const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: DzColors.surface,
         borderRadius: BorderRadius.circular(radius),

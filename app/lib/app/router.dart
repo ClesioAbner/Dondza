@@ -1,7 +1,18 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/lesson/b10_pergunta_screen.dart';
+import '../features/lesson/b11_certo_screen.dart';
+import '../features/lesson/b12_errado_screen.dart';
+import '../features/lesson/b13_resultado_screen.dart';
+import '../features/lesson/b14_verdadeiro_falso_screen.dart';
+import '../features/lesson/b15_completa_screen.dart';
+import '../features/lesson/x01_sequencia_screen.dart';
+import '../features/lesson/x03_sem_vidas_screen.dart';
 import '../features/onboarding/a00_splash_screen.dart';
+import '../features/onboarding/a06_entrada_screen.dart';
+import '../features/onboarding/h42_guardar_screen.dart';
+import '../features/onboarding/j02_categorias_screen.dart';
 import '../features/sample/amostra_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/shell/em_breve_screen.dart';
@@ -18,18 +29,38 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
     navigatorKey: rootKey,
     initialLocation: initialLocation,
     routes: [
-      GoRoute(
-        path: AppRoutes.splash,
-        pageBuilder: (_, state) => fadePage(state, const SplashScreen()),
-      ),
-      GoRoute(
-        path: AppRoutes.amostra,
-        pageBuilder: (_, state) => fadePage(state, const AmostraScreen()),
-      ),
+      ..._firstTime(),
+      ..._lesson(),
+      _fade(AppRoutes.amostra, const AmostraScreen()),
       _tabs(),
     ],
   );
 }
+
+/// Primeira vez, sem conta: A00 → A06 → J02 (e o H42 no fim da lição).
+List<RouteBase> _firstTime() => [
+  _fade(AppRoutes.splash, const SplashScreen()),
+  _fade(AppRoutes.entrada, const EntradaScreen()),
+  _fade(AppRoutes.categorias, const CategoriaScreen()),
+  GoRoute(
+    path: AppRoutes.guardar,
+    pageBuilder: (_, state) =>
+        SheetPage(key: state.pageKey, child: const GuardarPerfilScreen()),
+  ),
+];
+
+/// A lição e os avisos, em ecrã inteiro (sem barra de navegação).
+/// O B11 e o B12 não têm transição: o painel de feedback sobe sozinho.
+List<RouteBase> _lesson() => [
+  _fade(AppRoutes.pergunta, const PerguntaScreen()),
+  _fade(AppRoutes.verdadeiroFalso, const VerdadeiroFalsoScreen()),
+  _fade(AppRoutes.completar, const CompletaFraseScreen()),
+  _instant(AppRoutes.certo, const CertoScreen()),
+  _instant(AppRoutes.errado, const ErradoScreen()),
+  _fade(AppRoutes.resultado, const LicaoCompletaScreen()),
+  _fade(AppRoutes.semVidas, const SemVidasScreen()),
+  _fade(AppRoutes.sequencia, const SequenciaScreen()),
+];
 
 /// As 5 abas (Trilha, Estudo, Desafios, Liga, Perfil), cada uma com a sua
 /// pilha de navegação.
@@ -49,12 +80,12 @@ StatefulShellRoute _tabs() {
 /// Ramo de uma aba com o ecrã provisório «Em breve».
 StatefulShellBranch _comingSoonTab(String path, String title) {
   return StatefulShellBranch(
-    routes: [
-      GoRoute(
-        path: path,
-        pageBuilder: (_, state) =>
-            instantPage(state, EmBreveScreen(title: title)),
-      ),
-    ],
+    routes: [_instant(path, EmBreveScreen(title: title))],
   );
 }
+
+GoRoute _fade(String path, Widget screen) =>
+    GoRoute(path: path, pageBuilder: (_, state) => fadePage(state, screen));
+
+GoRoute _instant(String path, Widget screen) =>
+    GoRoute(path: path, pageBuilder: (_, state) => instantPage(state, screen));

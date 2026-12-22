@@ -37,10 +37,23 @@ extension DzReducedMotion on BuildContext {
 extension DzAnimate on Widget {
   /// Começa uma cadeia de efeitos que respeita o movimento reduzido:
   /// nesse caso mostra logo o estado final (ou o de repouso, se [loop]).
-  Animate dzAnimate(BuildContext context, {Key? key, bool loop = false}) {
+  /// [delay] atrasa só o primeiro ciclo (como `animation-delay` no CSS).
+  /// [rest] é o ponto (0–1) do ciclo mostrado, parado, com movimento
+  /// reduzido (ex.: os «z» do X03 ficam visíveis).
+  Animate dzAnimate(
+    BuildContext context, {
+    Key? key,
+    bool loop = false,
+    Duration delay = Duration.zero,
+    double rest = 0,
+  }) {
     if (context.reduceMotion) {
-      return animate(key: key, autoPlay: false, value: loop ? 0 : 1);
+      return animate(key: key, autoPlay: false, value: loop ? rest : 1);
     }
-    return animate(key: key, onPlay: loop ? (c) => c.repeat() : null);
+    return animate(
+      key: key,
+      delay: delay,
+      onPlay: loop ? (c) => c.repeat() : null,
+    );
   }
 }

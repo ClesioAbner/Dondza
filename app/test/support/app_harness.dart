@@ -2,6 +2,7 @@
 library;
 
 import 'package:dondza/app/app.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +16,9 @@ Future<void> pumpDondza(
   List<Override> overrides = const [],
 }) async {
   useDesignSurface(tester);
+  // O rootBundle guarda leituras de testes anteriores, feitas noutro relógio
+  // falso, que nunca terminariam aqui: começa sempre do zero.
+  rootBundle.clear();
   tester.platformDispatcher.accessibilityFeaturesTestValue =
       const FakeAccessibilityFeatures(disableAnimations: true);
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);

@@ -11,6 +11,7 @@ export 'counters.dart';
 export 'dondo_bubble.dart';
 export 'dondza_logo.dart';
 export 'dz_3d_box.dart';
+export 'dz_action_tile.dart';
 export 'dz_button.dart';
 export 'dz_filter_chip.dart';
 export 'dz_icon.dart';

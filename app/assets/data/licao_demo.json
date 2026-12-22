@@ -1,0 +1,54 @@
+{
+  "id": "demo",
+  "title": "Moçambique de norte a sul",
+  "questions": [
+    {
+      "type": "multipleChoice",
+      "topic": "MOÇAMBIQUE DE NORTE A SUL",
+      "mascot": "pensa",
+      "prompt": "Que rio atravessa Tete e desagua no oceano Índico?",
+      "options": ["Zambeze", "Limpopo", "Save", "Rovuma"],
+      "answer": 0,
+      "explanation": "O Zambeze nasce na Zâmbia, atravessa a província de Tete e desagua no Índico, num delta perto de Chinde.",
+      "wrongExplanations": {
+        "1": "O Limpopo corre no sul, por Gaza. O que passa por Tete é o Zambeze, que desagua perto de Chinde."
+      }
+    },
+    {
+      "type": "trueFalse",
+      "topic": "VERDADEIRO OU FALSO",
+      "mascot": "pensa",
+      "prompt": "A Ilha de Moçambique é Património Mundial da UNESCO.",
+      "answer": 0,
+      "explanation": "É Património Mundial da UNESCO desde 1991, pela sua história e arquitetura."
+    },
+    {
+      "type": "multipleChoice",
+      "topic": "MOÇAMBIQUE DE NORTE A SUL",
+      "mascot": "pensa",
+      "prompt": "Em que ano Moçambique se tornou independente?",
+      "options": ["1964", "1975", "1980", "1992"],
+      "answer": 1,
+      "explanation": "Moçambique tornou-se independente a 25 de Junho de 1975."
+    },
+    {
+      "type": "trueFalse",
+      "topic": "VERDADEIRO OU FALSO",
+      "mascot": "pensa",
+      "prompt": "O rio Rovuma marca a fronteira entre Moçambique e a Tanzânia.",
+      "answer": 0,
+      "explanation": "O Rovuma corre no norte e separa Moçambique da Tanzânia."
+    },
+    {
+      "type": "fillBlank",
+      "topic": "PORTUGUÊS",
+      "bonus": true,
+      "mascot": "boa",
+      "prompt": "Completa a frase com o plural certo.",
+      "sentence": "Vários ___ visitaram a Ilha de Moçambique.",
+      "options": ["cidadãos", "cidadões", "cidadães"],
+      "answer": 0,
+      "explanation": "Cidadão faz o plural em -ãos: cidadãos."
+    }
+  ]
+}
