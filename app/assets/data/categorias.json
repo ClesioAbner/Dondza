@@ -4,6 +4,5 @@
     { "id": "matematica", "name": "Matemática", "subtitle": "Contas, equações, lógica" },
     { "id": "portugues", "name": "Português", "subtitle": "Gramática, leitura, autores" },
     { "id": "fisica", "name": "Física", "subtitle": "Forças, energia, ondas" }
-  ],
-  "comingSoon": "Química, Biologia, História e Geografia chegam em breve."
+  ]
 }

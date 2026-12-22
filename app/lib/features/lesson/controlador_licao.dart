@@ -25,7 +25,7 @@ class ControladorLicao extends Notifier<SessaoLicao?> {
     final category = ref.read(progressoProvider).categoryId;
     final lesson = await ref
         .read(repositorioLicoesProvider)
-        .nextLesson(category);
+        .nextLesson(category, context);
     state = SessaoLicao(lesson: lesson, context: context, startedAt: _now);
   }
 

@@ -23,6 +23,9 @@ abstract final class Imagens {
   /// Ícone de um tema (ex.: `cultura` → `ic_cultura.png`).
   static String category(String id) => '$_dir/ic_$id.png';
 
+  /// Um ficheiro de `assets/img/` pelo nome (ex.: `ic_fisica.png`).
+  static String file(String name) => '$_dir/$name';
+
   /// Foto de perfil de exemplo (ex.: `s_estudo` → `s_estudo.jpg`).
   static String photo(String name) => '$_dir/$name.jpg';
 

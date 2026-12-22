@@ -3,6 +3,7 @@ import 'package:dondza/core/progress/progresso_convidado.dart';
 import 'package:dondza/core/progress/sequencia.dart';
 import 'package:dondza/core/progress/vidas.dart';
 import 'package:dondza/features/lesson/x01_sequencia_screen.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
@@ -25,8 +26,12 @@ void main() {
     await expectScreen('A06_Entrada');
   });
 
+  // Com uma disciplina já escolhida, como no design.
+  List<Override> comMatematica() =>
+      sessao(progress: const ProgressoConvidado(categoryId: 'matematica'));
+
   testWidgets('J02 Categoria', (tester) async {
-    await pumpDondza(tester, Rotas.categorias, overrides: sessao());
+    await pumpDondza(tester, Rotas.categorias, overrides: comMatematica());
     await settleImages(tester);
     await expectScreen('J02_Categorias');
   });
@@ -34,9 +39,9 @@ void main() {
   testWidgets('Lição completa: B10 → B11 → B14 → B12 → B15 → B13 → X01', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.categorias, overrides: sessao());
+    await pumpDondza(tester, Rotas.categorias, overrides: comMatematica());
     await settleImages(tester);
-    await tapText(tester, 'Começar com Cultura geral');
+    await tapText(tester, 'Começar com Matemática');
     // A lição carrega de um ficheiro: dá-lhe mais uma volta.
     await settleImages(tester);
 

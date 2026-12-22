@@ -5,19 +5,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'tema.dart';
 
-/// Fonte dos temas. Por agora sem backend.
+/// Fonte dos temas e das disciplinas. Por agora sem backend.
 abstract interface class RepositorioTemas {
   Future<CatalogoTemas> load();
 }
 
-/// Lê os temas de `assets/data/categorias.json`.
+/// Lê os temas de `assets/data/categorias.json` e as disciplinas de
+/// `assets/data/disciplinas.json`.
 class RepositorioTemasFalso implements RepositorioTemas {
   const RepositorioTemasFalso();
 
   @override
   Future<CatalogoTemas> load() async {
-    final raw = await rootBundle.loadString('assets/data/categorias.json');
-    return CatalogoTemas.fromJson(jsonDecode(raw) as Map<String, Object?>);
+    final [categories, disciplines] = await Future.wait([
+      rootBundle.loadString('assets/data/categorias.json'),
+      rootBundle.loadString('assets/data/disciplinas.json'),
+    ]);
+    return CatalogoTemas.fromJson(
+      jsonDecode(categories) as Map<String, Object?>,
+      jsonDecode(disciplines) as Map<String, Object?>,
+    );
   }
 }
 

@@ -21,7 +21,9 @@ class EcraCategorias extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final catalog = ref.watch(catalogoTemasProvider).value;
     final selectedId = ref.watch(progressoProvider.select((p) => p.categoryId));
-    final selected = catalog?.byId(selectedId);
+    // Um tema sem lições no banco (ex.: «Cultura geral») não marca nenhuma
+    // disciplina: o botão espera pela escolha.
+    final selected = catalog?.disciplineFor(selectedId);
 
     return Ecra(
       body: Column(
@@ -61,8 +63,8 @@ class EcraCategorias extends ConsumerWidget {
                 if (catalog == null) const _GrelhaEsqueleto(),
                 if (catalog != null) ...[
                   _GrelhaTemas(
-                    categories: catalog.categories,
-                    selectedId: selected!.id,
+                    categories: catalog.disciplines,
+                    selectedId: selected?.id,
                     onSelect: ref
                         .read(progressoProvider.notifier)
                         .selectCategory,
@@ -100,7 +102,7 @@ class _GrelhaTemas extends StatelessWidget {
   });
 
   final List<Tema> categories;
-  final String selectedId;
+  final String? selectedId;
   final ValueChanged<String> onSelect;
 
   @override
@@ -120,6 +122,8 @@ class _GrelhaTemas extends StatelessWidget {
                     onTap: () => onSelect(category.id),
                   ),
                 ),
+              // Numa linha só com um cartão, ele fica com meia largura.
+              if (i + 1 == categories.length) const Spacer(),
             ],
           ),
       ],

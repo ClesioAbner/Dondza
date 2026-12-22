@@ -45,7 +45,8 @@ class _Licoes implements RepositorioLicoes {
   const _Licoes();
 
   @override
-  Future<Licao> nextLesson(String categoryId) async => _licao;
+  Future<Licao> nextLesson(String categoryId, ContextoLicao context) async =>
+      _licao;
 }
 
 void main() {
@@ -53,10 +54,7 @@ void main() {
     ProgressoConvidado progress = const ProgressoConvidado(),
   }) {
     final c = ProviderContainer(
-      overrides: [
-        ...sessao(progress: progress),
-        repositorioLicoesProvider.overrideWithValue(const _Licoes()),
-      ],
+      overrides: [...sessao(progress: progress, lessons: const _Licoes())],
     );
     addTearDown(c.dispose);
     return c;
