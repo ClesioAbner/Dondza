@@ -1,0 +1,27 @@
+{
+  "emBreve": "Mais disciplinas chegam em breve.",
+  "disciplinas": [
+    {
+      "id": "matematica",
+      "sigla": "mat",
+      "nome": "Matemática",
+      "descricao": "Contas, equações, lógica",
+      "icone": "ic_matematica.png",
+      "sinonimos": [],
+      "niveis": {
+        "iniciante": [
+          { "id": "fracoes-e-percentagens", "nome": "Frações e percentagens" },
+          { "id": "equacoes-do-1-grau", "nome": "Equações do 1.º grau" }
+        ],
+        "medio": [
+          { "id": "funcoes-linear-e-quadratica", "nome": "Funções linear e quadrática" },
+          { "id": "trigonometria", "nome": "Trigonometria no triângulo retângulo" }
+        ],
+        "dificil": [
+          { "id": "exponenciais-e-logaritmos", "nome": "Exponenciais e logaritmos" },
+          { "id": "probabilidades", "nome": "Probabilidades" }
+        ]
+      }
+    }
+  ]
+}

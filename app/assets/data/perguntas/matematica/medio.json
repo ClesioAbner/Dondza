@@ -1,0 +1,113 @@
+{
+  "disciplina": "matematica",
+  "nivel": "medio",
+  "licoes": [
+    {
+      "id": "mat-med-l1",
+      "unidade": "funcoes-linear-e-quadratica",
+      "titulo": "Funções linear e quadrática",
+      "perguntas": [
+        {
+          "id": "mat-med-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Se f(x) = 2x + 1, quanto vale f(3)?",
+          "opcoes": ["7", "6", "5", "9"],
+          "correta": 0,
+          "explicacao": "Substitui-se x por 3: 2 × 3 + 1 = 7.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l1-q2",
+          "tipo": "vf",
+          "enunciado": "O gráfico de f(x) = x² é uma parábola.",
+          "correta": true,
+          "explicacao": "O gráfico de uma função quadrática é sempre uma parábola.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Qual é o declive da reta y = −3x + 4?",
+          "opcoes": ["4", "−3", "3", "−4"],
+          "correta": 1,
+          "explicacao": "Em y = mx + b, o declive é m, o coeficiente de x: aqui, −3.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l1-q4",
+          "tipo": "completar",
+          "enunciado": "Os zeros de f(x) = x² − 4 são x = 2 e x = ___.",
+          "opcoes": ["4", "0", "−2", "−4"],
+          "correta": 2,
+          "explicacao": "x² − 4 = 0 dá x² = 4, logo x = 2 ou x = −2.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Um txopela cobra 50 MT fixos mais 20 MT por km. Quanto custa uma viagem de 8 km?",
+          "opcoes": ["160 MT", "210 MT", "200 MT", "180 MT"],
+          "correta": 1,
+          "explicacao": "O preço é p(x) = 20x + 50, e p(8) = 160 + 50 = 210 MT.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "mat-med-l2",
+      "unidade": "trigonometria",
+      "titulo": "Trigonometria no triângulo retângulo",
+      "perguntas": [
+        {
+          "id": "mat-med-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Num triângulo retângulo, a que é igual o seno de um ângulo agudo?",
+          "opcoes": [
+            "cateto oposto / hipotenusa",
+            "cateto adjacente / hipotenusa",
+            "cateto oposto / cateto adjacente",
+            "hipotenusa / cateto oposto"
+          ],
+          "correta": 0,
+          "explicacao": "Por definição, o seno é a razão entre o cateto oposto ao ângulo e a hipotenusa.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l2-q2",
+          "tipo": "vf",
+          "enunciado": "Num triângulo retângulo, a hipotenusa é o lado maior.",
+          "correta": true,
+          "explicacao": "A hipotenusa fica em frente ao ângulo reto, o maior do triângulo, por isso é o lado mais comprido.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Quanto vale sen 30°?",
+          "opcoes": ["√3/2", "√2/2", "1/2", "1"],
+          "correta": 2,
+          "explicacao": "É um valor notável: sen 30° = 1/2, igual a cos 60°.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l2-q4",
+          "tipo": "completar",
+          "enunciado": "A tangente de um ângulo é o cateto oposto a dividir pelo cateto ___.",
+          "opcoes": ["oposto", "vertical", "maior", "adjacente"],
+          "correta": 3,
+          "explicacao": "tg α = cateto oposto / cateto adjacente, o mesmo que sen α / cos α.",
+          "revisto": false
+        },
+        {
+          "id": "mat-med-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "O Tomás encosta uma escada de 10 m à parede, a 30° do chão. A que altura chega o topo?",
+          "opcoes": ["8,7 m", "5 m", "10 m", "2,5 m"],
+          "correta": 1,
+          "explicacao": "A altura é o cateto oposto ao ângulo de 30°: 10 × sen 30° = 10 × 1/2 = 5 m.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}
