@@ -1,0 +1,30 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Estilo e legibilidade
+    - prefer_single_quotes
+    - always_declare_return_types
+    - prefer_final_locals
+    - prefer_final_in_for_each
+    - sort_child_properties_last
+    - unnecessary_parenthesis
+    - directives_ordering
+    # const sempre que possível (regra do projeto)
+    - prefer_const_constructors
+    - prefer_const_constructors_in_immutables
+    - prefer_const_declarations
+    - prefer_const_literals_to_create_immutables
+    # Segurança
+    - avoid_dynamic_calls
+    - cancel_subscriptions
+    - unawaited_futures
+    - use_build_context_synchronously
