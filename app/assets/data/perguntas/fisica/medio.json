@@ -1,0 +1,108 @@
+{
+  "disciplina": "fisica",
+  "nivel": "medio",
+  "licoes": [
+    {
+      "id": "fis-med-l1",
+      "unidade": "leis-de-newton",
+      "titulo": "Leis de Newton",
+      "perguntas": [
+        {
+          "id": "fis-med-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é a unidade SI de força?",
+          "opcoes": ["joule", "watt", "pascal", "newton"],
+          "correta": 3,
+          "explicacao": "A força mede-se em newtons (N), em homenagem a Isaac Newton.",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Pela 1.ª lei de Newton, um corpo parado continua parado se a força resultante for nula.",
+          "correta": true,
+          "explicacao": "É a lei da inércia: sem força resultante, um corpo mantém o seu estado de repouso ou de movimento.",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Que força resultante dá a um corpo de 2 kg uma aceleração de 3 m/s²?",
+          "opcoes": ["5 N", "6 N", "1,5 N", "1 N"],
+          "correta": 1,
+          "explicacao": "Pela 2.ª lei de Newton, F = m × a = 2 kg × 3 m/s² = 6 N.",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l1-q4",
+          "tipo": "completar",
+          "enunciado": "A toda a ação corresponde uma ___ igual e oposta.",
+          "opcoes": ["inércia", "reação", "energia", "massa"],
+          "correta": 1,
+          "explicacao": "É a 3.ª lei de Newton: as forças aparecem sempre aos pares, com sentidos opostos.",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Quando um chapa trava de repente, os passageiros vão para a frente. Que lei explica isto?",
+          "opcoes": ["1.ª lei (inércia)", "2.ª lei (F = m × a)", "3.ª lei (ação-reação)", "lei da gravitação"],
+          "correta": 0,
+          "explicacao": "Por inércia, o corpo dos passageiros tende a continuar em movimento quando o chapa trava.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "fis-med-l2",
+      "unidade": "trabalho-e-energia",
+      "titulo": "Trabalho e energia",
+      "perguntas": [
+        {
+          "id": "fis-med-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é a unidade SI de energia?",
+          "opcoes": ["joule", "newton", "watt", "volt"],
+          "correta": 0,
+          "explicacao": "A energia e o trabalho medem-se em joules (J).",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l2-q2",
+          "tipo": "vf",
+          "enunciado": "Uma pedra parada no alto de um prédio tem energia potencial gravítica.",
+          "correta": true,
+          "explicacao": "A energia potencial gravítica depende da altura: quanto mais alto, mais energia tem.",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Que trabalho faz uma força de 10 N que empurra uma caixa 5 m na mesma direção?",
+          "opcoes": ["2 J", "15 J", "50 J", "5 J"],
+          "correta": 2,
+          "explicacao": "W = F × d = 10 N × 5 m = 50 J.",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l2-q4",
+          "tipo": "completar",
+          "enunciado": "A energia que um corpo tem por estar em movimento chama-se energia ___.",
+          "opcoes": ["potencial", "química", "cinética", "nuclear"],
+          "correta": 2,
+          "explicacao": "Todo o corpo em movimento tem energia cinética, Ec = ½ × m × v².",
+          "revisto": false
+        },
+        {
+          "id": "fis-med-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Qual é a energia cinética de uma bola de 2 kg a 3 m/s?",
+          "opcoes": ["6 J", "9 J", "18 J", "3 J"],
+          "correta": 1,
+          "explicacao": "Ec = ½ × m × v² = ½ × 2 × 3² = 9 J.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}

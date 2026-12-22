@@ -66,6 +66,28 @@
           { "id": "reading-comprehension", "nome": "Reading comprehension" }
         ]
       }
+    },
+    {
+      "id": "fisica",
+      "sigla": "fis",
+      "nome": "Física",
+      "descricao": "Forças, energia, ondas",
+      "icone": "ic_fisica.png",
+      "sinonimos": [],
+      "niveis": {
+        "iniciante": [
+          { "id": "grandezas-e-unidades-si", "nome": "Grandezas e unidades SI" },
+          { "id": "movimento-uniforme", "nome": "Movimento uniforme" }
+        ],
+        "medio": [
+          { "id": "leis-de-newton", "nome": "Leis de Newton" },
+          { "id": "trabalho-e-energia", "nome": "Trabalho e energia" }
+        ],
+        "dificil": [
+          { "id": "eletricidade-e-lei-de-ohm", "nome": "Eletricidade e lei de Ohm" },
+          { "id": "ondas-e-otica", "nome": "Ondas e ótica" }
+        ]
+      }
     }
   ]
 }

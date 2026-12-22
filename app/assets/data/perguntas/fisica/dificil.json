@@ -1,0 +1,108 @@
+{
+  "disciplina": "fisica",
+  "nivel": "dificil",
+  "licoes": [
+    {
+      "id": "fis-dif-l1",
+      "unidade": "eletricidade-e-lei-de-ohm",
+      "titulo": "Eletricidade e lei de Ohm",
+      "perguntas": [
+        {
+          "id": "fis-dif-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é a unidade SI de resistência elétrica?",
+          "opcoes": ["volt", "ampere", "ohm", "watt"],
+          "correta": 2,
+          "explicacao": "A resistência mede-se em ohms (Ω); o volt é da tensão e o ampere da corrente.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Num circuito em série, a corrente é a mesma em todas as resistências.",
+          "correta": true,
+          "explicacao": "Em série só há um caminho, por isso passa a mesma corrente por todos os elementos.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Numa resistência de 10 Ω passa uma corrente de 2 A. Qual é a tensão nos seus terminais?",
+          "opcoes": ["20 V", "5 V", "12 V", "0,2 V"],
+          "correta": 0,
+          "explicacao": "Pela lei de Ohm, U = R × I = 10 Ω × 2 A = 20 V.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l1-q4",
+          "tipo": "completar",
+          "enunciado": "Pela lei de Ohm, a corrente é a tensão a dividir pela ___.",
+          "opcoes": ["potência", "resistência", "energia", "carga"],
+          "correta": 1,
+          "explicacao": "A lei de Ohm escreve-se U = R × I, logo I = U / R.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Qual é a resistência equivalente de duas resistências de 6 Ω em paralelo?",
+          "opcoes": ["12 Ω", "6 Ω", "36 Ω", "3 Ω"],
+          "correta": 3,
+          "explicacao": "Em paralelo, 1/R = 1/6 + 1/6 = 2/6, logo R = 3 Ω.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "fis-dif-l2",
+      "unidade": "ondas-e-otica",
+      "titulo": "Ondas e ótica",
+      "perguntas": [
+        {
+          "id": "fis-dif-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é, aproximadamente, a velocidade da luz no vazio?",
+          "opcoes": ["340 m/s", "300 000 km/s", "300 km/s", "3000 km/s"],
+          "correta": 1,
+          "explicacao": "A luz percorre cerca de 300 000 km por segundo no vazio; 340 m/s é a velocidade do som no ar.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l2-q2",
+          "tipo": "vf",
+          "enunciado": "O som propaga-se no vazio.",
+          "correta": false,
+          "explicacao": "O som é uma onda mecânica e precisa de um meio material, como o ar ou a água.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Uma onda tem frequência de 5 Hz e comprimento de onda de 2 m. Qual é a sua velocidade?",
+          "opcoes": ["2,5 m/s", "7 m/s", "10 m/s", "0,4 m/s"],
+          "correta": 2,
+          "explicacao": "v = λ × f = 2 m × 5 Hz = 10 m/s.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l2-q4",
+          "tipo": "completar",
+          "enunciado": "Quando a luz passa do ar para a água e muda de direção, dá-se a ___.",
+          "opcoes": ["reflexão", "difração", "absorção", "refração"],
+          "correta": 3,
+          "explicacao": "A refração é a mudança de direção da luz ao passar de um meio para outro.",
+          "revisto": false
+        },
+        {
+          "id": "fis-dif-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Num espelho plano, como é o ângulo de reflexão em relação ao de incidência?",
+          "opcoes": ["igual", "o dobro", "metade", "sempre 90°"],
+          "correta": 0,
+          "explicacao": "Pela lei da reflexão, o ângulo de reflexão é igual ao ângulo de incidência.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "disciplina": "fisica",
+  "nivel": "iniciante",
+  "licoes": [
+    {
+      "id": "fis-ini-l1",
+      "unidade": "grandezas-e-unidades-si",
+      "titulo": "Grandezas e unidades SI",
+      "perguntas": [
+        {
+          "id": "fis-ini-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Qual é a unidade de base do SI para a massa?",
+          "opcoes": ["grama", "quilograma", "newton", "litro"],
+          "correta": 1,
+          "explicacao": "No Sistema Internacional, a massa mede-se em quilogramas (kg).",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l1-q2",
+          "tipo": "vf",
+          "enunciado": "O segundo é a unidade SI de tempo.",
+          "correta": true,
+          "explicacao": "No Sistema Internacional, o tempo mede-se em segundos (s).",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Quantos metros tem 1 quilómetro?",
+          "opcoes": ["100 m", "10 m", "1000 m", "10 000 m"],
+          "correta": 2,
+          "explicacao": "O prefixo «quilo» quer dizer mil: 1 km = 1000 m.",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l1-q4",
+          "tipo": "completar",
+          "enunciado": "Uma hora tem ___ segundos.",
+          "opcoes": ["60", "360", "3600", "1000"],
+          "correta": 2,
+          "explicacao": "Uma hora tem 60 minutos e cada minuto tem 60 segundos: 60 × 60 = 3600.",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Um saco de arroz tem 25 kg. Quantos gramas são?",
+          "opcoes": ["2500 g", "25 000 g", "250 g", "250 000 g"],
+          "correta": 1,
+          "explicacao": "1 kg = 1000 g, por isso 25 kg = 25 × 1000 = 25 000 g.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "fis-ini-l2",
+      "unidade": "movimento-uniforme",
+      "titulo": "Movimento uniforme",
+      "perguntas": [
+        {
+          "id": "fis-ini-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Como é a velocidade num movimento retilíneo uniforme?",
+          "opcoes": ["constante", "sempre a aumentar", "sempre a diminuir", "nula"],
+          "correta": 0,
+          "explicacao": "No movimento uniforme percorrem-se distâncias iguais em tempos iguais: a velocidade não muda.",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l2-q2",
+          "tipo": "vf",
+          "enunciado": "A unidade SI de velocidade é o metro por segundo.",
+          "correta": true,
+          "explicacao": "A velocidade é uma distância a dividir por um tempo, por isso no SI mede-se em m/s.",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Um ciclista faz 30 km em 2 horas, sempre à mesma velocidade. Qual é essa velocidade?",
+          "opcoes": ["60 km/h", "32 km/h", "15 km/h", "28 km/h"],
+          "correta": 2,
+          "explicacao": "v = d / t = 30 km ÷ 2 h = 15 km/h.",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l2-q4",
+          "tipo": "completar",
+          "enunciado": "No movimento uniforme, a distância é a velocidade vezes o ___.",
+          "opcoes": ["peso", "volume", "trabalho", "tempo"],
+          "correta": 3,
+          "explicacao": "Da fórmula v = d / t tira-se d = v × t.",
+          "revisto": false
+        },
+        {
+          "id": "fis-ini-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Um chapa anda sempre a 60 km/h. Quanto tempo leva a fazer 90 km?",
+          "opcoes": ["1 h", "1,5 h", "2 h", "2,5 h"],
+          "correta": 1,
+          "explicacao": "t = d / v = 90 km ÷ 60 km/h = 1,5 h, ou seja, hora e meia.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}
