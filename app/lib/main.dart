@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
-import 'core/account/account_repository.dart';
-import 'core/progress/progress_repository.dart';
+import 'core/account/repositorio_conta.dart';
+import 'core/progress/repositorio_progresso.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,18 +12,18 @@ Future<void> main() async {
   // O progresso e o perfil são lidos antes do primeiro ecrã.
   final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(
-      allowList: {LocalProgressRepository.key, FakeAccountRepository.key},
+      allowList: {RepositorioProgressoLocal.key, RepositorioContaFalso.key},
     ),
   );
 
   runApp(
     ProviderScope(
       overrides: [
-        progressRepositoryProvider.overrideWithValue(
-          LocalProgressRepository(prefs),
+        repositorioProgressoProvider.overrideWithValue(
+          RepositorioProgressoLocal(prefs),
         ),
-        accountRepositoryProvider.overrideWithValue(
-          FakeAccountRepository(prefs),
+        repositorioContaProvider.overrideWithValue(
+          RepositorioContaFalso(prefs),
         ),
       ],
       child: const DondzaApp(),

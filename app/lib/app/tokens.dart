@@ -7,7 +7,7 @@ library;
 import 'package:flutter/animation.dart';
 
 /// Cores (`tokens.json → color`).
-abstract final class DzColors {
+abstract final class Cores {
   static const primary = Color(0xFF336A4C);
   static const primaryDark = Color(0xFF245C3F);
   static const onPrimary = Color(0xFFFFFFFF);
@@ -56,7 +56,7 @@ abstract final class DzColors {
 }
 
 /// Espaçamento (`tokens.json → spacing`).
-abstract final class DzSpacing {
+abstract final class Espacos {
   static const double base = 4;
   static const double screenPadding = 24;
   static const double xs = 4;
@@ -68,7 +68,7 @@ abstract final class DzSpacing {
 }
 
 /// Raios (`tokens.json → radius`).
-abstract final class DzRadius {
+abstract final class Raios {
   static const double s = 8;
   static const double m = 14;
   static const double l = 16;
@@ -79,7 +79,7 @@ abstract final class DzRadius {
 }
 
 /// Tamanhos (`tokens.json → size`).
-abstract final class DzSizes {
+abstract final class Tamanhos {
   static const double touchMin = 44;
   static const double button = 56;
   static const double answerOption = 58;
@@ -91,7 +91,7 @@ abstract final class DzSizes {
 }
 
 /// Movimento (`tokens.json → motion`).
-abstract final class DzMotion {
+abstract final class Movimento {
   // Durações base.
   static const tap = Duration(milliseconds: 150);
   static const transition = Duration(milliseconds: 300);

@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-import 'widgets/question_view.dart';
+import 'widgets/vista_pergunta.dart';
 
 /// B12 · Lição: resposta errada ("Quase").
 ///
 /// A opção errada treme, perde-se uma vida, o Dondo inclina-se e sobe o painel vermelho com a explicação.
-class ErradoScreen extends StatelessWidget {
-  const ErradoScreen({super.key});
+class EcraErrado extends StatelessWidget {
+  const EcraErrado({super.key});
 
   @override
-  Widget build(BuildContext context) => const QuestionView();
+  Widget build(BuildContext context) => const VistaPergunta();
 }

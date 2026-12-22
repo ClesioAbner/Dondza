@@ -2,52 +2,52 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/routes.dart';
-import '../../app/theme.dart';
-import '../../core/clock.dart';
-import '../../core/motion.dart';
-import '../../core/progress/progress_controller.dart';
-import '../../core/widgets/widgets.dart';
-import 'widgets/freeze_card.dart';
-import 'widgets/week_card.dart';
+import '../../app/aparencia.dart';
+import '../../app/rotas.dart';
+import '../../core/movimento.dart';
+import '../../core/progress/controlador_progresso.dart';
+import '../../core/relogio.dart';
+import '../../core/widgets/componentes.dart';
+import 'widgets/cartao_congelar.dart';
+import 'widgets/cartao_semana.dart';
 
 /// X01 · Sequência: aparece depois da primeira lição do dia. Mostra os
 /// dias seguidos, a semana e as proteções.
-class SequenciaScreen extends ConsumerWidget {
-  const SequenciaScreen({super.key});
+class EcraSequencia extends ConsumerWidget {
+  const EcraSequencia({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final now = ref.watch(clockProvider)();
-    final streak = ref.watch(progressProvider.select((p) => p.streak));
+    final now = ref.watch(relogioProvider)();
+    final streak = ref.watch(progressoProvider.select((p) => p.streak));
     final days = streak.current(now);
 
-    return DzScreen(
+    return Ecra(
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 112),
-            _StreakHero(days: days, isBest: days >= streak.best),
+            _DestaqueSequencia(days: days, isBest: days >= streak.best),
             const SizedBox(height: 117),
-            WeekCard(today: now, playedOn: streak.playedOn),
+            CartaoSemana(today: now, playedOn: streak.playedOn),
             const SizedBox(height: 19),
-            if (streak.freezes > 0) FreezeCard(freezes: streak.freezes),
+            if (streak.freezes > 0) CartaoCongelar(freezes: streak.freezes),
           ],
         ),
       ),
-      action: DzButton(
+      action: Botao(
         label: 'Continuar',
-        onPressed: () => context.go(AppRoutes.trilha),
+        onPressed: () => context.go(Rotas.trilha),
       ),
     );
   }
 }
 
 /// A chama de 160 dp com o número, o título e a frase por baixo.
-class _StreakHero extends StatelessWidget {
-  const _StreakHero({required this.days, required this.isBest});
+class _DestaqueSequencia extends StatelessWidget {
+  const _DestaqueSequencia({required this.days, required this.isBest});
 
   final int days;
   final bool isBest;
@@ -55,9 +55,9 @@ class _StreakHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const accent = TextStyle(
-      fontFamily: DzText.family,
+      fontFamily: Tipografia.family,
       fontWeight: FontWeight.w600,
-      color: DzColors.accent,
+      color: Cores.accent,
     );
     return Column(
       children: [
@@ -66,11 +66,11 @@ class _StreakHero extends StatelessWidget {
           height: 160,
           child: Stack(
             children: [
-              const DzIcon(
-                DzIcons.flame,
+              const Icone(
+                Icones.flame,
                 size: 160,
                 strokeWidth: 1.4,
-                color: DzColors.accent,
+                color: Cores.accent,
               ),
               Positioned(
                 left: 0,
@@ -110,10 +110,10 @@ class _StreakHero extends StatelessWidget {
               ? 'A tua melhor sequência até hoje.'
               : 'Volta amanhã para chegar aos ${days + 1}.',
           textAlign: TextAlign.center,
-          style: DzText.body.copyWith(
+          style: Tipografia.body.copyWith(
             fontSize: 15,
             height: 1.2,
-            color: DzColors.onSurfaceVariant,
+            color: Cores.onSurfaceVariant,
           ),
         ),
       ],

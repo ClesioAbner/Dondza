@@ -1,9 +1,9 @@
-import 'package:dondza/app/theme.dart';
+import 'package:dondza/app/aparencia.dart';
 import 'package:dondza/features/sample/amostra_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../support/screenshot.dart';
+import '../support/captura.dart';
 
 void main() {
   setUpAll(loadAppFonts);
@@ -14,12 +14,12 @@ void main() {
       MaterialApp(
         theme: buildDondzaTheme(),
         debugShowCheckedModeBanner: false,
-        home: phoneFrame(const AmostraScreen()),
+        home: phoneFrame(const EcraAmostra()),
       ),
     );
     await settleImages(tester);
     await expectLater(
-      find.byType(AmostraScreen),
+      find.byType(EcraAmostra),
       matchesGoldenFile('goldens/amostra.png'),
     );
   });

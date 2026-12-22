@@ -2,56 +2,56 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/routes.dart';
-import '../../app/theme.dart';
-import '../../core/account/account_controller.dart';
-import '../../core/clock.dart';
+import '../../app/aparencia.dart';
+import '../../app/rotas.dart';
+import '../../core/account/controlador_conta.dart';
 import '../../core/dondo.dart';
-import '../../core/motion.dart';
-import '../../core/progress/progress_controller.dart';
-import '../../core/widgets/widgets.dart';
+import '../../core/movimento.dart';
+import '../../core/progress/controlador_progresso.dart';
+import '../../core/relogio.dart';
+import '../../core/widgets/componentes.dart';
 
 /// H38 · Perfil criado: o Dondo em festa, o que ficou guardado (XP,
 /// sequência, meta) e o lembrete diário. Segue para a trilha (T04).
-class PerfilProntoScreen extends ConsumerWidget {
-  const PerfilProntoScreen({super.key});
+class EcraPerfilPronto extends ConsumerWidget {
+  const EcraPerfilPronto({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(accountProvider.select((a) => a.profile));
-    final progress = ref.watch(progressProvider);
-    final now = ref.watch(clockProvider)();
+    final profile = ref.watch(contaProvider.select((a) => a.profile));
+    final progress = ref.watch(progressoProvider);
+    final now = ref.watch(relogioProvider)();
     if (profile == null) return const Scaffold();
 
-    return DzScreen(
-      backdrop: const _Panel(),
-      action: DzButton(
+    return Ecra(
+      backdrop: const _Painel(),
+      action: Botao(
         label: 'Continuar a trilha',
-        onPressed: () => context.go(AppRoutes.trilha),
+        onPressed: () => context.go(Rotas.trilha),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Hero(),
+          const _Destaque(),
           const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Greeting(firstName: profile.firstName),
+                _Saudacao(firstName: profile.firstName),
                 const SizedBox(height: 26),
-                _SavedStats(
+                _Guardados(
                   xp: progress.xp,
                   days: progress.streak.current(now),
                   goal: profile.goal.label,
                 ),
                 const SizedBox(height: 12),
-                _ReminderRow(
+                _LinhaLembrete(
                   on: profile.reminder,
                   hour: profile.reminderHour,
                   onChanged: (on) => ref
-                      .read(accountProvider.notifier)
+                      .read(contaProvider.notifier)
                       .update((p) => p.copyWith(reminder: on)),
                 ),
               ],
@@ -65,15 +65,15 @@ class PerfilProntoScreen extends ConsumerWidget {
 
 /// Painel verde-claro do topo: 282 dp abaixo da barra de estado (290 no
 /// HTML, que começa 8 dp acima) e também por trás dela.
-class _Panel extends StatelessWidget {
-  const _Panel();
+class _Painel extends StatelessWidget {
+  const _Painel();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.paddingOf(context).top + 282,
       decoration: const BoxDecoration(
-        color: DzColors.surfaceContainerLow,
+        color: Cores.surfaceContainerLow,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(36)),
       ),
     );
@@ -81,8 +81,8 @@ class _Panel extends StatelessWidget {
 }
 
 /// O Dondo de 210 em festa, 32 dp abaixo da barra de estado.
-class _Hero extends StatelessWidget {
-  const _Hero();
+class _Destaque extends StatelessWidget {
+  const _Destaque();
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +92,7 @@ class _Hero extends StatelessWidget {
         alignment: Alignment.bottomCenter,
         child: Padding(
           padding: EdgeInsets.only(bottom: 40),
-          child: Dondo(DondoPose.festa, size: 210),
+          child: Dondo(PoseDondo.festa, size: 210),
         ),
       ),
     );
@@ -100,8 +100,8 @@ class _Hero extends StatelessWidget {
 }
 
 /// «Bem-vinda, Ana!» (32/600 verde) e a frase por baixo.
-class _Greeting extends StatelessWidget {
-  const _Greeting({required this.firstName});
+class _Saudacao extends StatelessWidget {
+  const _Saudacao({required this.firstName});
 
   final String firstName;
 
@@ -112,19 +112,19 @@ class _Greeting extends StatelessWidget {
       child: Text(
         'Bem-vinda, $firstName!',
         textAlign: TextAlign.center,
-        style: DzText.headline.copyWith(
+        style: Tipografia.headline.copyWith(
           fontSize: 32,
           height: 1.1,
           letterSpacing: -0.64,
-          color: DzColors.primary,
+          color: Cores.primary,
         ),
       ),
     );
     if (!context.reduceMotion) {
       title = title
           .animate()
-          .fadeIn(duration: DzMotion.transition, curve: DzMotion.out)
-          .moveY(begin: 12, end: 0, duration: DzMotion.transition);
+          .fadeIn(duration: Movimento.transition, curve: Movimento.out)
+          .moveY(begin: 12, end: 0, duration: Movimento.transition);
     }
     return Column(
       spacing: 8,
@@ -133,9 +133,9 @@ class _Greeting extends StatelessWidget {
         Text(
           'O teu perfil está pronto. Vamos manter a sequência?',
           textAlign: TextAlign.center,
-          style: DzText.body.copyWith(
+          style: Tipografia.body.copyWith(
             height: 1.4,
-            color: DzColors.onSurfaceVariant,
+            color: Cores.onSurfaceVariant,
           ),
         ),
       ],
@@ -144,8 +144,8 @@ class _Greeting extends StatelessWidget {
 }
 
 /// Cartão de 80 dp com 3 colunas: XP, sequência e meta.
-class _SavedStats extends StatelessWidget {
-  const _SavedStats({required this.xp, required this.days, required this.goal});
+class _Guardados extends StatelessWidget {
+  const _Guardados({required this.xp, required this.days, required this.goal});
 
   final int xp;
   final int days;
@@ -156,34 +156,34 @@ class _SavedStats extends StatelessWidget {
     return Container(
       height: 80,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(DzRadius.xl),
-        border: Border.all(color: DzColors.outlineVariant),
+        borderRadius: BorderRadius.circular(Raios.xl),
+        border: Border.all(color: Cores.outlineVariant),
       ),
       child: Row(
         children: [
-          _Stat(value: Text('$xp'), label: 'XP guardados'),
-          const _Divider(),
-          _Stat(
+          _Numero(value: Text('$xp'), label: 'XP guardados'),
+          const _Divisoria(),
+          _Numero(
             value: Row(
               mainAxisSize: MainAxisSize.min,
               spacing: 4,
               children: [
-                const DzIcon(DzIcons.flame, size: 18, color: DzColors.accent),
+                const Icone(Icones.flame, size: 18, color: Cores.accent),
                 Text('$days'),
               ],
             ),
             label: days == 1 ? 'dia seguido' : 'dias seguidos',
           ),
-          const _Divider(),
-          _Stat(value: Text(goal), label: 'meta diária'),
+          const _Divisoria(),
+          _Numero(value: Text(goal), label: 'meta diária'),
         ],
       ),
     );
   }
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
+class _Numero extends StatelessWidget {
+  const _Numero({required this.value, required this.label});
 
   final Widget value;
   final String label;
@@ -197,7 +197,7 @@ class _Stat extends StatelessWidget {
           spacing: 6,
           children: [
             DefaultTextStyle.merge(
-              style: DzText.title.copyWith(
+              style: Tipografia.title.copyWith(
                 fontWeight: FontWeight.w500,
                 height: 1,
               ),
@@ -205,10 +205,10 @@ class _Stat extends StatelessWidget {
             ),
             Text(
               label,
-              style: DzText.bodySmall.copyWith(
+              style: Tipografia.bodySmall.copyWith(
                 fontSize: 12,
                 height: 1.2,
-                color: DzColors.onSurfaceVariant,
+                color: Cores.onSurfaceVariant,
               ),
             ),
           ],
@@ -219,22 +219,22 @@ class _Stat extends StatelessWidget {
 }
 
 /// Traço vertical de 1 dp, com 14 dp de margem em cima e em baixo.
-class _Divider extends StatelessWidget {
-  const _Divider();
+class _Divisoria extends StatelessWidget {
+  const _Divisoria();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 1,
       margin: const EdgeInsets.symmetric(vertical: 14),
-      color: DzColors.outlineVariant,
+      color: Cores.outlineVariant,
     );
   }
 }
 
 /// «Lembrete diário — Todos os dias às 19:00» com o interruptor.
-class _ReminderRow extends StatelessWidget {
-  const _ReminderRow({
+class _LinhaLembrete extends StatelessWidget {
+  const _LinhaLembrete({
     required this.on,
     required this.hour,
     required this.onChanged,
@@ -250,7 +250,7 @@ class _ReminderRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(13, 5, 13, 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: DzColors.outlineVariant),
+        border: Border.all(color: Cores.outlineVariant),
       ),
       child: Row(
         spacing: 12,
@@ -259,14 +259,14 @@ class _ReminderRow extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: DzColors.surfaceContainerLow,
+              color: Cores.surfaceContainerLow,
               borderRadius: BorderRadius.circular(11),
             ),
             child: const Center(
-              child: DzIcon(
-                DzIcons.bell,
+              child: Icone(
+                Icones.bell,
                 size: 18,
-                color: DzColors.primaryDark,
+                color: Cores.primaryDark,
                 strokeWidth: 1.9,
               ),
             ),
@@ -277,22 +277,22 @@ class _ReminderRow extends StatelessWidget {
               children: [
                 Text(
                   'Lembrete diário',
-                  style: DzText.body.copyWith(
+                  style: Tipografia.body.copyWith(
                     height: 1.4,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 Text(
                   'Todos os dias às $hour:00',
-                  style: DzText.bodySmall.copyWith(
+                  style: Tipografia.bodySmall.copyWith(
                     fontSize: 12,
-                    color: DzColors.onSurfaceVariant,
+                    color: Cores.onSurfaceVariant,
                   ),
                 ),
               ],
             ),
           ),
-          DzSwitch(
+          Interruptor(
             value: on,
             semanticLabel: 'Lembrete diário',
             onChanged: onChanged,

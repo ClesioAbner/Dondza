@@ -3,29 +3,29 @@ import 'dart:async';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/routes.dart';
-import '../../app/theme.dart';
-import '../../core/widgets/widgets.dart';
+import '../../app/aparencia.dart';
+import '../../app/rotas.dart';
+import '../../core/widgets/componentes.dart';
 
 /// A00 · Splash: logótipo com os degraus a subir e o indicador de carga.
 /// Avança sozinho ou com um toque para a capa (A06 Entrada).
-class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+class EcraSplash extends StatefulWidget {
+  const EcraSplash({super.key});
 
   /// Tempo no ecrã: o suficiente para os degraus do logótipo subirem.
   static const duration = Duration(milliseconds: 1800);
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  State<EcraSplash> createState() => _EstadoSplash();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _EstadoSplash extends State<EcraSplash> {
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(SplashScreen.duration, _continue);
+    _timer = Timer(EcraSplash.duration, _continue);
   }
 
   @override
@@ -37,7 +37,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void _continue() {
     _timer?.cancel();
     if (!mounted) return;
-    context.go(AppRoutes.entrada);
+    context.go(Rotas.entrada);
   }
 
   @override
@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   padding: EdgeInsets.only(top: 322),
                   child: Align(
                     alignment: Alignment.topCenter,
-                    child: _LogoAndName(),
+                    child: _LogoENome(),
                   ),
                 ),
               ),
@@ -65,7 +65,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 left: 0,
                 right: 0,
                 bottom: 80,
-                child: Center(child: DzSpinner()),
+                child: Center(child: IndicadorCarga()),
               ),
             ],
           ),
@@ -76,8 +76,8 @@ class _SplashScreenState extends State<SplashScreen> {
 }
 
 /// Logótipo de 88 dp e o nome «Dondza» 30/600.
-class _LogoAndName extends StatelessWidget {
-  const _LogoAndName();
+class _LogoENome extends StatelessWidget {
+  const _LogoENome();
 
   @override
   Widget build(BuildContext context) {
@@ -85,10 +85,10 @@ class _LogoAndName extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 14,
       children: [
-        const DondzaLogo(size: 88, animated: true),
+        const LogoDondza(size: 88, animated: true),
         Text(
           'Dondza',
-          style: DzText.headline.copyWith(
+          style: Tipografia.headline.copyWith(
             fontSize: 30,
             height: 1.2,
             letterSpacing: -0.6,

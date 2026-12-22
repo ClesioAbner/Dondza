@@ -7,10 +7,10 @@ library;
 
 import 'package:flutter/widgets.dart';
 
-import 'assets.dart';
+import 'imagens.dart';
 
 /// As 8 poses do Dondo.
-enum DondoPose {
+enum PoseDondo {
   /// Login, trilha sem perfil.
   ola,
 
@@ -35,14 +35,14 @@ enum DondoPose {
   /// Sem vidas.
   sono;
 
-  String get asset => DzImages.mascot(name);
+  String get asset => Imagens.mascot(name);
 }
 
 /// Imagem do Dondo numa pose, num quadrado de [size] dp.
 class Dondo extends StatelessWidget {
   const Dondo(this.pose, {super.key, required this.size});
 
-  final DondoPose pose;
+  final PoseDondo pose;
   final double size;
 
   @override

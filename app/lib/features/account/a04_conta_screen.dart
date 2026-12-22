@@ -2,28 +2,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/pages.dart';
-import '../../app/routes.dart';
-import '../../app/theme.dart';
-import '../../core/account/account_repository.dart';
-import '../../core/account/phone_number.dart';
-import '../../core/widgets/widgets.dart';
-import 'sign_up_draft.dart';
+import '../../app/aparencia.dart';
+import '../../app/paginas.dart';
+import '../../app/rotas.dart';
+import '../../core/account/repositorio_conta.dart';
+import '../../core/account/telemovel.dart';
+import '../../core/widgets/componentes.dart';
+import 'rascunho_conta.dart';
 
 /// A04 · Criar perfil, passo 1 de 3: nome e número de telemóvel.
-class NomeNumeroScreen extends ConsumerStatefulWidget {
-  const NomeNumeroScreen({super.key});
+class EcraNomeNumero extends ConsumerStatefulWidget {
+  const EcraNomeNumero({super.key});
 
   @override
-  ConsumerState<NomeNumeroScreen> createState() => _NomeNumeroState();
+  ConsumerState<EcraNomeNumero> createState() => _EstadoNomeNumero();
 }
 
-class _NomeNumeroState extends ConsumerState<NomeNumeroScreen> {
+class _EstadoNomeNumero extends ConsumerState<EcraNomeNumero> {
   late final _name = TextEditingController(
-    text: ref.read(signUpDraftProvider).name,
+    text: ref.read(rascunhoContaProvider).name,
   );
   late final _phone = TextEditingController(
-    text: PhoneNumber.format(ref.read(signUpDraftProvider).phone ?? ''),
+    text: Telemovel.format(ref.read(rascunhoContaProvider).phone ?? ''),
   );
 
   @override
@@ -34,43 +34,43 @@ class _NomeNumeroState extends ConsumerState<NomeNumeroScreen> {
   }
 
   bool get _valid =>
-      _name.text.trim().length >= 2 && PhoneNumber.isValid(_phone.text);
+      _name.text.trim().length >= 2 && Telemovel.isValid(_phone.text);
 
   Future<void> _send() async {
-    final phone = PhoneNumber.digits(_phone.text);
-    await ref.read(accountRepositoryProvider).sendCode(phone);
-    ref.read(signUpDraftProvider.notifier).setNameAndPhone(_name.text, phone);
-    if (mounted) context.push(AppRoutes.criarCodigo).ignore();
+    final phone = Telemovel.digits(_phone.text);
+    await ref.read(repositorioContaProvider).sendCode(phone);
+    ref.read(rascunhoContaProvider.notifier).setNameAndPhone(_name.text, phone);
+    if (mounted) context.push(Rotas.criarCodigo).ignore();
   }
 
   @override
   Widget build(BuildContext context) {
     void changed(String _) => setState(() {});
-    return DzFormScreen(
+    return EcraFormulario(
       step: 1,
       title: 'Como te chamas?',
       subtitle: const Text('O teu nome aparece na liga e nas batalhas.'),
-      onBack: () => context.popOrGo(AppRoutes.criarPerfil),
+      onBack: () => context.popOrGo(Rotas.criarPerfil),
       actionLabel: 'Receber código',
       onAction: _valid ? _send : null,
       children: [
         const SizedBox(height: 22),
-        DzTextField(
+        CampoTexto(
           label: 'Nome',
           controller: _name,
           autofocus: true,
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           onChanged: changed,
-          leading: const DzIcon(
-            DzIcons.user,
+          leading: const Icone(
+            Icones.user,
             size: 20,
-            color: DzColors.onSurfaceVariant,
+            color: Cores.onSurfaceVariant,
             strokeWidth: 1.8,
           ),
         ),
         const SizedBox(height: 20),
-        PhoneField(
+        CampoTelemovel(
           controller: _phone,
           onChanged: changed,
           onSubmitted: (_) => _valid ? _send() : null,

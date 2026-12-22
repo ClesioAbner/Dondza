@@ -5,36 +5,36 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/routes.dart';
-import '../../app/theme.dart';
-import '../../core/assets.dart';
-import '../../core/progress/progress_controller.dart';
-import '../../core/widgets/widgets.dart';
-import 'widgets/photo_backdrop.dart';
+import '../../app/aparencia.dart';
+import '../../app/rotas.dart';
+import '../../core/imagens.dart';
+import '../../core/progress/controlador_progresso.dart';
+import '../../core/widgets/componentes.dart';
+import 'widgets/fundo_foto.dart';
 
 /// A06 · Entrada: foto de fundo, a promessa e os dois botões.
 /// É a capa: a app abre sempre aqui. «Começar» leva à escolha do tema
 /// (J02) na primeira vez; depois, continua na trilha.
-class EntradaScreen extends ConsumerWidget {
-  const EntradaScreen({super.key});
+class EcraEntrada extends ConsumerWidget {
+  const EcraEntrada({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bottom = math.max(
-      DzSpacing.xl,
-      MediaQuery.viewPaddingOf(context).bottom + DzSpacing.s,
+      Espacos.xl,
+      MediaQuery.viewPaddingOf(context).bottom + Espacos.s,
     );
 
     return AnnotatedRegion(
       // Ícones da barra de estado em branco, por cima da foto.
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: DzColors.photoBackground,
+        backgroundColor: Cores.photoBackground,
         body: Stack(
           fit: StackFit.expand,
           children: [
-            const PhotoBackdrop(
-              image: DzImages.splashPhoto,
+            const FundoFoto(
+              image: Imagens.splashPhoto,
               // `object-position: 50% 22%`
               alignment: Alignment(0, -0.56),
             ),
@@ -45,20 +45,20 @@ class EntradaScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const _Brand(),
+                    const _Marca(),
                     const Spacer(),
-                    const _Promise(),
-                    const SizedBox(height: DzSpacing.xxl),
-                    DzButton(
+                    const _Promessa(),
+                    const SizedBox(height: Espacos.xxl),
+                    Botao(
                       label: 'Começar',
-                      variant: DzButtonVariant.white,
+                      variant: TipoBotao.white,
                       onPressed: () => _start(context, ref),
                     ),
                     const SizedBox(height: 10),
-                    DzButton(
+                    Botao(
                       label: 'Já tenho conta',
-                      variant: DzButtonVariant.ghost,
-                      onPressed: () => context.push(AppRoutes.entrar),
+                      variant: TipoBotao.ghost,
+                      onPressed: () => context.push(Rotas.entrar),
                     ),
                   ],
                 ),
@@ -73,31 +73,31 @@ class EntradaScreen extends ConsumerWidget {
   /// Quem já fez a primeira lição continua na trilha; quem chega pela
   /// primeira vez escolhe o tema.
   void _start(BuildContext context, WidgetRef ref) {
-    if (ref.read(progressProvider).firstLessonDone) {
-      context.go(AppRoutes.trilha);
+    if (ref.read(progressoProvider).firstLessonDone) {
+      context.go(Rotas.trilha);
     } else {
-      context.push(AppRoutes.categorias);
+      context.push(Rotas.categorias);
     }
   }
 }
 
 /// Logótipo de 26 dp com o nome «Dondza» 19/500 em branco.
-class _Brand extends StatelessWidget {
-  const _Brand();
+class _Marca extends StatelessWidget {
+  const _Marca();
 
   @override
   Widget build(BuildContext context) {
     return Row(
       spacing: 10,
       children: [
-        const DondzaLogo(size: 26, barColor: DzColors.accent),
+        const LogoDondza(size: 26, barColor: Cores.accent),
         Text(
           'Dondza',
-          style: DzText.title.copyWith(
+          style: Tipografia.title.copyWith(
             fontSize: 19,
             fontWeight: FontWeight.w500,
             letterSpacing: 0,
-            color: DzColors.onPrimary,
+            color: Cores.onPrimary,
           ),
         ),
       ],
@@ -106,8 +106,8 @@ class _Brand extends StatelessWidget {
 }
 
 /// Título 32/600 e a nota «A primeira lição é sem conta.».
-class _Promise extends StatelessWidget {
-  const _Promise();
+class _Promessa extends StatelessWidget {
+  const _Promessa();
 
   @override
   Widget build(BuildContext context) {
@@ -119,21 +119,21 @@ class _Promise extends StatelessWidget {
           header: true,
           child: Text(
             'Aprende a jogar,\num pouco por dia.',
-            style: DzText.display.copyWith(
+            style: Tipografia.display.copyWith(
               fontSize: 32,
               height: 1.1,
               fontWeight: FontWeight.w600,
               letterSpacing: -0.64,
-              color: DzColors.onPrimary,
+              color: Cores.onPrimary,
             ),
           ),
         ),
         Text(
           'A primeira lição é sem conta.',
-          style: DzText.body.copyWith(
+          style: Tipografia.body.copyWith(
             fontSize: 15,
             height: 1.5,
-            color: DzColors.onPrimary.withValues(alpha: 0.8),
+            color: Cores.onPrimary.withValues(alpha: 0.8),
           ),
         ),
       ],

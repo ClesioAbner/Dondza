@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/theme.dart';
+import '../../app/aparencia.dart';
 import '../../core/dondo.dart';
 
 /// Ecrã provisório das abas que ainda não existem nesta fase
 /// (Estudo, Desafios, Liga e Perfil).
-class EmBreveScreen extends StatelessWidget {
-  const EmBreveScreen({super.key, required this.title});
+class EcraEmBreve extends StatelessWidget {
+  const EcraEmBreve({super.key, required this.title});
 
   /// Nome da aba (ex.: «Estudo»).
   final String title;
@@ -17,16 +17,18 @@ class EmBreveScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(DzSpacing.screenPadding),
+            padding: const EdgeInsets.all(Espacos.screenPadding),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: DzSpacing.s,
+              spacing: Espacos.s,
               children: [
-                const Dondo(DondoPose.ola, size: DzSizes.mascotHero),
-                Text(title, style: DzText.headline),
+                const Dondo(PoseDondo.ola, size: Tamanhos.mascotHero),
+                Text(title, style: Tipografia.headline),
                 Text(
                   'Em breve',
-                  style: DzText.body.copyWith(color: DzColors.onSurfaceVariant),
+                  style: Tipografia.body.copyWith(
+                    color: Cores.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

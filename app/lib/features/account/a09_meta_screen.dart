@@ -2,52 +2,53 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/pages.dart';
-import '../../app/routes.dart';
-import '../../app/theme.dart';
-import '../../core/account/account_controller.dart';
-import '../../core/account/daily_goal.dart';
+import '../../app/aparencia.dart';
+import '../../app/paginas.dart';
+import '../../app/rotas.dart';
+import '../../core/account/controlador_conta.dart';
+import '../../core/account/meta_diaria.dart';
 import '../../core/dondo.dart';
-import '../../core/widgets/widgets.dart';
-import 'sign_up_draft.dart';
+import '../../core/widgets/componentes.dart';
+import 'rascunho_conta.dart';
 
 /// A09 · Criar perfil, passo 3 de 3: a meta diária. «Continuar» cria o
 /// perfil e abre o H38.
-class MetaDiariaScreen extends ConsumerWidget {
-  const MetaDiariaScreen({super.key});
+class EcraMetaDiaria extends ConsumerWidget {
+  const EcraMetaDiaria({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final goal = ref.watch(signUpDraftProvider.select((d) => d.goal));
+    final goal = ref.watch(rascunhoContaProvider.select((d) => d.goal));
     void create() {
-      final draft = ref.read(signUpDraftProvider);
-      ref.read(accountProvider.notifier).create(draft.toProfile());
-      ref.read(signUpDraftProvider.notifier).reset();
-      context.go(AppRoutes.perfilCriado);
+      final draft = ref.read(rascunhoContaProvider);
+      ref.read(contaProvider.notifier).create(draft.toProfile());
+      ref.read(rascunhoContaProvider.notifier).reset();
+      context.go(Rotas.perfilCriado);
     }
 
-    return DzFormScreen(
+    return EcraFormulario(
       step: 3,
       title: null,
-      lead: const _Question(),
-      onBack: () => context.popOrGo(AppRoutes.criarPerfil),
+      lead: const _Pergunta(),
+      onBack: () => context.popOrGo(Rotas.criarPerfil),
       actionLabel: 'Continuar',
       onAction: create,
       children: [
         const SizedBox(height: 8),
-        for (final option in DailyGoal.values) ...[
-          DzChoiceCard(
+        for (final option in MetaDiaria.values) ...[
+          CartaoEscolha(
             selected: option == goal,
             semanticLabel: '${option.label} por dia, ${option.title}',
-            onTap: () => ref.read(signUpDraftProvider.notifier).setGoal(option),
-            child: _GoalTexts(goal: option),
+            onTap: () =>
+                ref.read(rascunhoContaProvider.notifier).setGoal(option),
+            child: _TextosMeta(goal: option),
           ),
           const SizedBox(height: 10),
         ],
         const SizedBox(height: 2),
         Text(
           'Podes mudar a meta nas Definições.',
-          style: DzText.bodySmall.copyWith(color: DzColors.onSurfaceVariant),
+          style: Tipografia.bodySmall.copyWith(color: Cores.onSurfaceVariant),
         ),
       ],
     );
@@ -55,8 +56,8 @@ class MetaDiariaScreen extends ConsumerWidget {
 }
 
 /// O Dondo a pensar com a pergunta num balão.
-class _Question extends StatelessWidget {
-  const _Question();
+class _Pergunta extends StatelessWidget {
+  const _Pergunta();
 
   @override
   Widget build(BuildContext context) {
@@ -66,20 +67,20 @@ class _Question extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         spacing: 6,
         children: [
-          const Dondo(DondoPose.pensa, size: 96),
+          const Dondo(PoseDondo.pensa, size: 96),
           Expanded(
             child: Container(
               margin: const EdgeInsets.only(bottom: 20),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(DzRadius.l),
-                border: Border.all(color: DzColors.outlineVariant, width: 2),
+                borderRadius: BorderRadius.circular(Raios.l),
+                border: Border.all(color: Cores.outlineVariant, width: 2),
               ),
               child: Semantics(
                 header: true,
                 child: Text(
                   'Quanto tempo queres jogar por dia?',
-                  style: DzText.bodyLarge.copyWith(height: 1.35),
+                  style: Tipografia.bodyLarge.copyWith(height: 1.35),
                 ),
               ),
             ),
@@ -91,10 +92,10 @@ class _Question extends StatelessWidget {
 }
 
 /// «10 min» (76 dp), título e explicação.
-class _GoalTexts extends StatelessWidget {
-  const _GoalTexts({required this.goal});
+class _TextosMeta extends StatelessWidget {
+  const _TextosMeta({required this.goal});
 
-  final DailyGoal goal;
+  final MetaDiaria goal;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +107,7 @@ class _GoalTexts extends StatelessWidget {
           child: Text(
             goal.label,
             softWrap: false,
-            style: DzText.title.copyWith(
+            style: Tipografia.title.copyWith(
               fontSize: 20,
               fontWeight: FontWeight.w500,
             ),
@@ -117,12 +118,15 @@ class _GoalTexts extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(goal.title, style: DzText.bodyLarge.copyWith(height: 1.3)),
+              Text(
+                goal.title,
+                style: Tipografia.bodyLarge.copyWith(height: 1.3),
+              ),
               Text(
                 goal.detail,
-                style: DzText.bodySmall.copyWith(
+                style: Tipografia.bodySmall.copyWith(
                   fontSize: 12,
-                  color: DzColors.onSurfaceVariant,
+                  color: Cores.onSurfaceVariant,
                 ),
               ),
             ],

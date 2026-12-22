@@ -1,14 +1,14 @@
 import 'package:flutter/widgets.dart';
 
-import '../../core/trail_level.dart';
-import 'widgets/trail_view.dart';
+import '../../core/nivel_trilha.dart';
+import 'widgets/vista_trilha.dart';
 
 /// T02 · Iniciante: a trilha de quem joga sem perfil (nós redondos,
 /// faixa «Sem perfil…» e o Dondo a acenar).
-class TrilhaInicianteScreen extends StatelessWidget {
-  const TrilhaInicianteScreen({super.key});
+class EcraTrilhaIniciante extends StatelessWidget {
+  const EcraTrilhaIniciante({super.key});
 
   @override
   Widget build(BuildContext context) =>
-      const TrailView(level: TrailLevel.iniciante);
+      const VistaTrilha(level: NivelTrilha.iniciante);
 }

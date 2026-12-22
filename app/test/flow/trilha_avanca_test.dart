@@ -1,25 +1,25 @@
-import 'package:dondza/app/routes.dart';
-import 'package:dondza/core/clock.dart';
-import 'package:dondza/core/progress/guest_progress.dart';
-import 'package:dondza/core/progress/streak.dart';
-import 'package:dondza/core/progress/trail_position.dart';
-import 'package:dondza/core/trail_level.dart';
+import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/nivel_trilha.dart';
+import 'package:dondza/core/progress/posicao_trilha.dart';
+import 'package:dondza/core/progress/progresso_convidado.dart';
+import 'package:dondza/core/progress/sequencia.dart';
+import 'package:dondza/core/relogio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/app_harness.dart';
-import '../support/guest.dart';
-import '../support/screenshot.dart';
+import '../support/abrir_app.dart';
+import '../support/captura.dart';
+import '../support/convidado.dart';
 
 /// O nó atual abre a lição e, ao acabar, a trilha avança um nó.
 void main() {
   setUpAll(loadAppFonts);
 
   // Já jogou hoje e já viu o convite: o B13 volta direto à trilha.
-  final playedToday = GuestProgress(
+  final playedToday = ProgressoConvidado(
     xp: 40,
     firstLessonDone: true,
     savePromptSeen: true,
-    streak: Streak(
+    streak: Sequencia(
       days: 1,
       best: 1,
       lastDay: testNow,
@@ -51,9 +51,9 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpDondza(
       tester,
-      AppRoutes.trilha,
+      Rotas.trilha,
       overrides: guest(
-        progress: playedToday.copyWith(trail: const TrailPosition(step: 1)),
+        progress: playedToday.copyWith(trail: const PosicaoTrilha(step: 1)),
       ),
     );
     await settleImages(tester);
@@ -76,10 +76,10 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpDondza(
       tester,
-      AppRoutes.trilha,
+      Rotas.trilha,
       overrides: guest(
         progress: playedToday.copyWith(
-          trail: const TrailPosition(level: TrailLevel.medio, step: 6),
+          trail: const PosicaoTrilha(level: NivelTrilha.medio, step: 6),
         ),
       ),
     );

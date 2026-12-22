@@ -1,13 +1,13 @@
-import 'package:dondza/app/routes.dart';
-import 'package:dondza/core/progress/guest_progress.dart';
-import 'package:dondza/core/progress/streak.dart';
-import 'package:dondza/core/progress/trail_position.dart';
+import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/progress/posicao_trilha.dart';
+import 'package:dondza/core/progress/progresso_convidado.dart';
+import 'package:dondza/core/progress/sequencia.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/app_harness.dart';
-import '../support/guest.dart';
-import '../support/screenshot.dart';
+import '../support/abrir_app.dart';
+import '../support/captura.dart';
+import '../support/convidado.dart';
 
 /// Capturas de «Entrar» e «Criar perfil», para comparar com
 /// `dondza-design/screenshots/`. Os formulários são preenchidos a sério.
@@ -15,11 +15,11 @@ void main() {
   setUpAll(loadAppFonts);
 
   /// O convidado do fim da primeira lição: 40 XP e 1 dia de sequência.
-  final afterFirstLesson = GuestProgress(
+  final afterFirstLesson = ProgressoConvidado(
     xp: 40,
     firstLessonDone: true,
-    trail: const TrailPosition(step: 1),
-    streak: Streak(days: 1, lastDay: testNow, playedDays: [testNow]),
+    trail: const PosicaoTrilha(step: 1),
+    streak: Sequencia(days: 1, lastDay: testNow, playedDays: [testNow]),
   );
 
   /// Como no design: o teclado do sistema (268 dp) está aberto.
@@ -48,19 +48,19 @@ void main() {
   }
 
   testWidgets('A05 Entrar', (tester) async {
-    await pumpDondza(tester, AppRoutes.entrar, overrides: guest());
+    await pumpDondza(tester, Rotas.entrar, overrides: guest());
     await settleImages(tester);
     await expectScreen('A05_Entrar');
   });
 
   testWidgets('A03 Criar perfil', (tester) async {
-    await pumpDondza(tester, AppRoutes.criarPerfil, overrides: guest());
+    await pumpDondza(tester, Rotas.criarPerfil, overrides: guest());
     await settleImages(tester);
     await expectScreen('A03_CriarPerfil');
   });
 
   testWidgets('Entrar com o número: A07 → A08', (tester) async {
-    await pumpDondza(tester, AppRoutes.entrarNumero, overrides: guest());
+    await pumpDondza(tester, Rotas.entrarNumero, overrides: guest());
     openKeyboard(tester);
     await settleImages(tester);
     await type(tester, '841234567');
@@ -74,7 +74,7 @@ void main() {
   testWidgets('Criar perfil: A04 → H37 → A09 → H38 → T04', (tester) async {
     await pumpDondza(
       tester,
-      AppRoutes.criarConta,
+      Rotas.criarConta,
       overrides: guest(progress: afterFirstLesson),
     );
     openKeyboard(tester);

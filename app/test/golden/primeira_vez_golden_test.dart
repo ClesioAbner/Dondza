@@ -1,12 +1,12 @@
-import 'package:dondza/app/routes.dart';
-import 'package:dondza/core/progress/guest_progress.dart';
-import 'package:dondza/core/progress/lives.dart';
-import 'package:dondza/core/progress/streak.dart';
+import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/progress/progresso_convidado.dart';
+import 'package:dondza/core/progress/sequencia.dart';
+import 'package:dondza/core/progress/vidas.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/app_harness.dart';
-import '../support/guest.dart';
-import '../support/screenshot.dart';
+import '../support/abrir_app.dart';
+import '../support/captura.dart';
+import '../support/convidado.dart';
 
 /// Capturas do fluxo «Primeira vez, sem conta» e da lição, para comparar
 /// com `dondza-design/screenshots/`. O fluxo é jogado com toques reais.
@@ -19,13 +19,13 @@ void main() {
   }
 
   testWidgets('A06 Entrada', (tester) async {
-    await pumpDondza(tester, AppRoutes.entrada, overrides: guest());
+    await pumpDondza(tester, Rotas.entrada, overrides: guest());
     await settleImages(tester);
     await expectScreen('A06_Entrada');
   });
 
   testWidgets('J02 Categoria', (tester) async {
-    await pumpDondza(tester, AppRoutes.categorias, overrides: guest());
+    await pumpDondza(tester, Rotas.categorias, overrides: guest());
     await settleImages(tester);
     await expectScreen('J02_Categorias');
   });
@@ -33,7 +33,7 @@ void main() {
   testWidgets('Lição completa: B10 → B11 → B14 → B12 → B15 → B13 → H42', (
     tester,
   ) async {
-    await pumpDondza(tester, AppRoutes.categorias, overrides: guest());
+    await pumpDondza(tester, Rotas.categorias, overrides: guest());
     await settleImages(tester);
     await tapText(tester, 'Começar com Cultura geral');
     // A lição carrega de um ficheiro: dá-lhe mais uma volta.
@@ -78,15 +78,15 @@ void main() {
   });
 
   testWidgets('X03 Sem vidas', (tester) async {
-    final progress = GuestProgress(
-      lives: Lives(
+    final progress = ProgressoConvidado(
+      lives: Vidas(
         count: 0,
         refillFrom: testNow.subtract(const Duration(minutes: 5, seconds: 48)),
       ),
     );
     await pumpDondza(
       tester,
-      AppRoutes.semVidas,
+      Rotas.semVidas,
       overrides: guest(progress: progress),
     );
     await settleImages(tester);
@@ -95,12 +95,12 @@ void main() {
 
   testWidgets('X01 Sequência', (tester) async {
     final week = [for (var d = 14; d <= 20; d++) DateTime(2026, 12, d)];
-    final progress = GuestProgress(
-      streak: Streak(days: 7, best: 7, lastDay: week.last, playedDays: week),
+    final progress = ProgressoConvidado(
+      streak: Sequencia(days: 7, best: 7, lastDay: week.last, playedDays: week),
     );
     await pumpDondza(
       tester,
-      AppRoutes.sequencia,
+      Rotas.sequencia,
       overrides: guest(progress: progress),
     );
     await settleImages(tester);

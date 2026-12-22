@@ -1,22 +1,22 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'router.dart';
-import 'routes.dart';
-import 'theme.dart';
+import 'aparencia.dart';
+import 'navegacao.dart';
+import 'rotas.dart';
 
 /// Raiz da app Dondza.
 class DondzaApp extends StatefulWidget {
-  const DondzaApp({super.key, this.initialLocation = AppRoutes.splash});
+  const DondzaApp({super.key, this.initialLocation = Rotas.splash});
 
   /// Primeiro ecrã (os testes podem abrir a app noutro sítio).
   final String initialLocation;
 
   @override
-  State<DondzaApp> createState() => _DondzaAppState();
+  State<DondzaApp> createState() => _EstadoApp();
 }
 
-class _DondzaAppState extends State<DondzaApp> {
+class _EstadoApp extends State<DondzaApp> {
   late final GoRouter _router = buildRouter(
     initialLocation: widget.initialLocation,
   );

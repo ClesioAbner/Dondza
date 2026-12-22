@@ -2,31 +2,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/pages.dart';
-import '../../app/routes.dart';
-import '../../core/account/account_repository.dart';
+import '../../app/paginas.dart';
+import '../../app/rotas.dart';
+import '../../core/account/repositorio_conta.dart';
 import '../../core/dondo.dart';
-import 'account_actions.dart';
-import 'widgets/welcome_layout.dart';
+import 'acoes_conta.dart';
+import 'widgets/estrutura_boas_vindas.dart';
 
 /// A05 · Entrar: Google, Facebook ou o número de telemóvel.
-class EntrarScreen extends ConsumerWidget {
-  const EntrarScreen({super.key});
+class EcraEntrar extends ConsumerWidget {
+  const EcraEntrar({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return WelcomeLayout(
-      pose: DondoPose.ola,
+    return EstruturaBoasVindas(
+      pose: PoseDondo.ola,
       title: 'Bem-vindo de volta',
       subtitle: 'Entra para continuar a tua sequência, os pontos e a liga.',
-      onBack: () => context.popOrGo(AppRoutes.entrada),
-      onGoogle: () => ref.socialSignIn(context, SocialProvider.google),
-      onFacebook: () => ref.socialSignIn(context, SocialProvider.facebook),
+      onBack: () => context.popOrGo(Rotas.entrada),
+      onGoogle: () => ref.socialSignIn(context, RedeSocial.google),
+      onFacebook: () => ref.socialSignIn(context, RedeSocial.facebook),
       phoneLabel: 'Continuar com o número',
-      onPhone: () => context.push(AppRoutes.entrarNumero),
+      onPhone: () => context.push(Rotas.entrarNumero),
       question: 'Ainda não tens perfil?',
       link: 'Criar perfil',
-      onLink: () => context.pushReplacement(AppRoutes.criarPerfil),
+      onLink: () => context.pushReplacement(Rotas.criarPerfil),
     );
   }
 }

@@ -1,24 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/pages.dart';
-import '../../app/routes.dart';
-import '../../app/theme.dart';
+import '../../app/aparencia.dart';
+import '../../app/paginas.dart';
+import '../../app/rotas.dart';
 import '../../core/dondo.dart';
-import '../../core/motion.dart';
-import '../../core/widgets/widgets.dart';
-import 'lesson_flow.dart';
-import 'widgets/lives_status.dart';
+import '../../core/movimento.dart';
+import '../../core/widgets/componentes.dart';
+import 'fluxo_licao.dart';
+import 'widgets/estado_vidas.dart';
 
 /// X03 · Sem vidas: o Dondo a dormir e as três formas de recuperar.
-class SemVidasScreen extends ConsumerWidget {
-  const SemVidasScreen({super.key});
+class EcraSemVidas extends ConsumerWidget {
+  const EcraSemVidas({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    void close() => context.popOrGo(AppRoutes.trilha);
+    void close() => context.popOrGo(Rotas.trilha);
 
-    return DzScreen(
+    return Ecra(
       body: Stack(
         children: [
           Padding(
@@ -26,29 +26,29 @@ class SemVidasScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const _SleepingDondo(),
+                const _DondoDorme(),
                 const SizedBox(height: 6),
-                const _Header(),
+                const _Topo(),
                 const SizedBox(height: 16),
-                const LivesStatus(),
+                const EstadoVidas(),
                 const SizedBox(height: 44),
-                DzActionTile(
-                  icon: DzIcons.book,
+                BlocoAcao(
+                  icon: Icones.book,
                   title: 'Praticar e ganhar 1 vida',
                   subtitle: 'Revê 5 perguntas que já erraste',
                   highlighted: true,
-                  onTap: () => LessonFlow(context, ref).start(practice: true),
+                  onTap: () => FluxoLicao(context, ref).start(practice: true),
                 ),
                 const SizedBox(height: 10),
-                DzActionTile(
-                  icon: DzIcons.clock,
+                BlocoAcao(
+                  icon: Icones.clock,
                   title: 'Esperar',
                   subtitle: 'Uma vida nova a cada 30 minutos',
                   onTap: close,
                 ),
                 const SizedBox(height: 10),
-                DzActionTile(
-                  icon: DzIcons.users,
+                BlocoAcao(
+                  icon: Icones.users,
                   title: 'Pedir a um amigo',
                   subtitle: 'O Beto pode oferecer-te uma vida',
                   onTap: () => showComingSoon(context),
@@ -59,8 +59,8 @@ class SemVidasScreen extends ConsumerWidget {
           Positioned(
             left: 12,
             top: 8,
-            child: DzIconButton(
-              icon: DzIcons.close,
+            child: BotaoIcone(
+              icon: Icones.close,
               semanticLabel: 'Fechar',
               onPressed: close,
             ),
@@ -72,19 +72,22 @@ class SemVidasScreen extends ConsumerWidget {
 }
 
 /// Título e explicação centrados.
-class _Header extends StatelessWidget {
-  const _Header();
+class _Topo extends StatelessWidget {
+  const _Topo();
 
   @override
   Widget build(BuildContext context) {
     return Column(
       spacing: 8,
       children: [
-        Text('Ficaste sem vidas', style: DzText.headline.copyWith(height: 1.2)),
+        Text(
+          'Ficaste sem vidas',
+          style: Tipografia.headline.copyWith(height: 1.2),
+        ),
         Text(
           'Erros custam uma vida. Recupera para continuar a trilha.',
           textAlign: TextAlign.center,
-          style: DzText.body.copyWith(color: DzColors.onSurfaceVariant),
+          style: Tipografia.body.copyWith(color: Cores.onSurfaceVariant),
         ),
       ],
     );
@@ -92,24 +95,24 @@ class _Header extends StatelessWidget {
 }
 
 /// Dondo (sono, 150 dp) a respirar, com dois «z» a subir.
-class _SleepingDondo extends StatelessWidget {
-  const _SleepingDondo();
+class _DondoDorme extends StatelessWidget {
+  const _DondoDorme();
 
   @override
   Widget build(BuildContext context) {
-    final z = DzText.question.copyWith(
+    final z = Tipografia.question.copyWith(
       fontWeight: FontWeight.w700,
-      color: DzColors.onSurfaceVariant,
+      color: Cores.onSurfaceVariant,
     );
     return Center(
       child: SizedBox.square(
-        dimension: DzSizes.mascotHero,
+        dimension: Tamanhos.mascotHero,
         child: Stack(
           clipBehavior: Clip.none,
           children: [
             const Dondo(
-              DondoPose.sono,
-              size: DzSizes.mascotHero,
+              PoseDondo.sono,
+              size: Tamanhos.mascotHero,
             ).dzAnimate(context, loop: true).dzBreathe(),
             Positioned(
               left: 130,

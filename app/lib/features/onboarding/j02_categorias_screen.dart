@@ -1,29 +1,29 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/pages.dart';
-import '../../app/routes.dart';
-import '../../app/theme.dart';
-import '../../core/catalog/category.dart';
-import '../../core/catalog/category_repository.dart';
+import '../../app/aparencia.dart';
+import '../../app/paginas.dart';
+import '../../app/rotas.dart';
+import '../../core/catalog/repositorio_temas.dart';
+import '../../core/catalog/tema.dart';
 import '../../core/dondo.dart';
-import '../../core/progress/progress_controller.dart';
-import '../../core/widgets/widgets.dart';
-import '../lesson/lesson_flow.dart';
-import 'widgets/category_card.dart';
+import '../../core/progress/controlador_progresso.dart';
+import '../../core/widgets/componentes.dart';
+import '../lesson/fluxo_licao.dart';
+import 'widgets/cartao_tema.dart';
 
 /// J02 · Categoria: o Dondo pergunta por onde começar e o convidado
 /// escolhe um dos quatro temas. O botão começa a primeira lição.
-class CategoriaScreen extends ConsumerWidget {
-  const CategoriaScreen({super.key});
+class EcraCategorias extends ConsumerWidget {
+  const EcraCategorias({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final catalog = ref.watch(categoryCatalogProvider).value;
-    final selectedId = ref.watch(progressProvider.select((p) => p.categoryId));
+    final catalog = ref.watch(catalogoTemasProvider).value;
+    final selectedId = ref.watch(progressoProvider.select((p) => p.categoryId));
     final selected = catalog?.byId(selectedId);
 
-    return DzScreen(
+    return Ecra(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -37,10 +37,10 @@ class CategoriaScreen extends ConsumerWidget {
                 Positioned(
                   left: 10,
                   top: 10,
-                  child: DzIconButton(
-                    icon: DzIcons.back,
+                  child: BotaoIcone(
+                    icon: Icones.back,
                     semanticLabel: 'Voltar',
-                    onPressed: () => context.popOrGo(AppRoutes.entrada),
+                    onPressed: () => context.popOrGo(Rotas.entrada),
                   ),
                 ),
               ],
@@ -51,27 +51,27 @@ class CategoriaScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                DondoBubble.hint(
+                BalaoDondo.hint(
                   text:
                       'Por onde queres começar? '
                       'Podes mudar a qualquer momento.',
-                  mascot: DondoPose.boa.inHint,
+                  mascot: PoseDondo.boa.inHint,
                 ),
                 const SizedBox(height: 18),
                 if (catalog != null) ...[
-                  _CategoryGrid(
+                  _GrelhaTemas(
                     categories: catalog.categories,
                     selectedId: selected!.id,
                     onSelect: ref
-                        .read(progressProvider.notifier)
+                        .read(progressoProvider.notifier)
                         .selectCategory,
                   ),
                   const SizedBox(height: 14),
                   Text(
                     catalog.comingSoon,
-                    style: DzText.bodySmall.copyWith(
+                    style: Tipografia.bodySmall.copyWith(
                       height: 1.45,
-                      color: DzColors.onSurfaceVariant,
+                      color: Cores.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -80,40 +80,40 @@ class CategoriaScreen extends ConsumerWidget {
           ),
         ],
       ),
-      action: DzButton(
+      action: Botao(
         label: selected == null ? 'Começar' : 'Começar com ${selected.name}',
         onPressed: selected == null
             ? null
-            : () => LessonFlow(context, ref).start(),
+            : () => FluxoLicao(context, ref).start(),
       ),
     );
   }
 }
 
 /// Grelha de 2 colunas com 12 dp entre cartões.
-class _CategoryGrid extends StatelessWidget {
-  const _CategoryGrid({
+class _GrelhaTemas extends StatelessWidget {
+  const _GrelhaTemas({
     required this.categories,
     required this.selectedId,
     required this.onSelect,
   });
 
-  final List<Category> categories;
+  final List<Tema> categories;
   final String selectedId;
   final ValueChanged<String> onSelect;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: DzSpacing.m,
+      spacing: Espacos.m,
       children: [
         for (var i = 0; i < categories.length; i += 2)
           Row(
-            spacing: DzSpacing.m,
+            spacing: Espacos.m,
             children: [
               for (final category in categories.skip(i).take(2))
                 Expanded(
-                  child: CategoryCard(
+                  child: CartaoTema(
                     category: category,
                     selected: category.id == selectedId,
                     onTap: () => onSelect(category.id),
