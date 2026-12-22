@@ -82,13 +82,17 @@ class _Pill extends StatelessWidget {
         spacing: 6,
         children: [
           marker,
-          Text(
-            level.label,
-            maxLines: 1,
-            style: DzText.bodySmall.copyWith(
-              fontWeight: FontWeight.w500,
-              height: 1.2,
-              color: foreground,
+          // Com letra grande, o nome encolhe com reticências.
+          Flexible(
+            child: Text(
+              level.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: DzText.bodySmall.copyWith(
+                fontWeight: FontWeight.w500,
+                height: 1.2,
+                color: foreground,
+              ),
             ),
           ),
         ],

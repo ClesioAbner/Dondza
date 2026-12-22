@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/trail_level.dart';
 import 'lesson.dart';
 import 'question.dart';
 
@@ -91,6 +92,7 @@ class LessonResult {
     required this.streakDays,
     required this.firstToday,
     required this.context,
+    this.unlocked,
   });
 
   final int xp;
@@ -105,4 +107,8 @@ class LessonResult {
   /// Foi a primeira lição do dia (a sequência contou mais um dia).
   final bool firstToday;
   final LessonContext context;
+
+  /// Nível da trilha que esta lição abriu (ex.: o teste final do Médio
+  /// abre o Difícil), ou `null`.
+  final TrailLevel? unlocked;
 }

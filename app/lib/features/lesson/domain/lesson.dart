@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/trail_level.dart';
 import 'question.dart';
 
 /// Uma lição: uma lista curta de perguntas.
@@ -34,6 +35,9 @@ class LessonContext {
     required this.count,
     this.xpMultiplier = 1,
     this.practice = false,
+    this.trailSteps = 0,
+    this.finalTest = false,
+    this.level,
   });
 
   /// Nome da unidade (ex.: «Moçambique de norte a sul»).
@@ -48,4 +52,24 @@ class LessonContext {
 
   /// Prática do X03: os erros não custam vidas e no fim ganha-se 1 vida.
   final bool practice;
+
+  /// Passos do nível da trilha de onde veio; ao acabar, a trilha avança
+  /// um passo. 0 = não avança.
+  final int trailSteps;
+
+  /// É o teste final do nível (o troféu).
+  final bool finalTest;
+
+  /// Nível da trilha de onde veio.
+  final TrailLevel? level;
+
+  /// A mesma lição, mas como prática do X03 (não avança a trilha).
+  LessonContext asPractice() => LessonContext(
+    unitTitle: unitTitle,
+    number: number,
+    count: count,
+    xpMultiplier: xpMultiplier,
+    practice: true,
+    level: level,
+  );
 }

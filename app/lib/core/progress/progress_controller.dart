@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../clock.dart';
+import '../trail_level.dart';
 import 'guest_progress.dart';
 import 'progress_repository.dart';
+import 'trail_position.dart';
 
 /// Estado do progresso do convidado. Cada mudança é guardada logo.
 class ProgressController extends Notifier<GuestProgress> {
@@ -39,6 +41,19 @@ class ProgressController extends Notifier<GuestProgress> {
   void selectCategory(String id) => _update((p) => p.copyWith(categoryId: id));
 
   void markSavePromptSeen() => _update((p) => p.copyWith(savePromptSeen: true));
+
+  /// Avança um passo na trilha (num nível com [steps] passos). Devolve o
+  /// nível novo se este passo o abriu.
+  TrailLevel? advanceTrail(int steps) {
+    final before = state.trail;
+    final after = before.advance(steps);
+    _update((p) => p.copyWith(trail: after));
+    return after.level == before.level ? null : after.level;
+  }
+
+  /// Salta para um ponto da trilha (página de amostra, para testar).
+  void jumpTo(TrailPosition position) =>
+      _update((p) => p.copyWith(trail: position));
 
   /// Regista uma lição completa. Devolve `true` se foi a primeira de hoje
   /// (a sequência contou mais um dia).

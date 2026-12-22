@@ -88,8 +88,12 @@ class LessonController extends Notifier<LessonSession?> {
   }
 
   void _finish(LessonSession session) {
+    final lesson = session.context;
     final firstToday = _progress.recordLessonDone();
-    if (session.context.practice) _progress.gainLife();
+    if (lesson.practice) _progress.gainLife();
+    final unlocked = !lesson.practice && lesson.trailSteps > 0
+        ? _progress.advanceTrail(lesson.trailSteps)
+        : null;
     state = session.copyWith(
       result: LessonResult(
         xp: session.xpEarned,
@@ -97,7 +101,8 @@ class LessonController extends Notifier<LessonSession?> {
         duration: _now.difference(session.startedAt),
         streakDays: ref.read(progressProvider).streak.days,
         firstToday: firstToday,
-        context: session.context,
+        context: lesson,
+        unlocked: unlocked,
       ),
     );
   }

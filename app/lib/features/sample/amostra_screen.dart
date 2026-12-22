@@ -5,6 +5,7 @@ import 'sections/buttons_section.dart';
 import 'sections/feedback_section.dart';
 import 'sections/inputs_section.dart';
 import 'sections/lesson_section.dart';
+import 'sections/trail_jump_section.dart';
 import 'sections/trail_section.dart';
 
 /// `/amostra`: todos os componentes da secção 7 do HANDOFF, para comparar
@@ -26,6 +27,7 @@ class AmostraScreen extends StatelessWidget {
           FeedbackSection(),
           TrailSection(),
           InputsSection(),
+          TrailJumpSection(),
         ],
       ),
     );

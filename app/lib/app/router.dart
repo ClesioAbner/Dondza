@@ -16,6 +16,8 @@ import '../features/onboarding/j02_categorias_screen.dart';
 import '../features/sample/amostra_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/shell/em_breve_screen.dart';
+import '../features/trail/trilha_tab.dart';
+import '../features/trail/x02_novo_nivel_screen.dart';
 import 'pages.dart';
 import 'routes.dart';
 
@@ -32,7 +34,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
       ..._firstTime(),
       ..._lesson(),
       _fade(AppRoutes.amostra, const AmostraScreen()),
-      _tabs(),
+      _tabs(rootKey),
     ],
   );
 }
@@ -64,15 +66,35 @@ List<RouteBase> _lesson() => [
 
 /// As 5 abas (Trilha, Estudo, Desafios, Liga, Perfil), cada uma com a sua
 /// pilha de navegação.
-StatefulShellRoute _tabs() {
+StatefulShellRoute _tabs(GlobalKey<NavigatorState> rootKey) {
   return StatefulShellRoute.indexedStack(
     builder: (_, _, shell) => AppShell(navigationShell: shell),
     branches: [
-      _comingSoonTab(AppRoutes.trilha, 'Trilha'),
+      _trailTab(rootKey),
       _comingSoonTab(AppRoutes.estudo, 'Estudo'),
       _comingSoonTab(AppRoutes.desafios, 'Desafios'),
       _comingSoonTab(AppRoutes.liga, 'Liga'),
       _comingSoonTab(AppRoutes.perfil, 'Perfil'),
+    ],
+  );
+}
+
+/// Aba Trilha: T02, T01 ou T03 conforme o nível. O X02 abre por cima
+/// das abas (sem barra de navegação).
+StatefulShellBranch _trailTab(GlobalKey<NavigatorState> rootKey) {
+  return StatefulShellBranch(
+    routes: [
+      GoRoute(
+        path: AppRoutes.trilha,
+        pageBuilder: (_, state) => instantPage(state, const TrilhaTab()),
+        routes: [
+          GoRoute(
+            path: AppRoutes.novoNivelSegment,
+            parentNavigatorKey: rootKey,
+            pageBuilder: (_, state) => fadePage(state, const NivelNovoScreen()),
+          ),
+        ],
+      ),
     ],
   );
 }

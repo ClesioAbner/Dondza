@@ -18,7 +18,8 @@ abstract final class AppRoutes {
 
   // Abas
   static const trilha = '/trilha'; // T01 / T02 / T03
-  static const novoNivel = '/trilha/novo-nivel'; // X02
+  static const novoNivel = '/trilha/$novoNivelSegment'; // X02
+  static const novoNivelSegment = 'novo-nivel';
   static const estudo = '/estudo'; // Z01
   static const desafios = '/desafios'; // J01
   static const liga = '/liga'; // R01

@@ -7,6 +7,7 @@ import '../../app/theme.dart';
 import '../../core/dondo.dart';
 import '../../core/motion.dart';
 import '../../core/progress/progress_controller.dart';
+import '../../core/trail_level.dart';
 import '../../core/widgets/widgets.dart';
 import 'domain/lesson_session.dart';
 import 'lesson_controller.dart';
@@ -39,13 +40,16 @@ class LicaoCompletaScreen extends ConsumerWidget {
     );
   }
 
-  /// Depois da primeira lição: convite para guardar (H42). Depois: a
-  /// sequência (X01) na primeira lição do dia, ou a trilha.
+  /// Depois da primeira lição: convite para guardar (H42). Depois: o nível
+  /// novo (X02) se o teste final o abriu, a sequência (X01) na primeira
+  /// lição do dia, ou a trilha.
   void _continue(BuildContext context, WidgetRef ref, LessonResult result) {
     final progress = ref.read(progressProvider);
     if (!progress.savePromptSeen && !result.context.practice) {
       ref.read(progressProvider.notifier).markSavePromptSeen();
       context.push(AppRoutes.guardar);
+    } else if (result.unlocked == TrailLevel.dificil) {
+      context.go(AppRoutes.novoNivel);
     } else if (result.firstToday) {
       context.go(AppRoutes.sequencia);
     } else {
@@ -86,7 +90,9 @@ class LessonCompleteSummary extends StatelessWidget {
           ).dzAnimate(context).dzUp(),
           const SizedBox(height: 8),
           Text(
-            '${lesson.unitTitle}, lição ${lesson.number} de ${lesson.count}.',
+            lesson.finalTest
+                ? '${lesson.unitTitle}, teste final.'
+                : '${lesson.unitTitle}, lição ${lesson.number} de ${lesson.count}.',
             textAlign: TextAlign.center,
             style: DzText.body.copyWith(
               height: 1.45,

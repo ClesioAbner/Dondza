@@ -5,11 +5,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/routes.dart';
 import '../../core/progress/progress_controller.dart';
-import 'domain/lesson.dart';
+import '../trail/trail_providers.dart';
 import 'domain/lesson_session.dart';
 import 'domain/question.dart';
 import 'lesson_controller.dart';
-import 'upcoming_lesson.dart';
 
 /// Liga o [LessonController] à navegação: cada passo da lição leva ao
 /// ecrã certo (B10, B14, B15, B11, B12, B13, X03).
@@ -30,21 +29,13 @@ class LessonFlow {
 
   /// Começa a próxima lição. Sem vidas, abre o X03.
   Future<void> start({bool practice = false}) async {
-    final upcoming = ref.read(upcomingLessonProvider);
     final noLives = ref.read(progressProvider).lives.isEmpty;
     if (!practice && noLives) {
       context.go(AppRoutes.semVidas);
       return;
     }
-    await _lesson.start(
-      LessonContext(
-        unitTitle: upcoming.unitTitle,
-        number: upcoming.number,
-        count: upcoming.count,
-        xpMultiplier: upcoming.xpMultiplier,
-        practice: practice,
-      ),
-    );
+    final upcoming = await ref.read(upcomingLessonProvider.future);
+    await _lesson.start(practice ? upcoming.asPractice() : upcoming);
     final session = ref.read(lessonControllerProvider);
     if (session != null && context.mounted) {
       context.go(routeFor(session.question.type));

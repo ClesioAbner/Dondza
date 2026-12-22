@@ -50,4 +50,14 @@ extension DzCelebrationEffects on Animate {
       ),
     ),
   );
+
+  /// `.fill`: a barra de progresso enche-se da esquerda (1 s).
+  Animate dzFill() => custom(
+    duration: const Duration(seconds: 1),
+    builder: (_, t, child) => Transform(
+      alignment: Alignment.centerLeft,
+      transform: Matrix4.diagonal3Values(DzCurves.up.transform(t), 1, 1),
+      child: child,
+    ),
+  );
 }
