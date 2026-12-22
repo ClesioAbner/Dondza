@@ -4,20 +4,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/routes.dart';
 import '../../app/theme.dart';
+import '../../core/account/account_repository.dart';
 import '../../core/dondo.dart';
 import '../../core/progress/progress_controller.dart';
 import '../../core/widgets/widgets.dart';
+import '../account/account_actions.dart';
 
 /// H42 · Perfil: folha que sobe depois da primeira lição e pede para
-/// criar um perfil. Nesta fase só «Agora não» funciona; o resto mostra
-/// «Disponível em breve».
+/// criar um perfil (Google, Facebook, número) ou entrar.
 class GuardarPerfilScreen extends ConsumerWidget {
   const GuardarPerfilScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final xp = ref.watch(progressProvider.select((p) => p.xp));
-    void comingSoon() => showComingSoon(context);
 
     return Semantics(
       scopesRoute: true,
@@ -43,22 +43,26 @@ class GuardarPerfilScreen extends ConsumerWidget {
               label: 'Continuar com Google',
               variant: DzButtonVariant.outlined,
               leading: const BrandIcon(BrandMark.google),
-              onPressed: comingSoon,
+              onPressed: () => ref.socialSignUp(context, SocialProvider.google),
             ),
             const SizedBox(height: 10),
             DzButton(
               label: 'Continuar com Facebook',
               variant: DzButtonVariant.outlined,
               leading: const BrandIcon(BrandMark.facebook),
-              onPressed: comingSoon,
+              onPressed: () =>
+                  ref.socialSignUp(context, SocialProvider.facebook),
             ),
             const SizedBox(height: 10),
             DzButton(
               label: 'Usar o número de telemóvel',
-              onPressed: comingSoon,
+              onPressed: () => context.push(AppRoutes.criarConta),
             ),
             const SizedBox(height: DzSpacing.xs),
-            DzLinkButton(label: 'Já tenho conta', onPressed: comingSoon),
+            DzLinkButton(
+              label: 'Já tenho conta',
+              onPressed: () => context.push(AppRoutes.entrar),
+            ),
             DzLinkButton(
               label: 'Agora não, continuar sem guardar',
               style: DzText.bodySmall.copyWith(

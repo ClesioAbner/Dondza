@@ -28,6 +28,12 @@ class TrailGeometry {
   /// No HTML o conteúdo começa em y = 32; a barra de estado tem 40 dp.
   static const htmlTop = 8.0;
 
+  /// T04: com perfil não há faixa do convidado e o cartão sobe.
+  static const unitTopWithProfile = 124.0;
+
+  /// T04: topo do aviso «Perfil criado…».
+  static const profileSavedTop = 224.0;
+
   /// Topo do cartão da unidade.
   final double unitTop;
 

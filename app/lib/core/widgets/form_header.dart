@@ -1,0 +1,87 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/theme.dart';
+import 'dz_icon.dart';
+import 'dz_icon_button.dart';
+
+/// Topo dos formulários (A04, A07, A08, H37, A09): seta «Voltar» e, nos
+/// passos de criar perfil, as 3 barras com «Passo N de 3».
+class FormHeader extends StatelessWidget {
+  const FormHeader({
+    super.key,
+    required this.onBack,
+    this.step,
+    this.steps = 3,
+  });
+
+  final VoidCallback onBack;
+
+  /// Passo atual (1…[steps]); `null` esconde o progresso.
+  final int? step;
+  final int steps;
+
+  @override
+  Widget build(BuildContext context) {
+    // Seta: 44 dp a 10 dp da esquerda e 10 dp do topo. Barras: 72 dp da
+    // esquerda, centradas com a seta.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(10, 10, 24, 0),
+      child: Row(
+        spacing: 18,
+        children: [
+          DzIconButton(
+            icon: DzIcons.back,
+            iconSize: 26,
+            semanticLabel: 'Voltar',
+            onPressed: onBack,
+          ),
+          if (step case final step?)
+            Expanded(
+              child: _StepBars(step: step, steps: steps),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StepBars extends StatelessWidget {
+  const _StepBars({required this.step, required this.steps});
+
+  final int step;
+  final int steps;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      spacing: 12,
+      children: [
+        Expanded(
+          child: ExcludeSemantics(
+            child: Row(
+              spacing: 4,
+              children: [
+                for (var i = 1; i <= steps; i++)
+                  Expanded(
+                    child: Container(
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: i <= step
+                            ? DzColors.primary
+                            : DzColors.surfaceContainerHigh,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        Text(
+          'Passo $step de $steps',
+          style: DzText.bodySmall.copyWith(color: DzColors.onSurfaceVariant),
+        ),
+      ],
+    );
+  }
+}

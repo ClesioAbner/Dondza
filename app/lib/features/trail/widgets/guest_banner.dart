@@ -1,10 +1,12 @@
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/routes.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/widgets.dart';
 
 /// Faixa laranja do T02: sem perfil, o progresso não fica guardado.
-/// «Criar perfil» ainda não existe nesta fase.
+/// «Criar perfil» abre o A03.
 class GuestBanner extends StatelessWidget {
   const GuestBanner({super.key});
 
@@ -38,7 +40,7 @@ class GuestBanner extends StatelessWidget {
             ),
           ),
           DzTappable(
-            onTap: () => showComingSoon(context),
+            onTap: () => context.push(AppRoutes.criarPerfil),
             semanticLabel: 'Criar perfil',
             child: SizedBox(
               height: DzSizes.touchMin,

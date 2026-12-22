@@ -6,6 +6,18 @@ abstract final class AppRoutes {
   static const categorias = '/categorias'; // J02
   static const guardar = '/guardar'; // H42
 
+  // Entrar
+  static const entrar = '/entrar'; // A05
+  static const entrarNumero = '/entrar/numero'; // A07
+  static const entrarCodigo = '/entrar/codigo'; // A08
+
+  // Criar perfil
+  static const criarPerfil = '/criar-perfil'; // A03
+  static const criarConta = '/criar-perfil/conta'; // A04
+  static const criarCodigo = '/criar-perfil/codigo'; // H37
+  static const meta = '/criar-perfil/meta'; // A09
+  static const perfilCriado = '/criar-perfil/pronto'; // H38
+
   // Lição (ecrã inteiro, sem barra inferior)
   static const pergunta = '/licao/pergunta'; // B10
   static const certo = '/licao/certo'; // B11

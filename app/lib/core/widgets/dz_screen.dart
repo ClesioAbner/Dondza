@@ -16,6 +16,7 @@ class DzScreen extends StatelessWidget {
     required this.body,
     this.action,
     this.overlay,
+    this.backdrop,
     this.background = DzColors.surface,
     this.scrollable = true,
   });
@@ -25,6 +26,10 @@ class DzScreen extends StatelessWidget {
 
   /// Por cima de tudo (ex.: o painel de feedback da lição).
   final Widget? overlay;
+
+  /// Por trás de tudo, a começar no topo do ecrã (por baixo da barra de
+  /// estado), ex.: o painel verde-claro do H38.
+  final Widget? backdrop;
   final Color background;
   final bool scrollable;
 
@@ -39,6 +44,7 @@ class DzScreen extends StatelessWidget {
       backgroundColor: background,
       body: Stack(
         children: [
+          ?backdrop,
           SafeArea(
             bottom: false,
             child: Column(

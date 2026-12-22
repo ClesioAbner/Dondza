@@ -58,7 +58,7 @@ class EntradaScreen extends ConsumerWidget {
                     DzButton(
                       label: 'Já tenho conta',
                       variant: DzButtonVariant.ghost,
-                      onPressed: () => showComingSoon(context),
+                      onPressed: () => context.push(AppRoutes.entrar),
                     ),
                   ],
                 ),

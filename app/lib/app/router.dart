@@ -1,6 +1,14 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/account/a03_criar_perfil_screen.dart';
+import '../features/account/a04_conta_screen.dart';
+import '../features/account/a05_entrar_screen.dart';
+import '../features/account/a07_entrar_numero_screen.dart';
+import '../features/account/a08_codigo_entrar_screen.dart';
+import '../features/account/a09_meta_screen.dart';
+import '../features/account/h37_codigo_screen.dart';
+import '../features/account/h38_conta_criada_screen.dart';
 import '../features/lesson/b10_pergunta_screen.dart';
 import '../features/lesson/b11_certo_screen.dart';
 import '../features/lesson/b12_errado_screen.dart';
@@ -32,6 +40,7 @@ GoRouter buildRouter({String initialLocation = AppRoutes.splash}) {
     initialLocation: initialLocation,
     routes: [
       ..._firstTime(),
+      ..._account(),
       ..._lesson(),
       _fade(AppRoutes.amostra, const AmostraScreen()),
       _tabs(rootKey),
@@ -49,6 +58,18 @@ List<RouteBase> _firstTime() => [
     pageBuilder: (_, state) =>
         SheetPage(key: state.pageKey, child: const GuardarPerfilScreen()),
   ),
+];
+
+/// Entrar (A05 → A07 → A08) e criar perfil (A03 → A04 → H37 → A09 → H38).
+List<RouteBase> _account() => [
+  _fade(AppRoutes.entrar, const EntrarScreen()),
+  _fade(AppRoutes.entrarNumero, const EntrarNumeroScreen()),
+  _fade(AppRoutes.entrarCodigo, const CodigoEntrarScreen()),
+  _fade(AppRoutes.criarPerfil, const CriarPerfilScreen()),
+  _fade(AppRoutes.criarConta, const NomeNumeroScreen()),
+  _fade(AppRoutes.criarCodigo, const ConfirmarNumeroScreen()),
+  _fade(AppRoutes.meta, const MetaDiariaScreen()),
+  _fade(AppRoutes.perfilCriado, const PerfilProntoScreen()),
 ];
 
 /// A lição e os avisos, em ecrã inteiro (sem barra de navegação).

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/account/account_controller.dart';
 import '../../../core/progress/progress_controller.dart';
 import '../../../core/progress/trail_position.dart';
 import '../../../core/trail_level.dart';
@@ -12,6 +13,7 @@ import '../domain/trail_window.dart';
 import '../trail_geometry.dart';
 import 'guest_banner.dart';
 import 'next_level_teaser.dart';
+import 'profile_saved_banner.dart';
 import 'trail_map.dart';
 import 'trail_top_bar.dart';
 import 'unit_card.dart';
@@ -23,18 +25,26 @@ import 'xp_bonus_banner.dart';
 /// As posições vêm dos HTML ([TrailGeometry]); o mapa fica centrado se o
 /// ecrã for mais largo do que 390 dp e faz scroll se for mais baixo.
 class TrailView extends ConsumerWidget {
-  const TrailView({super.key, required this.level});
+  const TrailView({super.key, required this.level, this.withProfile = false});
 
   final TrailLevel level;
+
+  /// Iniciante com perfil (T04): sem a faixa do convidado e com o cartão
+  /// da unidade mais acima.
+  final bool withProfile;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final unit = ref.watch(trailUnitsProvider).value?[level];
     final position = ref.watch(progressProvider.select((p) => p.trail));
+    final justCreated = ref.watch(accountProvider.select((a) => a.justCreated));
     if (unit == null) return const Scaffold();
 
     final step = _stepIn(unit, position);
     final geometry = TrailGeometry.of(level);
+    final unitTop = withProfile
+        ? TrailGeometry.unitTopWithProfile
+        : geometry.unitTop;
     double y(double html) => html - TrailGeometry.htmlTop;
 
     return Scaffold(
@@ -52,7 +62,11 @@ class TrailView extends ConsumerWidget {
                       child: TrailMap(
                         level: level,
                         slots: trailWindow(unit, step),
-                        onStart: () => LessonFlow(context, ref).start(),
+                        onStart: () {
+                          // O aviso «Perfil criado…» do T04 já cumpriu.
+                          ref.read(accountProvider.notifier).dismissCreated();
+                          LessonFlow(context, ref).start();
+                        },
                       ),
                     ),
                   ),
@@ -62,12 +76,19 @@ class TrailView extends ConsumerWidget {
                   top: y(68),
                   child: LevelStepper(current: level),
                 ),
-                if (level == TrailLevel.iniciante)
+                if (level == TrailLevel.iniciante && !withProfile)
                   _Band(top: y(116), child: const GuestBanner()),
                 _Band(
-                  top: y(geometry.unitTop),
+                  top: y(unitTop),
                   child: UnitCard(unit: unit, progress: step / unit.lessons),
                 ),
+                if (withProfile && justCreated)
+                  _Band(
+                    top: y(TrailGeometry.profileSavedTop),
+                    child: ProfileSavedBanner(
+                      xp: ref.read(progressProvider).xp,
+                    ),
+                  ),
                 _Band(
                   top: y(geometry.footerTop),
                   child: _Footer(unit: unit, step: step),
