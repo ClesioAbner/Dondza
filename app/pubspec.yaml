@@ -44,6 +44,7 @@ flutter:
     - assets/data/perguntas/fisica/
     - assets/data/perguntas/quimica/
     - assets/data/perguntas/geografia/
+    - assets/data/perguntas/historia-mocambique/
 
   # Inter vem dentro da app (sem download): funciona offline e poupa dados.
   # Licença em assets/fonts/OFL.txt.

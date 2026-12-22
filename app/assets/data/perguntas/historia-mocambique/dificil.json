@@ -1,0 +1,108 @@
+{
+  "disciplina": "historia-mocambique",
+  "nivel": "dificil",
+  "licoes": [
+    {
+      "id": "his-dif-l1",
+      "unidade": "independencia",
+      "titulo": "Independência e pós-independência",
+      "perguntas": [
+        {
+          "id": "his-dif-l1-q1",
+          "tipo": "multipla",
+          "enunciado": "Em que dia Moçambique se tornou independente?",
+          "opcoes": ["25 de setembro de 1964", "25 de junho de 1975", "7 de setembro de 1974", "4 de outubro de 1992"],
+          "correta": 1,
+          "explicacao": "A independência foi proclamada a 25 de junho de 1975, no Estádio da Machava.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l1-q2",
+          "tipo": "vf",
+          "enunciado": "Samora Machel foi o primeiro presidente de Moçambique independente.",
+          "correta": true,
+          "explicacao": "Samora Machel foi presidente desde a independência, em 1975, até à sua morte, em 1986.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l1-q3",
+          "tipo": "multipla",
+          "enunciado": "Onde caiu, em 1986, o avião em que viajava o presidente Samora Machel?",
+          "opcoes": ["Chaimite", "Nkomati", "Mbuzini", "Machava"],
+          "correta": 2,
+          "explicacao": "O avião presidencial caiu em Mbuzini, na África do Sul, perto da fronteira com Moçambique.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l1-q4",
+          "tipo": "completar",
+          "enunciado": "Depois de Samora Machel, o presidente de Moçambique foi Joaquim ___.",
+          "opcoes": ["Guebuza", "Nyusi", "Mondlane", "Chissano"],
+          "correta": 3,
+          "explicacao": "Joaquim Chissano tornou-se presidente em 1986, depois da morte de Samora Machel.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l1-q5",
+          "tipo": "multipla",
+          "enunciado": "Em que ano uma nova Constituição abriu caminho ao multipartidarismo em Moçambique?",
+          "opcoes": ["1975", "1986", "1990", "2004"],
+          "correta": 2,
+          "explicacao": "A Constituição de 1990 permitiu a criação de vários partidos e as eleições multipartidárias.",
+          "revisto": false
+        }
+      ]
+    },
+    {
+      "id": "his-dif-l2",
+      "unidade": "acordo-geral-de-paz",
+      "titulo": "Acordo Geral de Paz de 1992",
+      "perguntas": [
+        {
+          "id": "his-dif-l2-q1",
+          "tipo": "multipla",
+          "enunciado": "Em que cidade foi assinado o Acordo Geral de Paz de 1992?",
+          "opcoes": ["Roma", "Lisboa", "Maputo", "Nairobi"],
+          "correta": 0,
+          "explicacao": "As negociações e a assinatura decorreram em Roma, com a mediação da Comunidade de Santo Egídio.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l2-q2",
+          "tipo": "vf",
+          "enunciado": "O Acordo Geral de Paz foi assinado a 4 de outubro de 1992.",
+          "correta": true,
+          "explicacao": "Por isso, o 4 de outubro é hoje o Dia da Paz e da Reconciliação em Moçambique.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l2-q3",
+          "tipo": "multipla",
+          "enunciado": "Quem assinou o Acordo Geral de Paz em nome da RENAMO?",
+          "opcoes": ["Joaquim Chissano", "Afonso Dhlakama", "Samora Machel", "Armando Guebuza"],
+          "correta": 1,
+          "explicacao": "O Acordo foi assinado por Joaquim Chissano, pelo governo, e por Afonso Dhlakama, pela RENAMO.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l2-q4",
+          "tipo": "completar",
+          "enunciado": "As negociações de paz em Roma foram mediadas pela Comunidade de ___.",
+          "opcoes": ["São Bento", "Santo Egídio", "Taizé", "Assis"],
+          "correta": 1,
+          "explicacao": "A Comunidade de Santo Egídio, de Roma, acolheu e mediou as negociações.",
+          "revisto": false
+        },
+        {
+          "id": "his-dif-l2-q5",
+          "tipo": "multipla",
+          "enunciado": "Em que ano se realizaram as primeiras eleições gerais multipartidárias em Moçambique?",
+          "opcoes": ["1990", "1992", "1999", "1994"],
+          "correta": 3,
+          "explicacao": "Depois do Acordo de Paz, as primeiras eleições gerais multipartidárias realizaram-se em outubro de 1994.",
+          "revisto": false
+        }
+      ]
+    }
+  ]
+}

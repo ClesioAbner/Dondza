@@ -132,6 +132,28 @@
           { "id": "ciclones-queimadas-ambiente", "nome": "Ciclones, queimadas e ambiente" }
         ]
       }
+    },
+    {
+      "id": "historia-mocambique",
+      "sigla": "his",
+      "nome": "História de Moçambique",
+      "descricao": "Dos reinos à paz",
+      "icone": null,
+      "sinonimos": [],
+      "niveis": {
+        "iniciante": [
+          { "id": "estado-dos-mwenemutapa", "nome": "Estado dos Mwenemutapa" },
+          { "id": "ilha-de-mocambique", "nome": "Ilha de Moçambique" }
+        ],
+        "medio": [
+          { "id": "colonizacao-e-resistencia", "nome": "Colonização e resistência" },
+          { "id": "luta-de-libertacao", "nome": "Luta de libertação" }
+        ],
+        "dificil": [
+          { "id": "independencia", "nome": "Independência e pós-independência" },
+          { "id": "acordo-geral-de-paz", "nome": "Acordo Geral de Paz de 1992" }
+        ]
+      }
     }
   ]
 }
