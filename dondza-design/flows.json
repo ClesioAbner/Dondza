@@ -1,0 +1,337 @@
+[
+ {
+  "fluxo": "Primeira vez, sem conta",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "A00_Splash",
+    "nome": "Splash"
+   },
+   {
+    "passo": 2,
+    "tela": "A06_Entrada",
+    "nome": "Entrada"
+   },
+   {
+    "passo": 3,
+    "tela": "J02_Categorias",
+    "nome": "Categoria"
+   },
+   {
+    "passo": 4,
+    "tela": "B10_Pergunta",
+    "nome": "Lição"
+   },
+   {
+    "passo": 5,
+    "tela": "B14_VerdadeiroFalso",
+    "nome": "V ou F"
+   },
+   {
+    "passo": 6,
+    "tela": "B13_Resultado",
+    "nome": "Completa"
+   },
+   {
+    "passo": 7,
+    "tela": "H42_Guardar",
+    "nome": "Perfil"
+   }
+  ]
+ },
+ {
+  "fluxo": "Entrar",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "A05_Entrar",
+    "nome": "Google, Facebook, número"
+   },
+   {
+    "passo": 2,
+    "tela": "A07_EntrarNumero",
+    "nome": "Número"
+   },
+   {
+    "passo": 3,
+    "tela": "A08_CodigoEntrar",
+    "nome": "Código"
+   },
+   {
+    "passo": 4,
+    "tela": "T01_Trilha",
+    "nome": "Trilha"
+   }
+  ]
+ },
+ {
+  "fluxo": "Criar perfil",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "A03_CriarPerfil",
+    "nome": "Google, Facebook, número"
+   },
+   {
+    "passo": 2,
+    "tela": "A04_Conta",
+    "nome": "Nome e número"
+   },
+   {
+    "passo": 3,
+    "tela": "H37_Codigo",
+    "nome": "Código"
+   },
+   {
+    "passo": 4,
+    "tela": "A09_Meta",
+    "nome": "Meta diária"
+   },
+   {
+    "passo": 5,
+    "tela": "H38_ContaCriada",
+    "nome": "Pronto"
+   },
+   {
+    "passo": 6,
+    "tela": "T04_TrilhaNova",
+    "nome": "Trilha"
+   }
+  ]
+ },
+ {
+  "fluxo": "Lição: respostas e avisos",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "B10_Pergunta",
+    "nome": "Pergunta"
+   },
+   {
+    "passo": 2,
+    "tela": "B11_Certo",
+    "nome": "Certo"
+   },
+   {
+    "passo": 3,
+    "tela": "B12_Errado",
+    "nome": "Errado"
+   },
+   {
+    "passo": 4,
+    "tela": "B15_Completa",
+    "nome": "Completa a frase"
+   },
+   {
+    "passo": 5,
+    "tela": "X03_SemVidas",
+    "nome": "Sem vidas"
+   },
+   {
+    "passo": 6,
+    "tela": "X01_Sequencia",
+    "nome": "Sequência"
+   }
+  ]
+ },
+ {
+  "fluxo": "Batalha 1 contra 1",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "J01_Jogar",
+    "nome": "Jogar"
+   },
+   {
+    "passo": 2,
+    "tela": "K02_Procurar",
+    "nome": "Procurar"
+   },
+   {
+    "passo": 3,
+    "tela": "K03_VS",
+    "nome": "VS"
+   },
+   {
+    "passo": 4,
+    "tela": "K04_BatalhaPergunta",
+    "nome": "Pergunta"
+   },
+   {
+    "passo": 5,
+    "tela": "K08_Ronda",
+    "nome": "Ronda"
+   },
+   {
+    "passo": 6,
+    "tela": "K05_BatalhaResultado",
+    "nome": "Ganhaste"
+   }
+  ]
+ },
+ {
+  "fluxo": "Sala ao vivo",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "S01_CriarSala",
+    "nome": "Tema"
+   },
+   {
+    "passo": 2,
+    "tela": "S02_SalaEspera",
+    "nome": "Código"
+   },
+   {
+    "passo": 3,
+    "tela": "S04_SalaPergunta",
+    "nome": "Pergunta"
+   },
+   {
+    "passo": 4,
+    "tela": "S06_Classificacao",
+    "nome": "Classificação"
+   },
+   {
+    "passo": 5,
+    "tela": "S05_Podio",
+    "nome": "Pódio"
+   }
+  ]
+ },
+ {
+  "fluxo": "Perfil e conta",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "E21_Perfil",
+    "nome": "Perfil"
+   },
+   {
+    "passo": 2,
+    "tela": "E28_EditarPerfil",
+    "nome": "Editar"
+   },
+   {
+    "passo": 3,
+    "tela": "E24_Definicoes",
+    "nome": "Definições"
+   },
+   {
+    "passo": 4,
+    "tela": "E27_Conta",
+    "nome": "Conta"
+   },
+   {
+    "passo": 5,
+    "tela": "E29_Privacidade",
+    "nome": "Privacidade"
+   }
+  ]
+ },
+ {
+  "fluxo": "Níveis da trilha",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "T02_TrilhaConvidado",
+    "nome": "Iniciante"
+   },
+   {
+    "passo": 2,
+    "tela": "T01_Trilha",
+    "nome": "Médio"
+   },
+   {
+    "passo": 3,
+    "tela": "X02_NovoNivel",
+    "nome": "Nível novo"
+   },
+   {
+    "passo": 4,
+    "tela": "T03_TrilhaDificil",
+    "nome": "Difícil"
+   }
+  ]
+ },
+ {
+  "fluxo": "Liga e sequência",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "R01_Ranking",
+    "nome": "Liga"
+   },
+   {
+    "passo": 2,
+    "tela": "X01_Sequencia",
+    "nome": "Sequência"
+   },
+   {
+    "passo": 3,
+    "tela": "C15_Turma",
+    "nome": "Turma"
+   }
+  ]
+ },
+ {
+  "fluxo": "Estudo com documentos",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "Z01_Estudo",
+    "nome": "Carregar"
+   },
+   {
+    "passo": 2,
+    "tela": "Z02_Opcoes",
+    "nome": "Escolher"
+   },
+   {
+    "passo": 3,
+    "tela": "Z03_Gerar",
+    "nome": "Preparar"
+   },
+   {
+    "passo": 4,
+    "tela": "Z04_Resumo",
+    "nome": "Resumo"
+   },
+   {
+    "passo": 5,
+    "tela": "Z05_QuizDoc",
+    "nome": "Escolha múltipla"
+   },
+   {
+    "passo": 6,
+    "tela": "Z06_Aberta",
+    "nome": "Aberta"
+   },
+   {
+    "passo": 7,
+    "tela": "Z07_FimEstudo",
+    "nome": "Fim"
+   }
+  ]
+ },
+ {
+  "fluxo": "Apagar conta",
+  "telas": [
+   {
+    "passo": 1,
+    "tela": "E27_Conta",
+    "nome": "Conta"
+   },
+   {
+    "passo": 2,
+    "tela": "H43_ApagarConta",
+    "nome": "Apagar"
+   },
+   {
+    "passo": 3,
+    "tela": "H44_ContaApagada",
+    "nome": "Feito"
+   }
+  ]
+ }
+]

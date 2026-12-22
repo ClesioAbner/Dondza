@@ -1,0 +1,565 @@
+{
+ "A04_Conta": {
+  "title": "Criar perfil: nome e número",
+  "tab": null,
+  "goes_to": [
+   "A03_CriarPerfil",
+   "H37_Codigo"
+  ]
+ },
+ "A05_Entrar": {
+  "title": "Entrar",
+  "tab": null,
+  "goes_to": [
+   "A03_CriarPerfil",
+   "A06_Entrada",
+   "A07_EntrarNumero",
+   "T01_Trilha"
+  ]
+ },
+ "B10_Pergunta": {
+  "title": "Lição: pergunta",
+  "tab": null,
+  "goes_to": [
+   "B11_Certo",
+   "B12_Errado",
+   "T01_Trilha",
+   "X03_SemVidas"
+  ]
+ },
+ "B11_Certo": {
+  "title": "Lição: certo",
+  "tab": null,
+  "goes_to": [
+   "B10_Pergunta",
+   "B12_Errado",
+   "B14_VerdadeiroFalso",
+   "T01_Trilha",
+   "X03_SemVidas"
+  ]
+ },
+ "B12_Errado": {
+  "title": "Lição: quase",
+  "tab": null,
+  "goes_to": [
+   "B10_Pergunta",
+   "B14_VerdadeiroFalso",
+   "T01_Trilha",
+   "X03_SemVidas"
+  ]
+ },
+ "B13_Resultado": {
+  "title": "Lição completa",
+  "tab": null,
+  "goes_to": [
+   "H42_Guardar"
+  ]
+ },
+ "C15_Turma": {
+  "title": "Ranking da turma",
+  "tab": null,
+  "goes_to": [
+   "R01_Ranking"
+  ]
+ },
+ "E21_Perfil": {
+  "title": "Perfil",
+  "tab": "Perfil",
+  "goes_to": [
+   "E22_Medalhas",
+   "E23_Progresso",
+   "E24_Definicoes",
+   "E27_Conta",
+   "E28_EditarPerfil",
+   "J01_Jogar",
+   "K07_Amigos",
+   "R01_Ranking",
+   "T01_Trilha",
+   "Z01_Estudo"
+  ]
+ },
+ "E22_Medalhas": {
+  "title": "Medalhas",
+  "tab": null,
+  "goes_to": [
+   "E21_Perfil"
+  ]
+ },
+ "E23_Progresso": {
+  "title": "Estatísticas",
+  "tab": null,
+  "goes_to": [
+   "E21_Perfil",
+   "J02_Categorias"
+  ]
+ },
+ "E24_Definicoes": {
+  "title": "Definições",
+  "tab": null,
+  "goes_to": [
+   "E21_Perfil",
+   "E25_Dados",
+   "E26_Notificacoes",
+   "E27_Conta",
+   "E28_EditarPerfil",
+   "E29_Privacidade"
+  ]
+ },
+ "E25_Dados": {
+  "title": "Poupança de dados",
+  "tab": null,
+  "goes_to": [
+   "E24_Definicoes"
+  ]
+ },
+ "E26_Notificacoes": {
+  "title": "Notificações",
+  "tab": null,
+  "goes_to": [
+   "E21_Perfil"
+  ]
+ },
+ "F27_SemLigacao": {
+  "title": "Sem ligação",
+  "tab": null,
+  "goes_to": [
+   "B10_Pergunta",
+   "J01_Jogar"
+  ]
+ },
+ "A00_Splash": {
+  "title": "Splash",
+  "tab": null,
+  "goes_to": [
+   "A06_Entrada"
+  ]
+ },
+ "H37_Codigo": {
+  "title": "Criar perfil: confirmar número",
+  "tab": null,
+  "goes_to": [
+   "A04_Conta",
+   "A09_Meta"
+  ]
+ },
+ "H38_ContaCriada": {
+  "title": "Perfil criado",
+  "tab": null,
+  "goes_to": [
+   "T04_TrilhaNova"
+  ]
+ },
+ "H39_Avisos": {
+  "title": "Notificações",
+  "tab": null,
+  "goes_to": [
+   "E26_Notificacoes",
+   "J01_Jogar"
+  ]
+ },
+ "H42_Guardar": {
+  "title": "Criar perfil para guardar",
+  "tab": null,
+  "goes_to": [
+   "A04_Conta",
+   "A05_Entrar",
+   "A09_Meta",
+   "T02_TrilhaConvidado"
+  ]
+ },
+ "H43_ApagarConta": {
+  "title": "Apagar conta",
+  "tab": null,
+  "goes_to": [
+   "E27_Conta",
+   "H44_ContaApagada"
+  ]
+ },
+ "H44_ContaApagada": {
+  "title": "Conta apagada",
+  "tab": null,
+  "goes_to": [
+   "A06_Entrada"
+  ]
+ },
+ "J01_Jogar": {
+  "title": "Desafios",
+  "tab": "Desafios",
+  "goes_to": [
+   "B10_Pergunta",
+   "E21_Perfil",
+   "H39_Avisos",
+   "K02_Procurar",
+   "K06_Turmas",
+   "R01_Ranking",
+   "S01_CriarSala",
+   "S03_EntrarSala",
+   "T01_Trilha",
+   "Z01_Estudo"
+  ]
+ },
+ "J02_Categorias": {
+  "title": "Por onde queres começar?",
+  "tab": null,
+  "goes_to": [
+   "A06_Entrada",
+   "B10_Pergunta"
+  ]
+ },
+ "K01_Batalhas": {
+  "title": "Batalhas",
+  "tab": "Desafios",
+  "goes_to": [
+   "E21_Perfil",
+   "J01_Jogar",
+   "K02_Procurar",
+   "K03_VS",
+   "K04_BatalhaPergunta",
+   "K07_Amigos",
+   "R01_Ranking",
+   "T01_Trilha",
+   "Z01_Estudo"
+  ]
+ },
+ "K02_Procurar": {
+  "title": "À procura de adversário",
+  "tab": null,
+  "goes_to": [
+   "K01_Batalhas",
+   "K03_VS",
+   "K07_Amigos"
+  ]
+ },
+ "K03_VS": {
+  "title": "Batalha: Ana contra Beto",
+  "tab": null,
+  "goes_to": [
+   "K01_Batalhas",
+   "K04_BatalhaPergunta"
+  ]
+ },
+ "K04_BatalhaPergunta": {
+  "title": "Batalha: pergunta",
+  "tab": null,
+  "goes_to": [
+   "K08_Ronda"
+  ]
+ },
+ "K05_BatalhaResultado": {
+  "title": "Ganhaste a batalha",
+  "tab": null,
+  "goes_to": [
+   "B12_Errado",
+   "K01_Batalhas",
+   "K02_Procurar",
+   "K03_VS"
+  ]
+ },
+ "K06_Turmas": {
+  "title": "Batalha de turmas",
+  "tab": null,
+  "goes_to": [
+   "B10_Pergunta",
+   "J01_Jogar"
+  ]
+ },
+ "K07_Amigos": {
+  "title": "Desafiar um amigo",
+  "tab": null,
+  "goes_to": [
+   "K01_Batalhas",
+   "K03_VS"
+  ]
+ },
+ "S01_CriarSala": {
+  "title": "Criar sala",
+  "tab": null,
+  "goes_to": [
+   "J01_Jogar",
+   "S02_SalaEspera"
+  ]
+ },
+ "S02_SalaEspera": {
+  "title": "Sala à espera de jogadores",
+  "tab": null,
+  "goes_to": [
+   "S01_CriarSala",
+   "S04_SalaPergunta"
+  ]
+ },
+ "S03_EntrarSala": {
+  "title": "Entrar numa sala",
+  "tab": null,
+  "goes_to": [
+   "J01_Jogar",
+   "S02_SalaEspera"
+  ]
+ },
+ "S04_SalaPergunta": {
+  "title": "Sala: pergunta ao vivo",
+  "tab": null,
+  "goes_to": [
+   "J01_Jogar",
+   "S06_Classificacao"
+  ]
+ },
+ "S05_Podio": {
+  "title": "Pódio da sala",
+  "tab": null,
+  "goes_to": [
+   "J01_Jogar",
+   "S02_SalaEspera"
+  ]
+ },
+ "R01_Ranking": {
+  "title": "Ranking",
+  "tab": "Liga",
+  "goes_to": [
+   "C15_Turma",
+   "E21_Perfil",
+   "J01_Jogar",
+   "T01_Trilha",
+   "Z01_Estudo"
+  ]
+ },
+ "A06_Entrada": {
+  "title": "Entrada",
+  "tab": null,
+  "goes_to": [
+   "A05_Entrar",
+   "J02_Categorias"
+  ]
+ },
+ "T01_Trilha": {
+  "title": "Trilha: nível Médio",
+  "tab": "Trilha",
+  "goes_to": [
+   "B10_Pergunta",
+   "E21_Perfil",
+   "J01_Jogar",
+   "R01_Ranking",
+   "X01_Sequencia",
+   "X02_NovoNivel",
+   "X03_SemVidas",
+   "Z01_Estudo"
+  ]
+ },
+ "T02_TrilhaConvidado": {
+  "title": "Trilha sem perfil: nível Iniciante",
+  "tab": "Trilha",
+  "goes_to": [
+   "A03_CriarPerfil",
+   "B10_Pergunta",
+   "E21_Perfil",
+   "J01_Jogar",
+   "R01_Ranking",
+   "T01_Trilha",
+   "X01_Sequencia",
+   "X03_SemVidas",
+   "Z01_Estudo"
+  ]
+ },
+ "X01_Sequencia": {
+  "title": "Sequência",
+  "tab": null,
+  "goes_to": [
+   "T01_Trilha"
+  ]
+ },
+ "B14_VerdadeiroFalso": {
+  "title": "Lição: verdadeiro ou falso",
+  "tab": null,
+  "goes_to": [
+   "B15_Completa",
+   "T01_Trilha",
+   "X03_SemVidas"
+  ]
+ },
+ "B15_Completa": {
+  "title": "Lição: completa a frase",
+  "tab": null,
+  "goes_to": [
+   "B13_Resultado",
+   "T01_Trilha",
+   "X03_SemVidas"
+  ]
+ },
+ "K08_Ronda": {
+  "title": "Batalha: resultado da ronda",
+  "tab": null,
+  "goes_to": [
+   "K01_Batalhas",
+   "K05_BatalhaResultado"
+  ]
+ },
+ "S06_Classificacao": {
+  "title": "Sala: classificação",
+  "tab": null,
+  "goes_to": [
+   "S05_Podio"
+  ]
+ },
+ "E28_EditarPerfil": {
+  "title": "Editar perfil",
+  "tab": null,
+  "goes_to": [
+   "E21_Perfil"
+  ]
+ },
+ "E27_Conta": {
+  "title": "Conta e segurança",
+  "tab": null,
+  "goes_to": [
+   "A06_Entrada",
+   "E24_Definicoes",
+   "H43_ApagarConta"
+  ]
+ },
+ "E29_Privacidade": {
+  "title": "Privacidade",
+  "tab": null,
+  "goes_to": [
+   "E24_Definicoes"
+  ]
+ },
+ "A07_EntrarNumero": {
+  "title": "Entrar com o número",
+  "tab": null,
+  "goes_to": [
+   "A05_Entrar",
+   "A08_CodigoEntrar"
+  ]
+ },
+ "A03_CriarPerfil": {
+  "title": "Criar perfil",
+  "tab": null,
+  "goes_to": [
+   "A04_Conta",
+   "A05_Entrar",
+   "A09_Meta"
+  ]
+ },
+ "A08_CodigoEntrar": {
+  "title": "Código para entrar",
+  "tab": null,
+  "goes_to": [
+   "A07_EntrarNumero",
+   "T01_Trilha"
+  ]
+ },
+ "A09_Meta": {
+  "title": "Criar perfil: meta diária",
+  "tab": null,
+  "goes_to": [
+   "H37_Codigo",
+   "H38_ContaCriada"
+  ]
+ },
+ "T03_TrilhaDificil": {
+  "title": "Trilha: nível Difícil",
+  "tab": "Trilha",
+  "goes_to": [
+   "B10_Pergunta",
+   "E21_Perfil",
+   "J01_Jogar",
+   "R01_Ranking",
+   "T01_Trilha",
+   "X01_Sequencia",
+   "X03_SemVidas",
+   "Z01_Estudo"
+  ]
+ },
+ "X02_NovoNivel": {
+  "title": "Nível Difícil desbloqueado",
+  "tab": null,
+  "goes_to": [
+   "T01_Trilha",
+   "T03_TrilhaDificil"
+  ]
+ },
+ "T04_TrilhaNova": {
+  "title": "Trilha com perfil novo: Iniciante",
+  "tab": "Trilha",
+  "goes_to": [
+   "B10_Pergunta",
+   "E21_Perfil",
+   "J01_Jogar",
+   "R01_Ranking",
+   "T01_Trilha",
+   "X01_Sequencia",
+   "X03_SemVidas",
+   "Z01_Estudo"
+  ]
+ },
+ "X03_SemVidas": {
+  "title": "Sem vidas",
+  "tab": null,
+  "goes_to": [
+   "B10_Pergunta",
+   "K07_Amigos",
+   "T01_Trilha"
+  ]
+ },
+ "Z01_Estudo": {
+  "title": "Estudo",
+  "tab": "Estudo",
+  "goes_to": [
+   "E21_Perfil",
+   "J01_Jogar",
+   "R01_Ranking",
+   "T01_Trilha",
+   "Z02_Opcoes",
+   "Z04_Resumo"
+  ]
+ },
+ "Z02_Opcoes": {
+  "title": "Estudo: o que queres fazer?",
+  "tab": null,
+  "goes_to": [
+   "Z01_Estudo",
+   "Z03_Gerar"
+  ]
+ },
+ "Z03_Gerar": {
+  "title": "Estudo: a preparar",
+  "tab": null,
+  "goes_to": [
+   "Z02_Opcoes",
+   "Z04_Resumo"
+  ]
+ },
+ "Z04_Resumo": {
+  "title": "Estudo: resumo",
+  "tab": null,
+  "goes_to": [
+   "Z01_Estudo",
+   "Z05_QuizDoc",
+   "Z06_Aberta"
+  ]
+ },
+ "Z05_QuizDoc": {
+  "title": "Estudo: escolha múltipla",
+  "tab": null,
+  "goes_to": [
+   "Z04_Resumo",
+   "Z06_Aberta"
+  ]
+ },
+ "Z06_Aberta": {
+  "title": "Estudo: pergunta aberta",
+  "tab": null,
+  "goes_to": [
+   "Z04_Resumo",
+   "Z07_FimEstudo"
+  ]
+ },
+ "Z07_FimEstudo": {
+  "title": "Estudo: sessão terminada",
+  "tab": null,
+  "goes_to": [
+   "K07_Amigos",
+   "Z01_Estudo",
+   "Z05_QuizDoc"
+  ]
+ }
+}
