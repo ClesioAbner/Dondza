@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../design/componentes/barra_navegacao.dart';
+import '../design/tema.dart';
 import '../features/account/a04_nome_screen.dart';
 import '../features/account/a05_entrar_screen.dart';
 import '../features/account/a07_entrar_numero_screen.dart';
@@ -18,6 +20,9 @@ import '../features/challenges/k05_batalha_resultado_screen.dart';
 import '../features/challenges/k06_turmas_screen.dart';
 import '../features/challenges/k07_amigos_screen.dart';
 import '../features/challenges/k08_ronda_screen.dart';
+import '../features/inicio/home_screen.dart';
+// O fluxo novo também tem um EcraPergunta; o B10 antigo sai na etapa 3.
+import '../features/jogo/pergunta_screen.dart' as jogo;
 import '../features/league/c15_turma_screen.dart';
 import '../features/league/r01_ranking_screen.dart';
 import '../features/lesson/b10_pergunta_screen.dart';
@@ -44,6 +49,7 @@ import '../features/profile/h44_conta_apagada_screen.dart';
 import '../features/sample/amostra_screen.dart';
 import '../features/shell/abas.dart';
 import '../features/shell/em_breve_screen.dart';
+import '../features/shell/estrutura_abas.dart';
 import '../features/trail/aba_trilha.dart';
 import '../features/trail/j02_categorias_screen.dart';
 import '../features/trail/x02_novo_nivel_screen.dart';
@@ -74,10 +80,30 @@ GoRouter buildRouter({
       ..._challenges(),
       _fade(Rotas.turma, const EcraTurma()),
       _fade(Rotas.amostra, const EcraAmostra()),
+      ..._fluxo(),
       _tabs(rootKey),
     ],
   );
 }
+
+/// Tema do fluxo novo, para os ecrãs que já o usam.
+final _temaFluxo = temaDondza();
+
+/// Os ecrãs do fluxo novo (`dondza-fluxo`), já com o tema novo. Na etapa 2
+/// a Home passa para dentro das abas e o tema novo passa a ser o da app.
+List<RouteBase> _fluxo() => [
+  _fade(
+    Rotas.inicio,
+    Theme(
+      data: _temaFluxo,
+      child: const EstruturaAbas(atual: Aba.inicio, child: EcraInicio()),
+    ),
+  ),
+  _fade(
+    Rotas.jogoPergunta,
+    Theme(data: _temaFluxo, child: const jogo.EcraPergunta()),
+  ),
+];
 
 /// A00 Splash, A06 Capa e o J02 (mudar de tema, a partir da trilha).
 List<RouteBase> _cover() => [

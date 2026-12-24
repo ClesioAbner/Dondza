@@ -23,11 +23,18 @@ Future<void> loadAppFonts() async {
 }
 
 /// Prepara a superfície de teste com o tamanho do design (2× de densidade).
-void useDesignSurface(WidgetTester tester, {Size size = designSize}) {
+///
+/// [bottomInset] é a barra de gestos do sistema: os PNG do fluxo novo têm
+/// 20 dp em baixo; os de `dondza-design` não têm nenhuma.
+void useDesignSurface(
+  WidgetTester tester, {
+  Size size = designSize,
+  double bottomInset = 0,
+}) {
   tester.view
     ..devicePixelRatio = 2
     ..physicalSize = size * 2
-    ..padding = const FakeViewPadding(top: 40 * 2);
+    ..padding = FakeViewPadding(top: 40 * 2, bottom: bottomInset * 2);
   addTearDown(tester.view.reset);
 }
 

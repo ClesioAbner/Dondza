@@ -1,0 +1,16 @@
+/// O design novo da Dondza (`dondza-fluxo`): cores, letra, medidas,
+/// movimento, ícones e componentes. Os ecrãs novos importam só isto.
+library;
+
+export 'componentes/barra_navegacao.dart';
+export 'componentes/barra_progresso.dart';
+export 'componentes/botao.dart';
+export 'componentes/cartao.dart';
+export 'componentes/opcao_resposta.dart';
+export 'componentes/tocavel.dart';
+export 'cores.dart';
+export 'icones.dart';
+export 'letra.dart';
+export 'medidas.dart';
+export 'movimento.dart';
+export 'tema.dart';

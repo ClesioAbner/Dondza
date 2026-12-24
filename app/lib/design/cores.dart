@@ -1,0 +1,49 @@
+/// Cores do design novo (`dondza-fluxo/design/tokens.json → cor`).
+///
+/// [Cor] tem só as 8 cores do ficheiro de tokens. As que os HTML usam e o
+/// ficheiro não tem estão em [CorExtra], cada uma com o sítio onde aparece,
+/// para se poderem levar para os tokens quando o design as fixar.
+library;
+
+import 'package:flutter/painting.dart';
+
+/// `tokens.json → cor`.
+abstract final class Cor {
+  static const verde = Color(0xFF336A4C);
+  static const verdeEscuro = Color(0xFF245C3F);
+  static const laranja = Color(0xFFEA580C);
+  static const fundo = Color(0xFFF7F9F6);
+  static const superficie = Color(0xFFF0F5EE);
+  static const linha = Color(0xFFDBE5DC);
+  static const texto = Color(0xFF1F2A22);
+  static const textoSecundario = Color(0xFF566058);
+}
+
+/// Cores dos HTML que ainda não estão em `tokens.json`.
+abstract final class CorExtra {
+  /// Cartões, barra de navegação, fundo da Pergunta.
+  static const branco = Color(0xFFFFFFFF);
+
+  /// Pílula da aba ativa e textos claros sobre verde (Home).
+  static const verdeClaro = Color(0xFFD0E8D6);
+
+  /// Fim do degradê do cartão «Continua» e fundo do «Duelo de bandeiras».
+  static const verdeNoite = Color(0xFF1F4632);
+
+  /// Fundo e texto da sequência de dias (Home).
+  static const laranjaFundo = Color(0xFFFFF1E6);
+  static const laranjaTexto = Color(0xFF9A3412);
+
+  /// Véu escuro sobre as fotos (cartão «Desafia a tua turma»): `#0B1A12` a
+  /// 88 %, 50 % e 0 %.
+  static const veuFoto = [
+    Color(0xE00B1A12),
+    Color(0x800B1A12),
+    Color(0x000B1A12),
+  ];
+
+  /// Brancos transparentes sobre verde e sobre foto (Home).
+  static const brancoCirculo = Color(0x14FFFFFF);
+  static const brancoTrilho = Color(0x40FFFFFF);
+  static const brancoSuave = Color(0xD9FFFFFF);
+}

@@ -14,8 +14,9 @@ Future<void> pumpDondza(
   WidgetTester tester,
   String location, {
   List<Override> overrides = const [],
+  double bottomInset = 0,
 }) async {
-  useDesignSurface(tester);
+  useDesignSurface(tester, bottomInset: bottomInset);
   // O rootBundle guarda leituras de testes anteriores, feitas noutro relógio
   // falso, que nunca terminariam aqui: começa sempre do zero.
   rootBundle.clear();
@@ -36,4 +37,11 @@ Future<void> expectScreen(String name) {
     find.byType(DondzaApp),
     matchesGoldenFile('goldens/$name.png'),
   );
+}
+
+/// Deixa os dados de exemplo carregarem e as transições acabarem.
+Future<void> esperar(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
 }

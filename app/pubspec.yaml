@@ -28,11 +28,14 @@ flutter:
 
   assets:
     - assets/img/
+    - assets/licencas/
     # Os .json um a um: SCHEMA.md e REVER.md são para quem escreve as
     # perguntas e não vão dentro da app.
     - assets/data/categorias.json
     - assets/data/desafios.json
     - assets/data/disciplinas.json
+    - assets/data/inicio.json
+    - assets/data/jogo_demo.json
     - assets/data/licao_demo.json
     - assets/data/liga.json
     - assets/data/perfil.json

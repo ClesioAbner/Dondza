@@ -1,0 +1,17 @@
+{
+  "foto": "s_aluno",
+  "perguntasEmFalta": 7,
+  "diasSeguidos": 7,
+  "continuar": {
+    "disciplina": "Matemática",
+    "nivel": "Iniciante",
+    "licao": 3,
+    "totalLicoes": 5,
+    "progresso": 0.45
+  },
+  "disciplinas": [
+    { "id": "matematica", "nome": "Matemática", "icone": "ic_matematica.png" },
+    { "id": "portugues", "nome": "Português", "icone": "ic_portugues.png" },
+    { "id": "fisica", "nome": "Física", "icone": "ic_fisica.png" }
+  ]
+}

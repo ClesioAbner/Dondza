@@ -60,6 +60,10 @@ abstract final class Rotas {
   static const semLigacao = '/sem-ligacao'; // F27
   static const avisos = '/avisos'; // H39
 
+  // Fluxo novo (dondza-fluxo). O comentário diz o nome do ecrã no fluxo.
+  static const inicio = '/inicio'; // Home
+  static const jogoPergunta = '/jogo/pergunta'; // Pergunta
+
   /// Página de amostra dos componentes (desenvolvimento).
   static const amostra = '/amostra';
 }

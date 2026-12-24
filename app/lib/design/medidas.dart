@@ -1,0 +1,51 @@
+/// Medidas do design novo, tiradas dos HTML de `dondza-fluxo/ecras/html`
+/// (1 px = 1 dp).
+library;
+
+import 'package:flutter/painting.dart';
+
+import 'cores.dart';
+
+/// Margens laterais dos ecrãs.
+abstract final class Margem {
+  /// Ecrãs com abas (Home).
+  static const abas = 20.0;
+
+  /// Ecrãs de jogo (Pergunta).
+  static const jogo = 24.0;
+}
+
+/// Raios dos cantos.
+abstract final class Raio {
+  static const botaoPequeno = 12.0;
+  static const botaoCartao = 14.0;
+  static const aba = 15.0;
+  static const botao = 18.0;
+  static const opcao = 18.0;
+  static const cartao = 20.0;
+  static const cartaoEscuro = 22.0;
+  static const cartaoFoto = 24.0;
+  static const cartaoGrande = 28.0;
+}
+
+/// Alturas fixas.
+abstract final class Altura {
+  /// Alvo mínimo de toque (regra de acessibilidade do projeto).
+  static const toque = 48.0;
+  static const botao = 56.0;
+  static const opcao = 62.0;
+  static const barraNavegacao = 72.0;
+}
+
+/// Sombras.
+abstract final class Sombra {
+  /// Cartões brancos: `0 6px 18px #1F2A220F`.
+  static const cartao = [
+    BoxShadow(color: Color(0x0F1F2A22), offset: Offset(0, 6), blurRadius: 18),
+  ];
+
+  /// Anel branco à volta das bandeiras: `0 0 0 2px #FFFFFF`.
+  static const anelBranco = [
+    BoxShadow(color: CorExtra.branco, spreadRadius: 2),
+  ];
+}
