@@ -27,22 +27,25 @@ class EcraDisciplinas extends ConsumerWidget {
           const SizedBox(height: 6),
           for (var linha = 0; linha * 3 < value.length; linha++) ...[
             if (linha > 0) const SizedBox(height: _intervalo),
-            Row(
-              children: [
-                for (var coluna = 0; coluna < 3; coluna++) ...[
-                  if (coluna > 0) const SizedBox(width: _intervalo),
-                  Expanded(
-                    child: switch (linha * 3 + coluna) {
-                      final i when i < value.length => CartaoDisciplinaGrelha(
-                        disciplina: value[i],
-                        onTap: () =>
-                            context.push(Rotas.disciplina(value[i].id)),
-                      ).entrar(context, atraso: _atraso(i)),
-                      _ => const SizedBox.shrink(),
-                    },
-                  ),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var coluna = 0; coluna < 3; coluna++) ...[
+                    if (coluna > 0) const SizedBox(width: _intervalo),
+                    Expanded(
+                      child: switch (linha * 3 + coluna) {
+                        final i when i < value.length => CartaoDisciplinaGrelha(
+                          disciplina: value[i],
+                          onTap: () =>
+                              context.push(Rotas.disciplina(value[i].id)),
+                        ).entrar(context, atraso: _atraso(i)),
+                        _ => const SizedBox.shrink(),
+                      },
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ],
           const SizedBox(height: 12),

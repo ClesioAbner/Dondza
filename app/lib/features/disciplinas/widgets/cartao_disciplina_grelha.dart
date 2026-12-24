@@ -21,15 +21,17 @@ class CartaoDisciplinaGrelha extends StatelessWidget {
     return Tocavel(
       onTap: onTap,
       rotulo: disciplina.nome,
+      // Altura mínima: com a letra grande, o nome cresce sem transbordar.
       child: Container(
-        height: _altura,
-        padding: const EdgeInsets.symmetric(horizontal: 4),
+        constraints: const BoxConstraints(minHeight: _altura),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
         decoration: BoxDecoration(
           color: CorExtra.branco,
           borderRadius: BorderRadius.circular(Raio.cartaoEscuro),
           boxShadow: Sombra.cartao,
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Imagem(disciplina.imagem, largura: 68, altura: 68),

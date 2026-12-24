@@ -11,6 +11,9 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
 
   final FonteRonda fonte;
 
+  /// Uma correcção a caminho: outro toque em «Verificar» não manda outra.
+  bool _aVerificar = false;
+
   RepositorioQuiz get _repositorio => ref.read(repositorioQuizProvider);
 
   @override
@@ -24,8 +27,6 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     if (ronda == null || _aVerificar) return;
     state = AsyncData(ronda.escolher(opcao));
   }
-
-  bool _aVerificar = false;
 
   /// Manda a escolha para correcção. Sem escolha, ou já corrigida, nada.
   Future<void> verificar() async {
@@ -49,10 +50,7 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
   }
 
   /// Uma ronda nova, com outras perguntas.
-  Future<void> jogarOutraVez() async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(build);
-  }
+  void jogarOutraVez() => ref.invalidateSelf();
 }
 
 /// Recomeça sempre que se sai do jogo.

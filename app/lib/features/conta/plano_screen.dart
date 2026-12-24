@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
@@ -7,6 +6,7 @@ import '../../app/rotas.dart';
 import '../../core/account/controlador_conta.dart';
 import '../../core/nivel_trilha.dart';
 import '../../design/design.dart';
+import 'acoes_conta.dart';
 import 'rascunho_conta.dart';
 
 /// Plano: «O teu plano de partida», com as perguntas por dia e 4 cartões
@@ -56,11 +56,13 @@ class EcraPlano extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 10),
-            Text(
-              'perguntas por dia',
-              style: Letra.corpo.copyWith(
-                fontSize: 17,
-                height: Letra.alturaNormal,
+            Flexible(
+              child: Text(
+                'perguntas por dia',
+                style: Letra.corpo.copyWith(
+                  fontSize: 17,
+                  height: Letra.alturaNormal,
+                ),
               ),
             ),
           ],
@@ -103,7 +105,7 @@ class EcraPlano extends ConsumerWidget {
       rodape: Botao(
         'Ir para o início',
         relevo: true,
-        onTap: () => context.go(Rotas.inicio),
+        onTap: () => ref.terminarRegisto(context),
       ),
     );
   }

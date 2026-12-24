@@ -2,6 +2,7 @@
 /// movimento, ícones e componentes. Os ecrãs novos importam só isto.
 library;
 
+export 'componentes/aviso.dart';
 export 'componentes/barra_navegacao.dart';
 export 'componentes/barra_progresso.dart';
 export 'componentes/botao.dart';

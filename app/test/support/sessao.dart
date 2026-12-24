@@ -15,6 +15,7 @@ final testNow = DateTime(2026, 12, 20, 10);
 /// Substitui o progresso guardado por [progress] (em memória) e o relógio
 /// por [now]. Por omissão a pessoa já entrou (a Ana dos ecrãs);
 /// `profile: null` é quem ainda não entrou (só vê a capa e o login).
+/// [conta] troca o repositório da conta (ex.: um que falha).
 ///
 /// As lições vêm de [lessons]: por omissão, a lição de exemplo dos ecrãs
 /// do design, para as capturas não mudarem com o banco de perguntas.
@@ -23,6 +24,7 @@ List<Override> sessao({
   DateTime? now,
   Perfil? profile = RepositorioContaFalso.sample,
   RepositorioLicoes lessons = const RepositorioLicoesDemo(),
+  RepositorioConta? conta,
 }) {
   final time = now ?? testNow;
   return [
@@ -31,7 +33,7 @@ List<Override> sessao({
     ),
     relogioProvider.overrideWithValue(() => time),
     repositorioContaProvider.overrideWithValue(
-      RepositorioContaFalso.inMemory(profile),
+      conta ?? RepositorioContaFalso.inMemory(profile),
     ),
     repositorioLicoesProvider.overrideWithValue(lessons),
   ];

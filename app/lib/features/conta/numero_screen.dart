@@ -31,7 +31,19 @@ class _EstadoNumero extends ConsumerState<EcraNumero> {
   Future<void> _enviar() async {
     setState(() => _aEnviar = true);
     final digitos = Telemovel.digits(_numero.text);
-    await ref.read(repositorioContaProvider).sendCode(digitos);
+    try {
+      await ref.read(repositorioContaProvider).sendCode(digitos);
+    } on Object {
+      // Sem rede ou o servidor falhou: o botão volta e a pessoa tenta outra vez.
+      if (mounted) {
+        setState(() => _aEnviar = false);
+        avisarFalha(
+          context,
+          'Não foi possível enviar o código. Tenta outra vez.',
+        );
+      }
+      return;
+    }
     ref.read(rascunhoContaProvider.notifier).comNumero(digitos);
     if (!mounted) return;
     setState(() => _aEnviar = false);

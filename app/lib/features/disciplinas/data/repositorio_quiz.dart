@@ -39,7 +39,18 @@ class RepositorioQuizLocal implements RepositorioQuiz {
   /// Índice da opção certa de cada pergunta sorteada.
   final _chave = <String, int>{};
 
-  late final Future<BancoQuiz> _banco = _ler();
+  /// O banco lido. Se a leitura falha, esquece-a (também na cache do
+  /// [AssetBundle]): «Tentar outra vez» lê de novo.
+  Future<BancoQuiz>? _leitura;
+
+  Future<BancoQuiz> get _banco =>
+      _leitura ??= _ler().catchError((Object erro, StackTrace pilha) {
+        _leitura = null;
+        _bundle
+          ..evict(BancoQuiz.ficheiroDisciplinas)
+          ..evict(BancoQuiz.ficheiroGeografia);
+        Error.throwWithStackTrace(erro, pilha);
+      });
 
   Future<BancoQuiz> _ler() async {
     final disciplinas = await _bundle.loadString(BancoQuiz.ficheiroDisciplinas);

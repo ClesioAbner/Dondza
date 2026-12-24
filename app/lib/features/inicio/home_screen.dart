@@ -22,11 +22,17 @@ class EcraInicio extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final resumo = ref.watch(resumoInicioProvider);
-    // Os estados de carregar, vazio e sem rede têm ecrãs próprios no fluxo
-    // (SkHome, HomeVazio, SemLigacao) e chegam na etapa deles.
+    // O esqueleto, o vazio e o sem rede têm desenho próprio no fluxo (SkHome,
+    // HomeVazio, SemLigacao) e chegam na etapa deles; até lá, os estados
+    // gerais.
     return switch (resumo) {
       AsyncData(:final value) => _Conteudo(value),
-      _ => const SizedBox.shrink(),
+      AsyncError() => SafeArea(
+        child: ErroCarregar(
+          onTentar: () => ref.invalidate(resumoInicioProvider),
+        ),
+      ),
+      _ => const ACarregar(),
     };
   }
 }

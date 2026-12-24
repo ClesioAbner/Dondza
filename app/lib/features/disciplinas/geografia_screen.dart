@@ -107,20 +107,23 @@ class _Grelha extends StatelessWidget {
       children: [
         for (var linha = 0; linha * 2 < cartoes.length; linha++) ...[
           if (linha > 0) const SizedBox(height: _intervalo),
-          Row(
-            children: [
-              for (var coluna = 0; coluna < 2; coluna++) ...[
-                if (coluna > 0) const SizedBox(width: _intervalo),
-                Expanded(
-                  child: cartoes[linha * 2 + coluna].entrar(
-                    context,
-                    atraso: Duration(
-                      milliseconds: 50 * (linha * 2 + coluna + 1),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var coluna = 0; coluna < 2; coluna++) ...[
+                  if (coluna > 0) const SizedBox(width: _intervalo),
+                  Expanded(
+                    child: cartoes[linha * 2 + coluna].entrar(
+                      context,
+                      atraso: Duration(
+                        milliseconds: 50 * (linha * 2 + coluna + 1),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
-            ],
+            ),
           ),
         ],
       ],

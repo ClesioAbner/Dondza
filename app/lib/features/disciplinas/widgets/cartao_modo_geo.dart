@@ -28,8 +28,9 @@ class CartaoModoGeo extends StatelessWidget {
     return Tocavel(
       onTap: onTap,
       rotulo: '$titulo. $detalhe',
+      // Altura mínima: com a letra grande, o texto cresce sem transbordar.
       child: Container(
-        height: _altura,
+        constraints: const BoxConstraints(minHeight: _altura),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: CorExtra.branco,
@@ -37,6 +38,7 @@ class CartaoModoGeo extends StatelessWidget {
           boxShadow: Sombra.cartao,
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

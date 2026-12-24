@@ -73,26 +73,31 @@ class _EstadoCampoTexto extends State<CampoTexto> {
       children: [
         _Rotulo(widget.rotulo),
         const SizedBox(height: 6),
-        Container(
-          height: Altura.campo,
-          alignment: Alignment.centerLeft,
-          padding: EdgeInsets.symmetric(horizontal: _recuo - contorno.width),
-          decoration: BoxDecoration(
-            color: CorExtra.branco,
-            borderRadius: BorderRadius.circular(Raio.campo),
-            border: Border.fromBorderSide(contorno),
-          ),
-          child: Semantics(
-            label: widget.rotulo,
-            child: TextField(
-              controller: widget.controller,
-              focusNode: _foco,
-              keyboardType: widget.teclado,
-              textCapitalization: widget.maiusculas,
-              onChanged: widget.onChanged,
-              style: Letra.botao.copyWith(fontWeight: FontWeight.w500),
-              cursorColor: Cor.verde,
-              decoration: const InputDecoration.collapsed(hintText: null),
+        // Toda a caixa abre o teclado, não só a linha do texto.
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _foco.requestFocus,
+          child: Container(
+            height: Altura.campo,
+            alignment: Alignment.centerLeft,
+            padding: EdgeInsets.symmetric(horizontal: _recuo - contorno.width),
+            decoration: BoxDecoration(
+              color: CorExtra.branco,
+              borderRadius: BorderRadius.circular(Raio.campo),
+              border: Border.fromBorderSide(contorno),
+            ),
+            child: Semantics(
+              label: widget.rotulo,
+              child: TextField(
+                controller: widget.controller,
+                focusNode: _foco,
+                keyboardType: widget.teclado,
+                textCapitalization: widget.maiusculas,
+                onChanged: widget.onChanged,
+                style: Letra.botao.copyWith(fontWeight: FontWeight.w500),
+                cursorColor: Cor.verde,
+                decoration: const InputDecoration.collapsed(hintText: null),
+              ),
             ),
           ),
         ),
@@ -102,7 +107,7 @@ class _EstadoCampoTexto extends State<CampoTexto> {
 }
 
 /// O número de telemóvel: «+258», uma linha e os 9 algarismos.
-class CampoTelefone extends StatelessWidget {
+class CampoTelefone extends StatefulWidget {
   const CampoTelefone({
     super.key,
     required this.controller,
@@ -117,47 +122,66 @@ class CampoTelefone extends StatelessWidget {
   static const rotulo = 'Número de telemóvel';
 
   @override
+  State<CampoTelefone> createState() => _EstadoCampoTelefone();
+}
+
+class _EstadoCampoTelefone extends State<CampoTelefone> {
+  final _foco = FocusNode();
+
+  @override
+  void dispose() {
+    _foco.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _Rotulo(rotulo),
+        const _Rotulo(CampoTelefone.rotulo),
         const SizedBox(height: 8),
-        Container(
-          height: 60,
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          decoration: BoxDecoration(
-            color: CorExtra.branco,
-            borderRadius: BorderRadius.circular(Raio.botao),
-            border: Border.all(color: Cor.verde, width: 2),
-          ),
-          child: Row(
-            children: [
-              Text('+258', style: Letra.botao.copyWith(fontSize: 17)),
-              const SizedBox(width: 12),
-              Container(width: 1, height: 24, color: Cor.linha),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Semantics(
-                  label: rotulo,
-                  child: TextField(
-                    controller: controller,
-                    autofocus: autofocus,
-                    onChanged: onChanged,
-                    keyboardType: TextInputType.phone,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[\d ]')),
-                      LengthLimitingTextInputFormatter(11),
-                    ],
-                    style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
-                    cursorColor: Cor.verde,
-                    decoration: const InputDecoration.collapsed(
-                      hintText: '84 000 0000',
+        // Toda a caixa abre o teclado, também o «+258».
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _foco.requestFocus,
+          child: Container(
+            height: 60,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            decoration: BoxDecoration(
+              color: CorExtra.branco,
+              borderRadius: BorderRadius.circular(Raio.botao),
+              border: Border.all(color: Cor.verde, width: 2),
+            ),
+            child: Row(
+              children: [
+                Text('+258', style: Letra.botao.copyWith(fontSize: 17)),
+                const SizedBox(width: 12),
+                Container(width: 1, height: 24, color: Cor.linha),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Semantics(
+                    label: CampoTelefone.rotulo,
+                    child: TextField(
+                      controller: widget.controller,
+                      focusNode: _foco,
+                      autofocus: widget.autofocus,
+                      onChanged: widget.onChanged,
+                      keyboardType: TextInputType.phone,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[\d ]')),
+                        LengthLimitingTextInputFormatter(11),
+                      ],
+                      style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
+                      cursorColor: Cor.verde,
+                      decoration: const InputDecoration.collapsed(
+                        hintText: '84 000 0000',
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],

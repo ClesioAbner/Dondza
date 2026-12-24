@@ -36,30 +36,37 @@ class BarraNavegacao extends StatelessWidget {
   /// A linha de cima soma-se aos 72 (no HTML a altura é só do conteúdo).
   static const _linha = 1.0;
 
+  static const _escalaMaxima = 1.3;
+
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      container: true,
-      label: 'Principal',
-      child: Container(
-        height: Altura.barraNavegacao + _linha,
-        decoration: const BoxDecoration(
-          color: CorExtra.branco,
-          border: Border(
-            top: BorderSide(color: Cor.linha, width: _linha),
+    // A barra tem altura fixa: como as barras do Material, a letra cresce
+    // até 130 %. Os nomes das abas também estão no leitor de ecrã.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: _escalaMaxima,
+      child: Semantics(
+        container: true,
+        label: 'Principal',
+        child: Container(
+          height: Altura.barraNavegacao + _linha,
+          decoration: const BoxDecoration(
+            color: CorExtra.branco,
+            border: Border(
+              top: BorderSide(color: Cor.linha, width: _linha),
+            ),
           ),
-        ),
-        child: Row(
-          children: [
-            for (final aba in Aba.values)
-              Expanded(
-                child: _ItemAba(
-                  aba: aba,
-                  ativa: aba == atual,
-                  onTap: () => onEscolher(aba),
+          child: Row(
+            children: [
+              for (final aba in Aba.values)
+                Expanded(
+                  child: _ItemAba(
+                    aba: aba,
+                    ativa: aba == atual,
+                    onTap: () => onEscolher(aba),
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

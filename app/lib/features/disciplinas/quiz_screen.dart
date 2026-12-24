@@ -153,7 +153,7 @@ class _Pergunta extends ConsumerWidget {
                     relevo: true,
                     onTap: ronda.escolhida == null
                         ? null
-                        : controlador.verificar,
+                        : () => _verificar(context, controlador),
                   ),
               ],
             ),
@@ -161,6 +161,21 @@ class _Pergunta extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// A correcção pode falhar (sem rede): avisa, e «Verificar» continua
+  /// activo para tentar outra vez.
+  static Future<void> _verificar(
+    BuildContext context,
+    ControladorRonda controlador,
+  ) async {
+    try {
+      await controlador.verificar();
+    } on Object {
+      if (context.mounted) {
+        avisarFalha(context, 'Sem ligação. Tenta outra vez.');
+      }
+    }
   }
 
   /// `font-size: 23px; line-height: 1.25; font-weight: 800;

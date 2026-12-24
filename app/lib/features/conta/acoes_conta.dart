@@ -35,9 +35,23 @@ extension AcoesConta on WidgetRef {
   }
 
   /// Cria a conta com o que se escreveu no registo (APreparar).
+  ///
+  /// O rascunho fica até ao fim do registo: do Plano, a seta ← volta aos
+  /// Dados e quem voltar a avançar actualiza a conta que já criou, em vez
+  /// de criar outra.
   void criarConta() {
-    read(contaProvider.notifier)
-        .create(read(rascunhoContaProvider).toProfile());
+    final perfil = read(rascunhoContaProvider).toProfile();
+    final conta = read(contaProvider.notifier);
+    if (read(contaProvider).signedIn) {
+      conta.update((_) => perfil);
+    } else {
+      conta.create(perfil);
+    }
+  }
+
+  /// Fim do registo (Plano → Início): o rascunho já não é preciso.
+  void terminarRegisto(BuildContext context) {
     read(rascunhoContaProvider.notifier).reset();
+    context.go(Rotas.inicio);
   }
 }

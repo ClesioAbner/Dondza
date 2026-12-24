@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
+import '../../core/account/perfil.dart';
 import '../../core/account/repositorio_conta.dart';
 import '../../core/account/telemovel.dart';
 import '../../design/design.dart';
@@ -38,6 +39,10 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
   void initState() {
     super.initState();
     _contar();
+    // O aviso de código errado sai quando se volta a escrever.
+    _codigo.addListener(() {
+      if (_errado) setState(() => _errado = false);
+    });
   }
 
   @override
@@ -59,9 +64,16 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
   String get _numero => ref.read(rascunhoContaProvider).phone ?? '';
 
   Future<void> _pedirOutro() async {
-    await ref.read(repositorioContaProvider).sendCode(_numero);
+    try {
+      await ref.read(repositorioContaProvider).sendCode(_numero);
+    } on Object {
+      if (mounted) avisarFalha(context, _falhaRede);
+      return;
+    }
     if (mounted) setState(_contar);
   }
+
+  static const _falhaRede = 'Sem ligação. Tenta outra vez.';
 
   Future<void> _confirmar() async {
     // Como nos PNG, o botão está sempre activo: sem os 6 números, avisa.
@@ -71,18 +83,24 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
     }
     setState(() => _aConfirmar = true);
     final repositorio = ref.read(repositorioContaProvider);
-    final certo = await repositorio.checkCode(_numero, _codigo.text);
-    if (!mounted) return;
-    if (!certo) {
-      setState(() {
-        _errado = true;
-        _aConfirmar = false;
-      });
+    final bool certo;
+    final Perfil? perfil;
+    try {
+      certo = await repositorio.checkCode(_numero, _codigo.text);
+      perfil = certo ? await repositorio.findByPhone(_numero) : null;
+    } on Object {
+      if (mounted) {
+        setState(() => _aConfirmar = false);
+        avisarFalha(context, _falhaRede);
+      }
       return;
     }
-    final perfil = await repositorio.findByPhone(_numero);
     if (!mounted) return;
-    setState(() => _aConfirmar = false);
+    setState(() {
+      _errado = !certo;
+      _aConfirmar = false;
+    });
+    if (!certo) return;
     if (perfil != null) {
       ref.entrar(context, perfil);
     } else {

@@ -64,9 +64,7 @@ class _EstadoCriarPerfil extends ConsumerState<EcraCriarPerfil> {
   void _mudarFotografia() {
     // Escolher uma foto precisa do seletor do sistema (um pacote novo, por
     // aprovar): por agora fica a foto de exemplo.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('A fotografia de perfil chega em breve.')),
-    );
+    avisarFalha(context, 'A fotografia de perfil chega em breve.');
   }
 
   Duration _atraso(int i) => Duration(milliseconds: _atrasos[i]);

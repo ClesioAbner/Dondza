@@ -174,7 +174,9 @@ class EcraWalk extends StatelessWidget {
                   left: p.lugarCartao.left,
                   width: p.lugarCartao.width,
                   top: deBaixo(p.lugarCartao.top),
-                  child: p.cartao.surgir(context),
+                  // O cartão é uma ilustração de tamanho fixo: não cresce com a letra.
+                  child: MediaQuery.withNoTextScaling(child: p.cartao)
+                      .surgir(context),
                 ),
                 Positioned(
                   left: Margem.ecra,
