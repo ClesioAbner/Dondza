@@ -1,0 +1,60 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'data/repositorio_quiz.dart';
+import 'domain/fonte_ronda.dart';
+import 'domain/ronda.dart';
+
+/// Uma ronda em jogo: sorteia as perguntas, guarda a escolha, pede a
+/// correcção ao repositório e avança. «Jogar outra vez» sorteia de novo.
+class ControladorRonda extends AsyncNotifier<Ronda> {
+  ControladorRonda(this.fonte);
+
+  final FonteRonda fonte;
+
+  RepositorioQuiz get _repositorio => ref.read(repositorioQuizProvider);
+
+  @override
+  Future<Ronda> build() async =>
+      Ronda(perguntas: await _repositorio.novaRonda(fonte));
+
+  Ronda? get _ronda => state.value;
+
+  void escolher(int opcao) {
+    final ronda = _ronda;
+    if (ronda == null || _aVerificar) return;
+    state = AsyncData(ronda.escolher(opcao));
+  }
+
+  bool _aVerificar = false;
+
+  /// Manda a escolha para correcção. Sem escolha, ou já corrigida, nada.
+  Future<void> verificar() async {
+    final ronda = _ronda;
+    final escolhida = ronda?.escolhida;
+    if (ronda == null || escolhida == null || ronda.verificada) return;
+    if (_aVerificar) return;
+    _aVerificar = true;
+    try {
+      final correcao = await _repositorio.verificar(ronda.atual.id, escolhida);
+      if (ref.mounted) state = AsyncData(ronda.corrigir(correcao));
+    } finally {
+      _aVerificar = false;
+    }
+  }
+
+  void seguinte() {
+    final ronda = _ronda;
+    if (ronda == null) return;
+    state = AsyncData(ronda.seguinte());
+  }
+
+  /// Uma ronda nova, com outras perguntas.
+  Future<void> jogarOutraVez() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(build);
+  }
+}
+
+/// Recomeça sempre que se sai do jogo.
+final controladorRondaProvider = AsyncNotifierProvider.autoDispose
+    .family<ControladorRonda, Ronda, FonteRonda>(ControladorRonda.new);

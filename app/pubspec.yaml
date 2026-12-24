@@ -40,6 +40,8 @@ flutter:
     - assets/data/liga.json
     - assets/data/perfil.json
     - assets/data/trilha.json
+    # Disciplinas e jogos do fluxo novo (dondza-fluxo/dados).
+    - assets/data/quiz/
     # Banco de perguntas (formato em assets/data/SCHEMA.md).
     - assets/data/perguntas/matematica/
     - assets/data/perguntas/portugues/

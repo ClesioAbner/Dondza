@@ -1,0 +1,61 @@
+import '../../../core/nivel_trilha.dart';
+
+/// Como a pergunta se mostra no ecrã do jogo.
+enum FormaPergunta {
+  /// Só o enunciado e as opções (Q_xxx).
+  texto,
+
+  /// Uma imagem por cima das opções: bandeira, mapa ou monumento
+  /// (GeoBandeira, GeoMapa, GeoCultura).
+  imagem,
+
+  /// As opções são 4 bandeiras para tocar (GeoEscolhe).
+  escolherImagem,
+}
+
+/// Uma pergunta como chega ao cliente: sem a resposta certa. Quem corrige
+/// é o repositório ([Correcao]), como fará o servidor.
+class PerguntaQuiz {
+  const PerguntaQuiz({
+    required this.id,
+    required this.enunciado,
+    required this.opcoes,
+    this.nivel,
+    this.revisto = false,
+    this.forma = FormaPergunta.texto,
+    this.imagem,
+    this.imagensOpcoes = const [],
+  });
+
+  /// Estável: o mesmo id em todas as rondas (ex.: `his-007`).
+  final String id;
+  final String enunciado;
+
+  /// Os textos das opções, já baralhados. Em [FormaPergunta.escolherImagem]
+  /// são os nomes lidos pelo leitor de ecrã.
+  final List<String> opcoes;
+
+  /// `null` nos modos de Geografia, que não têm nível.
+  final NivelTrilha? nivel;
+
+  /// Se um professor já reviu a pergunta (o banco actual ainda não).
+  final bool revisto;
+
+  final FormaPergunta forma;
+
+  /// A imagem da pergunta, em `assets/img/`.
+  final String? imagem;
+
+  /// As imagens das opções, pela mesma ordem de [opcoes].
+  final List<String> imagensOpcoes;
+}
+
+/// A correcção de uma resposta.
+class Correcao {
+  const Correcao({required this.escolhida, required this.indiceCerto});
+
+  final int escolhida;
+  final int indiceCerto;
+
+  bool get certa => escolhida == indiceCerto;
+}

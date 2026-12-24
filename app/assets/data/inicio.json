@@ -10,8 +10,8 @@
     "progresso": 0.45
   },
   "disciplinas": [
-    { "id": "matematica", "nome": "Matemática", "icone": "ic_matematica.png" },
-    { "id": "portugues", "nome": "Português", "icone": "ic_portugues.png" },
-    { "id": "fisica", "nome": "Física", "icone": "ic_fisica.png" }
+    { "id": "mat", "nome": "Matemática", "icone": "ic_matematica.png" },
+    { "id": "por", "nome": "Português", "icone": "ic_portugues.png" },
+    { "id": "fis", "nome": "Física", "icone": "ic_fisica.png" }
   ]
 }

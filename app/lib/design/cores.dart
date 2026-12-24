@@ -67,4 +67,13 @@ abstract final class CorExtra {
 
   /// Avatar de adversário (Walk3, duelos).
   static const tijolo = Color(0xFFA03A14);
+
+  /// Contorno fino das bandeiras (`0 0 0 1px #1F2A2220`, D_geo, GeoEscolhe).
+  static const linhaBandeira = Color(0x201F2A22);
+
+  /// Sombra das imagens das perguntas (`drop-shadow(0 4px 8px #1F2A2226)`).
+  static const sombraImagem = Color(0x261F2A22);
+
+  /// Sombra das bandeiras empilhadas do D_geo (`0 4px 10px #0002`).
+  static const sombraBandeira = Color(0x22000000);
 }

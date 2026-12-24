@@ -1,0 +1,107 @@
+/// Rondas fixas com as perguntas que os PNG do fluxo mostram, para as
+/// capturas se poderem comparar. O resto vem do banco verdadeiro.
+library;
+
+import 'dart:math';
+
+import 'package:dondza/core/nivel_trilha.dart';
+import 'package:dondza/features/disciplinas/data/repositorio_quiz.dart';
+import 'package:dondza/features/disciplinas/domain/disciplina.dart';
+import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
+import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
+import 'package:flutter_riverpod/misc.dart';
+
+/// Substitui o repositório do quiz pelo [RepositorioQuizPng].
+List<Override> quizPng() => [
+  repositorioQuizProvider.overrideWithValue(RepositorioQuizPng()),
+];
+
+class RepositorioQuizPng implements RepositorioQuiz {
+  RepositorioQuizPng() : _banco = RepositorioQuizLocal(sorte: Random(1));
+
+  final RepositorioQuizLocal _banco;
+
+  /// A certa de cada pergunta (a primeira de cada ronda é a do PNG).
+  static const _certas = {
+    'his-png': 1,
+    'geo-bandeira-gh': 3,
+    'geo-escolhe-ar': 2,
+    'geo-mapa-map_2': 2,
+    'geo-cultura-mk_torre': 2,
+  };
+
+  @override
+  Future<List<Disciplina>> disciplinas() => _banco.disciplinas();
+
+  @override
+  Future<ResumoGeografia> geografia() => _banco.geografia();
+
+  @override
+  Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte) async {
+    final (primeira, total) = switch (fonte) {
+      FonteDisciplina() => (_qHis, 10),
+      FonteGeo(modo: ModoGeo.bandeira) => (_geoBandeira, 10),
+      FonteGeo(modo: ModoGeo.escolhe) => (_geoEscolhe, 10),
+      FonteGeo(modo: ModoGeo.mapa) => (_geoMapa, 8),
+      FonteGeo(modo: ModoGeo.cultura) => (_geoCultura, 6),
+    };
+    return [
+      primeira,
+      for (var i = 2; i <= total; i++)
+        PerguntaQuiz(
+          id: '${primeira.id}-$i',
+          enunciado: '${primeira.enunciado} ($i)',
+          opcoes: primeira.opcoes,
+          nivel: primeira.nivel,
+          forma: primeira.forma,
+          imagem: primeira.imagem,
+          imagensOpcoes: primeira.imagensOpcoes,
+        ),
+    ];
+  }
+
+  @override
+  Future<Correcao> verificar(String idPergunta, int escolhida) async {
+    final base = _certas.keys.firstWhere(idPergunta.startsWith);
+    return Correcao(escolhida: escolhida, indiceCerto: _certas[base]!);
+  }
+
+  static const _qHis = PerguntaQuiz(
+    id: 'his-png',
+    enunciado: 'Em que ano foi fundada a FRELIMO?',
+    opcoes: ['1964', '1962', '1970', '1959'],
+    nivel: NivelTrilha.iniciante,
+  );
+
+  static const _geoBandeira = PerguntaQuiz(
+    id: 'geo-bandeira-gh',
+    enunciado: 'De que país é esta bandeira?',
+    opcoes: ['Moçambique', 'África do Sul', 'França', 'Gana'],
+    forma: FormaPergunta.imagem,
+    imagem: 'fl_gh.svg',
+  );
+
+  static const _geoEscolhe = PerguntaQuiz(
+    id: 'geo-escolhe-ar',
+    enunciado: 'Toca na bandeira: Argentina',
+    opcoes: ['Jamaica', 'Botswana', 'Argentina', 'Ruanda'],
+    forma: FormaPergunta.escolherImagem,
+    imagensOpcoes: ['fl_jm.svg', 'fl_bw.svg', 'fl_ar.svg', 'fl_rw.svg'],
+  );
+
+  static const _geoMapa = PerguntaQuiz(
+    id: 'geo-mapa-map_2',
+    enunciado: 'Que país tem esta forma?',
+    opcoes: ['Itália', 'Índia', 'Brasil', 'Moçambique'],
+    forma: FormaPergunta.imagem,
+    imagem: 'map_2.svg',
+  );
+
+  static const _geoCultura = PerguntaQuiz(
+    id: 'geo-cultura-mk_torre',
+    enunciado: 'Em que país fica este monumento?',
+    opcoes: ['Reino Unido', 'Alemanha', 'França', 'Itália'],
+    forma: FormaPergunta.imagem,
+    imagem: 'mk_torre.svg',
+  );
+}

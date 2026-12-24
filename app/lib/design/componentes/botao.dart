@@ -16,6 +16,8 @@ import 'tocavel.dart';
 /// - [Botao.laranja]: laranja, o último passo da apresentação (Walk3).
 /// - [Botao.contorno]: branco com contorno, para Google e Facebook.
 /// - [Botao.contornoClaro]: transparente com contorno branco, sobre foto.
+/// - [Botao.texto]: só o texto verde-escuro, 48 de altura, o segundo botão
+///   de um ecrã (Resultado: «Voltar ao início»).
 class Botao extends StatelessWidget {
   const Botao(
     this.texto, {
@@ -62,6 +64,13 @@ class Botao extends StatelessWidget {
 
   const Botao.contornoClaro(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.contornoClaro,
+      icone = null,
+      relevo = false,
+      simbolo = null,
+      forte = false;
+
+  const Botao.texto(this.texto, {super.key, required this.onTap})
+    : _estilo = _Estilo.texto,
       icone = null,
       relevo = false,
       simbolo = null,
@@ -162,7 +171,8 @@ enum _Estilo {
   branco(Altura.botao, FontWeight.w700),
   laranja(Altura.botao, FontWeight.w800),
   contorno(Altura.botao, FontWeight.w700),
-  contornoClaro(52, FontWeight.w600);
+  contornoClaro(52, FontWeight.w600),
+  texto(Altura.toque, FontWeight.w700);
 
   const _Estilo(this.altura, this.peso);
 
@@ -187,5 +197,6 @@ enum _Estilo {
       texto: CorExtra.branco,
       contorno: CorExtra.brancoContorno,
     ),
+    texto => (fundo: null, texto: Cor.verdeEscuro, contorno: null),
   };
 }

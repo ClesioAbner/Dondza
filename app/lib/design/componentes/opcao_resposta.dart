@@ -33,13 +33,24 @@ class OpcaoResposta extends StatelessWidget {
     required this.texto,
     required this.onTap,
     this.estado = EstadoOpcao.normal,
-  });
+  }) : _compacta = false;
+
+  /// A opção dos jogos das disciplinas (Q_xxx, Geo…): 56 de altura e
+  /// letra de 16.
+  const OpcaoResposta.compacta({
+    super.key,
+    required this.texto,
+    required this.onTap,
+    this.estado = EstadoOpcao.normal,
+  }) : _compacta = true;
 
   final String texto;
   final EstadoOpcao estado;
 
   /// `null` depois de verificar: a opção deixa de se poder tocar.
   final VoidCallback? onTap;
+
+  final bool _compacta;
 
   @override
   Widget build(BuildContext context) {
@@ -49,8 +60,13 @@ class OpcaoResposta extends StatelessWidget {
       escolhido: estado != EstadoOpcao.normal,
       rotulo: _rotulo,
       child: Container(
-        constraints: const BoxConstraints(minHeight: Altura.opcao),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        constraints: BoxConstraints(
+          minHeight: _compacta ? Altura.botao : Altura.opcao,
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: _compacta ? 18 : 20,
+          vertical: 8,
+        ),
         decoration: BoxDecoration(
           color: fundo,
           borderRadius: BorderRadius.circular(Raio.opcao),
@@ -63,7 +79,14 @@ class OpcaoResposta extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Expanded(child: Text(texto, style: Letra.opcao)),
+            Expanded(
+              child: Text(
+                texto,
+                style: _compacta
+                    ? Letra.opcao.copyWith(fontSize: 16, height: 1.25)
+                    : Letra.opcao,
+              ),
+            ),
             ?_marca,
           ],
         ),

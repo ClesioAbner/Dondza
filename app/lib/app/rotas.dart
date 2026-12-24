@@ -19,6 +19,17 @@ abstract final class Rotas {
   static const aPreparar = '/registo/a-preparar'; // APreparar
   static const plano = '/registo/plano'; // Plano
 
+  // Disciplinas (fluxo 3): Outras → D_xxx → Q_xxx; D_geo → Geo…
+  static const disciplinas = '/disciplinas'; // Outras
+  static const disciplinaSegmento = ':id';
+  static String disciplina(String id) => '$disciplinas/$id'; // D_xxx, D_geo
+  static const jogoSegmento = 'jogo';
+  static String jogoDisciplina(String id) =>
+      '$disciplinas/$id/$jogoSegmento'; // Q_xxx
+  static const modoSegmento = 'jogo/:modo';
+  static String jogoGeo(String modo) =>
+      '$disciplinas/geo/$jogoSegmento/$modo'; // GeoBandeira, GeoEscolhe…
+
   // Escolher o tema (a partir da trilha ou das estatísticas)
   static const categorias = '/categorias'; // J02
 

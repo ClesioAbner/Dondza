@@ -128,6 +128,18 @@ abstract final class Letra {
     color: Cor.texto,
   );
 
+  /// Texto de 12 numa linha de letra 16 (19,4): nos HTML, o `<span>` de 12
+  /// dentro de um bloco de 16 fica com a altura da linha do bloco (cartões
+  /// com número, Geografia, Duelo de bandeiras).
+  static const legenda = TextStyle(
+    fontFamily: familia,
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    height: alturaNormal * 16 / 12,
+    letterSpacing: 0,
+    color: Cor.textoSecundario,
+  );
+
   /// Rótulo em maiúsculas («CONTINUA · INICIANTE»): 12, peso 700, 0.08 em.
   static const rotulo = TextStyle(
     fontFamily: familia,

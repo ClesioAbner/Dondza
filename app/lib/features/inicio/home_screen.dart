@@ -9,7 +9,6 @@ import 'data/repositorio_inicio.dart';
 import 'domain/resumo_inicio.dart';
 import 'widgets/cabecalho_inicio.dart';
 import 'widgets/cartao_continuar.dart';
-import 'widgets/cartao_duelo.dart';
 import 'widgets/cartao_sala.dart';
 
 /// Home (Início): a raiz da aba Início. A barra de baixo vem das abas
@@ -87,7 +86,7 @@ class _Disciplinas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void abrir() => context.push(Rotas.categorias);
+    void abrir(String id) => context.push(Rotas.disciplina(id));
     return Row(
       children: [
         for (final disciplina in disciplinas) ...[
@@ -95,12 +94,16 @@ class _Disciplinas extends StatelessWidget {
             child: CartaoDisciplina(
               nome: disciplina.nome,
               imagem: Imagens.file(disciplina.icone),
-              onTap: abrir,
+              onTap: () => abrir(disciplina.id),
             ),
           ),
           const SizedBox(width: 8),
         ],
-        Expanded(child: CartaoDisciplina.verTodas(onTap: abrir)),
+        Expanded(
+          child: CartaoDisciplina.verTodas(
+            onTap: () => context.push(Rotas.disciplinas),
+          ),
+        ),
       ],
     );
   }

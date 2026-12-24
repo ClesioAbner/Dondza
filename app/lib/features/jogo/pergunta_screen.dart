@@ -7,7 +7,6 @@ import '../../design/design.dart';
 import 'controlador_pergunta.dart';
 import 'data/repositorio_jogo.dart';
 import 'domain/pergunta_jogo.dart';
-import 'widgets/topo_pergunta.dart';
 
 /// Pergunta: uma pergunta de escolha múltipla, em ecrã inteiro e fundo
 /// branco. «Verificar» só acende depois de escolher; depois de verificar,
@@ -53,7 +52,12 @@ class _Conteudo extends ConsumerWidget {
             left: Margem.ecra - _recuoSair,
             right: Margem.ecra,
           ),
-          child: TopoPergunta(emJogo: emJogo, onSair: sair),
+          child: TopoJogo(
+            progresso: emJogo.progresso,
+            numero: emJogo.numero,
+            total: emJogo.total,
+            onSair: sair,
+          ),
         ),
         Expanded(
           child: SingleChildScrollView(

@@ -1,0 +1,232 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/nivel_trilha.dart';
+import '../domain/disciplina.dart';
+import '../domain/fonte_ronda.dart';
+import '../domain/pergunta_quiz.dart';
+import 'banco_quiz.dart';
+
+/// As disciplinas e as rondas de perguntas.
+///
+/// Regras do fluxo: o cliente não recebe a resposta certa; pede uma ronda
+/// e manda cada resposta para [verificar]. Sem servidor por agora:
+/// [RepositorioQuizLocal] faz esse papel com o banco de `assets/data/quiz/`.
+abstract interface class RepositorioQuiz {
+  Future<List<Disciplina>> disciplinas();
+
+  Future<ResumoGeografia> geografia();
+
+  /// Sorteia uma ronda nova (até 10 perguntas, por ordem de nível).
+  Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte);
+
+  /// Corrige a opção [escolhida] da pergunta [idPergunta] da última ronda.
+  Future<Correcao> verificar(String idPergunta, int escolhida);
+}
+
+/// O banco local, com a chave das respostas guardada só aqui.
+class RepositorioQuizLocal implements RepositorioQuiz {
+  RepositorioQuizLocal({AssetBundle? bundle, Random? sorte})
+    : _bundle = bundle ?? rootBundle,
+      _sorte = sorte ?? Random();
+
+  final AssetBundle _bundle;
+  final Random _sorte;
+
+  /// Índice da opção certa de cada pergunta sorteada.
+  final _chave = <String, int>{};
+
+  late final Future<BancoQuiz> _banco = _ler();
+
+  Future<BancoQuiz> _ler() async {
+    final disciplinas = await _bundle.loadString(BancoQuiz.ficheiroDisciplinas);
+    final geografia = await _bundle.loadString(BancoQuiz.ficheiroGeografia);
+    return BancoQuiz.fromJson(
+      disciplinas: jsonDecode(disciplinas) as Map<String, Object?>,
+      geografia: jsonDecode(geografia) as Map<String, Object?>,
+    );
+  }
+
+  @override
+  Future<List<Disciplina>> disciplinas() async =>
+      (await _banco).disciplinas.map((d) => d.disciplina).toList();
+
+  @override
+  Future<ResumoGeografia> geografia() async {
+    final banco = await _banco;
+    return ResumoGeografia(
+      paises: banco.paises.length,
+      perguntas: banco.disciplina(Disciplina.geografia).perguntas.length,
+    );
+  }
+
+  @override
+  Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte) async {
+    final banco = await _banco;
+    _chave.clear();
+    return switch (fonte) {
+      FonteDisciplina(:final id) => _rondaDisciplina(banco.disciplina(id)),
+      FonteGeo(:final modo) => _rondaGeo(banco, modo),
+    };
+  }
+
+  @override
+  Future<Correcao> verificar(String idPergunta, int escolhida) async {
+    final certa = _chave[idPergunta];
+    if (certa == null) {
+      throw StateError('A pergunta $idPergunta não é desta ronda.');
+    }
+    return Correcao(escolhida: escolhida, indiceCerto: certa);
+  }
+
+  /// Sorteia até 10 perguntas e ordena-as por nível (regras do fluxo).
+  List<PerguntaQuiz> _rondaDisciplina(DisciplinaBanco disciplina) {
+    final sorteadas = [...disciplina.perguntas]..shuffle(_sorte);
+    final ronda = sorteadas.take(Disciplina.perguntasPorRonda).toList()
+      ..sort((a, b) => a.nivel.index.compareTo(b.nivel.index));
+    return [
+      for (final p in ronda)
+        _pergunta(
+          id: p.id,
+          enunciado: p.enunciado,
+          certa: p.certa,
+          erradas: p.erradas,
+          nivel: p.nivel,
+          revisto: p.revisto,
+        ),
+    ];
+  }
+
+  List<PerguntaQuiz> _rondaGeo(BancoQuiz banco, ModoGeo modo) {
+    final nomes = [for (final p in banco.paises) p.nome];
+    switch (modo) {
+      case ModoGeo.bandeira:
+        return [
+          for (final pais in _sortear(banco.paises))
+            _pergunta(
+              id: 'geo-bandeira-${pais.codigo}',
+              enunciado: 'De que país é esta bandeira?',
+              certa: pais.nome,
+              erradas: _outros(nomes, pais.nome),
+              forma: FormaPergunta.imagem,
+              imagem: pais.bandeira,
+            ),
+        ];
+      case ModoGeo.escolhe:
+        return [
+          for (final pais in _sortear(banco.paises))
+            _escolherBandeira(pais, banco.paises),
+        ];
+      case ModoGeo.mapa:
+        return _rondaImagens(
+          banco.mapas,
+          tipo: 'mapa',
+          enunciado: 'Que país tem esta forma?',
+          nomes: {...banco.mapas.map((m) => m.nome), ...banco.distractores},
+        );
+      case ModoGeo.cultura:
+        return _rondaImagens(
+          banco.monumentos,
+          tipo: 'cultura',
+          enunciado: 'Em que país fica este monumento?',
+          nomes: {
+            ...banco.monumentos.map((m) => m.nome),
+            ...banco.distractores,
+          },
+        );
+    }
+  }
+
+  List<PerguntaQuiz> _rondaImagens(
+    List<ImagemPais> imagens, {
+    required String tipo,
+    required String enunciado,
+    required Set<String> nomes,
+  }) {
+    return [
+      for (final item in _sortear(imagens))
+        _pergunta(
+          id: 'geo-$tipo-${item.imagem.split('.').first}',
+          enunciado: enunciado,
+          certa: item.nome,
+          erradas: _outros(nomes.toList(), item.nome),
+          forma: FormaPergunta.imagem,
+          imagem: item.imagem,
+        ),
+    ];
+  }
+
+  PerguntaQuiz _escolherBandeira(Pais pais, List<Pais> todos) {
+    final outros = [...todos.where((p) => p != pais)]..shuffle(_sorte);
+    final opcoes = [pais, ...outros.take(3)]..shuffle(_sorte);
+    final id = 'geo-escolhe-${pais.codigo}';
+    _chave[id] = opcoes.indexOf(pais);
+    return PerguntaQuiz(
+      id: id,
+      enunciado: 'Toca na bandeira: ${pais.nome}',
+      opcoes: [for (final p in opcoes) p.nome],
+      forma: FormaPergunta.escolherImagem,
+      imagensOpcoes: [for (final p in opcoes) p.bandeira],
+    );
+  }
+
+  /// Baralha as opções e guarda onde ficou a certa.
+  PerguntaQuiz _pergunta({
+    required String id,
+    required String enunciado,
+    required String certa,
+    required List<String> erradas,
+    NivelTrilha? nivel,
+    bool revisto = false,
+    FormaPergunta forma = FormaPergunta.texto,
+    String? imagem,
+  }) {
+    final opcoes = [certa, ...erradas]..shuffle(_sorte);
+    _chave[id] = opcoes.indexOf(certa);
+    return PerguntaQuiz(
+      id: id,
+      enunciado: enunciado,
+      opcoes: opcoes,
+      nivel: nivel,
+      revisto: revisto,
+      forma: forma,
+      imagem: imagem,
+    );
+  }
+
+  List<T> _sortear<T>(List<T> todos) =>
+      ([...todos]..shuffle(_sorte)).take(Disciplina.perguntasPorRonda).toList();
+
+  /// 3 nomes diferentes de [certo].
+  List<String> _outros(List<String> nomes, String certo) =>
+      ([...nomes.where((n) => n != certo)]..shuffle(_sorte)).take(3).toList();
+}
+
+final repositorioQuizProvider = Provider<RepositorioQuiz>(
+  (_) => RepositorioQuizLocal(),
+);
+
+/// As 12 disciplinas (Outras).
+final disciplinasProvider = FutureProvider<List<Disciplina>>(
+  (ref) => ref.watch(repositorioQuizProvider).disciplinas(),
+);
+
+/// Uma disciplina pelo id (D_xxx); `null` se não existe.
+final disciplinaProvider = FutureProvider.family<Disciplina?, String>((
+  ref,
+  id,
+) async {
+  final todas = await ref.watch(disciplinasProvider.future);
+  for (final disciplina in todas) {
+    if (disciplina.id == id) return disciplina;
+  }
+  return null;
+});
+
+/// Os números do menu de Geografia (D_geo).
+final geografiaProvider = FutureProvider<ResumoGeografia>(
+  (ref) => ref.watch(repositorioQuizProvider).geografia(),
+);

@@ -24,6 +24,7 @@ class EcraPasso extends StatelessWidget {
     this.iconeTopo,
     this.rotuloTopo = 'Voltar',
     this.direitaTopo,
+    this.margem = Margem.ecra,
   });
 
   /// `null` esconde o topo.
@@ -40,6 +41,9 @@ class EcraPasso extends StatelessWidget {
   final String rotuloTopo;
   final Widget? direitaTopo;
 
+  /// A margem dos lados: 24, ou 20 nos ecrãs de grelha (Outras).
+  final double margem;
+
   @override
   Widget build(BuildContext context) {
     final onVoltar = this.onVoltar;
@@ -48,7 +52,7 @@ class EcraPasso extends StatelessWidget {
       backgroundColor: fundo,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Margem.ecra, 0, Margem.ecra, 8),
+          padding: EdgeInsets.fromLTRB(margem, 0, margem, 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

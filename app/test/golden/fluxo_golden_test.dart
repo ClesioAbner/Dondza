@@ -10,10 +10,12 @@ import 'package:dondza/features/conta/rascunho_conta.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart'
     show AssetImage, EditableText, FocusManager, precacheImage;
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
+import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
 /// A barra de gestos dos PNG do fluxo.
@@ -28,6 +30,7 @@ Future<void> _capturar(
   String rota,
   String nome, {
   Perfil? perfil = RepositorioContaFalso.sample,
+  List<Override> extra = const [],
   Future<void> Function(WidgetTester tester)? preparar,
 }) async {
   debugDisableShadows = false;
@@ -35,7 +38,10 @@ Future<void> _capturar(
     await pumpDondza(
       tester,
       rota,
-      overrides: sessao(profile: perfil),
+      overrides: [
+        ...sessao(profile: perfil),
+        ...extra,
+      ],
       bottomInset: _gestos,
     );
     await settleImages(tester);
@@ -231,6 +237,92 @@ void main() {
         perfil: RepositorioContaFalso.sample.copyWith(
           reminderHour: RascunhoConta.horaLembrete,
         ),
+      ),
+    );
+  });
+
+  group('etapa 3: disciplinas', () {
+    Future<void> capturar(
+      WidgetTester tester,
+      String rota,
+      String nome, {
+      Future<void> Function(WidgetTester tester)? preparar,
+    }) => _capturar(tester, rota, nome, extra: quizPng(), preparar: preparar);
+
+    testWidgets(
+      'Outras',
+      (tester) => capturar(tester, Rotas.disciplinas, 'Outras'),
+    );
+
+    testWidgets(
+      'D_his',
+      (tester) => capturar(tester, Rotas.disciplina('his'), 'D_his'),
+    );
+
+    testWidgets(
+      'D_geo',
+      (tester) => capturar(tester, Rotas.disciplina('geo'), 'D_geo'),
+    );
+
+    testWidgets(
+      'Q_his',
+      (tester) => capturar(tester, Rotas.jogoDisciplina('his'), 'Q_his'),
+    );
+
+    // Os HTML não desenham a correcção: depois de «Verificar» com a errada.
+    testWidgets(
+      'Q_his depois de verificar',
+      (tester) => capturar(
+        tester,
+        Rotas.jogoDisciplina('his'),
+        'Q_his_verificada',
+        preparar: (tester) async {
+          await _tocar(tester, '1970');
+          await _tocar(tester, 'Verificar');
+        },
+      ),
+    );
+
+    // O fim da ronda (não desenhado nos HTML): 10 respostas, 3 certas.
+    testWidgets(
+      'Fim da ronda',
+      (tester) => capturar(
+        tester,
+        Rotas.jogoDisciplina('his'),
+        'Q_his_fim',
+        preparar: (tester) async {
+          for (var i = 0; i < 10; i++) {
+            await _tocar(tester, i < 3 ? '1962' : '1959');
+            await _tocar(tester, 'Verificar');
+            await _tocar(tester, 'Continuar');
+          }
+        },
+      ),
+    );
+
+    for (final (modo, nome) in [
+      ('bandeira', 'GeoBandeira'),
+      ('escolhe', 'GeoEscolhe'),
+      ('mapa', 'GeoMapa'),
+      ('cultura', 'GeoCultura'),
+    ]) {
+      testWidgets(
+        nome,
+        (tester) => capturar(tester, Rotas.jogoGeo(modo), nome),
+      );
+    }
+
+    testWidgets(
+      'GeoEscolhe depois de verificar',
+      (tester) => capturar(
+        tester,
+        Rotas.jogoGeo('escolhe'),
+        'GeoEscolhe_verificada',
+        preparar: (tester) async {
+          await tester.tap(find.bySemanticsLabel('Ruanda'));
+          await esperar(tester);
+          await _tocar(tester, 'Verificar');
+        },
       ),
     );
   });

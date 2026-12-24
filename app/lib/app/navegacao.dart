@@ -21,6 +21,12 @@ import '../features/conta/login_screen.dart';
 import '../features/conta/numero_screen.dart';
 import '../features/conta/objectivo_screen.dart';
 import '../features/conta/plano_screen.dart';
+import '../features/disciplinas/disciplina_screen.dart';
+import '../features/disciplinas/disciplinas_screen.dart';
+import '../features/disciplinas/domain/disciplina.dart';
+import '../features/disciplinas/domain/fonte_ronda.dart';
+import '../features/disciplinas/geografia_screen.dart';
+import '../features/disciplinas/quiz_screen.dart';
 import '../features/entrada/capa_screen.dart';
 import '../features/entrada/splash_screen.dart';
 import '../features/entrada/walk_screen.dart';
@@ -83,6 +89,7 @@ GoRouter buildRouter({
       _fade(Rotas.turma, const EcraTurma()),
       _fade(Rotas.amostra, const EcraAmostra()),
       ..._jogo(),
+      _disciplinas(),
       _fade(Rotas.liga, const EcraRanking()),
       _abas(rootKey),
     ],
@@ -129,6 +136,65 @@ List<RouteBase> _registo() => [
 List<RouteBase> _jogo() => [
   _fade(Rotas.jogoPergunta, _novo(const jogo.EcraPergunta())),
 ];
+
+/// Fluxo 3, disciplinas: Outras → D_xxx → Q_xxx e o menu de Geografia
+/// (D_geo) com os seus 4 jogos. Em ecrã inteiro, sem a barra das abas.
+GoRoute _disciplinas() => GoRoute(
+  path: Rotas.disciplinas,
+  pageBuilder: (_, state) => fadePage(state, _novo(const EcraDisciplinas())),
+  routes: [
+    GoRoute(
+      path: Rotas.disciplinaSegmento,
+      pageBuilder: (_, state) {
+        final id = state.pathParameters['id']!;
+        return fadePage(
+          state,
+          _novo(
+            id == Disciplina.geografia
+                ? const EcraGeografia()
+                : EcraDisciplina(id: id),
+          ),
+        );
+      },
+      routes: [
+        GoRoute(
+          path: Rotas.jogoSegmento,
+          pageBuilder: (_, state) {
+            final id = state.pathParameters['id']!;
+            return fadePage(
+              state,
+              _novo(
+                EcraQuiz(
+                  fonte: FonteDisciplina(id),
+                  voltarPara: Rotas.disciplina(id),
+                ),
+              ),
+            );
+          },
+        ),
+        GoRoute(
+          path: Rotas.modoSegmento,
+          redirect: (_, state) =>
+              ModoGeo.deCaminho(state.pathParameters['modo']) == null
+              ? Rotas.disciplina(Disciplina.geografia)
+              : null,
+          pageBuilder: (_, state) {
+            final modo = ModoGeo.deCaminho(state.pathParameters['modo'])!;
+            return fadePage(
+              state,
+              _novo(
+                EcraQuiz(
+                  fonte: FonteGeo(modo),
+                  voltarPara: Rotas.disciplina(Disciplina.geografia),
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    ),
+  ],
+);
 
 /// A lição e os avisos, em ecrã inteiro (sem barra de navegação).
 /// O B11 e o B12 não têm transição: o painel de feedback sobe sozinho.

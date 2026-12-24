@@ -1,0 +1,59 @@
+import 'package:flutter/widgets.dart';
+
+import '../cores.dart';
+import '../letra.dart';
+import '../medidas.dart';
+
+/// Um número grande com o rótulo por baixo, num cartão branco.
+///
+/// - [CartaoNumero.new]: verde a 24, cantos de 18 (as perguntas de cada
+///   nível no D_xxx).
+/// - [CartaoNumero.resultado]: escuro a 22, cantos de 20 (Resultado).
+class CartaoNumero extends StatelessWidget {
+  const CartaoNumero({super.key, required this.valor, required this.rotulo})
+    : _resultado = false;
+
+  const CartaoNumero.resultado({
+    super.key,
+    required this.valor,
+    required this.rotulo,
+  }) : _resultado = true;
+
+  final String valor;
+  final String rotulo;
+  final bool _resultado;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      label: '$valor $rotulo',
+      excludeSemantics: true,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          vertical: 14,
+          horizontal: _resultado ? 8 : 0,
+        ),
+        decoration: BoxDecoration(
+          color: CorExtra.branco,
+          borderRadius: BorderRadius.circular(
+            _resultado ? Raio.cartao : Raio.opcao,
+          ),
+          boxShadow: _resultado ? Sombra.suave : Sombra.cartao,
+        ),
+        child: Column(
+          children: [
+            Text(
+              valor,
+              style: Letra.destaque.copyWith(
+                fontSize: _resultado ? 22 : 24,
+                color: _resultado ? Cor.texto : Cor.verde,
+              ),
+            ),
+            Text(rotulo, style: Letra.legenda),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../core/imagens.dart';
-import '../../../design/design.dart';
+import '../cores.dart';
+import '../letra.dart';
+import '../medidas.dart';
+import 'imagem.dart';
+import 'tocavel.dart';
 
 /// Cartão verde-escuro «Duelo de bandeiras», com 4 bandeiras sobrepostas.
 class CartaoDuelo extends StatelessWidget {
@@ -41,10 +43,7 @@ class CartaoDuelo extends StatelessWidget {
                   ),
                   Text(
                     '4 amigos, 8 rondas',
-                    style: Letra.pequena.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: CorExtra.verdeClaro,
-                    ),
+                    style: Letra.legenda.copyWith(color: CorExtra.verdeClaro),
                   ),
                 ],
               ),
@@ -78,20 +77,11 @@ class _Bandeiras extends StatelessWidget {
           for (final (i, codigo) in codigos.indexed)
             Positioned(
               left: _passo * i,
-              child: Container(
-                width: _largura,
-                height: _altura,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(6),
-                  boxShadow: Sombra.anelBranco,
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: SvgPicture.asset(
-                    Imagens.file('fl_$codigo.svg'),
-                    fit: BoxFit.cover,
-                  ),
-                ),
+              child: Bandeira(
+                codigo,
+                largura: _largura,
+                altura: _altura,
+                anel: Sombra.anelBranco,
               ),
             ),
         ],
