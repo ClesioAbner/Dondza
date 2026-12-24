@@ -1,0 +1,90 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../cores.dart';
+import '../icones.dart';
+import '../letra.dart';
+import '../medidas.dart';
+import 'topo.dart';
+
+/// Abre uma folha de baixo do design novo (Classe): cantos de 28 em cima,
+/// a pega cinzenta, o título de 20 e o × para fechar, sobre um véu escuro.
+Future<T?> abrirFolha<T>(
+  BuildContext context, {
+  required String titulo,
+  required Widget Function(BuildContext) conteudo,
+}) {
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Cor.fundo,
+    barrierColor: CorExtra.veuFolha,
+    barrierLabel: 'Fechar',
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(Raio.folha)),
+    ),
+    builder: (context) => Folha(titulo: titulo, child: conteudo(context)),
+  );
+}
+
+/// O conteúdo de uma folha de baixo, com o topo dos HTML.
+class Folha extends StatelessWidget {
+  const Folha({super.key, required this.titulo, required this.child});
+
+  final String titulo;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Semantics(
+        explicitChildNodes: true,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(Margem.ecra, 12, Margem.ecra, 0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: CorExtra.contorno,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        titulo,
+                        style: Letra.destaque.copyWith(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Transform.translate(
+                    offset: const Offset(Topo.recuo, 0),
+                    child: BotaoIcone(
+                      icone: Icones.fechar,
+                      rotulo: 'Fechar',
+                      onTap: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+                ],
+              ),
+              child,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

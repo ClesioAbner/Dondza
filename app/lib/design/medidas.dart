@@ -11,27 +11,35 @@ abstract final class Margem {
   /// Ecrãs com abas (Home).
   static const abas = 20.0;
 
-  /// Ecrãs de jogo (Pergunta).
-  static const jogo = 24.0;
+  /// Ecrãs sem abas: entrada, registo, jogo.
+  static const ecra = 24.0;
 }
 
 /// Raios dos cantos.
 abstract final class Raio {
   static const botaoPequeno = 12.0;
   static const botaoCartao = 14.0;
+  static const casaCodigo = 14.0;
   static const aba = 15.0;
+  static const campo = 16.0;
   static const botao = 18.0;
   static const opcao = 18.0;
   static const cartao = 20.0;
   static const cartaoEscuro = 22.0;
   static const cartaoFoto = 24.0;
   static const cartaoGrande = 28.0;
+  static const folha = 28.0;
+  static const pilula = 99.0;
 }
 
 /// Alturas fixas.
 abstract final class Altura {
   /// Alvo mínimo de toque (regra de acessibilidade do projeto).
   static const toque = 48.0;
+
+  /// Topo dos ecrãs sem abas (seta e título).
+  static const topo = 52.0;
+  static const campo = 52.0;
   static const botao = 56.0;
   static const opcao = 62.0;
   static const barraNavegacao = 72.0;
@@ -39,9 +47,26 @@ abstract final class Altura {
 
 /// Sombras.
 abstract final class Sombra {
-  /// Cartões brancos: `0 6px 18px #1F2A220F`.
+  /// Cartões brancos da Home: `0 6px 18px #1F2A220F`.
   static const cartao = [
     BoxShadow(color: Color(0x0F1F2A22), offset: Offset(0, 6), blurRadius: 18),
+  ];
+
+  /// Cartões de linha e de escolha: `0 1px 2px #1F2A2210, 0 6px 18px
+  /// #1F2A220A`.
+  static const suave = [
+    BoxShadow(color: Color(0x101F2A22), offset: Offset(0, 1), blurRadius: 2),
+    BoxShadow(color: Color(0x0A1F2A22), offset: Offset(0, 6), blurRadius: 18),
+  ];
+
+  /// Cartões que flutuam sobre uma foto (Walk): `0 18px 44px #06140C40`.
+  static const flutuante = [
+    BoxShadow(color: Color(0x4006140C), offset: Offset(0, 18), blurRadius: 44),
+  ];
+
+  /// A base dos botões verdes: `0 4px 0 #1F4632`.
+  static const relevo = [
+    BoxShadow(color: CorExtra.verdeNoite, offset: Offset(0, 4)),
   ];
 
   /// Anel branco à volta das bandeiras: `0 0 0 2px #FFFFFF`.

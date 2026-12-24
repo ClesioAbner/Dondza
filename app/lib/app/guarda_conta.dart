@@ -1,34 +1,40 @@
 import 'rotas.dart';
 
-/// Só joga quem tem conta. Sem sessão, a app mostra apenas a capa e o
-/// caminho para entrar; com sessão, a capa e o login deixam de aparecer.
+/// Login obrigatório (regras do fluxo): sem sessão, a app mostra só a
+/// entrada e o registo; com sessão, a capa, a apresentação e o login deixam
+/// de aparecer.
 abstract final class GuardaConta {
-  /// O que se pode abrir sem sessão: o splash, a capa, entrar (número e
-  /// código), o nome e a meta de uma conta nova, e o aviso de conta apagada.
+  /// O que se pode abrir sem sessão: a entrada, entrar, o registo até ao
+  /// APreparar (é aí que a conta é criada) e o aviso de conta apagada.
   static const semConta = {
     Rotas.splash,
-    Rotas.entrada,
-    Rotas.entrar,
-    Rotas.entrarNumero,
-    Rotas.entrarCodigo,
-    Rotas.nome,
-    Rotas.meta,
+    Rotas.capa,
+    Rotas.login,
+    Rotas.numero,
+    Rotas.codigo,
+    Rotas.criarPerfil,
+    Rotas.objectivo,
+    Rotas.dados,
+    Rotas.aPreparar,
     Rotas.contaApagada,
     Rotas.amostra,
   };
 
-  /// Ecrãs de entrar: quem já tem sessão salta-os e vai para a trilha.
+  /// Ecrãs de entrar: quem já tem sessão salta-os e vai para o Início.
   static const soSemConta = {
-    Rotas.entrada,
-    Rotas.entrar,
-    Rotas.entrarNumero,
-    Rotas.entrarCodigo,
+    Rotas.capa,
+    Rotas.login,
+    Rotas.numero,
+    Rotas.codigo,
   };
+
+  static bool _apresentacao(String path) => path.startsWith('/apresentacao/');
 
   /// Para onde mandar quem abre [path], ou `null` para deixar abrir.
   static String? redirect({required bool signedIn, required String path}) {
-    if (!signedIn && !semConta.contains(path)) return Rotas.entrada;
-    if (signedIn && soSemConta.contains(path)) return Rotas.trilha;
+    final entrada = _apresentacao(path);
+    if (!signedIn && !entrada && !semConta.contains(path)) return Rotas.capa;
+    if (signedIn && (entrada || soSemConta.contains(path))) return Rotas.inicio;
     return null;
   }
 }

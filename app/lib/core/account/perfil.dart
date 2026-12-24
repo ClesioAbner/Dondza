@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'meta_diaria.dart';
+import 'objectivo.dart';
 
 /// O perfil de quem criou conta (A04 / A09) ou entrou (A05).
 @immutable
@@ -16,6 +17,10 @@ class Perfil {
     this.goal = MetaDiaria.normal,
     this.reminder = true,
     this.reminderHour = 19,
+    this.school,
+    this.city,
+    this.objective,
+    this.dailyQuestions = 10,
   });
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
@@ -29,6 +34,10 @@ class Perfil {
     goal: MetaDiaria.fromName(json['goal'] as String?),
     reminder: json['reminder'] as bool? ?? true,
     reminderHour: json['reminderHour'] as int? ?? 19,
+    school: json['school'] as String?,
+    city: json['city'] as String?,
+    objective: Objectivo.fromName(json['objective'] as String?),
+    dailyQuestions: json['dailyQuestions'] as int? ?? 10,
   );
 
   /// Nome completo (ex.: «Ana Macuácua»).
@@ -57,6 +66,16 @@ class Perfil {
   /// Lembrete diário ligado (H38, E26).
   final bool reminder;
   final int reminderHour;
+
+  /// Escola (opcional) e cidade, do registo novo (CriarPerfil).
+  final String? school;
+  final String? city;
+
+  /// O que quer melhorar primeiro (Objectivo).
+  final Objectivo? objective;
+
+  /// Meta diária em perguntas (Dados, Plano).
+  final int dailyQuestions;
 
   /// Primeiro nome (ex.: «Ana»).
   String get firstName => _words.first;
@@ -101,6 +120,10 @@ class Perfil {
     MetaDiaria? goal,
     bool? reminder,
     int? reminderHour,
+    String? school,
+    String? city,
+    Objectivo? objective,
+    int? dailyQuestions,
   }) {
     return Perfil(
       name: name ?? this.name,
@@ -113,6 +136,10 @@ class Perfil {
       goal: goal ?? this.goal,
       reminder: reminder ?? this.reminder,
       reminderHour: reminderHour ?? this.reminderHour,
+      school: school ?? this.school,
+      city: city ?? this.city,
+      objective: objective ?? this.objective,
+      dailyQuestions: dailyQuestions ?? this.dailyQuestions,
     );
   }
 
@@ -127,5 +154,9 @@ class Perfil {
     'goal': goal.name,
     'reminder': reminder,
     'reminderHour': reminderHour,
+    'school': school,
+    'city': city,
+    'objective': objective?.name,
+    'dailyQuestions': dailyQuestions,
   };
 }

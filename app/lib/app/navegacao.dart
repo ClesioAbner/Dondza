@@ -1,14 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../design/componentes/barra_navegacao.dart';
 import '../design/tema.dart';
-import '../features/account/a04_nome_screen.dart';
-import '../features/account/a05_entrar_screen.dart';
-import '../features/account/a07_entrar_numero_screen.dart';
-import '../features/account/a08_codigo_entrar_screen.dart';
-import '../features/account/a09_meta_screen.dart';
-import '../features/account/h38_conta_criada_screen.dart';
 import '../features/challenges/f27_sem_ligacao_screen.dart';
 import '../features/challenges/h39_avisos_screen.dart';
 import '../features/challenges/j01_jogar_screen.dart';
@@ -20,6 +13,17 @@ import '../features/challenges/k05_batalha_resultado_screen.dart';
 import '../features/challenges/k06_turmas_screen.dart';
 import '../features/challenges/k07_amigos_screen.dart';
 import '../features/challenges/k08_ronda_screen.dart';
+import '../features/conta/a_preparar_screen.dart';
+import '../features/conta/codigo_screen.dart';
+import '../features/conta/criar_perfil_screen.dart';
+import '../features/conta/dados_screen.dart';
+import '../features/conta/login_screen.dart';
+import '../features/conta/numero_screen.dart';
+import '../features/conta/objectivo_screen.dart';
+import '../features/conta/plano_screen.dart';
+import '../features/entrada/capa_screen.dart';
+import '../features/entrada/splash_screen.dart';
+import '../features/entrada/walk_screen.dart';
 import '../features/inicio/home_screen.dart';
 // O fluxo novo também tem um EcraPergunta; o B10 antigo sai na etapa 3.
 import '../features/jogo/pergunta_screen.dart' as jogo;
@@ -33,8 +37,6 @@ import '../features/lesson/b14_verdadeiro_falso_screen.dart';
 import '../features/lesson/b15_completa_screen.dart';
 import '../features/lesson/x01_sequencia_screen.dart';
 import '../features/lesson/x03_sem_vidas_screen.dart';
-import '../features/onboarding/a00_splash_screen.dart';
-import '../features/onboarding/a06_entrada_screen.dart';
 import '../features/profile/e21_perfil_screen.dart';
 import '../features/profile/e22_medalhas_screen.dart';
 import '../features/profile/e23_progresso_screen.dart';
@@ -47,7 +49,6 @@ import '../features/profile/e29_privacidade_screen.dart';
 import '../features/profile/h43_apagar_conta_screen.dart';
 import '../features/profile/h44_conta_apagada_screen.dart';
 import '../features/sample/amostra_screen.dart';
-import '../features/shell/abas.dart';
 import '../features/shell/em_breve_screen.dart';
 import '../features/shell/estrutura_abas.dart';
 import '../features/trail/aba_trilha.dart';
@@ -57,7 +58,7 @@ import 'guarda_conta.dart';
 import 'paginas.dart';
 import 'rotas.dart';
 
-/// Navegação da app. Arranca no A00 Splash; os testes podem abrir noutro
+/// Navegação da app. Arranca no Splash; os testes podem abrir noutro
 /// ecrã com [initialLocation]. [signedIn] diz se há sessão: sem ela só se
 /// abre a capa e o caminho para entrar ([GuardaConta]).
 GoRouter buildRouter({
@@ -73,54 +74,60 @@ GoRouter buildRouter({
     redirect: (_, state) =>
         GuardaConta.redirect(signedIn: signedIn(), path: state.uri.path),
     routes: [
-      ..._cover(),
-      ..._account(),
+      ..._entrada(),
+      ..._registo(),
+      _fade(Rotas.categorias, const EcraCategorias()),
       ..._lesson(),
       ..._profile(),
       ..._challenges(),
       _fade(Rotas.turma, const EcraTurma()),
       _fade(Rotas.amostra, const EcraAmostra()),
-      ..._fluxo(),
-      _tabs(rootKey),
+      ..._jogo(),
+      _fade(Rotas.liga, const EcraRanking()),
+      _abas(rootKey),
     ],
   );
 }
 
-/// Tema do fluxo novo, para os ecrãs que já o usam.
+/// Tema do fluxo novo, para os ecrãs que já o usam. Os antigos continuam
+/// com o tema de `aparencia.dart` até a etapa deles os substituir.
 final _temaFluxo = temaDondza();
 
-/// Os ecrãs do fluxo novo (`dondza-fluxo`), já com o tema novo. Na etapa 2
-/// a Home passa para dentro das abas e o tema novo passa a ser o da app.
-List<RouteBase> _fluxo() => [
-  _fade(
-    Rotas.inicio,
-    Theme(
-      data: _temaFluxo,
-      child: const EstruturaAbas(atual: Aba.inicio, child: EcraInicio()),
-    ),
-  ),
-  _fade(
-    Rotas.jogoPergunta,
-    Theme(data: _temaFluxo, child: const jogo.EcraPergunta()),
+/// Um ecrã do fluxo novo, com o tema novo.
+Widget _novo(Widget ecra) => Theme(data: _temaFluxo, child: ecra);
+
+/// Fluxo 1, entrada: Splash → Capa → Walk1–3.
+List<RouteBase> _entrada() => [
+  _fade(Rotas.splash, _novo(const EcraSplash())),
+  _fade(Rotas.capa, _novo(const EcraCapa())),
+  GoRoute(
+    path: Rotas.walkSegmento,
+    pageBuilder: (_, state) {
+      final pagina = int.tryParse(state.pathParameters['pagina'] ?? '') ?? 1;
+      return fadePage(
+        state,
+        _novo(EcraWalk(pagina: pagina.clamp(1, EcraWalk.total))),
+      );
+    },
   ),
 ];
 
-/// A00 Splash, A06 Capa e o J02 (mudar de tema, a partir da trilha).
-List<RouteBase> _cover() => [
-  _fade(Rotas.splash, const EcraSplash()),
-  _fade(Rotas.entrada, const EcraEntrada()),
-  _fade(Rotas.categorias, const EcraCategorias()),
+/// Fluxo 1, entrar e registo: Login → Numero → Codigo → CriarPerfil
+/// (Classe) → Objectivo → Dados → APreparar → Plano.
+List<RouteBase> _registo() => [
+  _fade(Rotas.login, _novo(const EcraLogin())),
+  _fade(Rotas.numero, _novo(const EcraNumero())),
+  _fade(Rotas.codigo, _novo(const EcraCodigo())),
+  _fade(Rotas.criarPerfil, _novo(const EcraCriarPerfil())),
+  _fade(Rotas.objectivo, _novo(const EcraObjectivo())),
+  _fade(Rotas.dados, _novo(const EcraDados())),
+  _fade(Rotas.aPreparar, _novo(const EcraAPreparar())),
+  _fade(Rotas.plano, _novo(const EcraPlano())),
 ];
 
-/// Um só caminho para entrar: A05 (Google, Facebook ou número) → A07 →
-/// A08 código. Conta nova: A04 nome → A09 meta → H38.
-List<RouteBase> _account() => [
-  _fade(Rotas.entrar, const EcraEntrar()),
-  _fade(Rotas.entrarNumero, const EcraEntrarNumero()),
-  _fade(Rotas.entrarCodigo, const EcraCodigoEntrar()),
-  _fade(Rotas.nome, const EcraNome()),
-  _fade(Rotas.meta, const EcraMetaDiaria()),
-  _fade(Rotas.perfilCriado, const EcraPerfilPronto()),
+/// O jogo do fluxo novo, em ecrã inteiro.
+List<RouteBase> _jogo() => [
+  _fade(Rotas.jogoPergunta, _novo(const jogo.EcraPergunta())),
 ];
 
 /// A lição e os avisos, em ecrã inteiro (sem barra de navegação).
@@ -165,34 +172,47 @@ List<RouteBase> _challenges() => [
   _fade(Rotas.avisos, const EcraAvisos()),
 ];
 
-/// As 5 abas (Trilha, Estudo, Desafios, Liga, Perfil), cada uma com a sua
-/// pilha de navegação.
-StatefulShellRoute _tabs(GlobalKey<NavigatorState> rootKey) {
+/// As 5 abas do fluxo novo (Início, Estudar, Jogar, Progresso, Perfil),
+/// cada uma com a sua pilha. Estudar, Jogar, Progresso e Perfil mostram os
+/// ecrãs antigos equivalentes até à etapa de cada um.
+StatefulShellRoute _abas(GlobalKey<NavigatorState> rootKey) {
   return StatefulShellRoute.indexedStack(
-    builder: (_, _, shell) => Abas(navigationShell: shell),
+    builder: (_, _, navegacao) => EstruturaAbas(navegacao: navegacao),
     branches: [
-      _trailTab(rootKey),
-      _comingSoonTab(Rotas.estudo, 'Estudo'),
-      _challengesTab(),
-      StatefulShellBranch(routes: [_instant(Rotas.liga, const EcraRanking())]),
+      _abaInicio(rootKey),
+      StatefulShellBranch(
+        routes: [_instant(Rotas.estudar, const EcraEmBreve(title: 'Estudar'))],
+      ),
+      _abaJogar(),
+      StatefulShellBranch(
+        routes: [_instant(Rotas.progresso, const EcraEstatisticas())],
+      ),
       StatefulShellBranch(routes: [_instant(Rotas.perfil, const EcraPerfil())]),
     ],
   );
 }
 
-/// Aba Trilha: T04, T01 ou T03 conforme o nível. O X02 abre por cima
-/// das abas (sem barra de navegação).
-StatefulShellBranch _trailTab(GlobalKey<NavigatorState> rootKey) {
+/// Aba Início: a Home e, por baixo dela, a trilha antiga (até ao Caminho
+/// da etapa 4). O X02 abre por cima das abas.
+StatefulShellBranch _abaInicio(GlobalKey<NavigatorState> rootKey) {
   return StatefulShellBranch(
     routes: [
       GoRoute(
-        path: Rotas.trilha,
-        pageBuilder: (_, state) => instantPage(state, const AbaTrilha()),
+        path: Rotas.inicio,
+        pageBuilder: (_, state) =>
+            instantPage(state, _novo(const EcraInicio())),
         routes: [
           GoRoute(
-            path: Rotas.novoNivelSegment,
-            parentNavigatorKey: rootKey,
-            pageBuilder: (_, state) => fadePage(state, const EcraNivelNovo()),
+            path: Rotas.trilhaSegment,
+            pageBuilder: (_, state) => fadePage(state, const AbaTrilha()),
+            routes: [
+              GoRoute(
+                path: Rotas.novoNivelSegment,
+                parentNavigatorKey: rootKey,
+                pageBuilder: (_, state) =>
+                    fadePage(state, const EcraNivelNovo()),
+              ),
+            ],
           ),
         ],
       ),
@@ -200,8 +220,8 @@ StatefulShellBranch _trailTab(GlobalKey<NavigatorState> rootKey) {
   );
 }
 
-/// Aba Desafios: J01 e, dentro da aba (com a barra de navegação), o K01.
-StatefulShellBranch _challengesTab() {
+/// Aba Jogar: o J01 e, dentro da aba, o K01.
+StatefulShellBranch _abaJogar() {
   return StatefulShellBranch(
     routes: [
       GoRoute(
@@ -215,13 +235,6 @@ StatefulShellBranch _challengesTab() {
         ],
       ),
     ],
-  );
-}
-
-/// Ramo de uma aba com o ecrã provisório «Em breve».
-StatefulShellBranch _comingSoonTab(String path, String title) {
-  return StatefulShellBranch(
-    routes: [_instant(path, EcraEmBreve(title: title))],
   );
 }
 

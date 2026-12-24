@@ -12,8 +12,8 @@ import 'widgets/cartao_continuar.dart';
 import 'widgets/cartao_duelo.dart';
 import 'widgets/cartao_sala.dart';
 
-/// Home (Início): a raiz da aba Início. A barra de baixo vem de
-/// [EstruturaAbas]; este ecrã desenha só o conteúdo.
+/// Home (Início): a raiz da aba Início. A barra de baixo vem das abas
+/// (`EstruturaAbas`); este ecrã desenha só o conteúdo.
 ///
 /// Os destinos que o fluxo novo ainda não tem (Caminho, disciplinas, salas)
 /// abrem por agora os ecrãs antigos equivalentes.
@@ -52,12 +52,12 @@ class _Conteudo extends StatelessWidget {
           children: [
             CabecalhoInicio(
               resumo: resumo,
-              onPerfil: () => context.push(Rotas.perfil),
+              onPerfil: () => context.go(Rotas.perfil),
             ).entrar(context),
             const SizedBox(height: 14),
             CartaoContinuar(
               licao: resumo.continuar,
-              onContinuar: () => context.push(Rotas.trilha),
+              onContinuar: () => context.go(Rotas.trilha),
             ).entrar(context, atraso: _atrasoCartao),
             const SizedBox(height: 18),
             Semantics(
@@ -67,10 +67,10 @@ class _Conteudo extends StatelessWidget {
             const SizedBox(height: 8),
             _Disciplinas(resumo.disciplinas),
             const SizedBox(height: 16),
-            CartaoSala(onTap: () => context.push(Rotas.desafios))
+            CartaoSala(onTap: () => context.go(Rotas.desafios))
                 .entrar(context, atraso: _atrasoBaixo),
             const SizedBox(height: 10),
-            CartaoDuelo(onTap: () => context.push(Rotas.desafios))
+            CartaoDuelo(onTap: () => context.go(Rotas.desafios))
                 .entrar(context, atraso: _atrasoBaixo),
           ],
         ),

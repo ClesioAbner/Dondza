@@ -20,6 +20,23 @@ abstract final class Movimento {
   static const encher = Duration(seconds: 1);
   static const atrasoEncher = Duration(milliseconds: 200);
 
+  /// `.pop`: de 60 % a 100 % em 0,6 s, `cubic-bezier(.2,.9,.3,1.4)`.
+  static const surgir = Duration(milliseconds: 600);
+  static const escalaSurgir = 0.6;
+  static const curvaRessalto = Cubic(0.2, 0.9, 0.3, 1.4);
+
+  /// `.zoom`: de 108 % a 100 % em 1,6 s.
+  static const zoom = Duration(milliseconds: 1600);
+  static const escalaZoom = 1.08;
+
+  /// `.spin`: uma volta em 1,4 s.
+  static const rodar = Duration(milliseconds: 1400);
+
+  /// A Capa troca de foto a cada 4 s, com 0,8 s de passagem (`@keyframes cv`
+  /// de 20 s para 5 fotos).
+  static const fotoCapa = Duration(seconds: 4);
+  static const passagemFoto = Duration(milliseconds: 800);
+
   /// `.float`: sobe 8 dp e volta, em 3 s (1,5 s para cada lado).
   static const flutuar = Duration(milliseconds: 1500);
   static const subidaFlutuar = 8.0;
@@ -42,6 +59,37 @@ extension EfeitosMovimento on Widget {
           duration: Movimento.entrada,
           curve: Movimento.curva,
         );
+  }
+
+  /// `.pop`: cresce de 60 % e aparece, com um pequeno ressalto.
+  Widget surgir(BuildContext context, {Duration atraso = Duration.zero}) {
+    if (context.semMovimento) return this;
+    return animate(delay: atraso)
+        .fadeIn(duration: Movimento.surgir, curve: Movimento.curvaRessalto)
+        .scaleXY(
+          begin: Movimento.escalaSurgir,
+          end: 1,
+          duration: Movimento.surgir,
+          curve: Movimento.curvaRessalto,
+        );
+  }
+
+  /// `.zoom`: uma foto que se afasta devagar de 108 % para 100 %.
+  Widget aproximar(BuildContext context) {
+    if (context.semMovimento) return this;
+    return animate().scaleXY(
+      begin: Movimento.escalaZoom,
+      end: 1,
+      duration: Movimento.zoom,
+      curve: Movimento.curva,
+    );
+  }
+
+  /// `.spin`: roda sem parar (o anel do APreparar).
+  Widget rodar(BuildContext context) {
+    if (context.semMovimento) return this;
+    return animate(onPlay: (controller) => controller.repeat())
+        .rotate(begin: 0, end: 1, duration: Movimento.rodar);
   }
 
   /// `.grow`: enche da esquerda para a direita.

@@ -42,8 +42,29 @@ abstract final class CorExtra {
     Color(0x000B1A12),
   ];
 
-  /// Brancos transparentes sobre verde e sobre foto (Home).
+  /// Brancos transparentes sobre verde e sobre foto (Home, Capa, Walk).
   static const brancoCirculo = Color(0x14FFFFFF);
+  static const brancoVidro = Color(0x2EFFFFFF);
   static const brancoTrilho = Color(0x40FFFFFF);
+  static const brancoApagado = Color(0x59FFFFFF);
+  static const brancoContorno = Color(0x66FFFFFF);
+  static const brancoMeio = Color(0x80FFFFFF);
   static const brancoSuave = Color(0xD9FFFFFF);
+
+  /// Contorno dos campos e dos botões brancos (Login, CriarPerfil, Codigo).
+  static const contorno = Color(0xFFC3CCC4);
+
+  /// Fundo escuro das fotos (Capa) e véu das folhas de baixo (Classe).
+  static const noite = Color(0xFF0B1A12);
+  static const veuFolha = Color(0x990B1A12);
+
+  /// Apresentação (Walk1–3): fundo, véu da foto e texto de apoio.
+  static const noiteVerde = Color(0xFF10241A);
+  static const textoNoite = Color(0xFFC9D8CE);
+
+  /// Opção certa em miniatura (Walk1).
+  static const verdeCerto = Color(0xFFDCEDE1);
+
+  /// Avatar de adversário (Walk3, duelos).
+  static const tijolo = Color(0xFFA03A14);
 }

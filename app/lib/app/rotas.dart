@@ -1,16 +1,23 @@
-/// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã.
+/// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã (os do
+/// fluxo novo, `dondza-fluxo`, pelo nome; os antigos pelo código, ex.: B10).
 abstract final class Rotas {
-  // Capa
-  static const splash = '/'; // A00
-  static const entrada = '/entrada'; // A06
+  // Entrada (fluxo 1): Splash → Capa → Walk1–3 → Login
+  static const splash = '/'; // Splash
+  static const capa = '/capa'; // Capa
 
-  // Entrar (um só caminho: A05 → A07 → A08; conta nova → A04 → A09 → H38)
-  static const entrar = '/entrar'; // A05
-  static const entrarNumero = '/entrar/numero'; // A07
-  static const entrarCodigo = '/entrar/codigo'; // A08
-  static const nome = '/entrar/nome'; // A04
-  static const meta = '/entrar/meta'; // A09
-  static const perfilCriado = '/entrar/pronto'; // H38
+  /// Walk1, Walk2 e Walk3.
+  static String walk(int pagina) => '/apresentacao/$pagina';
+  static const walkSegmento = '/apresentacao/:pagina';
+
+  // Entrar e registo (fluxo 1)
+  static const login = '/entrar'; // Login
+  static const numero = '/entrar/numero'; // Numero
+  static const codigo = '/entrar/codigo'; // Codigo
+  static const criarPerfil = '/registo/perfil'; // CriarPerfil, Classe
+  static const objectivo = '/registo/objectivo'; // Objectivo
+  static const dados = '/registo/dados'; // Dados
+  static const aPreparar = '/registo/a-preparar'; // APreparar
+  static const plano = '/registo/plano'; // Plano
 
   // Escolher o tema (a partir da trilha ou das estatísticas)
   static const categorias = '/categorias'; // J02
@@ -25,11 +32,16 @@ abstract final class Rotas {
   static const semVidas = '/sem-vidas'; // X03
   static const sequencia = '/sequencia'; // X01
 
-  // Abas
-  static const trilha = '/trilha'; // T04 / T01 / T03
-  static const novoNivel = '/trilha/$novoNivelSegment'; // X02
+  // Abas (fluxo novo): Início, Estudar, Jogar, Progresso, Perfil
+  static const inicio = '/inicio'; // Home
+  static const estudar = '/estudar'; // Estudar
+  static const progresso = '/progresso'; // Prog7
+
+  // Trilha antiga, dentro da aba Início até à etapa 4 (Caminho)
+  static const trilha = '/inicio/$trilhaSegment'; // T04 / T01 / T03
+  static const trilhaSegment = 'trilha';
+  static const novoNivel = '$trilha/$novoNivelSegment'; // X02
   static const novoNivelSegment = 'novo-nivel';
-  static const estudo = '/estudo'; // Z01
   static const desafios = '/desafios'; // J01
   static const batalhas = '/desafios/$batalhasSegment'; // K01
   static const batalhasSegment = 'batalhas';
@@ -60,8 +72,7 @@ abstract final class Rotas {
   static const semLigacao = '/sem-ligacao'; // F27
   static const avisos = '/avisos'; // H39
 
-  // Fluxo novo (dondza-fluxo). O comentário diz o nome do ecrã no fluxo.
-  static const inicio = '/inicio'; // Home
+  // Jogo (fluxo novo)
   static const jogoPergunta = '/jogo/pergunta'; // Pergunta
 
   /// Página de amostra dos componentes (desenvolvimento).

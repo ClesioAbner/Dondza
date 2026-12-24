@@ -10,7 +10,7 @@ import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/sessao.dart';
 
-/// Capturas da capa, da escolha de tema e da lição, para comparar
+/// Capturas da escolha de tema e da lição, para comparar
 /// com `dondza-design/screenshots/`. O fluxo é jogado com toques reais.
 void main() {
   setUpAll(loadAppFonts);
@@ -19,12 +19,6 @@ void main() {
     await tester.tap(find.text(text).last);
     await settleImages(tester);
   }
-
-  testWidgets('A06 Entrada', (tester) async {
-    await pumpDondza(tester, Rotas.entrada, overrides: sessao(profile: null));
-    await settleImages(tester);
-    await expectScreen('A06_Entrada');
-  });
 
   // Com uma disciplina já escolhida, como no design.
   List<Override> comMatematica() =>

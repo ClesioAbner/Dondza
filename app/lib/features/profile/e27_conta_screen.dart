@@ -73,7 +73,7 @@ class EcraContaSeguranca extends ConsumerWidget {
             height: 52,
             onPressed: () {
               ref.read(contaProvider.notifier).signOut();
-              context.go(Rotas.entrada);
+              context.go(Rotas.capa);
             },
           ),
           LigacaoIcone(

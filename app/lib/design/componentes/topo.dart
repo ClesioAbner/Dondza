@@ -1,0 +1,98 @@
+import 'package:flutter/widgets.dart';
+
+import '../cores.dart';
+import '../icones.dart';
+import '../letra.dart';
+import '../medidas.dart';
+import 'tocavel.dart';
+
+/// Topo dos ecrãs sem abas: 52 de altura, a seta «Voltar» de 48 (10 dp
+/// para fora da margem, como o `margin-left: -10px` dos HTML) e o título
+/// opcional ao centro.
+class Topo extends StatelessWidget {
+  const Topo({
+    super.key,
+    required this.onVoltar,
+    this.titulo,
+    this.icone = Icones.voltar,
+    this.rotulo = 'Voltar',
+    this.direita,
+  });
+
+  final VoidCallback onVoltar;
+  final String? titulo;
+
+  /// A seta por omissão; o × nos ecrãs que se fecham.
+  final String icone;
+
+  /// O `aria-label` do botão.
+  final String rotulo;
+
+  /// Um botão à direita (ex.: «Saltar»).
+  final Widget? direita;
+
+  /// O que o botão sai da margem para a esquerda.
+  static const recuo = 10.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final titulo = this.titulo;
+    return SizedBox(
+      height: Altura.topo,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          if (titulo != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Altura.toque),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  titulo,
+                  style: Letra.botao,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          Positioned(
+            left: -recuo,
+            child: BotaoIcone(icone: icone, rotulo: rotulo, onTap: onVoltar),
+          ),
+          if (direita case final direita?) Positioned(right: 0, child: direita),
+        ],
+      ),
+    );
+  }
+}
+
+/// Botão só com ícone, de 48 × 48 (alvo de toque mínimo).
+class BotaoIcone extends StatelessWidget {
+  const BotaoIcone({
+    super.key,
+    required this.icone,
+    required this.rotulo,
+    required this.onTap,
+    this.cor = Cor.texto,
+  });
+
+  final String icone;
+
+  /// O `aria-label` dos HTML: é o que o leitor de ecrã diz.
+  final String rotulo;
+  final VoidCallback onTap;
+  final Color cor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tocavel(
+      onTap: onTap,
+      rotulo: rotulo,
+      child: SizedBox.square(
+        dimension: Altura.toque,
+        child: Center(child: Icone(icone, cor: cor)),
+      ),
+    );
+  }
+}

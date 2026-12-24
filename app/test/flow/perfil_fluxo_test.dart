@@ -3,7 +3,7 @@ import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/account/controlador_conta.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/core/settings/repositorio_definicoes.dart';
-import 'package:dondza/features/onboarding/a06_entrada_screen.dart';
+import 'package:dondza/features/entrada/capa_screen.dart';
 import 'package:dondza/features/profile/e21_perfil_screen.dart';
 import 'package:dondza/features/profile/e24_definicoes_screen.dart';
 import 'package:dondza/features/profile/e28_editar_perfil_screen.dart';
@@ -34,11 +34,11 @@ void main() {
   testWidgets('sem sessão, abrir o Perfil mostra a capa', (tester) async {
     await pumpDondza(tester, Rotas.perfil, overrides: sessao(profile: null));
     await settleImages(tester);
-    expect(find.byType(EcraEntrada), findsOneWidget);
+    expect(find.byType(EcraCapa), findsOneWidget);
     expect(find.byType(EcraPerfil), findsNothing);
   });
 
-  testWidgets('E21 → E24 → E27 → H43 → H44 → A06 apaga a conta', (
+  testWidgets('E21 → E24 → E27 → H43 → H44 → Capa apaga a conta', (
     tester,
   ) async {
     await pumpDondza(tester, Rotas.perfil, overrides: sessao(profile: ana));
@@ -60,7 +60,7 @@ void main() {
     expect(container(tester).read(contaProvider).signedIn, isFalse);
 
     await tap(tester, find.text('Voltar ao início'));
-    expect(find.byType(EcraEntrada), findsOneWidget);
+    expect(find.byType(EcraCapa), findsOneWidget);
   });
 
   testWidgets('E28: mudar o nome e guardar volta ao perfil atualizado', (
@@ -123,7 +123,7 @@ void main() {
     );
     await settleImages(tester);
     await tap(tester, find.text('Terminar sessão'));
-    expect(find.byType(EcraEntrada), findsOneWidget);
+    expect(find.byType(EcraCapa), findsOneWidget);
     expect(container(tester).read(contaProvider).signedIn, isFalse);
   });
 }

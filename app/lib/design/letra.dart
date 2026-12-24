@@ -88,6 +88,16 @@ abstract final class Letra {
     color: Cor.texto,
   );
 
+  /// Texto por baixo dos títulos: 15, altura 1,5, cor secundária.
+  static const corpo = TextStyle(
+    fontFamily: familia,
+    fontSize: 15,
+    fontWeight: FontWeight.w400,
+    height: 1.5,
+    letterSpacing: 0,
+    color: Cor.textoSecundario,
+  );
+
   /// Texto de apoio: 13, peso 400, cor secundária.
   static const apoio = TextStyle(
     fontFamily: familia,

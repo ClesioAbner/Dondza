@@ -15,7 +15,7 @@ class EcraContaApagada extends StatelessWidget {
       actionGap: 34,
       action: Botao(
         label: 'Voltar ao início',
-        onPressed: () => context.go(Rotas.entrada),
+        onPressed: () => context.go(Rotas.capa),
       ),
       body: Padding(
         // 230 dp no HTML, que começa 8 dp acima da barra de estado.

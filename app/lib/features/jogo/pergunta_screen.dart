@@ -50,14 +50,14 @@ class _Conteudo extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(
-            left: Margem.jogo - _recuoSair,
-            right: Margem.jogo,
+            left: Margem.ecra - _recuoSair,
+            right: Margem.ecra,
           ),
           child: TopoPergunta(emJogo: emJogo, onSair: sair),
         ),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: Margem.jogo),
+            padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -82,7 +82,7 @@ class _Conteudo extends ConsumerWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Margem.jogo, 8, Margem.jogo, 8),
+          padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
           child: estado.verificada
               ? Botao('Continuar', onTap: sair)
               : Botao(

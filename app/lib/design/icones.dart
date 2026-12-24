@@ -18,16 +18,38 @@ abstract final class Icones {
   static const mais = 'M12 5v14M5 12h14';
   static const fechar = 'M6 6l12 12M18 6L6 18';
   static const certo = 'M5 12.5l4.5 4.5L19 7';
+  static const voltar = 'M15 5l-7 7 7 7';
+  static const seguinte = 'M9 5l7 7-7 7';
+  static const estrela =
+      'M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z';
+  static const relogio = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2';
+  static const pessoas =
+      'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 7';
+  static const cadeado = 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z';
+  static const bandeira = 'M5 21V4h12l-2 4 2 4H5';
+  static const sino = 'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4';
+  static const enviar = 'M12 16V4M7 9l5-5 5 5M5 20h14';
+  static const definicoes =
+      'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2';
 }
 
 /// Um ícone de [Icones] com a cor e o tamanho dados. É decorativo: quem o
 /// usa dá o texto ao leitor de ecrã.
 class Icone extends StatelessWidget {
-  const Icone(this.traco, {super.key, required this.cor, this.tamanho = 24});
+  const Icone(
+    this.traco, {
+    super.key,
+    required this.cor,
+    this.tamanho = 24,
+    this.espessura = 2,
+  });
 
   final String traco;
   final Color cor;
   final double tamanho;
+
+  /// O `stroke-width` (2 em quase todos; 3 no visto das escolhas).
+  final double espessura;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +64,7 @@ class Icone extends StatelessWidget {
     final opacidade = cor.a;
     return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">'
         '<path d="$traco" fill="none" stroke="$rgb" stroke-opacity="$opacidade" '
-        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        'stroke-width="$espessura" stroke-linecap="round" stroke-linejoin="round"/>'
         '</svg>';
   }
 }
