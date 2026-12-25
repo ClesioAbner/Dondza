@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/nivel_trilha.dart';
@@ -30,7 +31,13 @@ class ControladorCaminhos extends Notifier<Map<String, ProgressoCaminho>> {
     );
     if (fim.avancou) {
       state = {...state, disciplina: depois};
-      await ref.read(repositorioCaminhoProvider).guardar(state);
+      try {
+        await ref.read(repositorioCaminhoProvider).guardar(state);
+      } on Object catch (erro) {
+        // Não guardar no telemóvel não pode prender o aluno no fim da lição:
+        // o passo conta nesta sessão.
+        debugPrint('Caminho por guardar: $erro');
+      }
     }
     ref.read(fimLicaoProvider.notifier).mostrar(fim);
     return fim;

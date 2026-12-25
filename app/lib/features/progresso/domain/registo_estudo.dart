@@ -152,12 +152,19 @@ class ResumoProgresso {
             atual: i == 0,
           ),
       ],
+      // 4 barras para 30 dias: a S1 leva também os 2 dias mais antigos,
+      // para as barras somarem o número do anel.
       Periodo.mes => [
         for (var semana = 3; semana >= 0; semana--)
           Barra(
             rotulo: 'S${4 - semana}',
             valor: [
-              for (var d = 0; d < 7; d++) em(semana * 7 + d)?.respostas ?? 0,
+              for (
+                var d = semana * 7;
+                d < (semana == 3 ? periodo.dias : semana * 7 + 7);
+                d++
+              )
+                em(d)?.respostas ?? 0,
             ].fold(0, (soma, n) => soma + n),
             atual: semana == 0,
           ),

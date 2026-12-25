@@ -43,6 +43,13 @@ class _EstadoTocavel extends State<Tocavel> {
     if (_premido != valor) setState(() => _premido = valor);
   }
 
+  @override
+  void didUpdateWidget(Tocavel antigo) {
+    super.didUpdateWidget(antigo);
+    // Desligado com o dedo em cima: não fica encolhido.
+    if (widget.onTap == null) _premido = false;
+  }
+
   void _tocar() {
     HapticFeedback.selectionClick();
     widget.onTap?.call();
@@ -58,6 +65,9 @@ class _EstadoTocavel extends State<Tocavel> {
       selected: widget.escolhido,
       label: widget.rotulo,
       excludeSemantics: widget.rotulo != null,
+      // Com [rotulo], o que está dentro (o GestureDetector incluído) sai da
+      // semântica: o toque do leitor de ecrã tem de vir daqui.
+      onTap: ativo ? _tocar : null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: ativo ? _tocar : null,

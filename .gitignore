@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Instruções do assistente (ficam só no computador)
+CLAUDE.md
+**/CLAUDE.md
+.claude/

@@ -119,6 +119,26 @@ void main() {
       expect(resumo.barras.last.atual, isTrue);
     });
 
+    test('30 dias: as 4 barras somam o número do anel', () {
+      // Respostas há 29 dias: fora das 4 semanas, mas dentro dos 30.
+      final dias = [
+        DiaEstudo(
+          dia: testNow.subtract(const Duration(days: 29)),
+          respostas: 6,
+          certas: 4,
+        ),
+        DiaEstudo(dia: testNow, respostas: 3, certas: 3),
+      ];
+      final resumo = ResumoProgresso.de(
+        dias,
+        periodo: Periodo.mes,
+        hoje: testNow,
+        meta: 10,
+      );
+      expect(resumo.perguntas, 9);
+      expect([for (final b in resumo.barras) b.valor], [6, 0, 0, 3]);
+    });
+
     test('sem respostas no período, tudo a zero', () {
       final resumo = ResumoProgresso.de(
         const [],

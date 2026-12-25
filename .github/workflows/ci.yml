@@ -1,0 +1,97 @@
+# CI da app Dondza: em cada push e pull request verifica o código e
+# confirma que o APK compila. Não publica nada (ainda não há releases).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Um push novo cancela a verificação antiga do mesmo ramo.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # A mesma versão do computador de desenvolvimento.
+  FLUTTER_VERSION: 3.50.3
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  verificar:
+    name: Formato, análise e testes
+    # Os goldens (test/golden/goldens) foram gerados em Windows: a letra
+    # desenha-se um pouco diferente noutros sistemas.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Pacotes
+        run: flutter pub get
+
+      - name: Formato (dart format)
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Análise (flutter analyze)
+        run: flutter analyze
+
+      - name: Testes (flutter test)
+        run: flutter test --timeout 60s
+
+      # Se um golden falhar, as imagens com a diferença ficam para ver.
+      - name: Guardar diferenças dos goldens
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goldens-falhados
+          path: app/test/**/failures/
+          retention-days: 7
+
+  apk:
+    name: APK compila
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # O Gradle do projecto usa Java 17.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Pacotes
+        run: flutter pub get
+
+      # APK de debug: só confirma que a app compila para Android.
+      # Não é assinado para a loja nem publicado.
+      - name: Compilar APK (debug)
+        run: flutter build apk --debug
+
+      - name: Guardar o APK de teste
+        uses: actions/upload-artifact@v4
+        with:
+          name: dondza-debug-apk
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
