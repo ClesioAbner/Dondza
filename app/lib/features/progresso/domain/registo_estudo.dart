@@ -10,12 +10,19 @@ class DiaEstudo {
     required this.dia,
     required this.respostas,
     required this.certas,
+    this.disciplinas = const {},
   });
 
   factory DiaEstudo.fromJson(Map<String, Object?> json) => DiaEstudo(
     dia: DateTime.parse(json['dia']! as String),
     respostas: json['respostas']! as int,
     certas: json['certas']! as int,
+    // Os dias guardados antes do Relatório não têm disciplinas.
+    disciplinas: {
+      for (final MapEntry(:key, :value)
+          in (json['disciplinas'] as Map<String, Object?>? ?? {}).entries)
+        key: Contagem.fromJson(value! as Map<String, Object?>),
+    },
   );
 
   /// Só a data, sem horas.
@@ -23,10 +30,22 @@ class DiaEstudo {
   final int respostas;
   final int certas;
 
-  DiaEstudo mais({required bool certa}) => DiaEstudo(
+  /// As respostas de cada disciplina (`mat`, `por`…), para o Relatório do
+  /// dia. As do estudo com documentos contam só no total.
+  final Map<String, Contagem> disciplinas;
+
+  DiaEstudo mais({required bool certa, String? disciplina}) => DiaEstudo(
     dia: dia,
     respostas: respostas + 1,
     certas: certas + (certa ? 1 : 0),
+    disciplinas: disciplina == null
+        ? disciplinas
+        : {
+            ...disciplinas,
+            disciplina: (disciplinas[disciplina] ?? const Contagem()).mais(
+              certa: certa,
+            ),
+          },
   );
 
   Map<String, Object?> toJson() => {
@@ -36,7 +55,30 @@ class DiaEstudo {
         '${dia.day.toString().padLeft(2, '0')}',
     'respostas': respostas,
     'certas': certas,
+    if (disciplinas.isNotEmpty)
+      'disciplinas': {
+        for (final MapEntry(:key, :value) in disciplinas.entries)
+          key: value.toJson(),
+      },
   };
+}
+
+/// Quantas respostas e quantas certas (de uma disciplina, num dia).
+class Contagem {
+  const Contagem({this.respostas = 0, this.certas = 0});
+
+  factory Contagem.fromJson(Map<String, Object?> json) => Contagem(
+    respostas: json['respostas']! as int,
+    certas: json['certas']! as int,
+  );
+
+  final int respostas;
+  final int certas;
+
+  Contagem mais({required bool certa}) =>
+      Contagem(respostas: respostas + 1, certas: certas + (certa ? 1 : 0));
+
+  Map<String, Object?> toJson() => {'respostas': respostas, 'certas': certas};
 }
 
 /// Os dois períodos do Progresso.

@@ -15,6 +15,7 @@ class Cartao extends StatelessWidget {
     this.rotulo,
     this.altura,
     this.padding = EdgeInsets.zero,
+    this.sombra = Sombra.cartao,
   });
 
   final Widget child;
@@ -28,6 +29,9 @@ class Cartao extends StatelessWidget {
   final double? altura;
   final EdgeInsetsGeometry padding;
 
+  /// A sombra da Home, ou [Sombra.suave] nos cartões do Perfil.
+  final List<BoxShadow> sombra;
+
   @override
   Widget build(BuildContext context) {
     final cartao = Container(
@@ -36,7 +40,7 @@ class Cartao extends StatelessWidget {
       decoration: BoxDecoration(
         color: CorExtra.branco,
         borderRadius: BorderRadius.circular(Raio.cartao),
-        boxShadow: Sombra.cartao,
+        boxShadow: sombra,
       ),
       child: child,
     );

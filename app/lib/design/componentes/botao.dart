@@ -18,6 +18,11 @@ import 'tocavel.dart';
 /// - [Botao.contornoClaro]: transparente com contorno branco, sobre foto.
 /// - [Botao.texto]: só o texto verde-escuro, 48 de altura, o segundo botão
 ///   de um ecrã (Resultado: «Voltar ao início»).
+/// - [Botao.perigo]: vermelho, para apagar a conta (ApagarConta).
+/// - [Botao.textoPerigo]: só o texto vermelho a 14 (Definições: «Apagar
+///   conta»).
+/// - [Botao.linha]: sem fundo, contorno de 1,5, 48 de altura e cantos de 16
+///   (Perfil: «Editar perfil»).
 class Botao extends StatelessWidget {
   const Botao(
     this.texto, {
@@ -76,6 +81,27 @@ class Botao extends StatelessWidget {
       simbolo = null,
       forte = false;
 
+  const Botao.perigo(this.texto, {super.key, required this.onTap})
+    : _estilo = _Estilo.perigo,
+      icone = null,
+      relevo = false,
+      simbolo = null,
+      forte = false;
+
+  const Botao.textoPerigo(this.texto, {super.key, required this.onTap})
+    : _estilo = _Estilo.textoPerigo,
+      icone = null,
+      relevo = false,
+      simbolo = null,
+      forte = false;
+
+  const Botao.linha(this.texto, {super.key, required this.onTap})
+    : _estilo = _Estilo.linha,
+      icone = null,
+      relevo = false,
+      simbolo = null,
+      forte = false;
+
   final String texto;
 
   /// `null` desliga o botão.
@@ -104,7 +130,7 @@ class Botao extends StatelessWidget {
     final claro = _estilo == _Estilo.claro;
     final peso = claro || forte ? FontWeight.w800 : _estilo.peso;
     final estilo = Letra.botao.copyWith(
-      fontSize: claro ? 15 : 16,
+      fontSize: _estilo.tamanhoLetra,
       fontWeight: peso,
       color: cores.texto,
     );
@@ -116,9 +142,7 @@ class Botao extends StatelessWidget {
       alignment: claro ? null : Alignment.center,
       decoration: BoxDecoration(
         color: cores.fundo,
-        borderRadius: BorderRadius.circular(
-          claro ? Raio.botaoCartao : Raio.botao,
-        ),
+        borderRadius: BorderRadius.circular(_estilo.raio),
         border: cores.contorno == null
             ? null
             : Border.all(
@@ -172,7 +196,10 @@ enum _Estilo {
   laranja(Altura.botao, FontWeight.w800),
   contorno(Altura.botao, FontWeight.w700),
   contornoClaro(52, FontWeight.w600),
-  texto(Altura.toque, FontWeight.w700);
+  texto(Altura.toque, FontWeight.w700),
+  perigo(Altura.botao, FontWeight.w700),
+  textoPerigo(Altura.toque, FontWeight.w700),
+  linha(Altura.toque, FontWeight.w700);
 
   const _Estilo(this.altura, this.peso);
 
@@ -181,6 +208,20 @@ enum _Estilo {
 
   /// `inset 0 0 0 1.5px` (contorno) e `inset 0 0 0 2px` (contorno claro).
   double get larguraContorno => this == contornoClaro ? 2 : 1.5;
+
+  /// 15 nos botões dentro de cartões e no «Editar perfil», 14 no «Apagar
+  /// conta» das Definições, 16 nos outros.
+  double get tamanhoLetra => switch (this) {
+    claro || linha => 15,
+    textoPerigo => 14,
+    _ => 16,
+  };
+
+  double get raio => switch (this) {
+    claro => Raio.botaoCartao,
+    linha => Raio.campo,
+    _ => Raio.botao,
+  };
 
   ({Color? fundo, Color texto, Color? contorno}) get cores => switch (this) {
     principal => (fundo: Cor.verde, texto: CorExtra.branco, contorno: null),
@@ -198,5 +239,8 @@ enum _Estilo {
       contorno: CorExtra.brancoContorno,
     ),
     texto => (fundo: null, texto: Cor.verdeEscuro, contorno: null),
+    perigo => (fundo: CorExtra.perigo, texto: CorExtra.branco, contorno: null),
+    textoPerigo => (fundo: null, texto: CorExtra.perigo, contorno: null),
+    linha => (fundo: null, texto: Cor.texto, contorno: CorExtra.contorno),
   };
 }

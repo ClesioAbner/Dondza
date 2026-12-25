@@ -15,7 +15,8 @@ class ControladorRegisto extends Notifier<List<DiaEstudo>> {
   @override
   List<DiaEstudo> build() => ref.watch(repositorioRegistoProvider).ler();
 
-  Future<void> registar({required bool certa}) async {
+  /// Conta uma resposta de hoje; com [disciplina], também no Relatório.
+  Future<void> registar({required bool certa, String? disciplina}) async {
     final hoje = dayOf(ref.read(relogioProvider)());
     final limite = DateTime(hoje.year, hoje.month, hoje.day - diasGuardados);
     final outros = [
@@ -27,6 +28,7 @@ class ControladorRegisto extends Notifier<List<DiaEstudo>> {
       ...outros,
       (deHoje ?? DiaEstudo(dia: hoje, respostas: 0, certas: 0)).mais(
         certa: certa,
+        disciplina: disciplina,
       ),
     ];
     try {

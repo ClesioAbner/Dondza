@@ -43,6 +43,7 @@ flutter:
     - assets/data/inicio.json
     - assets/data/licao_demo.json
     - assets/data/liga.json
+    - assets/data/numeros_perfil.json
     - assets/data/perfil.json
     - assets/data/trilha.json
     # Disciplinas e jogos do fluxo novo (dondza-fluxo/dados).

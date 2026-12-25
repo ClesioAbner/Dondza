@@ -15,13 +15,15 @@ import io.flutter.plugin.common.MethodChannel
  * A actividade da app. Atende dois canais:
  * - `dondza/lembretes` (`servico_lembretes.dart`): pedir a licença das
  *   notificações, marcar ou desmarcar o lembrete diário e abrir as definições;
- * - `dondza/ficheiros` (`seletor_ficheiros.dart`): o selector de ficheiros.
+ * - `dondza/ficheiros`: o selector de ficheiros (`seletor_ficheiros.dart`) e
+ *   o de fotografias (`seletor_fotografia.dart`).
  */
 class MainActivity : FlutterActivity() {
     /** A resposta ao pedido de licença que está no ecrã. */
     private var pedido: MethodChannel.Result? = null
 
     private val ficheiros = SeletorFicheiros(this)
+    private val fotografias = SeletorFotografia(this)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -46,11 +48,13 @@ class MainActivity : FlutterActivity() {
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_FICHEIROS)
             .setMethodCallHandler { chamada, resposta ->
-                if (chamada.method == "escolher") {
-                    val limite = chamada.argument<Number>("limite")?.toLong() ?: 0L
-                    ficheiros.escolher(limite, resposta)
-                } else {
-                    resposta.notImplemented()
+                when (chamada.method) {
+                    "escolher" -> {
+                        val limite = chamada.argument<Number>("limite")?.toLong() ?: 0L
+                        ficheiros.escolher(limite, resposta)
+                    }
+                    "fotografia" -> fotografias.escolher(resposta)
+                    else -> resposta.notImplemented()
                 }
             }
     }
@@ -86,7 +90,9 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (!ficheiros.resultado(requestCode, resultCode, data)) {
+        if (!ficheiros.resultado(requestCode, resultCode, data) &&
+            !fotografias.resultado(requestCode, resultCode, data)
+        ) {
             super.onActivityResult(requestCode, resultCode, data)
         }
     }

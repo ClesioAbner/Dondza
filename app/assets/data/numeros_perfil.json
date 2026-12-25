@@ -1,0 +1,11 @@
+{
+  "diasSeguidos": 7,
+  "xp": 520,
+  "lugarLiga": 12,
+  "medalhas": [
+    { "nome": "Campeão", "imagem": "ic_trofeu.png" },
+    { "nome": "7 dias", "imagem": "ic_diario.png" },
+    { "nome": "Duelista", "imagem": "ic_batalha.png" },
+    { "nome": "Contas", "imagem": "ic_matematica.png" }
+  ]
+}

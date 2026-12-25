@@ -49,17 +49,18 @@ import '../features/lesson/b14_verdadeiro_falso_screen.dart';
 import '../features/lesson/b15_completa_screen.dart';
 import '../features/lesson/x01_sequencia_screen.dart';
 import '../features/lesson/x03_sem_vidas_screen.dart';
-import '../features/profile/e21_perfil_screen.dart';
+import '../features/perfil/apagar_conta_screen.dart';
+import '../features/perfil/conta_apagada_screen.dart';
+import '../features/perfil/definicoes_screen.dart';
+import '../features/perfil/editar_perfil_screen.dart';
+import '../features/perfil/perfil_screen.dart';
+import '../features/perfil/relatorio_screen.dart';
 import '../features/profile/e22_medalhas_screen.dart';
 import '../features/profile/e23_progresso_screen.dart';
-import '../features/profile/e24_definicoes_screen.dart';
 import '../features/profile/e25_dados_screen.dart';
 import '../features/profile/e26_notificacoes_screen.dart';
 import '../features/profile/e27_conta_screen.dart';
-import '../features/profile/e28_editar_perfil_screen.dart';
 import '../features/profile/e29_privacidade_screen.dart';
-import '../features/profile/h43_apagar_conta_screen.dart';
-import '../features/profile/h44_conta_apagada_screen.dart';
 import '../features/progresso/progresso_screen.dart';
 import '../features/sample/amostra_screen.dart';
 import '../features/shell/estrutura_abas.dart';
@@ -294,19 +295,22 @@ List<RouteBase> _lesson() => [
   _fade(Rotas.sequencia, const EcraSequencia()),
 ];
 
-/// Os ecrãs do perfil (E22–E29, H43, H44), em ecrã inteiro por cima das
-/// abas. O E21 é a raiz da aba Perfil.
+/// Os ecrãs do perfil, em ecrã inteiro por cima das abas. O Perfil é a raiz
+/// da aba. Medalhas (E22), estatísticas (E23), dados (E25), notificações
+/// (E26), conta (E27) e privacidade (E29) são ainda os ecrãs antigos: o
+/// fluxo novo não os redesenhou.
 List<RouteBase> _profile() => [
   _fade(Rotas.medalhas, const EcraMedalhas()),
   _fade(Rotas.estatisticas, const EcraEstatisticas()),
-  _fade(Rotas.editarPerfil, const EcraEditarPerfil()),
-  _fade(Rotas.definicoes, const EcraDefinicoes()),
+  _fade(Rotas.editarPerfil, _novo(const EcraEditarPerfil())),
+  _fade(Rotas.relatorio, _novo(const EcraRelatorio())),
+  _fade(Rotas.definicoes, _novo(const EcraDefinicoes())),
   _fade(Rotas.poupancaDados, const EcraPoupancaDados()),
   _fade(Rotas.notificacoes, const EcraNotificacoes()),
   _fade(Rotas.contaSeguranca, const EcraContaSeguranca()),
   _fade(Rotas.privacidade, const EcraPrivacidade()),
-  _fade(Rotas.apagarConta, const EcraApagarConta()),
-  _fade(Rotas.contaApagada, const EcraContaApagada()),
+  _fade(Rotas.apagarConta, _novo(const EcraApagarConta())),
+  _fade(Rotas.contaApagada, _novo(const EcraContaApagada())),
 ];
 
 /// A batalha 1 contra 1 (K02–K05, K08) e os outros ecrãs dos desafios, em
@@ -324,8 +328,8 @@ List<RouteBase> _challenges() => [
 ];
 
 /// As 5 abas do fluxo novo (Início, Estudar, Jogar, Progresso, Perfil),
-/// cada uma com a sua pilha. Jogar e Perfil mostram os ecrãs antigos
-/// equivalentes até à etapa de cada um.
+/// cada uma com a sua pilha. Jogar mostra os ecrãs antigos equivalentes
+/// até à etapa dos duelos.
 StatefulShellRoute _abas(GlobalKey<NavigatorState> rootKey) {
   return StatefulShellRoute.indexedStack(
     builder: (_, _, navegacao) => EstruturaAbas(navegacao: navegacao),
@@ -338,7 +342,9 @@ StatefulShellRoute _abas(GlobalKey<NavigatorState> rootKey) {
       StatefulShellBranch(
         routes: [_instant(Rotas.progresso, _novo(const EcraProgresso()))],
       ),
-      StatefulShellBranch(routes: [_instant(Rotas.perfil, const EcraPerfil())]),
+      StatefulShellBranch(
+        routes: [_instant(Rotas.perfil, _novo(const EcraPerfil()))],
+      ),
     ],
   );
 }

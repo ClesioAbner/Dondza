@@ -9,7 +9,8 @@ import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/sessao.dart';
 
-/// Capturas do perfil (E21–E29, H43, H44), para comparar com
+/// Capturas dos ecrãs antigos do perfil que o fluxo novo ainda não
+/// substituiu (E22, E23, E25, E26, E27, E29), para comparar com
 /// `dondza-design/screenshots/`. A Ana do design: nível 7 (3320 XP),
 /// 7 dias seguidos, Google e número ligados.
 void main() {
@@ -33,16 +34,12 @@ void main() {
   }
 
   const screens = {
-    Rotas.perfil: 'E21_Perfil',
     Rotas.medalhas: 'E22_Medalhas',
     Rotas.estatisticas: 'E23_Progresso',
-    Rotas.definicoes: 'E24_Definicoes',
     Rotas.poupancaDados: 'E25_Dados',
     Rotas.notificacoes: 'E26_Notificacoes',
     Rotas.contaSeguranca: 'E27_Conta',
-    Rotas.editarPerfil: 'E28_EditarPerfil',
     Rotas.privacidade: 'E29_Privacidade',
-    Rotas.contaApagada: 'H44_ContaApagada',
   };
 
   for (final MapEntry(key: route, value: id) in screens.entries) {
@@ -51,13 +48,4 @@ void main() {
       await expectScreen(id);
     });
   }
-
-  testWidgets('H43 Apagar conta (confirmado)', (tester) async {
-    await open(tester, Rotas.apagarConta);
-    await tester.tap(
-      find.text('Percebo que a conta e os dados são apagados para sempre.'),
-    );
-    await settleImages(tester);
-    await expectScreen('H43_ApagarConta');
-  });
 }

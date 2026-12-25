@@ -21,6 +21,7 @@ class Perfil {
     this.city,
     this.objective,
     this.dailyQuestions = 10,
+    this.photoPath,
   });
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
@@ -38,6 +39,7 @@ class Perfil {
     city: json['city'] as String?,
     objective: Objectivo.fromName(json['objective'] as String?),
     dailyQuestions: json['dailyQuestions'] as int? ?? 10,
+    photoPath: json['photoPath'] as String?,
   );
 
   /// Nome completo (ex.: «Ana Macuácua»).
@@ -76,6 +78,10 @@ class Perfil {
 
   /// Meta diária em perguntas (Dados, Plano).
   final int dailyQuestions;
+
+  /// A fotografia escolhida no EditarPerfil: o caminho da cópia guardada na
+  /// pasta da app. Tem prioridade sobre [photo].
+  final String? photoPath;
 
   /// Primeiro nome (ex.: «Ana»).
   String get firstName => _words.first;
@@ -124,6 +130,7 @@ class Perfil {
     String? city,
     Objectivo? objective,
     int? dailyQuestions,
+    String? photoPath,
   }) {
     return Perfil(
       name: name ?? this.name,
@@ -140,6 +147,7 @@ class Perfil {
       city: city ?? this.city,
       objective: objective ?? this.objective,
       dailyQuestions: dailyQuestions ?? this.dailyQuestions,
+      photoPath: photoPath ?? this.photoPath,
     );
   }
 
@@ -158,5 +166,6 @@ class Perfil {
     'city': city,
     'objective': objective?.name,
     'dailyQuestions': dailyQuestions,
+    'photoPath': photoPath,
   };
 }

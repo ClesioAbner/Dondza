@@ -9,6 +9,7 @@ import 'core/account/repositorio_conta.dart';
 import 'core/progress/repositorio_progresso.dart';
 import 'core/settings/repositorio_definicoes.dart';
 import 'features/caminho/data/repositorio_caminho.dart';
+import 'features/conta/apagar_conta.dart';
 import 'features/estudo/data/gerador_perguntas.dart';
 import 'features/estudo/data/repositorio_estudo.dart';
 import 'features/lembretes/servico_lembretes.dart';
@@ -67,6 +68,8 @@ Future<void> main() async {
             prefs: prefs,
           ),
         ),
+        // Apagar a conta apaga tudo o que está guardado.
+        apagarDadosProvider.overrideWithValue(prefs.clear),
       ],
       child: const DondzaApp(),
     ),

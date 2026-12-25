@@ -19,6 +19,8 @@ class CartaoLinha extends StatelessWidget {
     this.seta = false,
     this.inicio,
     this.tamanhoSeta = 20,
+    this.fim,
+    this.espacoDetalhe = 0,
   });
 
   final String titulo;
@@ -38,11 +40,19 @@ class CartaoLinha extends StatelessWidget {
   /// O tamanho da seta: 20, ou 18 nas listas do estudo (Estudar, Reportar).
   final double tamanhoSeta;
 
+  /// Um widget à direita, no lugar da seta (o interruptor das Definições).
+  final Widget? fim;
+
+  /// Entre o título e o detalhe: o `margin-top:2px` dos HTML. Os ecrãs das
+  /// etapas 1 a 5 ainda usam 0 (as capturas deles foram aprovadas assim).
+  final double espacoDetalhe;
+
   @override
   Widget build(BuildContext context) {
     final valor = this.valor;
     final detalhe = this.detalhe;
     final inicio = this.inicio;
+    final fim = this.fim;
     final cartao = Container(
       constraints: BoxConstraints(minHeight: alturaMinima),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -60,7 +70,10 @@ class CartaoLinha extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(titulo, style: Letra.seccao),
-                if (detalhe != null) Text(detalhe, style: Letra.apoio),
+                if (detalhe != null) ...[
+                  SizedBox(height: espacoDetalhe),
+                  Text(detalhe, style: Letra.apoio),
+                ],
               ],
             ),
           ),
@@ -76,6 +89,7 @@ class CartaoLinha extends StatelessWidget {
               tamanho: tamanhoSeta,
             ),
           ],
+          if (fim != null) ...[const SizedBox(width: 12), fim],
         ],
       ),
     );

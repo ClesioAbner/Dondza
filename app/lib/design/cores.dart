@@ -93,4 +93,7 @@ abstract final class CorExtra {
 
   /// O visto do aviso escuro «Obrigado. Vamos rever.» (Reportado).
   static const certoNoite = Color(0xFF8FE0A8);
+
+  /// Apagar a conta: o botão e o texto vermelhos (ApagarConta, Definições).
+  static const perigo = Color(0xFFBA1A1A);
 }

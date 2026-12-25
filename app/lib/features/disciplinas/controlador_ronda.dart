@@ -44,7 +44,9 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
       if (!ref.mounted) return;
       state = AsyncData(ronda.corrigir(correcao));
       unawaited(
-        ref.read(registoProvider.notifier).registar(certa: correcao.certa),
+        ref
+            .read(registoProvider.notifier)
+            .registar(certa: correcao.certa, disciplina: fonte.disciplina),
       );
     } finally {
       _aVerificar = false;

@@ -3,6 +3,9 @@ import '../../../core/nivel_trilha.dart';
 /// De onde vêm as perguntas de uma ronda.
 sealed class FonteRonda {
   const FonteRonda();
+
+  /// A disciplina das perguntas (`mat`, `geo`…), para o registo do dia.
+  String get disciplina;
 }
 
 /// As perguntas de uma disciplina (Q_xxx).
@@ -10,6 +13,9 @@ final class FonteDisciplina extends FonteRonda {
   const FonteDisciplina(this.id);
 
   final String id;
+
+  @override
+  String get disciplina => id;
 
   @override
   bool operator ==(Object other) => other is FonteDisciplina && other.id == id;
@@ -52,6 +58,9 @@ final class FonteGeo extends FonteRonda {
   final ModoGeo modo;
 
   @override
+  String get disciplina => 'geo';
+
+  @override
   bool operator ==(Object other) => other is FonteGeo && other.modo == modo;
 
   @override
@@ -63,6 +72,7 @@ final class FonteGeo extends FonteRonda {
 final class FonteLicao extends FonteRonda {
   const FonteLicao({required this.disciplina, required this.nivel});
 
+  @override
   final String disciplina;
   final NivelTrilha nivel;
 

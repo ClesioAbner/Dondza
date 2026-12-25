@@ -19,6 +19,7 @@ export 'componentes/esqueleto.dart';
 export 'componentes/estados.dart';
 export 'componentes/folha.dart';
 export 'componentes/imagem.dart';
+export 'componentes/interruptor.dart';
 export 'componentes/logo.dart';
 export 'componentes/opcao_resposta.dart';
 export 'componentes/segmentos.dart';

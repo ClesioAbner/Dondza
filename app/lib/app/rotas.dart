@@ -96,19 +96,20 @@ abstract final class Rotas {
   static const batalhasSegment = 'batalhas';
   static const liga = '/liga'; // R01
   static const turma = '/liga/turma'; // C15
-  static const perfil = '/perfil'; // E21
+  static const perfil = '/perfil'; // Perfil, SkPerfil
 
   // Perfil (ecrã inteiro, por cima das abas)
   static const medalhas = '/perfil/medalhas'; // E22
   static const estatisticas = '/perfil/estatisticas'; // E23
-  static const editarPerfil = '/perfil/editar'; // E28
-  static const definicoes = '/perfil/definicoes'; // E24
+  static const editarPerfil = '/perfil/editar'; // EditarPerfil, ClasseEditar
+  static const relatorio = '/perfil/relatorio'; // Relatorio
+  static const definicoes = '/perfil/definicoes'; // Definicoes
   static const poupancaDados = '/perfil/definicoes/dados'; // E25
   static const notificacoes = '/perfil/definicoes/notificacoes'; // E26
   static const contaSeguranca = '/perfil/definicoes/conta'; // E27
   static const privacidade = '/perfil/definicoes/privacidade'; // E29
-  static const apagarConta = '/perfil/definicoes/conta/apagar'; // H43
-  static const contaApagada = '/conta-apagada'; // H44
+  static const apagarConta = '/perfil/definicoes/conta/apagar'; // ApagarConta
+  static const contaApagada = '/conta-apagada'; // ContaApagada
 
   // Desafios (ecrã inteiro, por cima das abas)
   static const procurar = '/batalha/procurar'; // K02

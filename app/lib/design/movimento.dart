@@ -56,6 +56,10 @@ abstract final class Movimento {
   /// `.ring`: o anel do Progresso enche em 1,2 s, depois de 0,2 s.
   static const anel = Duration(milliseconds: 1200);
   static const atrasoAnel = Duration(milliseconds: 200);
+
+  /// O círculo do interruptor a mudar de lado (os HTML são estáticos: o
+  /// tempo do interruptor do Android).
+  static const interruptor = Duration(milliseconds: 200);
 }
 
 extension MovimentoContexto on BuildContext {
