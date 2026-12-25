@@ -81,6 +81,10 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     return switch (fonte) {
       FonteDisciplina(:final id) => _rondaDisciplina(banco.disciplina(id)),
       FonteGeo(:final modo) => _rondaGeo(banco, modo),
+      FonteLicao(:final disciplina, :final nivel) => _rondaLicao(
+        banco.disciplina(disciplina),
+        nivel,
+      ),
     };
   }
 
@@ -100,6 +104,27 @@ class RepositorioQuizLocal implements RepositorioQuiz {
       ..sort((a, b) => a.nivel.index.compareTo(b.nivel.index));
     return [
       for (final p in ronda)
+        _pergunta(
+          id: p.id,
+          enunciado: p.enunciado,
+          certa: p.certa,
+          erradas: p.erradas,
+          nivel: p.nivel,
+          revisto: p.revisto,
+        ),
+    ];
+  }
+
+  /// As perguntas de uma lição: até [Disciplina.perguntasPorLicao] do
+  /// [nivel], baralhadas.
+  List<PerguntaQuiz> _rondaLicao(
+    DisciplinaBanco disciplina,
+    NivelTrilha nivel,
+  ) {
+    final doNivel = [...disciplina.perguntas.where((p) => p.nivel == nivel)]
+      ..shuffle(_sorte);
+    return [
+      for (final p in doNivel.take(Disciplina.perguntasPorLicao))
         _pergunta(
           id: p.id,
           enunciado: p.enunciado,

@@ -1,3 +1,5 @@
+import '../core/nivel_trilha.dart';
+
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã (os do
 /// fluxo novo, `dondza-fluxo`, pelo nome; os antigos pelo código, ex.: B10).
 abstract final class Rotas {
@@ -29,6 +31,25 @@ abstract final class Rotas {
   static const modoSegmento = 'jogo/:modo';
   static String jogoGeo(String modo) =>
       '$disciplinas/geo/$jogoSegmento/$modo'; // GeoBandeira, GeoEscolhe…
+
+  // Caminho (fluxo 2): T1–T3 → Pergunta → Resultado → Subiu. Com «andou»,
+  // a mascote vem a andar do nó anterior (T1: «A caminhar…»).
+  static const caminhoSegmento = '/caminho/:id';
+  static String caminho(String id, {bool andou = false}) =>
+      '/caminho/$id${andou ? '?andou=1' : ''}'; // T1, T2, T3
+  static const licaoSegmento = ':nivel/:no';
+  static String licao(String id, NivelTrilha nivel, int no) =>
+      '/caminho/$id/${nivel.name}/$no'; // Pergunta
+  static const resultadoSegmento = 'resultado';
+  static String resultadoLicao(String id) =>
+      '/caminho/$id/$resultadoSegmento'; // Resultado, Permissoes
+  static const subiuSegmento = 'subiu';
+  static String subiu(String id) => '/caminho/$id/$subiuSegmento'; // Subiu
+
+  /// SemPermissao. «Continuar sem lembretes» vai para [depois].
+  static const lembretes = '/lembretes';
+  static String lembretesDepois(String depois) =>
+      Uri(path: lembretes, queryParameters: {'depois': depois}).toString();
 
   // Escolher o tema (a partir da trilha ou das estatísticas)
   static const categorias = '/categorias'; // J02
@@ -82,9 +103,6 @@ abstract final class Rotas {
   static const amigos = '/desafios/amigos'; // K07
   static const semLigacao = '/sem-ligacao'; // F27
   static const avisos = '/avisos'; // H39
-
-  // Jogo (fluxo novo)
-  static const jogoPergunta = '/jogo/pergunta'; // Pergunta
 
   /// Página de amostra dos componentes (desenvolvimento).
   static const amostra = '/amostra';

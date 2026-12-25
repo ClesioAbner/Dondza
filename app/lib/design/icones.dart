@@ -42,6 +42,7 @@ class Icone extends StatelessWidget {
     required this.cor,
     this.tamanho = 24,
     this.espessura = 2,
+    this.cheio = false,
   });
 
   final String traco;
@@ -50,6 +51,9 @@ class Icone extends StatelessWidget {
 
   /// O `stroke-width` (2 em quase todos; 3 no visto das escolhas).
   final double espessura;
+
+  /// Pintado por dentro em vez de só o traço (a ★ do exame no Caminho).
+  final bool cheio;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +67,8 @@ class Icone extends StatelessWidget {
     final rgb = '#${hex.substring(2)}';
     final opacidade = cor.a;
     return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">'
-        '<path d="$traco" fill="none" stroke="$rgb" stroke-opacity="$opacidade" '
+        '<path d="$traco" ${cheio ? 'fill="$rgb" fill-opacity="$opacidade"' : 'fill="none"'} '
+        'stroke="$rgb" stroke-opacity="$opacidade" '
         'stroke-width="$espessura" stroke-linecap="round" stroke-linejoin="round"/>'
         '</svg>';
   }

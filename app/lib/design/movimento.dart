@@ -40,6 +40,22 @@ abstract final class Movimento {
   /// `.float`: sobe 8 dp e volta, em 3 s (1,5 s para cada lado).
   static const flutuar = Duration(milliseconds: 1500);
   static const subidaFlutuar = 8.0;
+
+  /// `.sk`: o brilho do esqueleto passa em 1,3 s.
+  static const brilho = Duration(milliseconds: 1300);
+
+  /// `.halo`: o anel laranja do nó em curso alarga em 1,6 s.
+  static const halo = Duration(milliseconds: 1600);
+
+  /// `.walk`: cada passo da mascote demora 0,34 s.
+  static const passo = Duration(milliseconds: 340);
+
+  /// A mascote leva 1,6 s de um nó ao seguinte (T1: «A caminhar…»).
+  static const caminhar = Duration(milliseconds: 1600);
+
+  /// `.ring`: o anel do Progresso enche em 1,2 s, depois de 0,2 s.
+  static const anel = Duration(milliseconds: 1200);
+  static const atrasoAnel = Duration(milliseconds: 200);
 }
 
 extension MovimentoContexto on BuildContext {

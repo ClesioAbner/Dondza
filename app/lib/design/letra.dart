@@ -28,6 +28,16 @@ abstract final class Letra {
     color: Cor.texto,
   );
 
+  /// Título de uma aba («Progresso»): 26, peso 800, -0.025 em.
+  static const tituloAba = TextStyle(
+    fontFamily: familia,
+    fontSize: 26,
+    fontWeight: FontWeight.w800,
+    height: alturaNormal,
+    letterSpacing: -0.65,
+    color: Cor.texto,
+  );
+
   /// Título do ecrã («Olá!»): 24, peso 800, -0.025 em.
   static const titulo = TextStyle(
     fontFamily: familia,

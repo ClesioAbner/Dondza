@@ -1,4 +1,5 @@
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/nivel_trilha.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
@@ -28,7 +29,10 @@ void main() {
   final comConta = [
     Rotas.inicio,
     Rotas.plano,
-    Rotas.jogoPergunta,
+    Rotas.licao('mat', NivelTrilha.iniciante, 0),
+    Rotas.caminho('mat'),
+    Rotas.progresso,
+    Rotas.lembretesDepois(Rotas.caminho('mat')),
     Rotas.disciplinas,
     Rotas.disciplina('his'),
     Rotas.disciplina('geo'),

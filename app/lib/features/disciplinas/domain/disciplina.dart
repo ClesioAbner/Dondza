@@ -30,6 +30,10 @@ class Disciplina {
   /// Cada ronda sorteia até 10 perguntas (regras do fluxo).
   static const perguntasPorRonda = 10;
 
+  /// Cada lição do Caminho tem até 5 perguntas do seu nível (Pergunta:
+  /// «3/5»).
+  static const perguntasPorLicao = 5;
+
   int get total => porNivel.values.fold(0, (soma, n) => soma + n);
 
   int get perguntasNaRonda =>

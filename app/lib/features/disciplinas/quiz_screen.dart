@@ -7,6 +7,7 @@ import 'controlador_ronda.dart';
 import 'domain/fonte_ronda.dart';
 import 'domain/pergunta_quiz.dart';
 import 'domain/ronda.dart';
+import 'widgets/accoes_ronda.dart';
 import 'widgets/fim_ronda.dart';
 import 'widgets/grelha_bandeiras.dart';
 import 'widgets/imagem_pergunta.dart';
@@ -153,7 +154,7 @@ class _Pergunta extends ConsumerWidget {
                     relevo: true,
                     onTap: ronda.escolhida == null
                         ? null
-                        : () => _verificar(context, controlador),
+                        : () => verificarComAviso(context, controlador),
                   ),
               ],
             ),
@@ -163,21 +164,6 @@ class _Pergunta extends ConsumerWidget {
     );
   }
 
-  /// A correcção pode falhar (sem rede): avisa, e «Verificar» continua
-  /// activo para tentar outra vez.
-  static Future<void> _verificar(
-    BuildContext context,
-    ControladorRonda controlador,
-  ) async {
-    try {
-      await controlador.verificar();
-    } on Object {
-      if (context.mounted) {
-        avisarFalha(context, 'Sem ligação. Tenta outra vez.');
-      }
-    }
-  }
-
   /// `font-size: 23px; line-height: 1.25; font-weight: 800;
   /// letter-spacing: -.02em`.
   static final _estiloPergunta = Letra.pergunta.copyWith(
@@ -185,18 +171,4 @@ class _Pergunta extends ConsumerWidget {
     height: 1.25,
     letterSpacing: -0.46,
   );
-}
-
-/// O estado de cada opção para o desenho: escolhida antes de verificar;
-/// certa e errada depois.
-extension EstadoNaRonda on Ronda {
-  EstadoOpcao estadoDe(int opcao) {
-    final correcao = this.correcao;
-    if (correcao == null) {
-      return opcao == escolhida ? EstadoOpcao.escolhida : EstadoOpcao.normal;
-    }
-    if (opcao == correcao.indiceCerto) return EstadoOpcao.certa;
-    if (opcao == correcao.escolhida) return EstadoOpcao.errada;
-    return EstadoOpcao.normal;
-  }
 }

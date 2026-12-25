@@ -1,7 +1,13 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/nivel_trilha.dart';
 import '../design/tema.dart';
+import '../features/caminho/caminho_screen.dart';
+import '../features/caminho/domain/caminho.dart';
+import '../features/caminho/licao_screen.dart';
+import '../features/caminho/resultado_screen.dart';
+import '../features/caminho/subiu_screen.dart';
 import '../features/challenges/f27_sem_ligacao_screen.dart';
 import '../features/challenges/h39_avisos_screen.dart';
 import '../features/challenges/j01_jogar_screen.dart';
@@ -31,10 +37,9 @@ import '../features/entrada/capa_screen.dart';
 import '../features/entrada/splash_screen.dart';
 import '../features/entrada/walk_screen.dart';
 import '../features/inicio/home_screen.dart';
-// O fluxo novo também tem um EcraPergunta; o B10 antigo sai na etapa 3.
-import '../features/jogo/pergunta_screen.dart' as jogo;
 import '../features/league/c15_turma_screen.dart';
 import '../features/league/r01_ranking_screen.dart';
+import '../features/lembretes/sem_permissao_screen.dart';
 import '../features/lesson/b10_pergunta_screen.dart';
 import '../features/lesson/b11_certo_screen.dart';
 import '../features/lesson/b12_errado_screen.dart';
@@ -54,6 +59,7 @@ import '../features/profile/e28_editar_perfil_screen.dart';
 import '../features/profile/e29_privacidade_screen.dart';
 import '../features/profile/h43_apagar_conta_screen.dart';
 import '../features/profile/h44_conta_apagada_screen.dart';
+import '../features/progresso/progresso_screen.dart';
 import '../features/sample/amostra_screen.dart';
 import '../features/shell/em_breve_screen.dart';
 import '../features/shell/estrutura_abas.dart';
@@ -88,7 +94,8 @@ GoRouter buildRouter({
       ..._challenges(),
       _fade(Rotas.turma, const EcraTurma()),
       _fade(Rotas.amostra, const EcraAmostra()),
-      ..._jogo(),
+      _caminho(),
+      _lembretes(),
       _disciplinas(),
       _fade(Rotas.liga, const EcraRanking()),
       _abas(rootKey),
@@ -132,10 +139,86 @@ List<RouteBase> _registo() => [
   _fade(Rotas.plano, _novo(const EcraPlano())),
 ];
 
-/// O jogo do fluxo novo, em ecrã inteiro.
-List<RouteBase> _jogo() => [
-  _fade(Rotas.jogoPergunta, _novo(const jogo.EcraPergunta())),
-];
+/// Fluxo 2, o Caminho de uma disciplina: T1–T3 → Pergunta → Resultado →
+/// Subiu. Em ecrã inteiro, sem a barra das abas.
+GoRoute _caminho() => GoRoute(
+  path: Rotas.caminhoSegmento,
+  pageBuilder: (_, state) => fadePage(
+    state,
+    _novo(
+      EcraCaminho(
+        // Voltar de uma lição com «andou» faz o mapa de novo, para a mascote
+        // andar.
+        key: ValueKey(state.uri.toString()),
+        disciplina: state.pathParameters['id']!,
+        andou: state.uri.queryParameters['andou'] == '1',
+      ),
+    ),
+  ),
+  routes: [
+    GoRoute(
+      path: Rotas.resultadoSegmento,
+      pageBuilder: (_, state) => fadePage(
+        state,
+        _novo(EcraResultado(disciplina: state.pathParameters['id']!)),
+      ),
+    ),
+    GoRoute(
+      path: Rotas.subiuSegmento,
+      pageBuilder: (_, state) => fadePage(
+        state,
+        _novo(EcraSubiu(disciplina: state.pathParameters['id']!)),
+      ),
+    ),
+    GoRoute(
+      path: Rotas.licaoSegmento,
+      redirect: (_, state) => _licao(state) == null
+          ? Rotas.caminho(state.pathParameters['id']!)
+          : null,
+      pageBuilder: (_, state) {
+        final (nivel, no) = _licao(state)!;
+        return fadePage(
+          state,
+          _novo(
+            EcraLicao(
+              disciplina: state.pathParameters['id']!,
+              nivel: nivel,
+              no: no,
+            ),
+          ),
+        );
+      },
+    ),
+  ],
+);
+
+/// O nível e o nó de `/caminho/:id/:nivel/:no`; `null` se não existem.
+(NivelTrilha, int)? _licao(GoRouterState state) {
+  final nivel = NivelTrilha.values.asNameMap()[state.pathParameters['nivel']];
+  final no = int.tryParse(state.pathParameters['no'] ?? '');
+  if (nivel == null || no == null || no < 0 || no >= RegrasCaminho.nos) {
+    return null;
+  }
+  return (nivel, no);
+}
+
+/// SemPermissao, depois de recusar as notificações.
+GoRoute _lembretes() => GoRoute(
+  path: Rotas.lembretes,
+  pageBuilder: (_, state) {
+    final depois = state.uri.queryParameters['depois'];
+    return fadePage(
+      state,
+      _novo(
+        EcraSemPermissao(
+          depois: depois != null && depois.startsWith('/')
+              ? depois
+              : Rotas.inicio,
+        ),
+      ),
+    );
+  },
+);
 
 /// Fluxo 3, disciplinas: Outras → D_xxx → Q_xxx e o menu de Geografia
 /// (D_geo) com os seus 4 jogos. Em ecrã inteiro, sem a barra das abas.
@@ -251,7 +334,7 @@ StatefulShellRoute _abas(GlobalKey<NavigatorState> rootKey) {
       ),
       _abaJogar(),
       StatefulShellBranch(
-        routes: [_instant(Rotas.progresso, const EcraEstatisticas())],
+        routes: [_instant(Rotas.progresso, _novo(const EcraProgresso()))],
       ),
       StatefulShellBranch(routes: [_instant(Rotas.perfil, const EcraPerfil())]),
     ],

@@ -76,4 +76,18 @@ abstract final class CorExtra {
 
   /// Sombra das bandeiras empilhadas do D_geo (`0 4px 10px #0002`).
   static const sombraBandeira = Color(0x22000000);
+
+  /// Esqueleto a carregar (`.sk`: SkCaminho): o cinzento e o brilho.
+  static const esqueleto = Color(0xFFE3EAE2);
+  static const brilhoEsqueleto = Color(0xFFF3F7F1);
+
+  /// Nó do Caminho por desbloquear (T1): o fundo e o número.
+  static const noBloqueado = Color(0xFFDDE4DC);
+  static const textoNoBloqueado = Color(0xFF4D574F);
+
+  /// A base mais escura de cada nó (`border-bottom:5px solid #00000026`).
+  static const baseNo = Color(0x26000000);
+
+  /// As barras do Progresso (Prog7); a de hoje é laranja.
+  static const barra = Color(0xFF8FB89E);
 }

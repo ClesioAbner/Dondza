@@ -28,6 +28,7 @@ class RepositorioQuizPng implements RepositorioQuiz {
     'geo-escolhe-ar': 2,
     'geo-mapa-map_2': 2,
     'geo-cultura-mk_torre': 2,
+    'mat-png': 1,
   };
 
   @override
@@ -38,12 +39,14 @@ class RepositorioQuizPng implements RepositorioQuiz {
 
   @override
   Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte) async {
+    if (fonte is FonteLicao) return _licao;
     final (primeira, total) = switch (fonte) {
       FonteDisciplina() => (_qHis, 10),
       FonteGeo(modo: ModoGeo.bandeira) => (_geoBandeira, 10),
       FonteGeo(modo: ModoGeo.escolhe) => (_geoEscolhe, 10),
       FonteGeo(modo: ModoGeo.mapa) => (_geoMapa, 8),
       FonteGeo(modo: ModoGeo.cultura) => (_geoCultura, 6),
+      FonteLicao() => throw StateError('As lições vêm de _licao.'),
     };
     return [
       primeira,
@@ -65,6 +68,20 @@ class RepositorioQuizPng implements RepositorioQuiz {
     final base = _certas.keys.firstWhere(idPergunta.startsWith);
     return Correcao(escolhida: escolhida, indiceCerto: _certas[base]!);
   }
+
+  /// A lição do PNG da Pergunta: a pergunta «3/5» é a do ecrã; as outras
+  /// têm as mesmas opções.
+  static final _licao = [
+    for (var i = 1; i <= 5; i++)
+      PerguntaQuiz(
+        id: 'mat-png-$i',
+        enunciado: i == 3
+            ? 'Quanto vale x em 3x\u00a0+\u00a05\u00a0=\u00a017?'
+            : 'Quanto vale x? ($i)',
+        opcoes: const ['x = 2', 'x = 4', 'x = 6', 'x = 8'],
+        nivel: NivelTrilha.iniciante,
+      ),
+  ];
 
   static const _qHis = PerguntaQuiz(
     id: 'his-png',

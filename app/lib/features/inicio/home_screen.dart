@@ -14,8 +14,8 @@ import 'widgets/cartao_sala.dart';
 /// Home (Início): a raiz da aba Início. A barra de baixo vem das abas
 /// (`EstruturaAbas`); este ecrã desenha só o conteúdo.
 ///
-/// Os destinos que o fluxo novo ainda não tem (Caminho, disciplinas, salas)
-/// abrem por agora os ecrãs antigos equivalentes.
+/// Os destinos que o fluxo novo ainda não tem (salas e duelos) abrem por
+/// agora os ecrãs antigos equivalentes.
 class EcraInicio extends ConsumerWidget {
   const EcraInicio({super.key});
 
@@ -62,7 +62,8 @@ class _Conteudo extends StatelessWidget {
             const SizedBox(height: 14),
             CartaoContinuar(
               licao: resumo.continuar,
-              onContinuar: () => context.go(Rotas.trilha),
+              onContinuar: () =>
+                  context.push(Rotas.caminho(resumo.continuar.idDisciplina)),
             ).entrar(context, atraso: _atrasoCartao),
             const SizedBox(height: 18),
             Semantics(

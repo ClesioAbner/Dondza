@@ -2,58 +2,26 @@
 // `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png` (393 × 852, com 40 dp de
 // barra de estado e 20 dp de barra de gestos).
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/core/imagens.dart';
+import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/conta/a_preparar_screen.dart';
 import 'package:dondza/features/conta/rascunho_conta.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart'
     show AssetImage, EditableText, FocusManager, precacheImage;
-import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
+import '../support/captura_fluxo.dart';
 import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
 /// A barra de gestos dos PNG do fluxo.
-const _gestos = 20.0;
+const _gestos = gestosFluxo;
 
-/// Abre [rota] e tira a captura [nome]. Antes da captura corre [preparar]
-/// (escrever, tocar). Os testes do Flutter desenham as sombras sem
-/// desfoque; aqui ligam-se as verdadeiras, para a captura se poder comparar
-/// com o PNG.
-Future<void> _capturar(
-  WidgetTester tester,
-  String rota,
-  String nome, {
-  Perfil? perfil = RepositorioContaFalso.sample,
-  List<Override> extra = const [],
-  Future<void> Function(WidgetTester tester)? preparar,
-}) async {
-  debugDisableShadows = false;
-  try {
-    await pumpDondza(
-      tester,
-      rota,
-      overrides: [
-        ...sessao(profile: perfil),
-        ...extra,
-      ],
-      bottomInset: _gestos,
-    );
-    await settleImages(tester);
-    if (preparar != null) {
-      await preparar(tester);
-      await settleImages(tester);
-    }
-    await expectScreen(nome);
-  } finally {
-    debugDisableShadows = true;
-  }
-}
+const _capturar = capturarFluxo;
 
 /// Escreve [texto] no campo número [campo] e tira o cursor, como nos PNG.
 Future<void> _escrever(WidgetTester tester, String texto, {int campo = 0}) {
@@ -63,6 +31,18 @@ Future<void> _escrever(WidgetTester tester, String texto, {int campo = 0}) {
 Future<void> _tocar(WidgetTester tester, String texto) async {
   await tester.tap(find.text(texto).last);
   await esperar(tester);
+}
+
+/// Uma lição de Matemática com as perguntas do PNG ([quizPng]).
+final _licaoPng = Rotas.licao('mat', NivelTrilha.iniciante, 2);
+
+/// Responde às duas primeiras perguntas da lição: o PNG mostra a «3/5».
+Future<void> _ateAPergunta3(WidgetTester tester) async {
+  for (var i = 0; i < 2; i++) {
+    await _tocar(tester, 'x = 4');
+    await _tocar(tester, 'Verificar');
+    await _tocar(tester, 'Continuar');
+  }
 }
 
 /// Preenche o CriarPerfil com os valores dos HTML.
@@ -82,7 +62,13 @@ void main() {
 
     testWidgets(
       'Pergunta',
-      (tester) => _capturar(tester, Rotas.jogoPergunta, 'Pergunta'),
+      (tester) => _capturar(
+        tester,
+        _licaoPng,
+        'Pergunta',
+        extra: quizPng(),
+        preparar: _ateAPergunta3,
+      ),
     );
 
     // Os HTML não desenham a opção certa nem a errada: esta captura guarda o
@@ -91,9 +77,11 @@ void main() {
       'Pergunta depois de verificar',
       (tester) => _capturar(
         tester,
-        Rotas.jogoPergunta,
+        _licaoPng,
         'Pergunta_verificada',
+        extra: quizPng(),
         preparar: (tester) async {
+          await _ateAPergunta3(tester);
           await _tocar(tester, 'x = 6');
           await _tocar(tester, 'Verificar');
         },

@@ -53,11 +53,17 @@ class FimRonda extends StatelessWidget {
                         centrado: true,
                       ),
                       const SizedBox(height: 24),
-                      _Numeros(
-                        acertos: ronda.acertos,
-                        total: ronda.total,
-                        percentagem: percentagem,
-                      ),
+                      LinhaNumeros([
+                        (
+                          valor: '${ronda.acertos}/${ronda.total}',
+                          rotulo: 'certas',
+                        ),
+                        (
+                          valor: '${ronda.total - ronda.acertos}',
+                          rotulo: 'erradas',
+                        ),
+                        (valor: '$percentagem%', rotulo: 'acerto'),
+                      ]),
                       const SizedBox(height: 24),
                       if (erros.isEmpty)
                         Text(
@@ -100,40 +106,6 @@ class FimRonda extends StatelessWidget {
     >= 50 => 'masc_boa.png',
     _ => 'masc_le.png',
   };
-}
-
-class _Numeros extends StatelessWidget {
-  const _Numeros({
-    required this.acertos,
-    required this.total,
-    required this.percentagem,
-  });
-
-  final int acertos;
-  final int total;
-  final int percentagem;
-
-  @override
-  Widget build(BuildContext context) {
-    final cartoes = [
-      CartaoNumero.resultado(valor: '$acertos/$total', rotulo: 'certas'),
-      CartaoNumero.resultado(valor: '${total - acertos}', rotulo: 'erradas'),
-      CartaoNumero.resultado(valor: '$percentagem%', rotulo: 'acerto'),
-    ];
-    return Row(
-      children: [
-        for (final (i, cartao) in cartoes.indexed) ...[
-          if (i > 0) const SizedBox(width: 10),
-          Expanded(
-            child: cartao.entrar(
-              context,
-              atraso: Duration(milliseconds: 200 + 80 * i),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
 }
 
 /// Uma pergunta errada: o enunciado, a resposta dada e a certa.

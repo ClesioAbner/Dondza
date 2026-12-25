@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../progresso/controlador_registo.dart';
 import 'data/repositorio_quiz.dart';
 import 'domain/fonte_ronda.dart';
 import 'domain/ronda.dart';
 
 /// Uma ronda em jogo: sorteia as perguntas, guarda a escolha, pede a
-/// correcção ao repositório e avança. «Jogar outra vez» sorteia de novo.
+/// correcção ao repositório e avança. Cada resposta corrigida conta no
+/// registo do dia (Progresso). «Jogar outra vez» sorteia de novo.
 class ControladorRonda extends AsyncNotifier<Ronda> {
   ControladorRonda(this.fonte);
 
@@ -37,7 +41,11 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     _aVerificar = true;
     try {
       final correcao = await _repositorio.verificar(ronda.atual.id, escolhida);
-      if (ref.mounted) state = AsyncData(ronda.corrigir(correcao));
+      if (!ref.mounted) return;
+      state = AsyncData(ronda.corrigir(correcao));
+      unawaited(
+        ref.read(registoProvider.notifier).registar(certa: correcao.certa),
+      );
     } finally {
       _aVerificar = false;
     }

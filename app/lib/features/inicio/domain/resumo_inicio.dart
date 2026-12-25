@@ -53,6 +53,7 @@ class ResumoInicio {
 /// A lição por acabar do cartão «Continua».
 class LicaoEmCurso {
   const LicaoEmCurso({
+    this.idDisciplina = 'mat',
     required this.disciplina,
     required this.nivel,
     required this.licao,
@@ -62,6 +63,7 @@ class LicaoEmCurso {
 
   factory LicaoEmCurso.fromJson(Map<String, Object?> json) {
     return LicaoEmCurso(
+      idDisciplina: json['id'] as String? ?? 'mat',
       disciplina: json['disciplina']! as String,
       nivel: json['nivel']! as String,
       licao: json['licao']! as int,
@@ -69,6 +71,9 @@ class LicaoEmCurso {
       progresso: (json['progresso']! as num).toDouble(),
     );
   }
+
+  /// O id da disciplina, para abrir o Caminho (`mat`).
+  final String idDisciplina;
 
   final String disciplina;
   final String nivel;

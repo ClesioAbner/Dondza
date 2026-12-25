@@ -35,7 +35,6 @@ flutter:
     - assets/data/desafios.json
     - assets/data/disciplinas.json
     - assets/data/inicio.json
-    - assets/data/jogo_demo.json
     - assets/data/licao_demo.json
     - assets/data/liga.json
     - assets/data/perfil.json

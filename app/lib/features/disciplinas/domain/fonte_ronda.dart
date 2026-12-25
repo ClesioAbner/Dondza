@@ -1,3 +1,5 @@
+import '../../../core/nivel_trilha.dart';
+
 /// De onde vêm as perguntas de uma ronda.
 sealed class FonteRonda {
   const FonteRonda();
@@ -54,4 +56,22 @@ final class FonteGeo extends FonteRonda {
 
   @override
   int get hashCode => Object.hash(FonteGeo, modo);
+}
+
+/// Uma lição (ou o exame) do Caminho: as perguntas de um nível de uma
+/// disciplina.
+final class FonteLicao extends FonteRonda {
+  const FonteLicao({required this.disciplina, required this.nivel});
+
+  final String disciplina;
+  final NivelTrilha nivel;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FonteLicao &&
+      other.disciplina == disciplina &&
+      other.nivel == nivel;
+
+  @override
+  int get hashCode => Object.hash(FonteLicao, disciplina, nivel);
 }
