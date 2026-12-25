@@ -5,6 +5,6 @@
 
 # Linguagens do GitHub: os protótipos HTML do design são referência, não
 # código da app; o pdfium_dart é uma cópia de um pacote de terceiros.
-dondza-design/** linguist-documentation
-dondza-fluxo/** linguist-documentation
+dondza-design/** linguist-vendored
+dondza-fluxo/** linguist-vendored
 app/third_party/** linguist-vendored
