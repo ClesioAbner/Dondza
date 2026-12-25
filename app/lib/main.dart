@@ -9,6 +9,8 @@ import 'core/account/repositorio_conta.dart';
 import 'core/progress/repositorio_progresso.dart';
 import 'core/settings/repositorio_definicoes.dart';
 import 'features/caminho/data/repositorio_caminho.dart';
+import 'features/estudo/data/gerador_perguntas.dart';
+import 'features/estudo/data/repositorio_estudo.dart';
 import 'features/lembretes/servico_lembretes.dart';
 import 'features/progresso/data/repositorio_registo.dart';
 
@@ -21,14 +23,16 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const ['flag-icons'], texto);
   });
 
-  // O progresso, o perfil, as definições, o Caminho e o registo são lidos
-  // antes do primeiro ecrã.
+  // O progresso, o perfil, as definições, o Caminho, o registo e os
+  // documentos de estudo são lidos antes do primeiro ecrã.
   final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(
       allowList: {
         RepositorioCaminhoLocal.chave,
         RepositorioRegistoLocal.chave,
         RepositorioLembretesLocal.chave,
+        RepositorioEstudoLocal.chave,
+        RepositorioEstudoLocal.chaveConsentimento,
         RepositorioProgressoLocal.key,
         RepositorioContaFalso.key,
         RepositorioDefinicoesLocal.key,
@@ -56,6 +60,12 @@ Future<void> main() async {
         ),
         repositorioLembretesProvider.overrideWithValue(
           RepositorioLembretesLocal(prefs),
+        ),
+        repositorioEstudoProvider.overrideWith(
+          (ref) => RepositorioEstudoLocal(
+            gerador: ref.watch(geradorPerguntasProvider),
+            prefs: prefs,
+          ),
         ),
       ],
       child: const DondzaApp(),

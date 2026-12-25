@@ -7,6 +7,8 @@ export 'componentes/barra_navegacao.dart';
 export 'componentes/barra_progresso.dart';
 export 'componentes/bloco_mascote.dart';
 export 'componentes/botao.dart';
+export 'componentes/botao_escolha.dart';
+export 'componentes/campo_resposta.dart';
 export 'componentes/campos.dart';
 export 'componentes/cartao.dart';
 export 'componentes/cartao_duelo.dart';

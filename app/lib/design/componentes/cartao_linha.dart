@@ -18,6 +18,7 @@ class CartaoLinha extends StatelessWidget {
     this.alturaMinima = 52,
     this.seta = false,
     this.inicio,
+    this.tamanhoSeta = 20,
   });
 
   final String titulo;
@@ -33,6 +34,9 @@ class CartaoLinha extends StatelessWidget {
 
   /// Um ícone ou imagem à esquerda.
   final Widget? inicio;
+
+  /// O tamanho da seta: 20, ou 18 nas listas do estudo (Estudar, Reportar).
+  final double tamanhoSeta;
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +70,11 @@ class CartaoLinha extends StatelessWidget {
           ],
           if (seta) ...[
             const SizedBox(width: 8),
-            const Icone(Icones.seguinte, cor: Cor.textoSecundario, tamanho: 20),
+            Icone(
+              Icones.seguinte,
+              cor: Cor.textoSecundario,
+              tamanho: tamanhoSeta,
+            ),
           ],
         ],
       ),

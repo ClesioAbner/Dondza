@@ -33,7 +33,7 @@ class OpcaoResposta extends StatelessWidget {
     required this.texto,
     required this.onTap,
     this.estado = EstadoOpcao.normal,
-  }) : _compacta = false;
+  }) : _tamanho = _Tamanho.normal;
 
   /// A opção dos jogos das disciplinas (Q_xxx, Geo…): 56 de altura e
   /// letra de 16.
@@ -42,7 +42,15 @@ class OpcaoResposta extends StatelessWidget {
     required this.texto,
     required this.onTap,
     this.estado = EstadoOpcao.normal,
-  }) : _compacta = true;
+  }) : _tamanho = _Tamanho.compacta;
+
+  /// A opção do estudo com documentos (QuizDoc): 60 de altura e letra de 17.
+  const OpcaoResposta.estudo({
+    super.key,
+    required this.texto,
+    required this.onTap,
+    this.estado = EstadoOpcao.normal,
+  }) : _tamanho = _Tamanho.estudo;
 
   final String texto;
   final EstadoOpcao estado;
@@ -50,7 +58,7 @@ class OpcaoResposta extends StatelessWidget {
   /// `null` depois de verificar: a opção deixa de se poder tocar.
   final VoidCallback? onTap;
 
-  final bool _compacta;
+  final _Tamanho _tamanho;
 
   @override
   Widget build(BuildContext context) {
@@ -60,11 +68,9 @@ class OpcaoResposta extends StatelessWidget {
       escolhido: estado != EstadoOpcao.normal,
       rotulo: _rotulo,
       child: Container(
-        constraints: BoxConstraints(
-          minHeight: _compacta ? Altura.botao : Altura.opcao,
-        ),
+        constraints: BoxConstraints(minHeight: _tamanho.altura),
         padding: EdgeInsets.symmetric(
-          horizontal: _compacta ? 18 : 20,
+          horizontal: _tamanho == _Tamanho.compacta ? 18 : 20,
           vertical: 8,
         ),
         decoration: BoxDecoration(
@@ -82,9 +88,14 @@ class OpcaoResposta extends StatelessWidget {
             Expanded(
               child: Text(
                 texto,
-                style: _compacta
-                    ? Letra.opcao.copyWith(fontSize: 16, height: 1.25)
-                    : Letra.opcao,
+                style: switch (_tamanho) {
+                  _Tamanho.normal => Letra.opcao,
+                  _Tamanho.estudo => Letra.opcao.copyWith(fontSize: 17),
+                  _Tamanho.compacta => Letra.opcao.copyWith(
+                    fontSize: 16,
+                    height: 1.25,
+                  ),
+                },
               ),
             ),
             ?_marca,
@@ -149,4 +160,15 @@ class _Marca extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Os tamanhos da opção: a Pergunta, o estudo e os jogos das disciplinas.
+enum _Tamanho {
+  normal(Altura.opcao),
+  estudo(60),
+  compacta(Altura.botao);
+
+  const _Tamanho(this.altura);
+
+  final double altura;
 }

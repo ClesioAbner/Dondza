@@ -12,13 +12,16 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * A actividade da app. Atende o canal `dondza/lembretes`
- * (`servico_lembretes.dart`): pedir a licença das notificações, marcar ou
- * desmarcar o lembrete diário e abrir as definições.
+ * A actividade da app. Atende dois canais:
+ * - `dondza/lembretes` (`servico_lembretes.dart`): pedir a licença das
+ *   notificações, marcar ou desmarcar o lembrete diário e abrir as definições;
+ * - `dondza/ficheiros` (`seletor_ficheiros.dart`): o selector de ficheiros.
  */
 class MainActivity : FlutterActivity() {
     /** A resposta ao pedido de licença que está no ecrã. */
     private var pedido: MethodChannel.Result? = null
+
+    private val ficheiros = SeletorFicheiros(this)
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -39,6 +42,15 @@ class MainActivity : FlutterActivity() {
                         resposta.success(null)
                     }
                     else -> resposta.notImplemented()
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_FICHEIROS)
+            .setMethodCallHandler { chamada, resposta ->
+                if (chamada.method == "escolher") {
+                    val limite = chamada.argument<Number>("limite")?.toLong() ?: 0L
+                    ficheiros.escolher(limite, resposta)
+                } else {
+                    resposta.notImplemented()
                 }
             }
     }
@@ -73,6 +85,12 @@ class MainActivity : FlutterActivity() {
         pedido = null
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (!ficheiros.resultado(requestCode, resultCode, data)) {
+            super.onActivityResult(requestCode, resultCode, data)
+        }
+    }
+
     private fun abrirDefinicoes() {
         val intencao = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -88,6 +106,7 @@ class MainActivity : FlutterActivity() {
 
     private companion object {
         const val CANAL = "dondza/lembretes"
+        const val CANAL_FICHEIROS = "dondza/ficheiros"
         const val PEDIDO = 7301
     }
 }

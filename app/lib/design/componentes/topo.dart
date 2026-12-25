@@ -96,3 +96,25 @@ class BotaoIcone extends StatelessWidget {
     );
   }
 }
+
+/// O título de uma aba («Estudar», «Progresso»): 26, peso 800, numa linha
+/// de 48.
+class TituloAba extends StatelessWidget {
+  const TituloAba(this.texto, {super.key});
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: Altura.toque,
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Semantics(
+          header: true,
+          child: Text(texto, style: Letra.tituloAba),
+        ),
+      ),
+    );
+  }
+}

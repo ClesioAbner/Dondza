@@ -51,6 +51,23 @@ abstract final class Rotas {
   static String lembretesDepois(String depois) =>
       Uri(path: lembretes, queryParameters: {'depois': depois}).toString();
 
+  // Fluxo 5, estudar com documentos (ecrã inteiro, sem barra inferior)
+  static const estudoOpcoes = '/estudo/opcoes'; // Opcoes
+  static const estudoGerar = '/estudo/gerar'; // Gerar
+  static const estudoErroSegmento = '/estudo/erro/:tipo';
+  static String estudoErro({required bool scan}) =>
+      '/estudo/erro/${scan ? 'scan' : 'ficheiro'}'; // ErroScan, ErroFicheiro
+  static const estudoDocSegmento = '/estudo/doc/:id';
+  static String estudoDoc(String id, {bool erros = false}) =>
+      '/estudo/doc/$id${erros ? '?erros=1' : ''}'; // QuizDoc, Aberta
+  static const estudoReportarSegmento = '/estudo/reportar/:id';
+  static String estudoReportar(String id, String pergunta) => Uri(
+    path: '/estudo/reportar/$id',
+    queryParameters: {'p': pergunta},
+  ).toString(); // Reportar, Reportado
+  static const estudoFimSegmento = '/estudo/fim/:id';
+  static String estudoFim(String id) => '/estudo/fim/$id'; // FimEstudo
+
   // Escolher o tema (a partir da trilha ou das estatísticas)
   static const categorias = '/categorias'; // J02
 

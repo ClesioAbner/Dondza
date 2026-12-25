@@ -8,7 +8,8 @@ Desde 2026-12-24 o design de referência é o fluxo novo, em `dondza-fluxo/dondz
 - App em Flutter, na pasta `app/`.
 - Sem servidor: dados de exemplo (`Fake…`/`…Falso`) até se escolher o backend.
 - Entrar por SMS, como hoje, até se decidir Google ou Facebook.
-- Serviço de IA dos documentos: por decidir (etapa 5).
+- IA dos documentos: Groq, sempre através de um servidor que guarda a chave (nunca na app). Até haver servidor, perguntas de exemplo.
+- PDF lido no telemóvel com o pacote `pdfrx` (aprovado); DOCX lido sem pacotes; selector de ficheiros por código Android (sem `file_picker`).
 
 ## Regras técnicas da app
 Continuam as de `dondza-design/CLAUDE.md` (Riverpod, go_router, pacotes permitidos, acessibilidade, forma de trabalhar), com estas mudanças:

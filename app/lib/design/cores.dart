@@ -90,4 +90,7 @@ abstract final class CorExtra {
 
   /// As barras do Progresso (Prog7); a de hoje é laranja.
   static const barra = Color(0xFF8FB89E);
+
+  /// O visto do aviso escuro «Obrigado. Vamos rever.» (Reportado).
+  static const certoNoite = Color(0xFF8FE0A8);
 }

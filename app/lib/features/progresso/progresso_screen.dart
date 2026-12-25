@@ -40,7 +40,7 @@ class _EstadoProgresso extends ConsumerState<EcraProgresso> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const _Titulo(),
+                  const TituloAba('Progresso'),
                   const SizedBox(height: 8),
                   Segmentos(
                     escolhida: _periodo.index,
@@ -88,25 +88,6 @@ class _EstadoProgresso extends ConsumerState<EcraProgresso> {
   }
 }
 
-/// «Progresso», 48 de altura.
-class _Titulo extends StatelessWidget {
-  const _Titulo();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: Altura.toque,
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: Semantics(
-          header: true,
-          child: const Text('Progresso', style: Letra.tituloAba),
-        ),
-      ),
-    );
-  }
-}
-
 /// Um cartão pequeno: o rótulo e o número por baixo.
 class _Numero extends StatelessWidget {
   const _Numero(this.rotulo, this.valor);
@@ -150,7 +131,7 @@ class _Vazio extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Titulo(),
+          const TituloAba('Progresso'),
           Expanded(
             child: LayoutBuilder(
               builder: (context, limites) => SingleChildScrollView(

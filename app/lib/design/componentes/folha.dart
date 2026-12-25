@@ -15,6 +15,8 @@ Future<T?> abrirFolha<T>(
 }) {
   return showModalBottomSheet<T>(
     context: context,
+    // Por cima de tudo, também da barra das abas (Consentimento, Enviar).
+    useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Cor.fundo,
     barrierColor: CorExtra.veuFolha,

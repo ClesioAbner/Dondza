@@ -36,6 +36,7 @@ import '../features/disciplinas/quiz_screen.dart';
 import '../features/entrada/capa_screen.dart';
 import '../features/entrada/splash_screen.dart';
 import '../features/entrada/walk_screen.dart';
+import '../features/estudo/estudar_screen.dart';
 import '../features/inicio/home_screen.dart';
 import '../features/league/c15_turma_screen.dart';
 import '../features/league/r01_ranking_screen.dart';
@@ -61,12 +62,12 @@ import '../features/profile/h43_apagar_conta_screen.dart';
 import '../features/profile/h44_conta_apagada_screen.dart';
 import '../features/progresso/progresso_screen.dart';
 import '../features/sample/amostra_screen.dart';
-import '../features/shell/em_breve_screen.dart';
 import '../features/shell/estrutura_abas.dart';
 import '../features/trail/aba_trilha.dart';
 import '../features/trail/j02_categorias_screen.dart';
 import '../features/trail/x02_novo_nivel_screen.dart';
 import 'guarda_conta.dart';
+import 'navegacao_estudo.dart';
 import 'paginas.dart';
 import 'rotas.dart';
 
@@ -97,6 +98,7 @@ GoRouter buildRouter({
       _caminho(),
       _lembretes(),
       _disciplinas(),
+      ...rotasEstudo(_novo),
       _fade(Rotas.liga, const EcraRanking()),
       _abas(rootKey),
     ],
@@ -322,15 +324,15 @@ List<RouteBase> _challenges() => [
 ];
 
 /// As 5 abas do fluxo novo (Início, Estudar, Jogar, Progresso, Perfil),
-/// cada uma com a sua pilha. Estudar, Jogar, Progresso e Perfil mostram os
-/// ecrãs antigos equivalentes até à etapa de cada um.
+/// cada uma com a sua pilha. Jogar e Perfil mostram os ecrãs antigos
+/// equivalentes até à etapa de cada um.
 StatefulShellRoute _abas(GlobalKey<NavigatorState> rootKey) {
   return StatefulShellRoute.indexedStack(
     builder: (_, _, navegacao) => EstruturaAbas(navegacao: navegacao),
     branches: [
       _abaInicio(rootKey),
       StatefulShellBranch(
-        routes: [_instant(Rotas.estudar, const EcraEmBreve(title: 'Estudar'))],
+        routes: [_instant(Rotas.estudar, _novo(const EcraEstudar()))],
       ),
       _abaJogar(),
       StatefulShellBranch(
