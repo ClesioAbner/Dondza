@@ -205,3 +205,22 @@ class ResumoProgresso {
   /// «5 de 7».
   String get textoMeta => '$diasComMeta de ${periodo.dias}';
 }
+
+/// Os dias seguidos com pelo menos uma resposta, até hoje. Quem ainda não
+/// jogou hoje mas jogou ontem continua com a sequência de ontem.
+int diasSeguidos(List<DiaEstudo> dias, {required DateTime hoje}) {
+  final jogados = {
+    for (final dia in dias)
+      if (dia.respostas > 0) dayOf(dia.dia),
+  };
+  final dataHoje = dayOf(hoje);
+  DateTime antes(int n) =>
+      DateTime(dataHoje.year, dataHoje.month, dataHoje.day - n);
+  var n = jogados.contains(dataHoje) ? 0 : 1;
+  var seguidos = 0;
+  while (jogados.contains(antes(n))) {
+    seguidos++;
+    n++;
+  }
+  return seguidos;
+}

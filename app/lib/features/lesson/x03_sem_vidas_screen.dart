@@ -52,7 +52,7 @@ class EcraSemVidas extends ConsumerWidget {
                   icon: Icones.users,
                   title: 'Pedir a um amigo',
                   subtitle: 'O Beto pode oferecer-te uma vida',
-                  onTap: () => context.push<void>(Rotas.amigos).ignore(),
+                  onTap: () => context.push<void>(Rotas.criarSala).ignore(),
                 ),
               ],
             ),

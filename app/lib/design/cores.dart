@@ -96,4 +96,18 @@ abstract final class CorExtra {
 
   /// Apagar a conta: o botão e o texto vermelhos (ApagarConta, Definições).
   static const perigo = Color(0xFFBA1A1A);
+
+  /// O fundo do × de «Bloquear jogador» (Jogador).
+  static const perigoFundo = Color(0xFFFDECEA);
+
+  /// O lugar vazio «Convidar» da sala de espera (Sala).
+  static const vaga = Color(0xFF9AA59C);
+
+  /// O bloco do 3.º lugar (Podio).
+  static const terceiroLugar = Color(0xFF7C877E);
+
+  /// Os círculos dos colegas no placar a quatro (Duelo4), depois do teu
+  /// verde e do [laranjaTexto].
+  static const azulJogador = Color(0xFF1D4E89);
+  static const roxoJogador = Color(0xFF6B3FA0);
 }

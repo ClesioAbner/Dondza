@@ -10,9 +10,14 @@ import '../../core/settings/repositorio_definicoes.dart';
 import '../caminho/controlador_caminho.dart';
 import '../estudo/controlador_envio.dart';
 import '../estudo/data/repositorio_estudo.dart';
+import '../jogar/controlador_atividade.dart';
+import '../jogar/controlador_duelo.dart';
+import '../jogar/data/repositorio_duelos.dart';
 import '../lembretes/servico_lembretes.dart';
 import '../perfil/data/repositorio_numeros.dart';
 import '../progresso/controlador_registo.dart';
+import '../salas/controlador_jogo_grupo.dart';
+import '../salas/data/repositorio_salas.dart';
 
 /// Apaga tudo o que a app guardou no telemóvel. A `main.dart` liga-o às
 /// preferências; nos testes os dados vivem em memória e não há nada a
@@ -31,6 +36,12 @@ final List<ProviderOrFamily> _estadosGuardados = [
   documentosProvider,
   envioProvider,
   numerosPerfilProvider,
+  atividadeProvider,
+  avisoJogarProvider,
+  controladorDueloProvider,
+  repositorioDuelosProvider,
+  controladorJogoGrupoProvider,
+  repositorioSalasProvider,
 ];
 
 extension ApagarConta on WidgetRef {

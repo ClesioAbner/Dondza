@@ -16,6 +16,7 @@ class TopoJogo extends StatelessWidget {
     required this.numero,
     required this.total,
     required this.onSair,
+    this.segundos,
   });
 
   /// De 0 a 1: as perguntas já respondidas.
@@ -25,6 +26,10 @@ class TopoJogo extends StatelessWidget {
   final int numero;
   final int total;
   final VoidCallback onSair;
+
+  /// Os segundos que faltam, num jogo com relógio (as salas); `null` sem
+  /// relógio.
+  final int? segundos;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +52,22 @@ class TopoJogo extends StatelessWidget {
               rotulo: 'Pergunta $numero de $total',
             ),
           ),
+          if (segundos case final segundos?) ...[
+            const SizedBox(width: 12),
+            Semantics(
+              label: '$segundos segundos',
+              liveRegion: segundos <= 5,
+              excludeSemantics: true,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icone(Icones.relogio, cor: Cor.laranja, tamanho: 18),
+                  const SizedBox(width: 4),
+                  Text('$segundos s', style: Letra.contador),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(width: 12),
           ExcludeSemantics(
             child: Text('$numero/$total', style: Letra.contador),

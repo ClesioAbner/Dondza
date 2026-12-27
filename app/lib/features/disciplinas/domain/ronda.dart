@@ -50,6 +50,12 @@ class Ronda {
 
   int get acertos => respostas.where((r) => r.correcao.certa).length;
 
+  /// Cada certa vale 10 XP (como no Caminho).
+  static const xpPorCerta = 10;
+
+  /// O XP da ronda: «+40 XP».
+  int get xp => acertos * xpPorCerta;
+
   /// As erradas, com a resposta certa, para a revisão do fim.
   List<RespostaDada> get erros =>
       respostas.where((r) => !r.correcao.certa).toList(growable: false);

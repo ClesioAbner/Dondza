@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/nivel_trilha.dart';
+import '../../core/relogio.dart';
+import '../jogar/controlador_atividade.dart';
+import '../jogar/domain/atividade.dart';
 import 'data/repositorio_caminho.dart';
 import 'domain/caminho.dart';
 
@@ -39,6 +44,21 @@ class ControladorCaminhos extends Notifier<Map<String, ProgressoCaminho>> {
         debugPrint('Caminho por guardar: $erro');
       }
     }
+    // Também uma revisão entra na lista «Hoje» da aba Jogar.
+    unawaited(
+      ref
+          .read(atividadeProvider.notifier)
+          .registar(
+            Atividade.licao(
+              disciplina: nomeDisciplina,
+              exame: resultado.exame,
+              certas: resultado.certas,
+              total: resultado.total,
+              xp: resultado.xp,
+              hora: ref.read(relogioProvider)(),
+            ),
+          ),
+    );
     ref.read(fimLicaoProvider.notifier).mostrar(fim);
     return fim;
   }

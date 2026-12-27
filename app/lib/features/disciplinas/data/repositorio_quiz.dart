@@ -85,6 +85,10 @@ class RepositorioQuizLocal implements RepositorioQuiz {
         banco.disciplina(disciplina),
         nivel,
       ),
+      FonteTreino(:final disciplina, :final quantidade) => _rondaDisciplina(
+        banco.disciplina(disciplina),
+        quantidade: quantidade,
+      ),
     };
   }
 
@@ -97,10 +101,14 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     return Correcao(escolhida: escolhida, indiceCerto: certa);
   }
 
-  /// Sorteia até 10 perguntas e ordena-as por nível (regras do fluxo).
-  List<PerguntaQuiz> _rondaDisciplina(DisciplinaBanco disciplina) {
+  /// Sorteia até 10 perguntas (ou [quantidade], num treino ou numa
+  /// batalha) e ordena-as por nível (regras do fluxo).
+  List<PerguntaQuiz> _rondaDisciplina(
+    DisciplinaBanco disciplina, {
+    int quantidade = Disciplina.perguntasPorRonda,
+  }) {
     final sorteadas = [...disciplina.perguntas]..shuffle(_sorte);
-    final ronda = sorteadas.take(Disciplina.perguntasPorRonda).toList()
+    final ronda = sorteadas.take(quantidade).toList()
       ..sort((a, b) => a.nivel.index.compareTo(b.nivel.index));
     return [
       for (final p in ronda)

@@ -42,6 +42,11 @@ class RepositorioQuizPng implements RepositorioQuiz {
     if (fonte is FonteLicao) return _licao;
     final (primeira, total) = switch (fonte) {
       FonteDisciplina() => (_qHis, 10),
+      FonteTreino(disciplina: 'mat', :final quantidade) => (
+        _matDuelo,
+        quantidade,
+      ),
+      FonteTreino(:final quantidade) => (_qHis, quantidade),
       FonteGeo(modo: ModoGeo.bandeira) => (_geoBandeira, 10),
       FonteGeo(modo: ModoGeo.escolhe) => (_geoEscolhe, 10),
       FonteGeo(modo: ModoGeo.mapa) => (_geoMapa, 8),
@@ -82,6 +87,14 @@ class RepositorioQuizPng implements RepositorioQuiz {
         nivel: NivelTrilha.iniciante,
       ),
   ];
+
+  /// A pergunta do PNG do Duelo (e dos treinos de Matemática).
+  static const _matDuelo = PerguntaQuiz(
+    id: 'mat-png-duelo',
+    enunciado: 'Quanto vale x em 3x\u00a0+\u00a05\u00a0=\u00a017?',
+    opcoes: ['x = 2', 'x = 4', 'x = 6', 'x = 8'],
+    nivel: NivelTrilha.iniciante,
+  );
 
   static const _qHis = PerguntaQuiz(
     id: 'his-png',

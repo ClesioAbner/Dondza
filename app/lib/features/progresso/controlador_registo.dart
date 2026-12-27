@@ -59,3 +59,11 @@ final resumoProgressoProvider = Provider.family<ResumoProgresso?, Periodo>((
     meta: ref.watch(contaProvider).profile?.dailyQuestions ?? 10,
   );
 });
+
+/// Os dias seguidos a jogar (a chama da aba Jogar).
+final diasSeguidosProvider = Provider<int>(
+  (ref) => diasSeguidos(
+    ref.watch(registoProvider),
+    hoje: ref.watch(relogioProvider)(),
+  ),
+);

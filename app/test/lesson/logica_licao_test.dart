@@ -1,8 +1,6 @@
 import 'package:dondza/core/progress/controlador_progresso.dart';
 import 'package:dondza/core/progress/progresso_convidado.dart';
 import 'package:dondza/core/progress/vidas.dart';
-import 'package:dondza/features/challenges/domain/partida.dart';
-import 'package:dondza/features/challenges/domain/revisao_partida.dart';
 import 'package:dondza/features/lesson/controlador_licao.dart';
 import 'package:dondza/features/lesson/data/repositorio_licoes.dart';
 import 'package:dondza/features/lesson/domain/licao.dart';
@@ -11,7 +9,6 @@ import 'package:dondza/features/lesson/domain/sessao_licao.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/desafios_teste.dart';
 import '../support/sessao.dart';
 
 /// Duas perguntas de escolha múltipla; a certa é sempre a opção 1.
@@ -123,20 +120,6 @@ void main() {
       expect(lesson(c).next(), PassoLicao.reviewed);
       expect(c.read(controladorLicaoProvider), isNull);
       expect(c.read(progressoProvider).xp, 0);
-    });
-
-    test('a batalha passa as rondas erradas e as escolhas', () {
-      final data = dadosDesafios();
-      final match = jogar(
-        Partida.start(data, opponent: data.person('beto'), category: 'cultura'),
-        [true, false, true, true, false, true, true],
-      );
-      expect(match.wrongRounds, [1, 4]);
-      final review = match.reviewLesson('CULTURA');
-      expect(review.questions, hasLength(2));
-      expect(review.questions.first.prompt, match.questions[1].text);
-      expect(review.questions.first.topic, 'CULTURA');
-      expect(match.reviewChoices, [match.myChoices[1], match.myChoices[4]]);
     });
   });
 }

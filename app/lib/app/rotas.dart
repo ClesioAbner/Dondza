@@ -91,9 +91,7 @@ abstract final class Rotas {
   static const trilhaSegment = 'trilha';
   static const novoNivel = '$trilha/$novoNivelSegment'; // X02
   static const novoNivelSegment = 'novo-nivel';
-  static const desafios = '/desafios'; // J01
-  static const batalhas = '/desafios/$batalhasSegment'; // K01
-  static const batalhasSegment = 'batalhas';
+  static const jogar = '/jogar'; // Jogar, JogarVazio, JogarOk, Praticar
   static const liga = '/liga'; // R01
   static const turma = '/liga/turma'; // C15
   static const perfil = '/perfil'; // Perfil, SkPerfil
@@ -111,16 +109,28 @@ abstract final class Rotas {
   static const apagarConta = '/perfil/definicoes/conta/apagar'; // ApagarConta
   static const contaApagada = '/conta-apagada'; // ContaApagada
 
-  // Desafios (ecrã inteiro, por cima das abas)
-  static const procurar = '/batalha/procurar'; // K02
-  static const versus = '/batalha/vs'; // K03
-  static const batalhaPergunta = '/batalha/pergunta'; // K04
-  static const ronda = '/batalha/ronda'; // K08
-  static const batalhaResultado = '/batalha/resultado'; // K05
-  static const turmas = '/desafios/turmas'; // K06
-  static const amigos = '/desafios/amigos'; // K07
-  static const semLigacao = '/sem-ligacao'; // F27
-  static const avisos = '/avisos'; // H39
+  // Jogar (ecrã inteiro, por cima das abas)
+  static const treinoSegmento = '/jogar/treino/:disciplina/:quantidade';
+  static String treino(String disciplina, int quantidade) =>
+      '/jogar/treino/$disciplina/$quantidade'; // treino de Praticar
+  static const batalhas = '/batalhas'; // Batalhas
+  static const procurarSegmento = '/batalhas/procurar';
+
+  /// Procurar; com [contra], a desforra contra essa pessoa.
+  static String procurar(String disciplina, {String? contra}) => Uri(
+    path: procurarSegmento,
+    queryParameters: {'d': disciplina, 'contra': ?contra},
+  ).toString();
+  static const duelo = '/batalhas/duelo'; // Duelo
+  static const fimDuelo = '/batalhas/fim'; // VitoriaB (e derrota, empate)
+  static const bandeiras = '/batalhas/bandeiras'; // Duelo4
+
+  // Salas com amigos
+  static const criarSala = '/salas/criar'; // CriarSala, Codigo_Sala
+  static const salaSegmento = '/salas/espera/:codigo';
+  static String sala(String codigo) => '/salas/espera/$codigo'; // Sala
+  static const jogoGrupo = '/salas/jogo'; // o jogo de uma sala
+  static const podio = '/salas/podio'; // Podio (e o fim do Duelo4)
 
   /// Página de amostra dos componentes (desenvolvimento).
   static const amostra = '/amostra';

@@ -73,10 +73,10 @@ class _Conteudo extends StatelessWidget {
             const SizedBox(height: 8),
             _Disciplinas(resumo.disciplinas),
             const SizedBox(height: 16),
-            CartaoSala(onTap: () => context.go(Rotas.desafios))
+            CartaoSala(onTap: () => context.push(Rotas.criarSala))
                 .entrar(context, atraso: _atrasoBaixo),
             const SizedBox(height: 10),
-            CartaoDuelo(onTap: () => context.go(Rotas.desafios))
+            CartaoDuelo(onTap: () => context.push(Rotas.bandeiras))
                 .entrar(context, atraso: _atrasoBaixo),
           ],
         ),

@@ -3,6 +3,7 @@
 library;
 
 export 'componentes/aviso.dart';
+export 'componentes/aviso_feito.dart';
 export 'componentes/barra_navegacao.dart';
 export 'componentes/barra_progresso.dart';
 export 'componentes/bloco_mascote.dart';
@@ -14,6 +15,7 @@ export 'componentes/cartao.dart';
 export 'componentes/cartao_duelo.dart';
 export 'componentes/cartao_linha.dart';
 export 'componentes/cartao_numero.dart';
+export 'componentes/chama_dias.dart';
 export 'componentes/ecra_passo.dart';
 export 'componentes/esqueleto.dart';
 export 'componentes/estados.dart';

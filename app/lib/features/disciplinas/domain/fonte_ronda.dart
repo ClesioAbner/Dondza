@@ -85,3 +85,22 @@ final class FonteLicao extends FonteRonda {
   @override
   int get hashCode => Object.hash(FonteLicao, disciplina, nivel);
 }
+
+/// Um treino (Praticar) ou as perguntas de uma batalha: até [quantidade]
+/// perguntas de uma disciplina, por ordem de nível.
+final class FonteTreino extends FonteRonda {
+  const FonteTreino({required this.disciplina, required this.quantidade});
+
+  @override
+  final String disciplina;
+  final int quantidade;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FonteTreino &&
+      other.disciplina == disciplina &&
+      other.quantidade == quantidade;
+
+  @override
+  int get hashCode => Object.hash(FonteTreino, disciplina, quantidade);
+}

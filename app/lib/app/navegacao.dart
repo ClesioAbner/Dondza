@@ -8,17 +8,6 @@ import '../features/caminho/domain/caminho.dart';
 import '../features/caminho/licao_screen.dart';
 import '../features/caminho/resultado_screen.dart';
 import '../features/caminho/subiu_screen.dart';
-import '../features/challenges/f27_sem_ligacao_screen.dart';
-import '../features/challenges/h39_avisos_screen.dart';
-import '../features/challenges/j01_jogar_screen.dart';
-import '../features/challenges/k01_batalhas_screen.dart';
-import '../features/challenges/k02_procurar_screen.dart';
-import '../features/challenges/k03_vs_screen.dart';
-import '../features/challenges/k04_batalha_pergunta_screen.dart';
-import '../features/challenges/k05_batalha_resultado_screen.dart';
-import '../features/challenges/k06_turmas_screen.dart';
-import '../features/challenges/k07_amigos_screen.dart';
-import '../features/challenges/k08_ronda_screen.dart';
 import '../features/conta/a_preparar_screen.dart';
 import '../features/conta/codigo_screen.dart';
 import '../features/conta/criar_perfil_screen.dart';
@@ -38,6 +27,11 @@ import '../features/entrada/splash_screen.dart';
 import '../features/entrada/walk_screen.dart';
 import '../features/estudo/estudar_screen.dart';
 import '../features/inicio/home_screen.dart';
+import '../features/jogar/batalhas_screen.dart';
+import '../features/jogar/duelo_screen.dart';
+import '../features/jogar/fim_duelo_screen.dart';
+import '../features/jogar/jogar_screen.dart';
+import '../features/jogar/procurar_screen.dart';
 import '../features/league/c15_turma_screen.dart';
 import '../features/league/r01_ranking_screen.dart';
 import '../features/lembretes/sem_permissao_screen.dart';
@@ -62,6 +56,11 @@ import '../features/profile/e26_notificacoes_screen.dart';
 import '../features/profile/e27_conta_screen.dart';
 import '../features/profile/e29_privacidade_screen.dart';
 import '../features/progresso/progresso_screen.dart';
+import '../features/salas/criar_sala_screen.dart';
+import '../features/salas/domain/jogo_grupo.dart';
+import '../features/salas/jogo_grupo_screen.dart';
+import '../features/salas/podio_screen.dart';
+import '../features/salas/sala_screen.dart';
 import '../features/sample/amostra_screen.dart';
 import '../features/shell/estrutura_abas.dart';
 import '../features/trail/aba_trilha.dart';
@@ -93,7 +92,7 @@ GoRouter buildRouter({
       _fade(Rotas.categorias, const EcraCategorias()),
       ..._lesson(),
       ..._profile(),
-      ..._challenges(),
+      ..._jogar(),
       _fade(Rotas.turma, const EcraTurma()),
       _fade(Rotas.amostra, const EcraAmostra()),
       _caminho(),
@@ -313,23 +312,69 @@ List<RouteBase> _profile() => [
   _fade(Rotas.contaApagada, _novo(const EcraContaApagada())),
 ];
 
-/// A batalha 1 contra 1 (K02–K05, K08) e os outros ecrãs dos desafios, em
-/// ecrã inteiro por cima das abas. O J01 e o K01 ficam na aba Desafios.
-List<RouteBase> _challenges() => [
-  _fade(Rotas.procurar, const EcraProcurar()),
-  _fade(Rotas.versus, const EcraVersus()),
-  _fade(Rotas.batalhaPergunta, const EcraBatalhaPergunta()),
-  _fade(Rotas.ronda, const EcraRonda()),
-  _fade(Rotas.batalhaResultado, const EcraBatalhaResultado()),
-  _fade(Rotas.turmas, const EcraTurmas()),
-  _fade(Rotas.amigos, const EcraAmigos()),
-  _fade(Rotas.semLigacao, const EcraSemLigacao()),
-  _fade(Rotas.avisos, const EcraAvisos()),
+/// Fluxo 4, Jogar (etapa 6), em ecrã inteiro por cima das abas: o treino de
+/// Praticar; Batalhas → Procurar → Duelo → VitoriaB; o Duelo de bandeiras
+/// (Duelo4); e as salas: CriarSala (com o Codigo_Sala) → Sala → jogo →
+/// Podio.
+List<RouteBase> _jogar() => [
+  GoRoute(
+    path: Rotas.treinoSegmento,
+    pageBuilder: (_, state) {
+      final disciplina = state.pathParameters['disciplina'] ?? 'mat';
+      final quantidade =
+          int.tryParse(state.pathParameters['quantidade'] ?? '') ?? 5;
+      return fadePage(
+        state,
+        _novo(
+          EcraQuiz(
+            fonte: FonteTreino(
+              disciplina: disciplina,
+              quantidade: quantidade.clamp(1, 20),
+            ),
+            voltarPara: Rotas.jogar,
+          ),
+        ),
+      );
+    },
+  ),
+  _fade(Rotas.batalhas, _novo(const EcraBatalhas())),
+  GoRoute(
+    path: Rotas.procurarSegmento,
+    pageBuilder: (_, state) {
+      final consulta = state.uri.queryParameters;
+      return fadePage(
+        state,
+        _novo(
+          EcraProcurar(
+            // Uma procura nova (a desforra) começa do zero.
+            key: ValueKey(state.uri.toString()),
+            disciplina: consulta['d'] ?? 'mat',
+            contra: consulta['contra'],
+          ),
+        ),
+      );
+    },
+  ),
+  _fade(Rotas.duelo, _novo(const EcraDuelo())),
+  _fade(Rotas.fimDuelo, _novo(const EcraFimDuelo())),
+  _fade(
+    Rotas.bandeiras,
+    _novo(const EcraJogoGrupo(aComecar: DueloBandeiras())),
+  ),
+  _fade(Rotas.criarSala, _novo(const EcraCriarSala())),
+  GoRoute(
+    path: Rotas.salaSegmento,
+    pageBuilder: (_, state) => fadePage(
+      state,
+      _novo(EcraSala(codigo: state.pathParameters['codigo']!)),
+    ),
+  ),
+  _fade(Rotas.jogoGrupo, _novo(const EcraJogoGrupo())),
+  _fade(Rotas.podio, _novo(const EcraPodio())),
 ];
 
 /// As 5 abas do fluxo novo (Início, Estudar, Jogar, Progresso, Perfil),
-/// cada uma com a sua pilha. Jogar mostra os ecrãs antigos equivalentes
-/// até à etapa dos duelos.
+/// cada uma com a sua pilha.
 StatefulShellRoute _abas(GlobalKey<NavigatorState> rootKey) {
   return StatefulShellRoute.indexedStack(
     builder: (_, _, navegacao) => EstruturaAbas(navegacao: navegacao),
@@ -377,23 +422,10 @@ StatefulShellBranch _abaInicio(GlobalKey<NavigatorState> rootKey) {
   );
 }
 
-/// Aba Jogar: o J01 e, dentro da aba, o K01.
-StatefulShellBranch _abaJogar() {
-  return StatefulShellBranch(
-    routes: [
-      GoRoute(
-        path: Rotas.desafios,
-        pageBuilder: (_, state) => instantPage(state, const EcraJogar()),
-        routes: [
-          GoRoute(
-            path: Rotas.batalhasSegment,
-            pageBuilder: (_, state) => fadePage(state, const EcraBatalhas()),
-          ),
-        ],
-      ),
-    ],
-  );
-}
+/// Aba Jogar: Jogar, JogarVazio e JogarOk.
+StatefulShellBranch _abaJogar() => StatefulShellBranch(
+  routes: [_instant(Rotas.jogar, _novo(const EcraJogar()))],
+);
 
 GoRoute _fade(String path, Widget screen) =>
     GoRoute(path: path, pageBuilder: (_, state) => fadePage(state, screen));

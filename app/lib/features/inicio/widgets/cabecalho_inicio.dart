@@ -43,7 +43,7 @@ class CabecalhoInicio extends StatelessWidget {
               ],
             ),
           ),
-          _Sequencia(dias: resumo.diasSeguidos, rotulo: resumo.textoSequencia),
+          ChamaDias(resumo.diasSeguidos),
         ],
       ),
     );
@@ -74,44 +74,6 @@ class _Foto extends StatelessWidget {
           caminho,
           fit: BoxFit.cover,
           semanticLabel: 'Fotografia de perfil',
-        ),
-      ),
-    );
-  }
-}
-
-/// A chama laranja com o número de dias seguidos.
-class _Sequencia extends StatelessWidget {
-  const _Sequencia({required this.dias, required this.rotulo});
-
-  final int dias;
-  final String rotulo;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: rotulo,
-      excludeSemantics: true,
-      child: Container(
-        height: 36,
-        padding: const EdgeInsets.only(left: 10, right: 14),
-        decoration: BoxDecoration(
-          color: CorExtra.laranjaFundo,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icone(Icones.chama, cor: Cor.laranja, tamanho: 20),
-            const SizedBox(width: 4),
-            Text(
-              '$dias',
-              style: Letra.botao.copyWith(
-                fontWeight: FontWeight.w800,
-                color: CorExtra.laranjaTexto,
-              ),
-            ),
-          ],
         ),
       ),
     );

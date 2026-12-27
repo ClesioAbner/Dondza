@@ -39,6 +39,14 @@ void main() {
     Rotas.jogoDisciplina('his'),
     Rotas.jogoGeo('bandeira'),
     Rotas.jogoGeo('escolhe'),
+    Rotas.jogar,
+    Rotas.batalhas,
+    // Encontra o adversário e abre o Duelo.
+    Rotas.procurar('mat'),
+    Rotas.criarSala,
+    // A sala da Adélia: espera e abre o jogo.
+    Rotas.sala('482915'),
+    Rotas.bandeiras,
   ];
 
   for (final rota in [...semConta, ...comConta]) {

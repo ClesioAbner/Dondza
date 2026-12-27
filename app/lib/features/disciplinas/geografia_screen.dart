@@ -78,7 +78,7 @@ class EcraGeografia extends ConsumerWidget {
           ).entrar(context, atraso: const Duration(milliseconds: 250)),
           const SizedBox(height: 16),
           const Spacer(),
-          CartaoDuelo(onTap: () => context.go(Rotas.desafios)),
+          CartaoDuelo(onTap: () => context.push(Rotas.bandeiras)),
         ],
         AsyncError() => [
           Expanded(

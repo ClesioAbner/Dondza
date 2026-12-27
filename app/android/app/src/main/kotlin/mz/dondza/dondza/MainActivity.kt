@@ -2,6 +2,7 @@ package mz.dondza.dondza
 
 import android.Manifest
 import android.app.NotificationManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -12,11 +13,12 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * A actividade da app. Atende dois canais:
+ * A actividade da app. Atende três canais:
  * - `dondza/lembretes` (`servico_lembretes.dart`): pedir a licença das
  *   notificações, marcar ou desmarcar o lembrete diário e abrir as definições;
  * - `dondza/ficheiros`: o selector de ficheiros (`seletor_ficheiros.dart`) e
  *   o de fotografias (`seletor_fotografia.dart`).
+ * - `dondza/partilhar` (`partilha.dart`): partilhar o código de uma sala.
  */
 class MainActivity : FlutterActivity() {
     /** A resposta ao pedido de licença que está no ecrã. */
@@ -54,6 +56,19 @@ class MainActivity : FlutterActivity() {
                         ficheiros.escolher(limite, resposta)
                     }
                     "fotografia" -> fotografias.escolher(resposta)
+                    else -> resposta.notImplemented()
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_PARTILHAR)
+            .setMethodCallHandler { chamada, resposta ->
+                when (chamada.method) {
+                    "partilhar" -> {
+                        partilhar(
+                            chamada.argument<String>("texto") ?: "",
+                            chamada.argument<String>("pacote"),
+                        )
+                        resposta.success(null)
+                    }
                     else -> resposta.notImplemented()
                 }
             }
@@ -97,6 +112,25 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /**
+     * Abre [pacote] (o WhatsApp) com o [texto]; se não estiver instalado, a
+     * folha de partilha do sistema.
+     */
+    private fun partilhar(texto: String, pacote: String?) {
+        val envio = Intent(Intent.ACTION_SEND)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, texto)
+        if (pacote != null) {
+            try {
+                startActivity(Intent(envio).setPackage(pacote))
+                return
+            } catch (semApp: ActivityNotFoundException) {
+                // Sem essa app: escolhe-se outra.
+            }
+        }
+        startActivity(Intent.createChooser(envio, null))
+    }
+
     private fun abrirDefinicoes() {
         val intencao = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -113,6 +147,7 @@ class MainActivity : FlutterActivity() {
     private companion object {
         const val CANAL = "dondza/lembretes"
         const val CANAL_FICHEIROS = "dondza/ficheiros"
+        const val CANAL_PARTILHAR = "dondza/partilhar"
         const val PEDIDO = 7301
     }
 }

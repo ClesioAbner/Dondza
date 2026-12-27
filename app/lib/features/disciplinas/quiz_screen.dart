@@ -5,12 +5,10 @@ import '../../app/paginas.dart';
 import '../../design/design.dart';
 import 'controlador_ronda.dart';
 import 'domain/fonte_ronda.dart';
-import 'domain/pergunta_quiz.dart';
 import 'domain/ronda.dart';
 import 'widgets/accoes_ronda.dart';
+import 'widgets/corpo_pergunta.dart';
 import 'widgets/fim_ronda.dart';
-import 'widgets/grelha_bandeiras.dart';
-import 'widgets/imagem_pergunta.dart';
 import 'widgets/linha_correcao.dart';
 
 /// O jogo de uma disciplina (Q_xxx) ou de Geografia (GeoBandeira,
@@ -74,9 +72,6 @@ class _Pergunta extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controlador = ref.read(controladorRondaProvider(fonte).notifier);
-    final pergunta = ronda.atual;
-    final nivel = pergunta.nivel;
-    final escolher = ronda.verificada ? null : controlador.escolher;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -98,45 +93,10 @@ class _Pergunta extends ConsumerWidget {
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
-              child: Column(
-                // Uma pergunta nova entra de novo.
-                key: ValueKey(pergunta.id),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 10),
-                  if (nivel != null)
-                    Text(
-                      nivel.label.toUpperCase(),
-                      style: Letra.rotulo.copyWith(letterSpacing: 0.72),
-                    ),
-                  const SizedBox(height: 6),
-                  Semantics(
-                    header: true,
-                    child: Text(pergunta.enunciado, style: _estiloPergunta),
-                  ).entrar(context),
-                  if (pergunta.imagem case final imagem?) ...[
-                    const SizedBox(height: 14),
-                    ImagemPergunta(imagem),
-                  ],
-                  if (pergunta.forma == FormaPergunta.escolherImagem) ...[
-                    const SizedBox(height: 20),
-                    GrelhaBandeiras(
-                      pergunta: pergunta,
-                      estadoDe: ronda.estadoDe,
-                      onEscolher: escolher,
-                    ),
-                  ] else ...[
-                    const SizedBox(height: 16),
-                    for (final (i, opcao) in pergunta.opcoes.indexed) ...[
-                      if (i > 0) const SizedBox(height: 10),
-                      OpcaoResposta.compacta(
-                        texto: opcao,
-                        estado: ronda.estadoDe(i),
-                        onTap: escolher == null ? null : () => escolher(i),
-                      ),
-                    ],
-                  ],
-                ],
+              child: CorpoPergunta(
+                pergunta: ronda.atual,
+                estadoDe: ronda.estadoDe,
+                onEscolher: ronda.verificada ? null : controlador.escolher,
               ),
             ),
           ),
@@ -145,7 +105,7 @@ class _Pergunta extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                LinhaCorrecao(ronda: ronda),
+                LinhaCorrecao.daRonda(ronda),
                 if (ronda.verificada)
                   Botao('Continuar', relevo: true, onTap: controlador.seguinte)
                 else
@@ -163,12 +123,4 @@ class _Pergunta extends ConsumerWidget {
       ),
     );
   }
-
-  /// `font-size: 23px; line-height: 1.25; font-weight: 800;
-  /// letter-spacing: -.02em`.
-  static final _estiloPergunta = Letra.pergunta.copyWith(
-    fontSize: 23,
-    height: 1.25,
-    letterSpacing: -0.46,
-  );
 }

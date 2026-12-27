@@ -49,7 +49,7 @@ class EcraDisciplinas extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 12),
-          CartaoDuelo(onTap: () => context.go(Rotas.desafios))
+          CartaoDuelo(onTap: () => context.push(Rotas.bandeiras))
               .entrar(context, atraso: _atraso(value.length)),
           const Spacer(),
         ],

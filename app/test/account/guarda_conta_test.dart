@@ -12,7 +12,7 @@ void main() {
       Rotas.inicio,
       Rotas.trilha,
       Rotas.perfil,
-      Rotas.desafios,
+      Rotas.jogar,
       Rotas.pergunta,
       Rotas.categorias,
       Rotas.plano,
