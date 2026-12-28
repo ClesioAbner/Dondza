@@ -18,7 +18,8 @@ import io.flutter.plugin.common.MethodChannel
  *   notificações, marcar ou desmarcar o lembrete diário e abrir as definições;
  * - `dondza/ficheiros`: o selector de ficheiros (`seletor_ficheiros.dart`) e
  *   o de fotografias (`seletor_fotografia.dart`).
- * - `dondza/partilhar` (`partilha.dart`): partilhar o código de uma sala.
+ * - `dondza/partilhar` (`partilha.dart`): partilhar um texto (o código de uma
+ *   sala, a app) e abrir a página da app na Play Store.
  */
 class MainActivity : FlutterActivity() {
     /** A resposta ao pedido de licença que está no ecrã. */
@@ -67,6 +68,10 @@ class MainActivity : FlutterActivity() {
                             chamada.argument<String>("texto") ?: "",
                             chamada.argument<String>("pacote"),
                         )
+                        resposta.success(null)
+                    }
+                    "loja" -> {
+                        abrirLoja()
                         resposta.success(null)
                     }
                     else -> resposta.notImplemented()
@@ -131,6 +136,15 @@ class MainActivity : FlutterActivity() {
         startActivity(Intent.createChooser(envio, null))
     }
 
+    /** Abre a página da app na Play Store; sem a Play Store, no navegador. */
+    private fun abrirLoja() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")))
+        } catch (semLoja: ActivityNotFoundException) {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(LOJA_WEB + packageName)))
+        }
+    }
+
     private fun abrirDefinicoes() {
         val intencao = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -148,6 +162,7 @@ class MainActivity : FlutterActivity() {
         const val CANAL = "dondza/lembretes"
         const val CANAL_FICHEIROS = "dondza/ficheiros"
         const val CANAL_PARTILHAR = "dondza/partilhar"
+        const val LOJA_WEB = "https://play.google.com/store/apps/details?id="
         const val PEDIDO = 7301
     }
 }

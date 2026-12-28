@@ -65,9 +65,9 @@ class LeitorFixo implements LeitorDocumentos {
   }
 }
 
-/// «Biologia · Célula.pdf», «6 páginas · 1,2 MB» (Opcoes).
+/// «Biologia: Célula.pdf», «6 páginas (1,2 MB)» (Opcoes).
 final ficheiroCelula = FicheiroEscolhido(
-  nome: 'Biologia · Célula.pdf',
+  nome: 'Biologia: Célula.pdf',
   tamanho: 1258291,
   bytes: Uint8List(8),
 );
@@ -110,8 +110,8 @@ PerguntaGerada aberta(int n) => PerguntaGerada(
   pagina: 2,
 );
 
-/// Os dois documentos de Estudar: «10 perguntas · 80% certas» e
-/// «8 abertas · por acabar».
+/// Os dois documentos de Estudar: «10 perguntas, 80% certas» e
+/// «8 abertas, por acabar».
 List<DocumentoGuardado> documentosEstudar() => [
   DocumentoGuardado(
     id: 'bio',

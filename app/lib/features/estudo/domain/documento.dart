@@ -27,7 +27,7 @@ abstract final class LimitesDocumento {
   static const letrasMinimas = 40;
 }
 
-/// O ficheiro que o aluno escolheu no selector do Android.
+/// O ficheiro que o aluno escolheu no seletor do Android.
 class FicheiroEscolhido {
   const FicheiroEscolhido({
     required this.nome,
@@ -68,10 +68,10 @@ class DocumentoLido {
 
   int get totalPaginas => _totalPaginas ?? paginas.length;
 
-  /// «6 páginas · 1,2 MB» (Opcoes).
+  /// «6 páginas (1,2 MB)» (Opcoes).
   String get detalhe {
     final paginas = totalPaginas == 1 ? '1 página' : '$totalPaginas páginas';
-    return '$paginas · ${textoTamanho(tamanho)}';
+    return '$paginas (${textoTamanho(tamanho)})';
   }
 
   /// O texto para a IA, com «[página N]» antes de cada página, para as

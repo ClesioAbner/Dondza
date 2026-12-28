@@ -6,10 +6,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
+import '../../core/partilha.dart';
 import '../../design/design.dart';
 import '../jogar/domain/jogador.dart';
 import 'controlador_jogo_grupo.dart';
-import 'data/partilha.dart';
 import 'data/repositorio_salas.dart';
 import 'domain/jogo_grupo.dart';
 import 'domain/sala.dart';

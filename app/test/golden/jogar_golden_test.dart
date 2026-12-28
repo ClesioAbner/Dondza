@@ -2,6 +2,7 @@
 // `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png`.
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
+import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/domain/duelo.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -26,10 +27,34 @@ void main() {
       (tester) => capturarFluxo(tester, Rotas.jogar, 'Jogar', extra: jogar),
     );
 
+    // Ainda sem batalhas: 0 a 0 e «Primeira batalha».
     testWidgets(
       'JogarVazio',
-      (tester) =>
-          capturarFluxo(tester, Rotas.jogar, 'JogarVazio', extra: comJogar()),
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.jogar,
+        'JogarVazio',
+        extra: [
+          ...comJogar(),
+          ...comDuelos(duelosTeste(historico: const [])),
+        ],
+      ),
+    );
+
+    // A última foi perdida: o Dondo «ups» e «Desforra».
+    testWidgets(
+      'JogarPerdeu',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.jogar,
+        'JogarPerdeu',
+        extra: [
+          ...comJogar(),
+          ...comDuelos(
+            duelosTeste(historico: [RepositorioDuelosFalso.exemplo.last]),
+          ),
+        ],
+      ),
     );
 
     testWidgets(
@@ -41,7 +66,7 @@ void main() {
         extra: comJogar(
           atividade: atividadeExemplo(),
           registo: seteDiasSeguidos(),
-          aviso: 'Treino guardado · +20 XP',
+          aviso: 'Treino guardado: +20 XP',
         ),
       ),
     );
@@ -54,7 +79,7 @@ void main() {
         'Praticar',
         extra: jogar,
         preparar: (tester) async {
-          await tester.tap(find.text('Praticar'));
+          await tester.tap(find.text('5'));
           await esperar(tester);
         },
       ),

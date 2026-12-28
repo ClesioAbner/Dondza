@@ -11,7 +11,6 @@ import '../../core/account/perfil.dart';
 class RascunhoConta {
   const RascunhoConta({
     this.name = '',
-    this.phone,
     this.email,
     this.school = '',
     this.city = '',
@@ -21,9 +20,6 @@ class RascunhoConta {
 
   final String name;
 
-  /// Só os algarismos; `null` com Google / Facebook.
-  final String? phone;
-
   /// Da conta Google, se foi por aí.
   final String? email;
 
@@ -31,7 +27,7 @@ class RascunhoConta {
   final String school;
   final String city;
 
-  /// Ex.: «10ª».
+  /// Ex.: «10.ª».
   final String classe;
   final Objectivo objective;
 
@@ -45,7 +41,6 @@ class RascunhoConta {
         texto.trim().isEmpty ? null : texto.trim();
     return Perfil(
       name: name.trim(),
-      phone: phone,
       email: email,
       grade: Classes.porExtenso(classe),
       province: opcional(city),
@@ -66,7 +61,6 @@ class RascunhoConta {
   }) {
     return RascunhoConta(
       name: name ?? this.name,
-      phone: phone,
       email: email,
       school: school ?? this.school,
       city: city ?? this.city,
@@ -80,8 +74,8 @@ class ControladorRascunho extends Notifier<RascunhoConta> {
   @override
   RascunhoConta build() => const RascunhoConta();
 
-  /// Começa uma conta nova com o número confirmado (Codigo).
-  void comNumero(String phone) => state = RascunhoConta(phone: phone);
+  /// Começa uma conta nova com o email confirmado pelo código (Codigo).
+  void comEmail(String email) => state = RascunhoConta(email: email);
 
   /// Começa uma conta nova com Google ou Facebook (Login): o nome e o email
   /// vêm da conta.

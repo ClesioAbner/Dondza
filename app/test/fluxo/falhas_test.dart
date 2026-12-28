@@ -5,8 +5,6 @@ import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/features/conta/plano_screen.dart';
 import 'package:dondza/features/disciplinas/data/repositorio_quiz.dart';
 import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
-import 'package:dondza/features/inicio/data/repositorio_inicio.dart';
-import 'package:dondza/features/inicio/domain/resumo_inicio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart'
     show EditableText, FlutterError, FocusManager;
@@ -62,24 +60,24 @@ void main() {
   ) async {
     await pumpDondza(
       tester,
-      Rotas.numero,
+      Rotas.email,
       overrides: sessao(conta: _ContaSemRede()),
     );
     await settleImages(tester);
-    await tester.enterText(find.byType(EditableText).first, '841234567');
+    await tester.enterText(find.byType(EditableText).first, 'ana@gmail.com');
     await tester.pump();
     await tocar(tester, 'Enviar código');
     expect(
       find.text('Não foi possível enviar o código. Tenta outra vez.'),
       findsOneWidget,
     );
-    expect(find.text('Qual é o teu número?'), findsOneWidget);
+    expect(find.text('Qual é o teu email?'), findsOneWidget);
   });
 
   testWidgets('o aviso de código errado sai ao escrever', (tester) async {
-    await pumpDondza(tester, Rotas.numero, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
     await settleImages(tester);
-    await tester.enterText(find.byType(EditableText).first, '821112233');
+    await tester.enterText(find.byType(EditableText).first, 'tomas@gmail.com');
     await tester.pump();
     await tocar(tester, 'Enviar código');
     await tester.enterText(find.byType(EditableText).first, '12');
@@ -112,13 +110,15 @@ void main() {
   testWidgets('Início: se os dados falham, mostra o erro e tenta outra vez', (
     tester,
   ) async {
-    final repositorio = _InicioQueFalha();
+    final ficheiros = _BundleSemRede();
     await pumpDondza(
       tester,
       Rotas.inicio,
       overrides: [
         ...sessao(),
-        repositorioInicioProvider.overrideWithValue(repositorio),
+        repositorioQuizProvider.overrideWithValue(
+          RepositorioQuizLocal(bundle: ficheiros),
+        ),
       ],
     );
     await settleImages(tester);
@@ -128,7 +128,7 @@ void main() {
     }
     expect(find.text('Não foi possível carregar.'), findsOneWidget);
 
-    repositorio.falha = false;
+    ficheiros.falha = false;
     await tocar(tester, 'Tentar outra vez');
     expect(find.text('Não foi possível carregar.'), findsNothing);
     expect(find.text('Disciplinas'), findsOneWidget);
@@ -150,16 +150,17 @@ class _ContaSemRede extends RepositorioContaFalso {
   _ContaSemRede() : super.inMemory();
 
   @override
-  Future<void> sendCode(String phone) async => throw Exception('Sem ligação');
+  Future<void> sendCode(String email) async => throw Exception('Sem ligação');
 }
 
-class _InicioQueFalha implements RepositorioInicio {
+/// Falha enquanto [falha] for `true`; depois lê os ficheiros a sério.
+class _BundleSemRede extends CachingAssetBundle {
   bool falha = true;
 
   @override
-  Future<ResumoInicio> load() {
-    if (falha) return Future.error(Exception('Sem ligação'));
-    return const RepositorioInicioFalso().load();
+  Future<ByteData> load(String key) {
+    if (falha) throw FlutterError('Sem ligação');
+    return rootBundle.load(key);
   }
 }
 

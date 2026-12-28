@@ -12,7 +12,7 @@ import '../domain/estudo.dart';
 import 'caixa_ficheiro.dart';
 
 /// «Enviar documento»: o Consentimento (só da primeira vez), a folha
-/// Enviar e o selector do Android; com um ficheiro escolhido, abre Opcoes.
+/// Enviar e o seletor do Android; com um ficheiro escolhido, abre Opcoes.
 /// Dos ecrãs de erro, Opcoes [substitui] o erro.
 Future<void> enviarDocumento(
   BuildContext context,
@@ -104,7 +104,7 @@ class _Consentimento extends StatelessWidget {
   }
 }
 
-/// Enviar: a caixa que abre o selector.
+/// Enviar: a caixa que abre o seletor.
 class _Enviar extends StatelessWidget {
   const _Enviar();
 
@@ -118,7 +118,7 @@ class _Enviar extends StatelessWidget {
         CaixaFicheiro(onTap: () => Navigator.of(context).pop(true)),
         const SizedBox(height: 12),
         const Text(
-          'Abre o selector do Android. Só vemos o ficheiro que escolheres.',
+          'Abre o seletor do Android. Só vemos o ficheiro que escolheres.',
           style: Letra.apoio,
         ),
         const SizedBox(height: 12),

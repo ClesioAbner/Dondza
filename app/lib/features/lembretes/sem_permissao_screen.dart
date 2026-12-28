@@ -26,7 +26,7 @@ class EcraSemPermissao extends ConsumerWidget {
           tamanho: 170,
           titulo: 'Lembretes desligados',
           texto:
-              'A DONDZA funciona na mesma. Podes activá-los nas definições '
+              'A DONDZA funciona na mesma. Podes ativá-los nas definições '
               'do Android.',
         ),
         Spacer(),

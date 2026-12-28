@@ -2,7 +2,7 @@
 /// `dondza-design/screenshots/*.png`.
 ///
 /// Os ecrãs são desenhados a 393 × 852 dp (o tamanho do design) com 40 dp de
-/// barra de estado, a fonte Inter real e as imagens já carregadas. O
+/// barra de estado, a fonte Nunito real e as imagens já carregadas. O
 /// movimento fica reduzido, para a captura mostrar o estado final.
 library;
 
@@ -13,11 +13,11 @@ import 'package:material_ui/material_ui.dart';
 /// Tamanho do ecrã de referência.
 const designSize = Size(393, 852);
 
-/// Carrega a Inter (os testes usam por omissão uma fonte de blocos).
+/// Carrega a Nunito (os testes usam por omissão uma fonte de blocos).
 Future<void> loadAppFonts() async {
-  final loader = FontLoader('Inter');
+  final loader = FontLoader('Nunito');
   for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) {
-    loader.addFont(rootBundle.load('assets/fonts/Inter-$weight.ttf'));
+    loader.addFont(rootBundle.load('assets/fonts/Nunito-$weight.ttf'));
   }
   await loader.load();
 }

@@ -1,0 +1,56 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../disciplinas/domain/disciplina.dart';
+import '../domain/aula.dart';
+
+/// As explicações e os aquecimentos de cada disciplina. Sem servidor por
+/// agora: [RepositorioAulasLocal] lê `assets/data/aprender/`.
+abstract interface class RepositorioAulas {
+  /// A aula da disciplina [id] (o id curto da app, `mat`); `null` se não
+  /// tem.
+  Future<Aula?> aula(String id);
+}
+
+class RepositorioAulasLocal implements RepositorioAulas {
+  RepositorioAulasLocal({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
+
+  static const ficheiro = 'assets/data/aprender/disciplinas.json';
+
+  final AssetBundle _bundle;
+
+  /// As aulas lidas, pelo id do fluxo. Se a leitura falha, esquece-a
+  /// (também na cache do [AssetBundle]): «Tentar outra vez» lê de novo.
+  Future<Map<String, Aula>>? _leitura;
+
+  Future<Map<String, Aula>> get _aulas =>
+      _leitura ??= _ler().catchError((Object erro, StackTrace pilha) {
+        _leitura = null;
+        _bundle.evict(ficheiro);
+        Error.throwWithStackTrace(erro, pilha);
+      });
+
+  Future<Map<String, Aula>> _ler() async {
+    final texto = await _bundle.loadString(ficheiro);
+    final lista = jsonDecode(texto) as List;
+    final aulas = [
+      for (final item in lista) Aula.deJson(item as Map<String, dynamic>),
+    ];
+    return {for (final aula in aulas) aula.idFluxo: aula};
+  }
+
+  @override
+  Future<Aula?> aula(String id) async =>
+      (await _aulas)[Disciplina.idsFluxo[id] ?? id];
+}
+
+final repositorioAulasProvider = Provider<RepositorioAulas>(
+  (ref) => RepositorioAulasLocal(),
+);
+
+/// A aula de uma disciplina pelo id curto (`mat`).
+final aulaProvider = FutureProvider.family<Aula?, String>(
+  (ref, id) => ref.watch(repositorioAulasProvider).aula(id),
+);

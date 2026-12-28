@@ -32,6 +32,8 @@ class DiaEstudo {
 
   /// As respostas de cada disciplina (`mat`, `por`…), para o Relatório do
   /// dia. As do estudo com documentos contam só no total.
+  ///
+  /// A ordem é a do uso: a última jogada fica no fim (o Início abre-a).
   final Map<String, Contagem> disciplinas;
 
   DiaEstudo mais({required bool certa, String? disciplina}) => DiaEstudo(
@@ -41,7 +43,9 @@ class DiaEstudo {
     disciplinas: disciplina == null
         ? disciplinas
         : {
-            ...disciplinas,
+            // Sai e volta a entrar no fim: a mais recente é a última.
+            for (final MapEntry(:key, :value) in disciplinas.entries)
+              if (key != disciplina) key: value,
             disciplina: (disciplinas[disciplina] ?? const Contagem()).mais(
               certa: certa,
             ),
@@ -97,10 +101,18 @@ enum Periodo {
 
 /// Uma barra do gráfico.
 class Barra {
-  const Barra({required this.rotulo, required this.valor, this.atual = false});
+  const Barra({
+    required this.rotulo,
+    required this.nome,
+    required this.valor,
+    this.atual = false,
+  });
 
   /// «S», «T»… ou «S1»…«S4».
   final String rotulo;
+
+  /// Para o leitor de ecrã: «segunda-feira» ou «semana 1».
+  final String nome;
   final int valor;
 
   /// Hoje, ou a semana de hoje: a barra laranja.
@@ -148,6 +160,7 @@ class ResumoProgresso {
         for (var i = 6; i >= 0; i--)
           Barra(
             rotulo: _iniciais[_diaDaSemana(dataHoje, i) - 1],
+            nome: _nomes[_diaDaSemana(dataHoje, i) - 1],
             valor: em(i)?.respostas ?? 0,
             atual: i == 0,
           ),
@@ -158,6 +171,7 @@ class ResumoProgresso {
         for (var semana = 3; semana >= 0; semana--)
           Barra(
             rotulo: 'S${4 - semana}',
+            nome: 'semana ${4 - semana}',
             valor: [
               for (
                 var d = semana * 7;
@@ -182,6 +196,15 @@ class ResumoProgresso {
 
   /// Segunda, Terça, Quarta, Quinta, Sexta, Sábado, Domingo.
   static const _iniciais = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+  static const _nomes = [
+    'segunda-feira',
+    'terça-feira',
+    'quarta-feira',
+    'quinta-feira',
+    'sexta-feira',
+    'sábado',
+    'domingo',
+  ];
 
   static int _diaDaSemana(DateTime hoje, int diasAtras) =>
       DateTime(hoje.year, hoje.month, hoje.day - diasAtras).weekday;
@@ -204,6 +227,27 @@ class ResumoProgresso {
 
   /// «5 de 7».
   String get textoMeta => '$diasComMeta de ${periodo.dias}';
+}
+
+/// A última disciplina jogada (`mat`…), ou `null` se ainda não jogou
+/// nenhuma.
+String? ultimaDisciplina(List<DiaEstudo> dias) {
+  final ordenados = [...dias]..sort((a, b) => a.dia.compareTo(b.dia));
+  for (final dia in ordenados.reversed) {
+    if (dia.disciplinas.isNotEmpty) return dia.disciplinas.keys.last;
+  }
+  return null;
+}
+
+/// Quantas respostas houve em cada disciplina, em todos os dias guardados.
+Map<String, int> usosPorDisciplina(List<DiaEstudo> dias) {
+  final usos = <String, int>{};
+  for (final dia in dias) {
+    for (final MapEntry(:key, :value) in dia.disciplinas.entries) {
+      usos[key] = (usos[key] ?? 0) + value.respostas;
+    }
+  }
+  return usos;
 }
 
 /// Os dias seguidos com pelo menos uma resposta, até hoje. Quem ainda não

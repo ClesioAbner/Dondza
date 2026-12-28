@@ -62,7 +62,7 @@ void main() {
       final [licao, batalha, sala] = atividadeExemplo();
       expect(
         (licao.titulo, licao.detalhe, licao.textoHora),
-        ('Lição de Matemática', '4 de 5 certas · +40 XP', '08:20'),
+        ('Lição de Matemática', '4 de 5 certas, +40 XP', '08:20'),
       );
       expect(
         (batalha.titulo, batalha.detalhe),
@@ -101,7 +101,7 @@ void main() {
           xp: 80,
           hora: hora,
         ).detalhe,
-        '8 de 10 certas · +80 XP',
+        '8 de 10 certas, +80 XP',
       );
       expect(
         Atividade.licao(
@@ -226,11 +226,11 @@ void main() {
       final [vitoria, derrota] = RepositorioDuelosFalso.exemplo;
       expect(
         (vitoria.titulo, vitoria.detalhe),
-        ('Vitória', '6 contra 4 · Matemática'),
+        ('Vitória', '6 contra 4 em Matemática'),
       );
       expect(
         (derrota.titulo, derrota.detalhe),
-        ('Derrota', '3 contra 5 · Português'),
+        ('Derrota', '3 contra 5 em Português'),
       );
     });
   });
@@ -301,7 +301,7 @@ void main() {
       final ultimas = await repo.ultimas();
       expect(ultimas, hasLength(RepositorioDuelosFalso.quantasUltimas));
       expect(ultimas.first.adversario.nome, 'Neusa');
-      expect(ultimas.first.detalhe, '0 contra 7 · Português');
+      expect(ultimas.first.detalhe, '0 contra 7 em Português');
     });
 
     test('a desforra é contra a mesma pessoa', () async {

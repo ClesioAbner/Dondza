@@ -86,8 +86,8 @@ void main() {
         await tocar(tester, 'Escolher ficheiro');
         expect(seletor.aberturas, 1);
         expect(find.text('Criar perguntas'), findsOneWidget);
-        expect(find.text('Biologia · Célula.pdf'), findsOneWidget);
-        expect(find.text('6 páginas · 1,2 MB'), findsOneWidget);
+        expect(find.text('Biologia: Célula.pdf'), findsOneWidget);
+        expect(find.text('6 páginas (1,2 MB)'), findsOneWidget);
 
         await tocar(tester, 'Misturadas');
         await tocar(tester, '5');
@@ -109,7 +109,7 @@ void main() {
       expect(find.text('Escolher ficheiro'), findsOneWidget);
     });
 
-    testWidgets('«Agora não» fecha sem abrir o selector', (tester) async {
+    testWidgets('«Agora não» fecha sem abrir o seletor', (tester) async {
       await abrir(tester, Rotas.estudar);
       await tocar(tester, 'Enviar documento');
       await tocar(tester, 'Agora não');
@@ -119,7 +119,7 @@ void main() {
       expect(repositorio.consentiu, isFalse);
     });
 
-    testWidgets('fechar o selector sem ficheiro fica em Estudar', (
+    testWidgets('fechar o seletor sem ficheiro fica em Estudar', (
       tester,
     ) async {
       seletor = SeletorFicheirosFalso();
@@ -207,7 +207,7 @@ void main() {
           documento([fotossintese]),
         ],
       );
-      expect(find.text('Gerada por IA · página 3'), findsOneWidget);
+      expect(find.text('Gerada por IA, página 3'), findsOneWidget);
       await tocar(tester, 'Cloroplasto');
       await tocar(tester, 'Verificar');
       await tocar(tester, 'Continuar');
@@ -331,26 +331,26 @@ void main() {
     testWidgets('arrastar e confirmar apaga o documento', (tester) async {
       await abrir(tester, Rotas.estudar, iniciais: documentosEstudar());
       await tester.drag(
-        find.text('Biologia · Célula.pdf'),
+        find.text('Biologia: Célula.pdf'),
         const Offset(-500, 0),
       );
       await esperar(tester);
       expect(find.text('Apagar documento?'), findsOneWidget);
       await tocar(tester, 'Apagar');
-      expect(find.text('Biologia · Célula.pdf'), findsNothing);
-      expect(find.text('História · Apontamentos.docx'), findsOneWidget);
+      expect(find.text('Biologia: Célula.pdf'), findsNothing);
+      expect(find.text('História: Apontamentos.docx'), findsOneWidget);
       expect(await repositorio.documentos(), hasLength(1));
     });
 
     testWidgets('arrastar e «Cancelar» guarda o documento', (tester) async {
       await abrir(tester, Rotas.estudar, iniciais: documentosEstudar());
       await tester.drag(
-        find.text('Biologia · Célula.pdf'),
+        find.text('Biologia: Célula.pdf'),
         const Offset(-500, 0),
       );
       await esperar(tester);
       await tocar(tester, 'Cancelar');
-      expect(find.text('Biologia · Célula.pdf'), findsOneWidget);
+      expect(find.text('Biologia: Célula.pdf'), findsOneWidget);
       expect(await repositorio.documentos(), hasLength(2));
     });
   });

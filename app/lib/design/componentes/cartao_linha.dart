@@ -7,7 +7,7 @@ import '../medidas.dart';
 import 'tocavel.dart';
 
 /// Cartão branco de uma linha: título à esquerda e valor a verde à direita
-/// («Classe 10ª», «Meta diária 10 perguntas»). Com [onTap] é um botão.
+/// («Classe 10.ª», «Meta diária 10 perguntas»). Com [onTap] é um botão.
 class CartaoLinha extends StatelessWidget {
   const CartaoLinha({
     super.key,

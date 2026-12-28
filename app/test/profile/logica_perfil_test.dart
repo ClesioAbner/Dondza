@@ -1,4 +1,4 @@
-import 'package:dondza/core/account/telemovel.dart';
+import 'package:dondza/core/account/email.dart';
 import 'package:dondza/core/progress/nivel_xp.dart';
 import 'package:dondza/core/settings/definicoes.dart';
 import 'package:dondza/features/profile/domain/resumo_perfil.dart';
@@ -31,9 +31,9 @@ void main() {
     });
   });
 
-  test('Telemovel.masked esconde os algarismos do meio (E27)', () {
-    expect(Telemovel.masked('841230000'), '+258 84 ••• 0000');
-    expect(Telemovel.masked('84 123 4567'), '+258 84 ••• 4567');
+  test('Email.escondido mostra só o princípio e o domínio (E27)', () {
+    expect(Email.escondido('ana.macuacua@gmail.com'), 'an•••@gmail.com');
+    expect(Email.escondido(' A@Gmail.com'), 'a•••@gmail.com');
   });
 
   test('Definicoes: JSON de ida e volta, com os valores do design', () {

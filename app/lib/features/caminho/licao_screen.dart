@@ -12,6 +12,7 @@ import '../disciplinas/data/repositorio_quiz.dart';
 import '../disciplinas/domain/fonte_ronda.dart';
 import '../disciplinas/domain/ronda.dart';
 import '../disciplinas/widgets/accoes_ronda.dart';
+import '../disciplinas/widgets/painel_resposta.dart';
 import 'controlador_caminho.dart';
 import 'domain/caminho.dart';
 
@@ -165,14 +166,22 @@ class _Pergunta extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
-          child: ronda.verificada
-              ? Botao('Continuar', onTap: onContinuar)
-              : Botao(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PainelResposta(ronda: ronda),
+              if (ronda.verificada)
+                Botao('Continuar', onTap: onContinuar)
+              else
+                Botao(
                   'Verificar',
                   onTap: ronda.escolhida == null
                       ? null
                       : () => verificarComAviso(context, controlador),
                 ),
+            ],
+          ),
         ),
       ],
     );

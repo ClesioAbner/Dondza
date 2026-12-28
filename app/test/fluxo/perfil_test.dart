@@ -4,17 +4,20 @@ import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/account/controlador_conta.dart';
 import 'package:dondza/core/account/perfil.dart';
+import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/conta/apagar_conta.dart';
 import 'package:dondza/features/conta/login_screen.dart';
 import 'package:dondza/features/entrada/capa_screen.dart';
 import 'package:dondza/features/league/r01_ranking_screen.dart';
 import 'package:dondza/features/lembretes/sem_permissao_screen.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
+import 'package:dondza/features/perfil/data/repositorio_mensagens.dart';
 import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/data/seletor_fotografia.dart';
 import 'package:dondza/features/profile/e22_medalhas_screen.dart';
 import 'package:dondza/features/progresso/controlador_registo.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
+import 'package:flutter/widgets.dart' show EditableText;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -34,6 +37,8 @@ void main() {
   late SeletorFotografiaFalso fotografia;
   late RepositorioRegistoMemoria registo;
   late RepositorioNumeros? numeros;
+  late PartilhaFalsa partilha;
+  late RepositorioMensagens mensagens;
   var dadosApagados = false;
 
   setUp(() {
@@ -41,6 +46,8 @@ void main() {
     fotografia = SeletorFotografiaFalso();
     registo = RepositorioRegistoMemoria(diaRelatorio());
     numeros = null;
+    partilha = PartilhaFalsa();
+    mensagens = RepositorioMensagensFalso(espera: Duration.zero);
     dadosApagados = false;
   });
 
@@ -56,6 +63,8 @@ void main() {
         ...sessao(profile: perfil),
         repositorioRegistoProvider.overrideWithValue(registo),
         seletorFotografiaProvider.overrideWithValue(fotografia),
+        partilhaProvider.overrideWithValue(partilha),
+        repositorioMensagensProvider.overrideWithValue(mensagens),
         ?switch (numeros) {
           final numeros? => repositorioNumerosProvider.overrideWithValue(
             numeros,
@@ -101,17 +110,19 @@ void main() {
     testWidgets('mostra o aluno, os números e as medalhas', (tester) async {
       await abrir(tester, Rotas.perfil);
       expect(find.text('Ayrton Macamo'), findsOneWidget);
-      expect(find.text('10ª classe · Maputo\nE. S. Josina Machel'), findsOne);
+      expect(find.text('10.ª classe, Maputo\nE. S. Josina Machel'), findsOne);
       expect(find.text('520'), findsOneWidget);
-      expect(find.text('12.º lugar esta semana'), findsOneWidget);
+      expect(find.text('12.º'), findsOneWidget);
+      expect(find.text('na liga'), findsOneWidget);
       expect(find.text('Duelista'), findsOneWidget);
+      expect(find.text('Vê quem está à tua frente'), findsOneWidget);
     });
 
     testWidgets('as ligações: Definições, medalhas, Liga e Relatório', (
       tester,
     ) async {
       await abrir(tester, Rotas.perfil);
-      await tocar(tester, find.bySemanticsLabel('Definições'));
+      await tocar(tester, find.bySemanticsLabel(RegExp('^Definições, ')));
       expect(find.text('Hora do lembrete'), findsOneWidget);
       await tocar(tester, find.bySemanticsLabel('Voltar'));
 
@@ -120,10 +131,12 @@ void main() {
       GoRouter.of(tester.element(find.byType(EcraMedalhas))).pop();
       await esperar(tester);
 
+      // A Liga tem a seta para voltar ao Perfil.
       await tocarTexto(tester, 'Liga');
       expect(find.byType(EcraRanking), findsOneWidget);
-      GoRouter.of(tester.element(find.byType(EcraRanking))).pop();
-      await esperar(tester);
+      await tocar(tester, find.bySemanticsLabel('Voltar'));
+      expect(find.byType(EcraRanking), findsNothing);
+      expect(find.text('Vê quem está à tua frente'), findsOneWidget);
 
       await tocarTexto(tester, 'Relatório do dia');
       expect(find.text('110%'), findsOneWidget);
@@ -151,25 +164,25 @@ void main() {
       final foto = File('assets/img/s_estudo.jpg').absolute.path;
       fotografia.caminho = foto;
       await abrir(tester, Rotas.perfil);
-      await tocarTexto(tester, 'Editar perfil');
+      await tocarTexto(tester, 'Editar');
 
       await tester.enterText(find.bySemanticsLabel('Nome'), 'Ayrton Sitoe');
       await tester.enterText(find.bySemanticsLabel('Escola (opcional)'), ' ');
       await tester.pump();
       await tocarTexto(tester, 'Classe');
       expect(find.text('Em que classe estás?'), findsOneWidget);
-      await tocarTexto(tester, '12ª');
+      await tocarTexto(tester, '12.ª');
       await tocarTexto(tester, 'Guardar');
-      expect(find.text('12ª'), findsOneWidget);
+      expect(find.text('12.ª'), findsOneWidget);
       await tocarSemImagens(tester, 'Mudar fotografia');
       expect(fotografia.aberturas, 1);
 
       await tocarSemImagens(tester, 'Guardar alterações');
       expect(find.text('Ayrton Sitoe'), findsOneWidget);
-      expect(find.text('12ª classe · Maputo'), findsOneWidget);
+      expect(find.text('12.ª classe, Maputo'), findsOneWidget);
       final perfil = perfilAtual(tester);
       expect(perfil.school, isNull);
-      expect(perfil.grade, '12ª classe');
+      expect(perfil.grade, '12.ª classe');
       expect(perfil.photoPath, foto);
     });
 
@@ -237,6 +250,84 @@ void main() {
       await tocarTexto(tester, 'Terminar sessão');
       expect(find.byType(EcraLogin), findsOneWidget);
       expect(contentor(tester).read(contaProvider).signedIn, isFalse);
+    });
+
+    testWidgets('os grupos Geral, Ajuda e Sobre, com as linhas', (
+      tester,
+    ) async {
+      await abrir(tester, Rotas.definicoes);
+      for (final texto in [
+        'Geral',
+        'Meta diária',
+        'Hora do lembrete',
+        'Notificações',
+        'Conta',
+        'Privacidade e dados',
+        'Ajuda',
+        'Reportar um problema',
+        'Dar uma sugestão',
+        'Sobre',
+        'Partilhar a app',
+        'Avaliar a app',
+      ]) {
+        expect(find.text(texto), findsOneWidget, reason: texto);
+      }
+      for (final grupo in ['Geral', 'Ajuda', 'Sobre']) {
+        expect(
+          tester.getSemantics(find.text(grupo)),
+          isSemantics(label: grupo, isHeader: true),
+          reason: grupo,
+        );
+      }
+      expect(find.bySemanticsLabel('Meta diária, 10 perguntas'), findsOne);
+    });
+
+    testWidgets('reportar um problema: escrever, enviar e o obrigado', (
+      tester,
+    ) async {
+      await abrir(tester, Rotas.definicoes);
+      await tocarTexto(tester, 'Reportar um problema');
+      expect(find.text('O que correu mal?'), findsOneWidget);
+      // Sem nada escrito, não se envia.
+      await tocarTexto(tester, 'Enviar');
+      expect(find.text('O que correu mal?'), findsOneWidget);
+
+      await tester.enterText(find.byType(EditableText), '  A foto não abre  ');
+      await tester.pump();
+      // Sem esperar pelas imagens: o obrigado só fica 4 s no ecrã.
+      await tocarSemImagens(tester, 'Enviar');
+      expect(
+        find.text('Diz-nos o que aconteceu e em que ecrã estavas.'),
+        findsNothing,
+      );
+      expect(find.text('Obrigado! Recebemos a tua mensagem.'), findsOneWidget);
+      expect((mensagens as RepositorioMensagensFalso).enviadas, [
+        (tipo: TipoMensagem.problema, texto: 'A foto não abre'),
+      ]);
+    });
+
+    testWidgets('dar uma sugestão sem rede: a folha fica e diz porquê', (
+      tester,
+    ) async {
+      mensagens = _MensagensSemRede();
+      await abrir(tester, Rotas.definicoes);
+      await tocarTexto(tester, 'Dar uma sugestão');
+      await tester.enterText(find.byType(EditableText), 'Mais mapas');
+      await tester.pump();
+      await tocarTexto(tester, 'Enviar');
+      expect(find.text('Sem ligação. Tenta outra vez.'), findsOneWidget);
+      expect(find.text('Dar uma sugestão'), findsWidgets);
+      expect(find.text('Obrigado! Recebemos a tua mensagem.'), findsNothing);
+    });
+
+    testWidgets('partilhar a app e avaliar a app', (tester) async {
+      await abrir(tester, Rotas.definicoes);
+      await tocarTexto(tester, 'Partilhar a app');
+      expect(partilha.partilhados.single.texto, contains(Partilha.linkLoja));
+      expect(partilha.partilhados.single.noWhatsApp, isFalse);
+
+      await tocarTexto(tester, 'Avaliar a app');
+      expect(partilha.lojaAberta, 1);
     });
   });
 
@@ -309,5 +400,21 @@ void main() {
       expect(find.text('Conta apagada'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('a folha de reportar um problema', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await abrir(tester, Rotas.definicoes);
+      await tocarTexto(tester, 'Reportar um problema');
+      expect(find.text('O que correu mal?'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
+}
+
+/// Sem rede: enviar falha sempre.
+class _MensagensSemRede implements RepositorioMensagens {
+  @override
+  Future<void> enviar(TipoMensagem tipo, String texto) async =>
+      throw Exception('Sem rede');
 }

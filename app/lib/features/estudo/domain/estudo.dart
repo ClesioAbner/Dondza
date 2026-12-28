@@ -44,7 +44,7 @@ class PerguntaEstudo {
   /// As 4 opções; vazia numa pergunta aberta.
   final List<String> opcoes;
 
-  /// A página do documento de onde vem («Gerada por IA · página 3»).
+  /// A página do documento de onde vem («Gerada por IA, página 3»).
   final int? pagina;
 
   /// Pergunta aberta (Aberta): escreve-se a resposta.
@@ -98,8 +98,8 @@ class DocumentoEstudo {
   /// As perguntas reportadas: já não contam.
   final Set<String> reportadas;
 
-  /// «Biologia · Célula.pdf».
-  String get titulo => [?disciplina, nome].join(' · ');
+  /// «Biologia: Célula.pdf».
+  String get titulo => [?disciplina, nome].join(': ');
 
   /// As perguntas que contam (as não reportadas).
   List<PerguntaEstudo> get ativas => [
@@ -126,13 +126,13 @@ class DocumentoEstudo {
   /// Só perguntas abertas.
   bool get soAbertas => perguntas.every((p) => p.aberta);
 
-  /// «10 perguntas · 80% certas» ou «8 abertas · por acabar».
+  /// «10 perguntas, 80% certas» ou «8 abertas, por acabar».
   String get detalhe {
     final total = ativas.length;
     final quais = '$total ${soAbertas ? 'abertas' : 'perguntas'}';
-    if (!terminado) return '$quais · por acabar';
+    if (!terminado) return '$quais, por acabar';
     final percentagem = total == 0 ? 0 : (certas * 100 / total).round();
-    return '$quais · $percentagem% certas';
+    return '$quais, $percentagem% certas';
   }
 }
 

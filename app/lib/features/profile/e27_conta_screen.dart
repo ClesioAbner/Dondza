@@ -6,7 +6,7 @@ import '../../app/aparencia.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/account/controlador_conta.dart';
-import '../../core/account/telemovel.dart';
+import '../../core/account/email.dart';
 import '../../core/widgets/componentes.dart';
 import 'widgets/com_resumo.dart';
 
@@ -35,14 +35,14 @@ class EcraContaSeguranca extends ConsumerWidget {
           ),
           _FormaEntrar(
             leading: const Icone(
-              Icones.phone,
+              Icones.mail,
               size: 18,
               color: Cores.primaryDark,
               strokeWidth: 1.9,
             ),
-            title: 'Telemóvel',
-            linked: switch (profile.phone) {
-              final phone? => Telemovel.masked(phone),
+            title: 'Email',
+            linked: switch (profile.email) {
+              final email? => Email.escondido(email),
               null => null,
             },
             linkedLabel: 'Verificado',

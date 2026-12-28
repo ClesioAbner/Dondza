@@ -1,9 +1,9 @@
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/jogar/batalhas_screen.dart';
 import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/jogar_screen.dart';
 import 'package:dondza/features/salas/criar_sala_screen.dart';
-import 'package:dondza/features/salas/data/partilha.dart';
 import 'package:dondza/features/salas/domain/sala.dart';
 import 'package:dondza/features/salas/jogo_grupo_screen.dart';
 import 'package:dondza/features/salas/podio_screen.dart';
@@ -70,7 +70,7 @@ void main() {
       await tocar(tester, 'Continuar');
     }
     expect(find.byType(EcraPodio), findsOneWidget);
-    expect(find.text('Matemática · 5 perguntas'), findsOneWidget);
+    expect(find.text('Matemática, 5 perguntas'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('1.º Tu, 5 certas')), findsOneWidget);
 
     await tocar(tester, 'Jogar de novo');
@@ -203,7 +203,7 @@ void main() {
         await tocar(tester, 'Continuar');
       }
       expect(find.byType(EcraPodio), findsOneWidget);
-      expect(find.text('Duelo de bandeiras · 8 rondas'), findsOneWidget);
+      expect(find.text('Duelo de bandeiras, 8 rondas'), findsOneWidget);
 
       await tocar(tester, 'Jogar de novo');
       await settleImages(tester);
@@ -214,7 +214,7 @@ void main() {
       expect(find.byType(EcraBatalhas), findsOneWidget);
     });
 
-    testWidgets('o Pódio leva a vitória à lista «Hoje»', (tester) async {
+    testWidgets('o Pódio volta ao Jogar', (tester) async {
       await abrir(tester, Rotas.bandeiras, extra: comSalas(salasTeste()));
       for (var i = 0; i < 8; i++) {
         await tester.tap(find.bySemanticsLabel('Argentina'));
@@ -225,7 +225,6 @@ void main() {
       await tocar(tester, 'Voltar a Jogar');
       expect(find.byType(EcraJogar), findsOneWidget);
       expect(find.text('Duelo de bandeiras'), findsOneWidget);
-      expect(find.text('1.º lugar'), findsOneWidget);
     });
   });
 

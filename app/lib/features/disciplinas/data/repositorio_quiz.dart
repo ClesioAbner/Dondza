@@ -39,6 +39,9 @@ class RepositorioQuizLocal implements RepositorioQuiz {
   /// Índice da opção certa de cada pergunta sorteada.
   final _chave = <String, int>{};
 
+  /// A explicação de cada pergunta sorteada que a tem.
+  final _explicacoes = <String, String>{};
+
   /// O banco lido. Se a leitura falha, esquece-a (também na cache do
   /// [AssetBundle]): «Tentar outra vez» lê de novo.
   Future<BancoQuiz>? _leitura;
@@ -78,6 +81,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
   Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte) async {
     final banco = await _banco;
     _chave.clear();
+    _explicacoes.clear();
     return switch (fonte) {
       FonteDisciplina(:final id) => _rondaDisciplina(banco.disciplina(id)),
       FonteGeo(:final modo) => _rondaGeo(banco, modo),
@@ -98,7 +102,11 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     if (certa == null) {
       throw StateError('A pergunta $idPergunta não é desta ronda.');
     }
-    return Correcao(escolhida: escolhida, indiceCerto: certa);
+    return Correcao(
+      escolhida: escolhida,
+      indiceCerto: certa,
+      explicacao: _explicacoes[idPergunta],
+    );
   }
 
   /// Sorteia até 10 perguntas (ou [quantidade], num treino ou numa
@@ -119,6 +127,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
           erradas: p.erradas,
           nivel: p.nivel,
           revisto: p.revisto,
+          explicacao: p.explicacao,
         ),
     ];
   }
@@ -140,6 +149,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
           erradas: p.erradas,
           nivel: p.nivel,
           revisto: p.revisto,
+          explicacao: p.explicacao,
         ),
     ];
   }
@@ -227,9 +237,11 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     bool revisto = false,
     FormaPergunta forma = FormaPergunta.texto,
     String? imagem,
+    String? explicacao,
   }) {
     final opcoes = [certa, ...erradas]..shuffle(_sorte);
     _chave[id] = opcoes.indexOf(certa);
+    if (explicacao != null) _explicacoes[id] = explicacao;
     return PerguntaQuiz(
       id: id,
       enunciado: enunciado,

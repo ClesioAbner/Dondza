@@ -1,0 +1,116 @@
+import 'package:flutter/widgets.dart';
+
+import '../cores.dart';
+import '../icones.dart';
+import '../letra.dart';
+import '../medidas.dart';
+import 'topo.dart';
+
+/// Os passos de uma disciplina: Escolhe → Percebe → Experimenta → Pratica.
+/// Escolher é a pilha de cadernos; os três traços contam os outros.
+enum PassoDisciplina {
+  percebe('Percebe'),
+  experimenta('Experimenta'),
+  pratica('Pratica');
+
+  const PassoDisciplina(this.nome);
+
+  final String nome;
+}
+
+/// Três traços, o feito a verde e o actual a laranja, e o nome do passo.
+/// Aparece ao lado da seta em Percebe e em Experimenta.
+class PassosDisciplina extends StatelessWidget {
+  const PassosDisciplina(this.passo, {super.key});
+
+  final PassoDisciplina passo;
+
+  static const _traco = Size(22, 6);
+  static const _entreTracos = 4.0;
+  static const _antesNome = 11.0;
+  static const _nome = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 15,
+    fontWeight: FontWeight.w700,
+    height: Letra.alturaNormal,
+    color: Cor.texto,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    const passos = PassoDisciplina.values;
+    return Semantics(
+      label: '${passo.nome}, passo ${passo.index + 1} de ${passos.length}',
+      child: ExcludeSemantics(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final cada in passos) ...[
+              if (cada.index > 0) const SizedBox(width: _entreTracos),
+              Container(
+                width: _traco.width,
+                height: _traco.height,
+                decoration: BoxDecoration(
+                  color: switch (cada.index.compareTo(passo.index)) {
+                    < 0 => Cor.verde,
+                    0 => Cor.laranja,
+                    _ => Cor.linha,
+                  },
+                  borderRadius: BorderRadius.circular(_traco.height / 2),
+                ),
+              ),
+            ],
+            const SizedBox(width: _antesNome),
+            Flexible(
+              child: Text(
+                passo.nome,
+                style: _nome,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// O topo de Percebe e de Experimenta: a seta e, logo a seguir, os
+/// [PassosDisciplina].
+class TopoDisciplina extends StatelessWidget {
+  const TopoDisciplina({
+    super.key,
+    required this.passo,
+    required this.onVoltar,
+  });
+
+  final PassoDisciplina passo;
+  final VoidCallback onVoltar;
+
+  @override
+  Widget build(BuildContext context) {
+    // Como no [Topo]: a seta sai 10 da margem; os traços vêm logo a seguir.
+    return SizedBox(
+      height: Altura.topo,
+      child: Stack(
+        alignment: Alignment.centerLeft,
+        clipBehavior: Clip.none,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: Altura.toque - Topo.recuo),
+            child: PassosDisciplina(passo),
+          ),
+          Positioned(
+            left: -Topo.recuo,
+            child: BotaoIcone(
+              icone: Icones.voltar,
+              rotulo: 'Voltar',
+              onTap: onVoltar,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

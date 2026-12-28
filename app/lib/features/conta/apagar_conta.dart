@@ -14,6 +14,7 @@ import '../jogar/controlador_atividade.dart';
 import '../jogar/controlador_duelo.dart';
 import '../jogar/data/repositorio_duelos.dart';
 import '../lembretes/servico_lembretes.dart';
+import '../perfil/data/repositorio_mensagens.dart';
 import '../perfil/data/repositorio_numeros.dart';
 import '../progresso/controlador_registo.dart';
 import '../salas/controlador_jogo_grupo.dart';
@@ -36,6 +37,7 @@ final List<ProviderOrFamily> _estadosGuardados = [
   documentosProvider,
   envioProvider,
   numerosPerfilProvider,
+  repositorioMensagensProvider,
   atividadeProvider,
   avisoJogarProvider,
   controladorDueloProvider,

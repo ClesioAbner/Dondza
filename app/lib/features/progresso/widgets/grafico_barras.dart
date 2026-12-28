@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../design/design.dart';
 import '../domain/registo_estudo.dart';
 
-/// O cartão com as barras do Progresso: uma por dia (Prog7) ou por semana
-/// (Prog30); a de hoje é laranja.
+/// O cartão com as barras do Progresso: uma por dia (7 dias) ou por semana
+/// (30 dias); a de hoje é laranja.
 class GraficoBarras extends StatelessWidget {
   const GraficoBarras({super.key, required this.titulo, required this.barras});
 
@@ -20,21 +20,15 @@ class GraficoBarras extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final maior = barras.fold(0, (m, b) => b.valor > m ? b.valor : m);
-    return CartaoProgresso(
+    return Cartao(
+      sombra: Sombra.suave,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
             header: true,
-            // O `<b>` de 14 fica numa linha de letra 16, como a [Letra.legenda].
-            child: Text(
-              titulo,
-              style: Letra.contador.copyWith(
-                fontSize: 14,
-                height: Letra.alturaNormal * 16 / 14,
-              ),
-            ),
+            child: Text(titulo, style: Letra.botao.copyWith(fontSize: 14)),
           ),
           const SizedBox(height: 8),
           SizedBox(
@@ -76,8 +70,18 @@ class _Coluna extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final quantas = barra.valor == 1
+        ? '1 pergunta'
+        : '${barra.valor} perguntas';
+    // «Hoje, domingo», «Esta semana», «Segunda-feira», «Semana 1».
+    final porSemana = barra.nome.startsWith('semana');
+    final quando = switch ((barra.atual, porSemana)) {
+      (true, true) => 'Esta semana',
+      (true, false) => 'Hoje, ${barra.nome}',
+      _ => barra.nome[0].toUpperCase() + barra.nome.substring(1),
+    };
     return Semantics(
-      label: '${barra.rotulo}: ${barra.valor} perguntas',
+      label: '$quando: $quantas',
       container: true,
       excludeSemantics: true,
       child: Column(
@@ -95,32 +99,6 @@ class _Coluna extends StatelessWidget {
           Text(barra.rotulo, style: Letra.apoio.copyWith(fontSize: 11)),
         ],
       ),
-    );
-  }
-}
-
-/// O cartão branco do Progresso: cantos de 20 e a sombra suave.
-class CartaoProgresso extends StatelessWidget {
-  const CartaoProgresso({
-    super.key,
-    required this.padding,
-    required this.child,
-  });
-
-  final EdgeInsetsGeometry padding;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: padding,
-      decoration: BoxDecoration(
-        color: CorExtra.branco,
-        borderRadius: BorderRadius.circular(Raio.cartao),
-        boxShadow: Sombra.suave,
-      ),
-      child: child,
     );
   }
 }

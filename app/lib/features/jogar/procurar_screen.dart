@@ -74,7 +74,7 @@ class _EstadoProcurar extends ConsumerState<EcraProcurar> {
               const TituloEcra('A procurar adversário…', centrado: true),
               const SizedBox(height: 10),
               SubtituloEcra(
-                '${RegrasDuelo.nomeDe(widget.disciplina)} · ${nivel.label}',
+                '${RegrasDuelo.nomeDe(widget.disciplina)}, ${nivel.label}',
                 centrado: true,
               ),
               const Spacer(),

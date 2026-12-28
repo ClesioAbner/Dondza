@@ -26,7 +26,7 @@ enum TipoAtividade {
   sala,
 }
 
-/// Uma linha da lista «Hoje»: «Lição de Matemática», «4 de 5 certas ·
+/// Uma linha da lista «Hoje»: «Lição de Matemática», «4 de 5 certas,
 /// +40 XP», «08:20».
 class Atividade {
   const Atividade({
@@ -142,9 +142,9 @@ class Atividade {
     'hora': hora.toIso8601String(),
   };
 
-  /// «4 de 5 certas · +40 XP».
+  /// «4 de 5 certas, +40 XP».
   static String _certas(int certas, int total, int xp) =>
-      '$certas de $total certas · +$xp XP';
+      '$certas de $total certas, +$xp XP';
 
   static String _doisDigitos(int n) => n.toString().padLeft(2, '0');
 }

@@ -13,6 +13,7 @@ import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
@@ -141,7 +142,7 @@ void main() {
         tester,
         Rotas.progresso,
         'Prog7',
-        extra: comRegisto(registoExemplo()),
+        extra: comRegisto(registoBoletim()),
       ),
     );
 
@@ -161,7 +162,25 @@ void main() {
 
     testWidgets(
       'ProgVazio',
-      (tester) => capturarFluxo(tester, Rotas.progresso, 'ProgVazio'),
+      (tester) =>
+          capturarFluxo(tester, Rotas.progresso, 'ProgVazio', extra: comXp(0)),
+    );
+
+    testWidgets(
+      'ProgBoletim',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.progresso,
+        'ProgBoletim',
+        extra: [...quizPng(), ...comRegisto(registoBoletim())],
+        preparar: (tester) async {
+          await tester.drag(
+            find.byType(SingleChildScrollView),
+            const Offset(0, -490),
+          );
+          await esperar(tester);
+        },
+      ),
     );
   });
 }

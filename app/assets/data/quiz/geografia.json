@@ -12,7 +12,7 @@
     { "codigo": "cu", "nome": "Cuba" },
     { "codigo": "cv", "nome": "Cabo Verde" },
     { "codigo": "de", "nome": "Alemanha" },
-    { "codigo": "eg", "nome": "Egipto" },
+    { "codigo": "eg", "nome": "Egito" },
     { "codigo": "es", "nome": "Espanha" },
     { "codigo": "et", "nome": "Etiópia" },
     { "codigo": "fr", "nome": "França" },
@@ -62,7 +62,7 @@
     { "imagem": "mk_torre.svg", "nome": "França" },
     { "imagem": "mk_bigben.svg", "nome": "Reino Unido" },
     { "imagem": "mk_cristo.svg", "nome": "Brasil" },
-    { "imagem": "mk_piramides.svg", "nome": "Egipto" },
+    { "imagem": "mk_piramides.svg", "nome": "Egito" },
     { "imagem": "mk_taj.svg", "nome": "Índia" },
     { "imagem": "mk_torii.svg", "nome": "Japão" }
   ],

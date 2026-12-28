@@ -12,11 +12,11 @@ import '../support/sessao.dart';
 /// Capturas dos ecrãs antigos do perfil que o fluxo novo ainda não
 /// substituiu (E22, E23, E25, E26, E27, E29), para comparar com
 /// `dondza-design/screenshots/`. A Ana do design: nível 7 (3320 XP),
-/// 7 dias seguidos, Google e número ligados.
+/// 7 dias seguidos, Google e email ligados.
 void main() {
   setUpAll(loadAppFonts);
 
-  final ana = RepositorioContaFalso.sample.copyWith(phone: '841230000');
+  const ana = RepositorioContaFalso.sample;
   final progress = ProgressoConvidado(
     xp: 3320,
     firstLessonDone: true,

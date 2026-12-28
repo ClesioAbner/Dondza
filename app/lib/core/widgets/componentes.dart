@@ -17,7 +17,6 @@ export 'caixa_3d.dart';
 export 'caixa_icone.dart';
 export 'campo_codigo.dart';
 export 'campo_contorno.dart';
-export 'campo_telemovel.dart';
 export 'campo_texto.dart';
 export 'cartao_escolha.dart';
 export 'cartao_numeros.dart';

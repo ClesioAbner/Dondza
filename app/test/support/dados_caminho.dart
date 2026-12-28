@@ -7,6 +7,8 @@ import 'package:dondza/features/caminho/controlador_caminho.dart';
 import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
 import 'package:dondza/features/caminho/domain/caminho.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
+import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
+import 'package:dondza/features/perfil/domain/numeros_perfil.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
 import 'package:dondza/features/progresso/domain/registo_estudo.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -83,6 +85,42 @@ List<DiaEstudo> registoExemplo() {
         certas: (n * 0.72).round(),
       ),
   ];
+}
+
+/// O [registoExemplo] com as disciplinas do Boletim da referência
+/// (`5-progresso/3-ao-descer`): Matemática 108 de 120, Física 42 de 60 e
+/// Português 27 de 60, este mês. Ficam todas num dia: o Boletim só conta
+/// as disciplinas.
+List<DiaEstudo> registoBoletim() {
+  final dias = registoExemplo();
+  final ontem = dias[dias.length - 2];
+  dias[dias.length - 2] = DiaEstudo(
+    dia: ontem.dia,
+    respostas: ontem.respostas,
+    certas: ontem.certas,
+    disciplinas: const {
+      'por': Contagem(respostas: 60, certas: 27),
+      'fis': Contagem(respostas: 60, certas: 42),
+      'mat': Contagem(respostas: 120, certas: 108),
+    },
+  );
+  return dias;
+}
+
+/// Os números do Perfil (e o XP da viagem do Progresso) com [xp].
+List<Override> comXp(int xp) => [
+  repositorioNumerosProvider.overrideWithValue(NumerosFixos(xp)),
+];
+
+/// Números fixos, sem ler o ficheiro.
+class NumerosFixos implements RepositorioNumeros {
+  const NumerosFixos(this.xp);
+
+  final int xp;
+
+  @override
+  Future<NumerosPerfil> ler() async =>
+      NumerosPerfil(diasSeguidos: 0, xp: xp, lugarLiga: 1, medalhas: const []);
 }
 
 /// O registo do Progresso.

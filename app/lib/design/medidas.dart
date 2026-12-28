@@ -42,7 +42,15 @@ abstract final class Altura {
   static const campo = 52.0;
   static const botao = 56.0;
   static const opcao = 62.0;
-  static const barraNavegacao = 72.0;
+
+  /// O menu de baixo, sem a área segura do sistema.
+  static const menu = 70.0;
+}
+
+/// A aba do separador activo do menu, que sobe como a de um caderno.
+abstract final class AbaMenu {
+  static const largura = 98.0;
+  static const altura = 13.0;
 }
 
 /// Sombras.

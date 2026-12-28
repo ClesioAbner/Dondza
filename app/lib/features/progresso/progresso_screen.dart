@@ -3,156 +3,213 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
+import '../../core/relogio.dart';
 import '../../design/design.dart';
-import '../caminho/controlador_caminho.dart';
+import '../disciplinas/data/repositorio_quiz.dart';
+import '../disciplinas/domain/disciplina.dart';
+import '../inicio/domain/resumo_inicio.dart';
+import '../perfil/data/repositorio_numeros.dart';
+import '../perfil/domain/numeros_perfil.dart';
 import 'controlador_registo.dart';
+import 'domain/boletim.dart';
 import 'domain/registo_estudo.dart';
-import 'widgets/anel_progresso.dart';
+import 'domain/viagem.dart';
+import 'widgets/cartao_boletim.dart';
+import 'widgets/cartao_viagem.dart';
 import 'widgets/grafico_barras.dart';
 
-/// Prog7 e Prog30: a aba Progresso. As perguntas do período no anel, as
-/// barras por dia ou por semana, a meta cumprida e as respostas certas.
-/// Sem nada respondido ainda, o ProgVazio.
-class EcraProgresso extends ConsumerStatefulWidget {
+/// A aba Progresso, em cartões brancos como os do Perfil: os números do
+/// período, a viagem por Moçambique (uma província por etapa de XP), as
+/// barras por dia ou por semana e o boletim do mês.
+///
+/// O XP é o mesmo do Perfil (contado no servidor; por agora, dados de
+/// exemplo). Sem XP ainda, só a viagem por começar e «Partir».
+class EcraProgresso extends ConsumerWidget {
   const EcraProgresso({super.key});
 
   @override
-  ConsumerState<EcraProgresso> createState() => _EstadoProgresso();
-}
-
-class _EstadoProgresso extends ConsumerState<EcraProgresso> {
-  var _periodo = Periodo.semana;
-
-  @override
-  Widget build(BuildContext context) {
-    final resumo = ref.watch(resumoProgressoProvider(_periodo));
+  Widget build(BuildContext context, WidgetRef ref) {
     return SafeArea(
       bottom: false,
-      child: resumo == null
-          ? const _Vazio()
-          : SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                Margem.abas,
-                4,
-                Margem.abas,
-                16,
+      child: switch (ref.watch(numerosPerfilProvider)) {
+        AsyncData(:final value) => _Progresso(value),
+        AsyncError() => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const TituloAba('Progresso'),
+              Expanded(
+                child: ErroCarregar(
+                  onTentar: () => ref.invalidate(numerosPerfilProvider),
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const TituloAba('Progresso'),
-                  const SizedBox(height: 8),
-                  Segmentos(
-                    escolhida: _periodo.index,
-                    opcoes: const [Segmento('7 dias'), Segmento('30 dias')],
-                    onEscolher: (i) =>
-                        setState(() => _periodo = Periodo.values[i]),
-                  ),
-                  const SizedBox(height: 14),
-                  Center(
-                    child: AnelProgresso(
-                      // Outro período enche outra vez.
-                      key: ValueKey(_periodo),
-                      perguntas: resumo.perguntas,
-                      fraccao: resumo.taxaCertas,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  GraficoBarras(
-                    key: ValueKey(_periodo),
-                    titulo: _periodo.tituloGrafico,
-                    barras: resumo.barras,
-                  ).entrar(context),
-                  const SizedBox(height: 10),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: _Numero('Meta cumprida', resumo.textoMeta),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _Numero(
-                            'Respostas certas',
-                            resumo.textoCertas,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            ],
+          ),
+        ),
+        _ => const ACarregar(),
+      },
     );
   }
 }
 
-/// Um cartão pequeno: o rótulo e o número por baixo.
-class _Numero extends StatelessWidget {
-  const _Numero(this.rotulo, this.valor);
+class _Progresso extends ConsumerStatefulWidget {
+  const _Progresso(this.numeros);
 
-  final String rotulo;
-  final String valor;
+  final NumerosPerfil numeros;
+
+  @override
+  ConsumerState<_Progresso> createState() => _EstadoProgresso();
+}
+
+class _EstadoProgresso extends ConsumerState<_Progresso> {
+  var _periodo = Periodo.semana;
+
+  static const _margens = EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24);
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: '$rotulo: $valor',
-      container: true,
-      excludeSemantics: true,
-      child: CartaoProgresso(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(rotulo, style: Letra.legenda),
-            Text(valor, style: Letra.destaque.copyWith(fontSize: 20)),
-          ],
-        ),
-      ).entrar(context),
+    final viagem = Viagem(xp: widget.numeros.xp);
+    if (viagem.porComecar) return _Comecar(viagem);
+    final resumo = ResumoProgresso.de(
+      ref.watch(registoProvider),
+      periodo: _periodo,
+      hoje: ref.watch(relogioProvider)(),
+      meta: 0,
     );
-  }
-}
-
-/// ProgVazio: ainda sem nada respondido.
-class _Vazio extends ConsumerWidget {
-  const _Vazio();
-
-  /// A primeira lição é a de Matemática, como no cartão «Continua».
-  static const _primeira = 'mat';
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final caminhos = ref.watch(caminhosProvider);
-    final disciplina = caminhos.keys.firstOrNull ?? _primeira;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(Margem.ecra, 4, Margem.ecra, 8),
+    final semana = _periodo == Periodo.semana;
+    return SingleChildScrollView(
+      padding: _margens,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const TituloAba('Progresso'),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, limites) => SingleChildScrollView(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: limites.maxHeight),
-                  child: const Center(
-                    child: BlocoMascote(
-                      imagem: 'masc_sono.png',
-                      tamanho: 180,
-                      titulo: 'Ainda sem dados',
-                      texto: 'Faz a primeira lição para veres a tua evolução.',
-                    ),
-                  ),
-                ),
-              ),
+          const SizedBox(height: 8),
+          Segmentos(
+            escolhida: _periodo.index,
+            opcoes: const [Segmento('7 dias'), Segmento('30 dias')],
+            onEscolher: (i) => setState(() => _periodo = Periodo.values[i]),
+          ),
+          const SizedBox(height: 14),
+          CartaoNumeros([
+            (
+              '${resumo.perguntas}',
+              resumo.perguntas == 1 ? 'pergunta' : 'perguntas',
+            ),
+            (resumo.textoCertas, 'certas'),
+            ('${widget.numeros.diasSeguidos}', widget.numeros.rotuloDias),
+          ]).entrar(context),
+          const SizedBox(height: 12),
+          CartaoViagem(viagem).entrar(context, atraso: _atraso),
+          const SizedBox(height: 12),
+          GraficoBarras(
+            // Outro período cresce outra vez.
+            key: ValueKey(_periodo),
+            titulo: semana ? 'Perguntas por dia' : 'Perguntas por semana',
+            barras: resumo.barras,
+          ),
+          const _BoletimEDondo(),
+        ],
+      ),
+    );
+  }
+
+  static const _atraso = Duration(milliseconds: 60);
+}
+
+/// Conta nova: a viagem por começar e «Partir», sempre à vista por baixo.
+class _Comecar extends StatelessWidget {
+  const _Comecar(this.viagem);
+
+  final Viagem viagem;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const TituloAba('Progresso'),
+                const SizedBox(height: 14),
+                CartaoViagem(viagem).entrar(context),
+              ],
             ),
           ),
-          Botao(
-            'Fazer a primeira lição',
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 16),
+          child: Botao(
+            'Partir',
             relevo: true,
-            onTap: () => context.push(Rotas.caminho(disciplina)),
+            onTap: () => context.go(Rotas.percebe(ResumoInicio.primeira)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// O boletim do mês e, por baixo, o Dondo a sugerir a disciplina mais
+/// fraca. Sem nenhuma disciplina com 10 respostas, nada disto aparece.
+class _BoletimEDondo extends ConsumerWidget {
+  const _BoletimEDondo();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final boletim = Boletim.de(
+      ref.watch(registoProvider),
+      hoje: ref.watch(relogioProvider)(),
+    );
+    if (boletim == null) return const SizedBox.shrink();
+    final disciplinas = <String, Disciplina>{
+      for (final d in ref.watch(disciplinasProvider).value ?? <Disciplina>[])
+        d.id: d,
+    };
+    final fraca = boletim.maisFraca;
+    final nome = disciplinas[fraca.disciplina]?.nome ?? fraca.disciplina;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          CartaoBoletim(boletim: boletim, disciplinas: disciplinas),
+          const SizedBox(height: 40),
+          Row(
+            children: [
+              const ExcludeSemantics(
+                child: DondoReaccao(
+                  EstadoDondo.espera,
+                  pose: PoseDondo.le,
+                  tamanho: 112,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      pedidoDeAjuda(fraca.disciplina, nome),
+                      style: Letra.tituloCartao.copyWith(
+                        fontSize: 19,
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Botao(
+                      'Praticar $nome',
+                      relevo: true,
+                      onTap: () => context.go(Rotas.percebe(fraca.disciplina)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),

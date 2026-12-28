@@ -5,66 +5,114 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
+import 'controlador_cadernos.dart';
 import 'data/repositorio_quiz.dart';
-import 'widgets/cartao_disciplina_grelha.dart';
+import 'domain/caderno.dart';
+import 'widgets/pilha_cadernos.dart';
 
-/// Outras: as 12 disciplinas numa grelha de 3 e o Duelo de bandeiras.
+/// Disciplinas (`actualizacao-fluxo → 2-disciplinas`): «Os teus cadernos»,
+/// os 12 numa pilha, com o Dondo sentado em cima.
 class EcraDisciplinas extends ConsumerWidget {
   const EcraDisciplinas({super.key});
 
-  /// `gap: 10px` da grelha.
-  static const _intervalo = 10.0;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final disciplinas = ref.watch(disciplinasProvider);
-    return EcraPasso(
-      onVoltar: () => context.popOrGo(Rotas.inicio),
-      titulo: 'Disciplinas',
-      margem: Margem.abas,
-      filhos: switch (disciplinas) {
-        AsyncData(:final value) => [
-          const SizedBox(height: 6),
-          for (var linha = 0; linha * 3 < value.length; linha++) ...[
-            if (linha > 0) const SizedBox(height: _intervalo),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var coluna = 0; coluna < 3; coluna++) ...[
-                    if (coluna > 0) const SizedBox(width: _intervalo),
-                    Expanded(
-                      child: switch (linha * 3 + coluna) {
-                        final i when i < value.length => CartaoDisciplinaGrelha(
-                          disciplina: value[i],
-                          onTap: () =>
-                              context.push(Rotas.disciplina(value[i].id)),
-                        ).entrar(context, atraso: _atraso(i)),
-                        _ => const SizedBox.shrink(),
-                      },
-                    ),
-                  ],
-                ],
+    final cadernos = ref.watch(cadernosProvider);
+    return Scaffold(
+      backgroundColor: Cor.fundo,
+      body: SafeArea(
+        child: switch (cadernos) {
+          AsyncValue(:final value?) => _Conteudo(value),
+          AsyncError() => Column(
+            children: [
+              _topo(context),
+              Expanded(
+                child: ErroCarregar(
+                  onTentar: () => ref.invalidate(disciplinasProvider),
+                ),
               ),
-            ),
-          ],
-          const SizedBox(height: 12),
-          CartaoDuelo(onTap: () => context.push(Rotas.bandeiras))
-              .entrar(context, atraso: _atraso(value.length)),
-          const Spacer(),
-        ],
-        AsyncError() => [
-          Expanded(
-            child: ErroCarregar(
-              onTentar: () => ref.invalidate(disciplinasProvider),
-            ),
+            ],
           ),
-        ],
-        _ => const [Expanded(child: ACarregar())],
-      },
+          _ => const ACarregar(),
+        },
+      ),
     );
   }
+}
 
-  /// `--d` dos HTML: 30 ms entre cartões.
-  static Duration _atraso(int i) => Duration(milliseconds: 30 * i);
+Widget _topo(BuildContext context) => Padding(
+  padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+  child: Topo(onVoltar: () => context.popOrGo(Rotas.inicio)),
+);
+
+class _Conteudo extends StatelessWidget {
+  const _Conteudo(this.cadernos);
+
+  final List<Caderno> cadernos;
+
+  /// O Dondo: 158 de lado, 20 da direita, sentado 5 dentro do primeiro
+  /// caderno.
+  static const _dondo = 158.0;
+  static const _direitaDondo = 20.0;
+  static const _sentado = 5.0;
+
+  static const _titulo = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 36,
+    fontWeight: FontWeight.w800,
+    height: 1.05,
+    letterSpacing: -1.2,
+    color: Cor.texto,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _topo(context),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(left: Margem.abas + 1),
+            child: Semantics(
+              header: true,
+              label: 'Os teus cadernos',
+              child: const ExcludeSemantics(
+                child: Text('Os teus\ncadernos', style: _titulo),
+              ),
+            ),
+          ).entrar(context),
+          const SizedBox(height: 24),
+          // O Dondo vai preso à pilha: fica sentado no primeiro caderno
+          // mesmo quando o título cresce com a letra grande.
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+                child: PilhaCadernos(
+                  cadernos: cadernos,
+                  onAbrir: (caderno) => context.go(Rotas.percebe(caderno.id)),
+                ),
+              ),
+              Positioned(
+                top: _sentado - _dondo,
+                right: _direitaDondo,
+                child: IgnorePointer(
+                  child: const Imagem(
+                    'dondo3d/dondo3d_pensa.png',
+                    largura: _dondo,
+                    altura: _dondo,
+                    reduzir: true,
+                  ).entrar(context),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }

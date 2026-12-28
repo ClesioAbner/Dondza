@@ -58,6 +58,17 @@ void main() {
       expect(banco.paises, hasLength(46));
       expect(banco.paises.map((p) => p.nome).toSet(), hasLength(46));
     });
+
+    test('cada pergunta tem uma explicação curta', () {
+      for (final d in banco.disciplinas) {
+        for (final p in d.perguntas) {
+          final explicacao = p.explicacao;
+          expect(explicacao, isNotNull, reason: p.id);
+          expect(explicacao!.trim(), isNotEmpty, reason: p.id);
+          expect(explicacao.length, lessThanOrEqualTo(160), reason: p.id);
+        }
+      }
+    });
   });
 
   group('Disciplina', () {
@@ -65,7 +76,7 @@ void main() {
       final his = (await repositorio().disciplinas()).firstWhere(
         (d) => d.id == 'his',
       );
-      expect(his.resumo, '16 perguntas · Iniciante a Difícil');
+      expect(his.resumo, '16 perguntas, de Iniciante a Difícil');
       expect(his.porNivel, {
         NivelTrilha.iniciante: 6,
         NivelTrilha.medio: 5,
@@ -93,6 +104,17 @@ void main() {
         for (var i = 0; i < 4; i++) await repo.verificar(pergunta.id, i),
       ].where((c) => c.certa);
       expect(certa, hasLength(1));
+    });
+
+    test('a explicação só vem com a correcção', () async {
+      final repo = repositorio();
+      final ronda = await repo.novaRonda(const FonteDisciplina('his'));
+      final correcao = await repo.verificar(ronda.first.id, 0);
+      expect(correcao.explicacao, isNotEmpty);
+
+      // Na Geografia as perguntas não têm explicação.
+      final geo = await repo.novaRonda(const FonteGeo(ModoGeo.bandeira));
+      expect((await repo.verificar(geo.first.id, 0)).explicacao, isNull);
     });
 
     test('não corrige perguntas de outra ronda', () async {

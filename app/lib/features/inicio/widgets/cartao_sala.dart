@@ -3,14 +3,15 @@ import 'package:flutter/widgets.dart';
 import '../../../core/imagens.dart';
 import '../../../design/design.dart';
 
-/// Cartão com foto «Desafia a tua turma». O cartão inteiro abre o criar
-/// sala; a pílula laranja «Criar sala» só o indica.
+/// Cartão com foto «Desafia a tua turma» (`actualizacao-fluxo → 1-inicio`).
+/// O cartão inteiro abre o criar sala; o botão branco «Criar sala» só o
+/// indica.
 class CartaoSala extends StatelessWidget {
   const CartaoSala({super.key, required this.onTap});
 
   final VoidCallback onTap;
 
-  static const _altura = 156.0;
+  static const _altura = 168.0;
 
   /// `object-position: 75% 60%`.
   static const _enquadramento = Alignment(0.5, 0.2);
@@ -23,11 +24,20 @@ class CartaoSala extends StatelessWidget {
     0, 0, 0, 1, 0, //
   ]);
 
+  static const _titulo = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 22,
+    fontWeight: FontWeight.w800,
+    height: 1.14,
+    letterSpacing: -0.6,
+    color: CorExtra.branco,
+  );
+
   @override
   Widget build(BuildContext context) {
     return Tocavel(
       onTap: onTap,
-      rotulo: 'Desafia a tua turma. Cria uma sala e partilha o código.',
+      rotulo: 'Desafia a tua turma. Criar sala.',
       child: ClipRRect(
         borderRadius: BorderRadius.circular(Raio.cartaoFoto),
         child: SizedBox(
@@ -52,31 +62,14 @@ class CartaoSala extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
-                left: 18,
-                top: 18,
-                width: 190,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Desafia a tua turma',
-                      style: Letra.tituloCartao.copyWith(
-                        color: CorExtra.branco,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Cria uma sala e partilha o código.',
-                      style: Letra.pequena.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: CorExtra.brancoSuave,
-                      ),
-                    ),
-                  ],
+              const Positioned(
+                left: 20,
+                top: 16,
+                child: ExcludeSemantics(
+                  child: Text('Desafia a\ntua turma', style: _titulo),
                 ),
               ),
-              const Positioned(left: 18, bottom: 16, child: _CriarSala()),
+              const Positioned(left: 20, bottom: 15, child: _CriarSala()),
             ],
           ),
         ),
@@ -85,23 +78,26 @@ class CartaoSala extends StatelessWidget {
   }
 }
 
-/// A pílula laranja: 36 de altura, cantos de 12.
+/// O botão branco com letra verde: 48 de altura, cantos de 16.
 class _CriarSala extends StatelessWidget {
   const _CriarSala();
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 36,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      height: 48,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Cor.laranja,
-        borderRadius: BorderRadius.circular(Raio.botaoPequeno),
+        color: CorExtra.branco,
+        borderRadius: BorderRadius.circular(Raio.campo),
       ),
       child: Text(
         'Criar sala',
-        style: Letra.contador.copyWith(fontWeight: FontWeight.w800),
+        style: Letra.opcao.copyWith(
+          fontWeight: FontWeight.w800,
+          color: Cor.verde,
+        ),
       ),
     );
   }

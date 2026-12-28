@@ -1,9 +1,13 @@
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/design/design.dart' show Imagem;
+import 'package:dondza/features/aprender/percebe_screen.dart';
+import 'package:dondza/features/caminho/caminho_screen.dart';
 import 'package:dondza/features/disciplinas/disciplina_screen.dart';
 import 'package:dondza/features/disciplinas/disciplinas_screen.dart';
 import 'package:dondza/features/disciplinas/geografia_screen.dart';
 import 'package:dondza/features/disciplinas/quiz_screen.dart';
 import 'package:dondza/features/disciplinas/widgets/fim_ronda.dart';
+import 'package:dondza/features/disciplinas/widgets/painel_resposta.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
@@ -29,7 +33,9 @@ void main() {
     await settleImages(tester);
   }
 
-  testWidgets('Início → Ver todas → História → Jogar', (tester) async {
+  testWidgets('Início → Ver todas → História → Percebe → Pratica', (
+    tester,
+  ) async {
     await abrir(tester, Rotas.inicio);
     await tester.tap(find.bySemanticsLabel(RegExp('Ver todas')));
     await settleImages(tester);
@@ -37,22 +43,20 @@ void main() {
     expect(find.text('Jogos e tradições'), findsOneWidget);
 
     await tocar(tester, 'História de Moçambique');
-    expect(find.byType(EcraDisciplina), findsOneWidget);
-    expect(find.text('16 perguntas · Iniciante a Difícil'), findsOneWidget);
+    expect(find.byType(EcraPercebe), findsOneWidget);
+    expect(find.text('Até à Independência'), findsOneWidget);
 
-    await tocar(tester, 'Jogar 10 perguntas');
+    await tocar(tester, 'Percebi, quero experimentar');
+    await tocar(tester, 'Começar a praticar');
     expect(find.byType(EcraQuiz), findsOneWidget);
     expect(find.text('Em que ano foi fundada a FRELIMO?'), findsOneWidget);
   });
 
-  testWidgets('a disciplina em destaque abre o seu menu', (tester) async {
+  testWidgets('um caderno do Início abre a explicação', (tester) async {
     await abrir(tester, Rotas.inicio);
     await tocar(tester, 'Física');
-    expect(find.byType(EcraDisciplina), findsOneWidget);
-    expect(
-      find.text('Grandezas e unidades · Forças e movimento · Electricidade'),
-      findsOneWidget,
-    );
+    expect(find.byType(EcraPercebe), findsOneWidget);
+    expect(find.text('O que é uma força?'), findsOneWidget);
   });
 
   testWidgets('uma ronda inteira: verificar, continuar, fim e revisão', (
@@ -88,6 +92,75 @@ void main() {
     expect(find.text('1/10'), findsOneWidget);
   });
 
+  testWidgets('errar mostra o Dondo, a certa e a explicação', (tester) async {
+    await abrir(tester, Rotas.jogoDisciplina('his'));
+    const explicacao =
+        'A FRELIMO foi fundada em 1962, em Dar es Salaam, na Tanzânia.';
+    expect(find.text(explicacao), findsNothing);
+
+    await tocar(tester, '1970');
+    await tocar(tester, 'Verificar');
+    expect(find.text('A certa é: 1962'), findsOneWidget);
+    expect(find.text(explicacao), findsOneWidget);
+    expect(_dondo('masc_ups.png'), findsOneWidget);
+
+    await tocar(tester, 'Continuar');
+    expect(find.text(explicacao), findsNothing);
+    await tocar(tester, '1962');
+    await tocar(tester, 'Verificar');
+    // Ao acertar: o Dondo feliz, sem explicação.
+    expect(find.text('Certo!'), findsOneWidget);
+    expect(_dondo('masc_boa.png'), findsOneWidget);
+    expect(find.text(explicacao), findsNothing);
+  });
+
+  testWidgets('letra a 200 %: a explicação cabe sem tapar o botão', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await abrir(tester, Rotas.jogoDisciplina('his'));
+    await tocar(tester, '1970');
+    await tocar(tester, 'Verificar');
+    expect(find.text('A certa é: 1962'), findsOneWidget);
+    expect(find.text('Continuar'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('20 s sem responder: o Dondo fica a pensar', (tester) async {
+    await abrir(tester, Rotas.jogoDisciplina('his'));
+    // A abertura já levou uns segundos: o tempo conta de uma escolha.
+    await tocar(tester, '1970');
+    expect(find.text('Pensa com calma.'), findsNothing);
+
+    await tester.pump(PainelResposta.esperaPensar);
+    await tester.pump();
+    expect(find.text('Pensa com calma.'), findsOneWidget);
+    expect(_dondo('masc_pensa.png'), findsOneWidget);
+
+    // Tocar noutra opção volta a contar o tempo.
+    await tester.tap(find.text('1964'));
+    await tester.pump();
+    expect(find.text('Pensa com calma.'), findsNothing);
+
+    await tocar(tester, 'Verificar');
+    expect(find.text('Pensa com calma.'), findsNothing);
+    expect(find.text('A certa é: 1962'), findsOneWidget);
+  });
+
+  testWidgets('a disciplina abre o Caminho com os 3 níveis', (tester) async {
+    await abrir(tester, Rotas.disciplina('his'));
+    await tocar(tester, 'Ver o caminho');
+    expect(find.byType(EcraCaminho), findsOneWidget);
+    for (final nivel in ['Iniciante', 'Médio', 'Difícil']) {
+      expect(find.textContaining(nivel), findsWidgets, reason: nivel);
+    }
+
+    await tester.tap(find.bySemanticsLabel('Voltar'));
+    await settleImages(tester);
+    expect(find.byType(EcraDisciplina), findsOneWidget);
+  });
+
   testWidgets('o × sai do jogo para a disciplina', (tester) async {
     await abrir(tester, Rotas.disciplina('his'));
     await tocar(tester, 'Jogar 10 perguntas');
@@ -120,3 +193,7 @@ void main() {
     expect(find.text('Esta disciplina não existe.'), findsOneWidget);
   });
 }
+
+/// O Dondo numa pose (`masc_boa.png`).
+Finder _dondo(String ficheiro) =>
+    find.byWidgetPredicate((w) => w is Imagem && w.ficheiro == ficheiro);

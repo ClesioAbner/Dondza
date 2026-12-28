@@ -25,15 +25,19 @@ enum Objectivo {
 
 /// As classes que se podem escolher (Classe, no registo).
 abstract final class Classes {
-  static const todas = ['8ª', '9ª', '10ª', '11ª', '12ª'];
+  static const todas = ['8.ª', '9.ª', '10.ª', '11.ª', '12.ª'];
 
   /// A classe dos ecrãs.
-  static const omissao = '10ª';
+  static const omissao = '10.ª';
 
-  /// «10ª» → «10ª classe» (como os ecrãs antigos guardam).
+  /// «10.ª» → «10.ª classe» (como os ecrãs antigos guardam).
   static String porExtenso(String classe) => '$classe classe';
 
-  /// «10ª classe» → «10ª».
+  /// «10.ª classe» → «10.ª».
   static String curta(String? grade) =>
-      grade == null ? omissao : grade.replaceAll(' classe', '');
+      grade == null ? omissao : comPonto(grade.replaceAll(' classe', ''));
+
+  /// «10ª classe», guardado antes do acordo, → «10.ª classe».
+  static String comPonto(String texto) =>
+      texto.replaceAllMapped(RegExp(r'(\d)ª'), (m) => '${m[1]}.ª');
 }

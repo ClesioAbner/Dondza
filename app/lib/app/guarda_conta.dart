@@ -10,7 +10,7 @@ abstract final class GuardaConta {
     Rotas.splash,
     Rotas.capa,
     Rotas.login,
-    Rotas.numero,
+    Rotas.email,
     Rotas.codigo,
     Rotas.criarPerfil,
     Rotas.objectivo,
@@ -24,7 +24,7 @@ abstract final class GuardaConta {
   static const soSemConta = {
     Rotas.capa,
     Rotas.login,
-    Rotas.numero,
+    Rotas.email,
     Rotas.codigo,
   };
 

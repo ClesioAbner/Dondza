@@ -17,6 +17,26 @@ abstract final class Cor {
   static const linha = Color(0xFFDBE5DC);
   static const texto = Color(0xFF1F2A22);
   static const textoSecundario = Color(0xFF566058);
+
+  // Da actualização do fluxo (`actualizacao-fluxo/PROMPT.md → Base visual`).
+
+  /// Fundo das opções e dos cartões claros.
+  static const menta = Color(0xFFE7F0E9);
+
+  /// O traço de giz no quadro.
+  static const giz = Color(0xFFF3F7F1);
+
+  /// A moldura de madeira do quadro, de cima para baixo.
+  static const madeira = [Color(0xFFC9925F), Color(0xFFA06A3F)];
+
+  /// Fundos escuros (Jogar, Walk).
+  static const noite = Color(0xFF10241A);
+
+  /// Erros e apagar a conta.
+  static const erro = Color(0xFFBA1A1A);
+
+  /// A base sólida dos botões verdes (`0 4px 0`).
+  static const sombraBotao = Color(0xFF1F4632);
 }
 
 /// Cores dos HTML que ainda não estão em `tokens.json`.
@@ -24,11 +44,14 @@ abstract final class CorExtra {
   /// Cartões, barra de navegação, fundo da Pergunta.
   static const branco = Color(0xFFFFFFFF);
 
+  /// O alto do topo verde do Perfil, que desce para o [Cor.verde].
+  static const verdeTopo = Color(0xFF3F7A59);
+
   /// Pílula da aba ativa e textos claros sobre verde (Home).
   static const verdeClaro = Color(0xFFD0E8D6);
 
   /// Fim do degradê do cartão «Continua» e fundo do «Duelo de bandeiras».
-  static const verdeNoite = Color(0xFF1F4632);
+  static const verdeNoite = Cor.sombraBotao;
 
   /// Fundo e texto da sequência de dias (Home).
   static const laranjaFundo = Color(0xFFFFF1E6);
@@ -59,7 +82,7 @@ abstract final class CorExtra {
   static const veuFolha = Color(0x990B1A12);
 
   /// Apresentação (Walk1–3): fundo, véu da foto e texto de apoio.
-  static const noiteVerde = Color(0xFF10241A);
+  static const noiteVerde = Cor.noite;
   static const textoNoite = Color(0xFFC9D8CE);
 
   /// Opção certa em miniatura (Walk1).
@@ -88,14 +111,25 @@ abstract final class CorExtra {
   /// A base mais escura de cada nó (`border-bottom:5px solid #00000026`).
   static const baseNo = Color(0x26000000);
 
-  /// As barras do Progresso (Prog7); a de hoje é laranja.
+  // O Progresso da actualização do fluxo (`5-progresso`).
+
+  /// As barras do Progresso; a de hoje é laranja.
   static const barra = Color(0xFF8FB89E);
+
+  /// Os pontos das províncias por abrir, na viagem.
+  static const porAbrir = Color(0xFFDDE4DC);
+
+  /// As marcas da fita do Boletim.
+  static const pinta = Color(0xFFA7CAB2);
+
+  /// O número de quem perdeu a última batalha (Jogar, `6-jogar`).
+  static const placarApagado = Color(0xFFB8C8BC);
 
   /// O visto do aviso escuro «Obrigado. Vamos rever.» (Reportado).
   static const certoNoite = Color(0xFF8FE0A8);
 
   /// Apagar a conta: o botão e o texto vermelhos (ApagarConta, Definições).
-  static const perigo = Color(0xFFBA1A1A);
+  static const perigo = Cor.erro;
 
   /// O fundo do × de «Bloquear jogador» (Jogador).
   static const perigoFundo = Color(0xFFFDECEA);

@@ -54,7 +54,7 @@ class _EstadoBatalhas extends ConsumerState<EcraBatalhas> {
   }
 }
 
-/// O cartão verde «1 contra 1 · 7 perguntas, 15 segundos cada».
+/// O cartão verde «1 contra 1, 7 perguntas, 15 segundos cada».
 class _Destaque extends StatelessWidget {
   const _Destaque();
 

@@ -3,7 +3,7 @@
   "nextLeague": "Diamante",
   "endsInDays": 3,
   "promoted": 5,
-  "className": "10ª B",
+  "className": "10.ª B",
   "rankings": {
     "liga": [
       { "name": "Cátia", "points": 1420 },
@@ -25,12 +25,12 @@
       { "name": "Fátima", "points": 760 }
     ],
     "escola": [
-      { "name": "10ª B", "points": 6310, "me": true },
-      { "name": "10ª A", "points": 5980 },
-      { "name": "11ª C", "points": 5420 },
-      { "name": "9ª A", "points": 4870 },
-      { "name": "12ª B", "points": 4510 },
-      { "name": "8ª C", "points": 3960 }
+      { "name": "10.ª B", "points": 6310, "me": true },
+      { "name": "10.ª A", "points": 5980 },
+      { "name": "11.ª C", "points": 5420 },
+      { "name": "9.ª A", "points": 4870 },
+      { "name": "12.ª B", "points": 4510 },
+      { "name": "8.ª C", "points": 3960 }
     ]
   }
 }

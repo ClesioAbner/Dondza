@@ -6,13 +6,18 @@ import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/account/controlador_conta.dart';
 import '../../core/account/perfil.dart';
+import '../../core/partilha.dart';
 import '../../design/design.dart';
 import '../lembretes/pedir_lembrete.dart';
 import '../lembretes/servico_lembretes.dart';
+import 'data/repositorio_mensagens.dart';
 import 'widgets/folha_escolha.dart';
+import 'widgets/folha_mensagem.dart';
 
-/// Definições: a meta diária, a hora do lembrete, as notificações, a conta
-/// e a privacidade; em baixo, terminar sessão e apagar a conta.
+/// Definições, em grupos (pedido do utilizador, em vez das linhas soltas do
+/// fluxo): «Geral» (meta, lembrete, notificações, conta e privacidade),
+/// «Ajuda» (reportar um problema, dar uma sugestão) e «Sobre» (partilhar e
+/// avaliar a app); em baixo, terminar sessão e apagar a conta.
 ///
 /// «Conta» e «Privacidade e dados» abrem os ecrãs antigos (o fluxo novo
 /// não os redesenhou).
@@ -25,69 +30,104 @@ class EcraDefinicoes extends ConsumerWidget {
   /// As horas do lembrete: das 6:00 às 21:00.
   static final horas = [for (var h = 6; h <= 21; h++) h];
 
+  /// O texto de «Partilhar a app».
+  static const convite =
+      'Estou a estudar com o Dondza. Experimenta também: ${Partilha.linkLoja}';
+
+  /// O espaço entre os grupos.
+  static const _entreGrupos = 18.0;
+
+  /// O `--d` de cada grupo que entra a subir.
+  static const _atraso = Duration(milliseconds: 60);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final perfil = ref.watch(contaProvider).profile;
     if (perfil == null) return const SizedBox.shrink();
 
-    Widget linha(
-      String icone,
-      String titulo, {
-      String? detalhe,
-      VoidCallback? onTap,
-      Widget? fim,
-    }) => Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: CartaoLinha(
-        inicio: _IconeLinha(icone),
-        titulo: titulo,
-        detalhe: detalhe,
-        espacoDetalhe: 2,
-        alturaMinima: 64,
-        seta: onTap != null,
-        tamanhoSeta: 18,
-        onTap: onTap,
-        fim: fim,
-      ).entrar(context),
-    );
-
     return EcraPasso(
       titulo: 'Definições',
       onVoltar: () => context.popOrGo(Rotas.perfil),
       filhos: [
-        linha(
-          Icones.estrela,
-          'Meta diária',
-          detalhe: '${perfil.dailyQuestions} perguntas',
-          onTap: () => _mudarMeta(context, ref, perfil),
-        ),
-        linha(
-          Icones.relogio,
-          'Hora do lembrete',
-          detalhe: textoHora(perfil.reminderHour),
-          onTap: () => _mudarHora(context, ref, perfil),
-        ),
-        linha(
-          Icones.sino,
-          'Notificações',
-          fim: Interruptor(
-            ligado: perfil.reminder,
-            rotulo: 'Notificações',
-            onChanged: (ligar) => _notificacoes(context, ref, perfil, ligar),
-          ),
-        ),
-        linha(
-          Icones.perfil,
-          'Conta',
-          detalhe: 'Google, Facebook ou número',
-          onTap: () => context.push(Rotas.contaSeguranca),
-        ),
-        linha(
-          Icones.cadeado,
-          'Privacidade e dados',
-          onTap: () => context.push(Rotas.privacidade),
-        ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
+        GrupoLinhas(
+          titulo: 'Geral',
+          linhas: [
+            LinhaGrupo(
+              icone: Icones.alvo,
+              titulo: 'Meta diária',
+              valor: '${perfil.dailyQuestions} perguntas',
+              onTap: () => _mudarMeta(context, ref, perfil),
+            ),
+            LinhaGrupo(
+              icone: Icones.relogio,
+              titulo: 'Hora do lembrete',
+              valor: textoHora(perfil.reminderHour),
+              onTap: () => _mudarHora(context, ref, perfil),
+            ),
+            LinhaGrupo(
+              icone: Icones.sino,
+              titulo: 'Notificações',
+              fim: Interruptor(
+                ligado: perfil.reminder,
+                rotulo: 'Notificações',
+                onChanged: (ligar) =>
+                    _notificacoes(context, ref, perfil, ligar),
+              ),
+            ),
+            LinhaGrupo(
+              icone: Icones.perfil,
+              titulo: 'Conta',
+              onTap: () => context.push(Rotas.contaSeguranca),
+            ),
+            LinhaGrupo(
+              icone: Icones.cadeado,
+              titulo: 'Privacidade e dados',
+              onTap: () => context.push(Rotas.privacidade),
+            ),
+          ],
+        ).entrar(context),
+        const SizedBox(height: _entreGrupos),
+        GrupoLinhas(
+          titulo: 'Ajuda',
+          linhas: [
+            LinhaGrupo(
+              icone: Icones.bandeira,
+              titulo: 'Reportar um problema',
+              onTap: () => _escrever(context, TipoMensagem.problema),
+            ),
+            LinhaGrupo(
+              icone: Icones.lampada,
+              titulo: 'Dar uma sugestão',
+              onTap: () => _escrever(context, TipoMensagem.sugestao),
+            ),
+          ],
+        ).entrar(context, atraso: _atraso),
+        const SizedBox(height: _entreGrupos),
+        GrupoLinhas(
+          titulo: 'Sobre',
+          linhas: [
+            LinhaGrupo(
+              icone: Icones.enviar,
+              titulo: 'Partilhar a app',
+              onTap: () => _abrir(
+                context,
+                () => ref.read(partilhaProvider).partilhar(convite),
+                falha: 'Não foi possível partilhar.',
+              ),
+            ),
+            LinhaGrupo(
+              icone: Icones.estrela,
+              titulo: 'Avaliar a app',
+              onTap: () => _abrir(
+                context,
+                ref.read(partilhaProvider).abrirLoja,
+                falha: 'Não foi possível abrir a Play Store.',
+              ),
+            ),
+          ],
+        ).entrar(context, atraso: _atraso * 2),
+        const SizedBox(height: 8),
         const Spacer(),
         Botao.texto(
           'Terminar sessão',
@@ -102,6 +142,27 @@ class EcraDefinicoes extends ConsumerWidget {
         ),
       ],
     );
+  }
+
+  /// «Reportar um problema» e «Dar uma sugestão»: a folha para escrever e,
+  /// depois de enviar, o obrigado.
+  Future<void> _escrever(BuildContext context, TipoMensagem tipo) async {
+    final enviou = await abrirFolhaMensagem(context, tipo);
+    if (enviou != true || !context.mounted) return;
+    avisarFalha(context, 'Obrigado! Recebemos a tua mensagem.');
+  }
+
+  /// Abre outra app (a partilha, a Play Store); se falhar, diz [falha].
+  Future<void> _abrir(
+    BuildContext context,
+    Future<void> Function() accao, {
+    required String falha,
+  }) async {
+    try {
+      await accao();
+    } on Object {
+      if (context.mounted) avisarFalha(context, falha);
+    }
   }
 
   Future<void> _mudarMeta(
@@ -168,26 +229,5 @@ class EcraDefinicoes extends ConsumerWidget {
     }
     await semFalhar(() => servico.agendar(perfil.reminderHour));
     ref.read(contaProvider.notifier).update((p) => p.copyWith(reminder: true));
-  }
-}
-
-/// O ícone verde numa caixa de 42 de fundo claro, à esquerda de cada linha.
-class _IconeLinha extends StatelessWidget {
-  const _IconeLinha(this.icone);
-
-  final String icone;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 42,
-      height: 42,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Cor.superficie,
-        borderRadius: BorderRadius.circular(Raio.botaoCartao),
-      ),
-      child: Icone(icone, cor: Cor.verde, tamanho: 22),
-    );
   }
 }

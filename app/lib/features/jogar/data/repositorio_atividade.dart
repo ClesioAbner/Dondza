@@ -33,7 +33,7 @@ class RepositorioAtividadeLocal implements RepositorioAtividade {
           Atividade.fromJson(item! as Map<String, Object?>),
       ];
     } on Object catch (erro) {
-      debugPrint('Actividade inválida, a recomeçar: $erro');
+      debugPrint('Atividade inválida, a recomeçar: $erro');
       return const [];
     }
   }

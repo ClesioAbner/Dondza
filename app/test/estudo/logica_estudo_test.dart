@@ -263,10 +263,10 @@ void main() {
     test('cria um documento sem mostrar as respostas', () async {
       final repo = repositorio();
       final doc = await repo.criar(celulaLida, pedido);
-      expect(doc.nome, 'Biologia · Célula.pdf');
+      expect(doc.nome, 'Biologia: Célula.pdf');
       expect(doc.perguntas.map((p) => p.id), ['${doc.id}-1', '${doc.id}-2']);
       expect(doc.perguntas.last.aberta, isTrue);
-      expect(doc.detalhe, '2 perguntas · por acabar');
+      expect(doc.detalhe, '2 perguntas, por acabar');
       expect((await repo.documentos()).single.id, doc.id);
     });
 
@@ -291,7 +291,7 @@ void main() {
       expect(correcao.respostaModelo, membrana.resposta);
       var atual = (await repo.documento(doc.id))!;
       expect(atual.terminado, isTrue);
-      expect(atual.detalhe, '2 perguntas · 100% certas');
+      expect(atual.detalhe, '2 perguntas, 100% certas');
 
       atual = await repo.recomecar(doc.id);
       expect(atual.respondidas, 0);
@@ -324,7 +324,7 @@ void main() {
         jsonDecode(jsonEncode(original.toJson())) as Map<String, Object?>,
       );
       final cliente = lido.paraCliente();
-      expect(cliente.titulo, 'Biologia · Célula.pdf');
+      expect(cliente.titulo, 'Biologia: Célula.pdf');
       expect(cliente.perguntas, hasLength(10));
       expect(cliente.reportadas, {'bio-3'});
       expect(cliente.respostas['bio-9'], isFalse);
@@ -336,7 +336,7 @@ void main() {
     test('tamanhos e páginas', () {
       expect(textoTamanho(500), '1 KB');
       expect(textoTamanho(1258291), '1,2 MB');
-      expect(celulaLida.detalhe, '6 páginas · 1,2 MB');
+      expect(celulaLida.detalhe, '6 páginas (1,2 MB)');
       expect(TipoFicheiro.deNome('a.PDF'), TipoFicheiro.pdf);
       expect(TipoFicheiro.deNome('a.doc'), isNull);
       expect(TipoFicheiro.deNome('sem-extensao'), isNull);
@@ -356,8 +356,8 @@ void main() {
 
     test('o detalhe dos documentos de Estudar', () {
       final [bio, his] = [for (final d in documentosEstudar()) d.paraCliente()];
-      expect(bio.detalhe, '10 perguntas · 80% certas');
-      expect(his.detalhe, '8 abertas · por acabar');
+      expect(bio.detalhe, '10 perguntas, 80% certas');
+      expect(his.detalhe, '8 abertas, por acabar');
       expect(bio.erradas.map((p) => p.id), ['bio-9', 'bio-10']);
       expect(his.porResponder, hasLength(6));
     });

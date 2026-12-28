@@ -60,6 +60,18 @@ abstract final class Movimento {
   /// O círculo do interruptor a mudar de lado (os HTML são estáticos: o
   /// tempo do interruptor do Android).
   static const interruptor = Duration(milliseconds: 200);
+
+  /// A aba do menu desliza para o separador escolhido.
+  static const menu = Duration(milliseconds: 220);
+
+  /// O Dondo troca de pose em 220 ms (`DondoReaccao`).
+  static const pose = Duration(milliseconds: 220);
+
+  /// Ao fim de 30 s sem tocar no ecrã, o Dondo adormece.
+  static const adormecer = Duration(seconds: 30);
+
+  /// O desenho do quadro escreve-se da esquerda para a direita em 900 ms.
+  static const escreverQuadro = Duration(milliseconds: 900);
 }
 
 extension MovimentoContexto on BuildContext {

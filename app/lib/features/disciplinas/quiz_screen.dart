@@ -9,7 +9,7 @@ import 'domain/ronda.dart';
 import 'widgets/accoes_ronda.dart';
 import 'widgets/corpo_pergunta.dart';
 import 'widgets/fim_ronda.dart';
-import 'widgets/linha_correcao.dart';
+import 'widgets/painel_resposta.dart';
 
 /// O jogo de uma disciplina (Q_xxx) ou de Geografia (GeoBandeira,
 /// GeoEscolhe, GeoMapa, GeoCultura): escolher → Verificar → certa ou
@@ -105,7 +105,7 @@ class _Pergunta extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                LinhaCorrecao.daRonda(ronda),
+                PainelResposta(ronda: ronda),
                 if (ronda.verificada)
                   Botao('Continuar', relevo: true, onTap: controlador.seguinte)
                 else

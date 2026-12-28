@@ -2,21 +2,30 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../design/design.dart';
 
+/// Quantas perguntas pode ter um treino.
+const quantidadesTreino = [5, 10, 20];
+
 /// O que se pediu em «Treino rápido».
 typedef PedidoTreino = ({String disciplina, int quantidade});
 
-/// Praticar: a folha «Treino rápido», com a disciplina e quantas
-/// perguntas. Devolve o pedido em «Começar treino», ou `null` se fechou.
-Future<PedidoTreino?> abrirFolhaTreino(BuildContext context) {
+/// «Praticar sozinho»: a folha «Treino rápido», com a disciplina e quantas
+/// perguntas ([quantidade] já escolhida). Devolve o pedido em «Começar
+/// treino», ou `null` se fechou.
+Future<PedidoTreino?> abrirFolhaTreino(
+  BuildContext context, {
+  int quantidade = 5,
+}) {
   return abrirFolha<PedidoTreino>(
     context,
     titulo: 'Treino rápido',
-    conteudo: (_) => const _EscolhasTreino(),
+    conteudo: (_) => _EscolhasTreino(quantidade: quantidade),
   );
 }
 
 class _EscolhasTreino extends StatefulWidget {
-  const _EscolhasTreino();
+  const _EscolhasTreino({required this.quantidade});
+
+  final int quantidade;
 
   @override
   State<_EscolhasTreino> createState() => _EstadoEscolhasTreino();
@@ -30,14 +39,13 @@ class _EstadoEscolhasTreino extends State<_EscolhasTreino> {
     (valor: 'fis', texto: 'Física'),
   ];
 
-  static const _quantidades = [
-    (valor: 5, texto: '5'),
-    (valor: 10, texto: '10'),
-    (valor: 20, texto: '20'),
+  /// As quantidades do treino (também os cartões do Jogar).
+  static final _quantidades = [
+    for (final n in quantidadesTreino) (valor: n, texto: '$n'),
   ];
 
   var _disciplina = 'mat';
-  var _quantidade = 5;
+  late var _quantidade = widget.quantidade;
 
   @override
   Widget build(BuildContext context) {

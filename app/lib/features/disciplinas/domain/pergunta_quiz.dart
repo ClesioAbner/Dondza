@@ -52,10 +52,18 @@ class PerguntaQuiz {
 
 /// A correcção de uma resposta.
 class Correcao {
-  const Correcao({required this.escolhida, required this.indiceCerto});
+  const Correcao({
+    required this.escolhida,
+    required this.indiceCerto,
+    this.explicacao,
+  });
 
   final int escolhida;
   final int indiceCerto;
+
+  /// Porque a certa está certa. Chega com a correcção, nunca antes de
+  /// responder; `null` quando a pergunta não tem (Geografia).
+  final String? explicacao;
 
   bool get certa => escolhida == indiceCerto;
 }

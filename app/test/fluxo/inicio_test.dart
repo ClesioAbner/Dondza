@@ -1,90 +1,310 @@
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/design/componentes/barra_navegacao.dart';
+import 'package:dondza/core/account/perfil.dart';
+import 'package:dondza/core/account/repositorio_conta.dart';
+import 'package:dondza/core/nivel_trilha.dart';
+import 'package:dondza/design/componentes/menu_dondza.dart';
+import 'package:dondza/features/aprender/percebe_screen.dart';
+import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
+import 'package:dondza/features/caminho/domain/caminho.dart';
+import 'package:dondza/features/disciplinas/domain/caderno.dart';
+import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:dondza/features/inicio/domain/resumo_inicio.dart';
+import 'package:dondza/features/progresso/data/repositorio_registo.dart';
+import 'package:dondza/features/progresso/domain/registo_estudo.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
+import '../support/captura.dart';
 import '../support/sessao.dart';
 
-/// A Home (Início) do fluxo novo.
+/// O Início da actualização do fluxo (`actualizacao-fluxo → 1-inicio`).
 void main() {
-  group('ResumoInicio', () {
-    ResumoInicio resumo({int faltam = 7, int dias = 7}) => ResumoInicio(
-      foto: 's_aluno',
-      perguntasEmFalta: faltam,
-      diasSeguidos: dias,
-      continuar: const LicaoEmCurso(
-        disciplina: 'Matemática',
-        nivel: 'Iniciante',
-        licao: 3,
-        totalLicoes: 5,
-        progresso: 0.45,
-      ),
-      disciplinas: const [],
-    );
+  Disciplina disciplina(String id, String nome) => Disciplina(
+    id: id,
+    nome: nome,
+    imagem: 'ic_$id.png',
+    temas: '',
+    porNivel: const {},
+  );
 
-    test('a meta e a sequência no plural e no singular', () {
-      expect(resumo().textoMeta, 'Faltam 7 perguntas hoje');
-      expect(resumo(faltam: 1).textoMeta, 'Falta 1 pergunta hoje');
-      expect(resumo().textoSequencia, '7 dias seguidos');
-      expect(resumo(dias: 1).textoSequencia, '1 dia seguido');
+  final catalogo = [
+    disciplina('mat', 'Matemática'),
+    disciplina('por', 'Português'),
+    disciplina('ing', 'Inglês'),
+    disciplina('fis', 'Física'),
+    disciplina('qui', 'Química'),
+  ];
+
+  group('Caderno', () {
+    test('por começar, e depois o nível e a lição em curso', () {
+      final novo = Caderno(disciplina: catalogo.first);
+      expect(novo.comecado, isFalse);
+      expect(novo.textoNivel, 'Por começar');
+
+      final usado = Caderno(
+        disciplina: catalogo.first,
+        caminho: const ProgressoCaminho(passo: 2),
+      );
+      expect(usado.textoLicao, '3 de 5');
+      expect(usado.textoNivel, 'Iniciante, 3 de 5');
+      expect(usado.feitas, 2);
+
+      const medio = ProgressoCaminho(nivel: NivelTrilha.medio);
+      expect(
+        Caderno(disciplina: catalogo.first, caminho: medio).textoNivel,
+        'Médio, 1 de 5',
+      );
+      // Quem só respondeu no quiz também já começou.
+      expect(
+        Caderno(disciplina: catalogo[1], usos: 1).textoNivel,
+        'Iniciante, 1 de 5',
+      );
     });
 
-    test('o cartão «Continua»', () {
-      final licao = resumo().continuar;
-      expect(licao.rotulo, 'CONTINUA · INICIANTE');
-      expect(licao.textoLicao, 'Lição 3 de 5');
+    test('o exame e o caminho acabado contam como 5 de 5', () {
+      for (final passo in [RegrasCaminho.exame, RegrasCaminho.nos]) {
+        final caderno = Caderno(
+          disciplina: catalogo.first,
+          caminho: ProgressoCaminho(passo: passo),
+        );
+        expect(caderno.textoLicao, '5 de 5');
+        expect(caderno.feitas, 5);
+      }
+    });
+  });
+
+  group('ResumoInicio', () {
+    List<Caderno> cadernos([Map<String, int> usos = const {}]) => [
+      for (final d in catalogo) Caderno(disciplina: d, usos: usos[d.id] ?? 0),
+    ];
+
+    test('conta nova: Matemática e as três seguintes do catálogo', () {
+      final resumo = ResumoInicio.de(cadernos());
+      expect(resumo.atual.id, 'mat');
+      expect([for (final c in resumo.seguintes) c.id], ['por', 'ing', 'fis']);
+    });
+
+    test('a última jogada no cartão e as mais usadas na pilha', () {
+      final resumo = ResumoInicio.de(
+        cadernos({'fis': 4, 'qui': 9, 'ing': 2}),
+        ultima: 'fis',
+      );
+      expect(resumo.atual.id, 'fis');
+      // Sem repetir a do cartão; com o mesmo uso, a ordem do catálogo.
+      expect([for (final c in resumo.seguintes) c.id], ['qui', 'ing', 'mat']);
+    });
+
+    test('uma última que já não existe volta a Matemática', () {
+      expect(ResumoInicio.de(cadernos(), ultima: 'xyz').atual.id, 'mat');
+    });
+  });
+
+  group('registo', () {
+    final dia = DateTime(2026, 12, 20);
+    DiaEstudo vazio(DateTime d) => DiaEstudo(dia: d, respostas: 0, certas: 0);
+
+    test('a disciplina jogada passa para o fim (a mais recente)', () {
+      final registo = vazio(dia)
+          .mais(certa: true, disciplina: 'mat')
+          .mais(certa: true, disciplina: 'fis')
+          .mais(certa: false, disciplina: 'mat');
+      expect(registo.disciplinas.keys, ['fis', 'mat']);
+      expect(registo.disciplinas['mat']!.respostas, 2);
+    });
+
+    test('a última é a do dia mais recente, e os usos somam-se', () {
+      final dias = [
+        vazio(dia).mais(certa: true, disciplina: 'qui'),
+        vazio(dia.subtract(const Duration(days: 1)))
+            .mais(certa: true, disciplina: 'por')
+            .mais(certa: true, disciplina: 'qui'),
+      ];
+      expect(ultimaDisciplina(dias), 'qui');
+      expect(usosPorDisciplina(dias), {'qui': 2, 'por': 1});
+      expect(ultimaDisciplina(const []), isNull);
     });
   });
 
   group('ecrã', () {
-    Future<void> abrir(WidgetTester tester) async {
-      await pumpDondza(tester, Rotas.inicio, overrides: sessao());
-      await esperar(tester);
+    Future<void> abrir(
+      WidgetTester tester, {
+      List<Override> mais = const [],
+      List<Override>? conta,
+    }) async {
+      await pumpDondza(
+        tester,
+        Rotas.inicio,
+        overrides: [...(conta ?? sessao()), ...mais],
+      );
+      await settleImages(tester);
     }
 
-    testWidgets('mostra os textos do PNG', (tester) async {
+    testWidgets('conta nova: o nome, Matemática por começar e a pilha', (
+      tester,
+    ) async {
       await abrir(tester);
       for (final texto in [
-        'Olá!',
-        'Faltam 7 perguntas hoje',
-        'CONTINUA · INICIANTE',
+        RepositorioContaFalso.sampleName,
         'Matemática',
-        'Lição 3 de 5',
-        'Continuar',
+        'Por começar',
+        'Começar',
         'Disciplinas',
-        'Desafia a tua turma',
+        'Ver todas',
+        'Português',
+        'Inglês',
+        'Física',
         'Criar sala',
         'Duelo de bandeiras',
-        '4 amigos, 8 rondas',
       ]) {
         expect(find.text(texto), findsWidgets, reason: texto);
       }
+      // O topo antigo saiu.
+      for (final texto in ['Olá!', 'Faltam 7 perguntas hoje', 'Lição 3 de 5']) {
+        expect(find.text(texto), findsNothing, reason: texto);
+      }
+      expect(tester.takeException(), isNull);
     });
 
-    testWidgets('os botões de imagem têm texto para o leitor de ecrã', (
+    testWidgets('depois de jogar: a última no cartão, com o nível', (
+      tester,
+    ) async {
+      final hoje = DateTime(testNow.year, testNow.month, testNow.day);
+      await abrir(
+        tester,
+        mais: [
+          repositorioRegistoProvider.overrideWithValue(
+            RepositorioRegistoMemoria([
+              DiaEstudo(dia: hoje, respostas: 0, certas: 0)
+                  .mais(certa: true, disciplina: 'qui')
+                  .mais(certa: true, disciplina: 'por'),
+            ]),
+          ),
+          repositorioCaminhoProvider.overrideWithValue(
+            RepositorioCaminhoMemoria(const {
+              'por': ProgressoCaminho(passo: 2),
+            }),
+          ),
+        ],
+      );
+      expect(find.text('Português'), findsOneWidget);
+      expect(find.text('Iniciante, 3 de 5'), findsOneWidget);
+      expect(find.text('Continuar'), findsOneWidget);
+      // Química foi jogada: na pilha diz a lição, não «Começar».
+      expect(find.text('Química'), findsOneWidget);
+      expect(find.text('1 de 5'), findsOneWidget);
+    });
+
+    testWidgets('uma disciplina de nome comprido vai em duas linhas', (
+      tester,
+    ) async {
+      final hoje = DateTime(testNow.year, testNow.month, testNow.day);
+      await abrir(
+        tester,
+        mais: [
+          repositorioRegistoProvider.overrideWithValue(
+            RepositorioRegistoMemoria([
+              DiaEstudo(
+                dia: hoje,
+                respostas: 0,
+                certas: 0,
+              ).mais(certa: true, disciplina: 'art'),
+            ]),
+          ),
+        ],
+      );
+      final nome = tester.widget<Text>(find.text('Artistas de Moçambique'));
+      expect(nome.maxLines, 2);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('um nome comprido acaba em reticências, sem overflow', (
+      tester,
+    ) async {
+      await abrir(
+        tester,
+        conta: sessao(
+          profile: RepositorioContaFalso.sample.copyWith(
+            name: 'Maria Esperança da Conceição Nhantumbo Macuácua',
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      final nome = tester.widget<Text>(find.textContaining('Maria Esperança'));
+      expect(nome.maxLines, 1);
+      expect(nome.overflow, TextOverflow.ellipsis);
+    });
+
+    testWidgets('sem fotografia mostra as iniciais', (tester) async {
+      await abrir(
+        tester,
+        conta: sessao(profile: const Perfil(name: 'Ayrton Macamo')),
+      );
+      expect(find.text('AM'), findsWidgets);
+      expect(find.text('Ayrton Macamo'), findsOneWidget);
+    });
+
+    testWidgets('as imagens que se tocam têm texto para o leitor de ecrã', (
       tester,
     ) async {
       await abrir(tester);
       expect(find.bySemanticsLabel('O teu perfil'), findsOneWidget);
-      expect(find.bySemanticsLabel('7 dias seguidos'), findsOneWidget);
       expect(find.bySemanticsLabel('Ver todas'), findsOneWidget);
+      // Sem a bandeira ao lado do nome (pedido do utilizador).
+      expect(find.bySemanticsLabel('Moçambique'), findsNothing);
     });
 
-    testWidgets('a barra tem as 5 abas e o Início escolhido', (tester) async {
+    testWidgets('o menu tem as 5 abas e o Início escolhido', (tester) async {
       await abrir(tester);
       for (final aba in Aba.values) {
         expect(find.text(aba.rotulo), findsOneWidget, reason: aba.rotulo);
       }
-      final barra = tester.widget<BarraNavegacao>(find.byType(BarraNavegacao));
-      expect(barra.atual, Aba.inicio);
+      final menu = tester.widget<MenuDondza>(find.byType(MenuDondza));
+      expect(menu.atual, Aba.inicio);
     });
 
-    testWidgets('Continuar abre a trilha', (tester) async {
+    testWidgets('«Ver todas» abre os cadernos e a seta volta', (tester) async {
       await abrir(tester);
-      await tester.tap(find.text('Continuar'));
-      await esperar(tester);
-      expect(find.text('Olá!'), findsNothing);
+      await tester.tap(find.text('Ver todas'));
+      await settleImages(tester);
+      expect(find.bySemanticsLabel('Os teus cadernos'), findsOneWidget);
+      expect(find.text('Jogos e tradições'), findsOneWidget);
+      expect(find.byType(MenuDondza), findsNothing);
+
+      await tester.tap(find.bySemanticsLabel('Voltar'));
+      await settleImages(tester);
+      expect(find.text('Ver todas'), findsOneWidget);
+    });
+
+    testWidgets('nos cadernos, só os começados dizem a lição', (tester) async {
+      await pumpDondza(
+        tester,
+        Rotas.disciplinas,
+        overrides: [
+          ...sessao(),
+          repositorioCaminhoProvider.overrideWithValue(
+            RepositorioCaminhoMemoria(const {
+              'fis': ProgressoCaminho(passo: 2),
+            }),
+          ),
+        ],
+      );
+      await settleImages(tester);
+      expect(find.text('3 de 5'), findsOneWidget);
+      expect(find.bySemanticsLabel('Física, 3 de 5'), findsOneWidget);
+      expect(find.bySemanticsLabel('Química'), findsOneWidget);
+      expect(find.text('Começar'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('«Começar» numa conta nova explica Matemática', (tester) async {
+      await abrir(tester);
+      await tester.tap(find.text('Começar').first);
+      await settleImages(tester);
+      expect(find.byType(EcraPercebe), findsOneWidget);
+      expect(find.text('Matemática'), findsOneWidget);
+      expect(find.text('Ao quadrado'), findsOneWidget);
     });
   });
 }

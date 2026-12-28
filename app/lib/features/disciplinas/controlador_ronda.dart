@@ -75,7 +75,7 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     if (fonte is FonteTreino) {
       ref
           .read(avisoJogarProvider.notifier)
-          .mostrar('Treino guardado · +${ronda.xp} XP');
+          .mostrar('Treino guardado: +${ronda.xp} XP');
     }
     final nome = fonte is FonteGeo
         ? 'Geografia'

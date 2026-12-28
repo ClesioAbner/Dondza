@@ -28,7 +28,7 @@ void main() {
       Rotas.walk(1),
       Rotas.walk(3),
       Rotas.login,
-      Rotas.numero,
+      Rotas.email,
       Rotas.codigo,
       Rotas.criarPerfil,
       Rotas.objectivo,
@@ -44,7 +44,7 @@ void main() {
       Rotas.capa,
       Rotas.walk(2),
       Rotas.login,
-      Rotas.numero,
+      Rotas.email,
       Rotas.codigo,
     ]) {
       expect(go(path, signedIn: true), Rotas.inicio, reason: path);

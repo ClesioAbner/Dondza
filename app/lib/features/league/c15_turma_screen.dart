@@ -55,7 +55,7 @@ class EcraTurma extends ConsumerWidget {
   }
 }
 
-/// «10ª B · ESTA SEMANA» e «A turma está a subir».
+/// «10.ª B, ESTA SEMANA» e «A turma está a subir».
 class _Titulo extends StatelessWidget {
   const _Titulo({required this.className});
 

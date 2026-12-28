@@ -9,8 +9,8 @@ import '../medidas.dart';
 ///
 /// - [CampoTexto]: rótulo de 13 e caixa branca de 52 com contorno de 1,5
 ///   (CriarPerfil).
-/// - [CampoTelefone]: o «+258» e o número, numa caixa de 60 (Numero).
-/// - [CampoCodigo]: as 6 casas do código por SMS (Codigo).
+/// - [CampoEmail]: o email, numa caixa de 60 com contorno verde (Email).
+/// - [CampoCodigo]: as 6 casas do código enviado por email (Codigo).
 
 /// O rótulo por cima de um campo: 13, peso 700.
 class _Rotulo extends StatelessWidget {
@@ -106,81 +106,63 @@ class _EstadoCampoTexto extends State<CampoTexto> {
   }
 }
 
-/// O número de telemóvel: «+258», uma linha e os 9 algarismos.
-class CampoTelefone extends StatefulWidget {
-  const CampoTelefone({
+/// O email de quem entra: uma caixa de 60 com contorno verde, o teclado
+/// de email e o preenchimento automático do Android.
+class CampoEmail extends StatelessWidget {
+  const CampoEmail({
     super.key,
     required this.controller,
     this.onChanged,
+    this.onEnviar,
     this.autofocus = true,
   });
 
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
+
+  /// O «Enviar» do teclado.
+  final VoidCallback? onEnviar;
   final bool autofocus;
 
-  static const rotulo = 'Número de telemóvel';
-
-  @override
-  State<CampoTelefone> createState() => _EstadoCampoTelefone();
-}
-
-class _EstadoCampoTelefone extends State<CampoTelefone> {
-  final _foco = FocusNode();
-
-  @override
-  void dispose() {
-    _foco.dispose();
-    super.dispose();
-  }
+  static const rotulo = 'Email';
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _Rotulo(CampoTelefone.rotulo),
+        const _Rotulo(rotulo),
         const SizedBox(height: 8),
-        // Toda a caixa abre o teclado, também o «+258».
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _foco.requestFocus,
-          child: Container(
-            height: 60,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            decoration: BoxDecoration(
-              color: CorExtra.branco,
-              borderRadius: BorderRadius.circular(Raio.botao),
-              border: Border.all(color: Cor.verde, width: 2),
-            ),
-            child: Row(
-              children: [
-                Text('+258', style: Letra.botao.copyWith(fontSize: 17)),
-                const SizedBox(width: 12),
-                Container(width: 1, height: 24, color: Cor.linha),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Semantics(
-                    label: CampoTelefone.rotulo,
-                    child: TextField(
-                      controller: widget.controller,
-                      focusNode: _foco,
-                      autofocus: widget.autofocus,
-                      onChanged: widget.onChanged,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'[\d ]')),
-                        LengthLimitingTextInputFormatter(11),
-                      ],
-                      style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
-                      cursorColor: Cor.verde,
-                      decoration: const InputDecoration.collapsed(
-                        hintText: '84 000 0000',
-                      ),
-                    ),
-                  ),
-                ),
+        Container(
+          height: 60,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          alignment: Alignment.centerLeft,
+          decoration: BoxDecoration(
+            color: CorExtra.branco,
+            borderRadius: BorderRadius.circular(Raio.botao),
+            border: Border.all(color: Cor.verde, width: 2),
+          ),
+          child: Semantics(
+            label: rotulo,
+            child: TextField(
+              controller: controller,
+              autofocus: autofocus,
+              onChanged: onChanged,
+              onSubmitted: onEnviar == null ? null : (_) => onEnviar!(),
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.send,
+              autofillHints: const [AutofillHints.email],
+              autocorrect: false,
+              enableSuggestions: false,
+              inputFormatters: [
+                FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                LengthLimitingTextInputFormatter(254),
               ],
+              style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
+              cursorColor: Cor.verde,
+              decoration: const InputDecoration.collapsed(
+                hintText: 'nome@exemplo.com',
+              ),
             ),
           ),
         ),
@@ -189,8 +171,11 @@ class _EstadoCampoTelefone extends State<CampoTelefone> {
   }
 }
 
-/// As 6 casas do código por SMS. Um campo invisível recebe os números; as
+/// As 6 casas do código. Um campo invisível recebe os números; as
 /// casas mostram-nos. A casa seguinte tem contorno verde de 2.
+///
+/// [sobreFoto] é a versão do Jogar («Ou escreve o código»): casas brancas
+/// sem contorno e um traço laranja na casa seguinte.
 class CampoCodigo extends StatefulWidget {
   const CampoCodigo({
     super.key,
@@ -198,12 +183,18 @@ class CampoCodigo extends StatefulWidget {
     this.casas = 6,
     this.onCompleto,
     this.autofocus = true,
+    this.sobreFoto = false,
+    this.rotulo,
   });
 
   final TextEditingController controller;
   final int casas;
   final ValueChanged<String>? onCompleto;
   final bool autofocus;
+  final bool sobreFoto;
+
+  /// O que o leitor de ecrã diz; por omissão, «Código de 6 dígitos».
+  final String? rotulo;
 
   @override
   State<CampoCodigo> createState() => _EstadoCampoCodigo();
@@ -240,7 +231,7 @@ class _EstadoCampoCodigo extends State<CampoCodigo> {
   Widget build(BuildContext context) {
     final codigo = widget.controller.text;
     return Semantics(
-      label: 'Código de ${widget.casas} dígitos',
+      label: widget.rotulo ?? 'Código de ${widget.casas} dígitos',
       value: codigo.split('').join(' '),
       textField: true,
       child: GestureDetector(
@@ -267,13 +258,14 @@ class _EstadoCampoCodigo extends State<CampoCodigo> {
               ),
             ),
             Row(
-              spacing: 8,
+              spacing: widget.sobreFoto ? 7 : 8,
               children: [
                 for (var i = 0; i < widget.casas; i++)
                   Expanded(
                     child: _Casa(
                       digito: i < codigo.length ? codigo[i] : null,
                       seguinte: i == codigo.length,
+                      sobreFoto: widget.sobreFoto,
                     ),
                   ),
               ],
@@ -285,15 +277,44 @@ class _EstadoCampoCodigo extends State<CampoCodigo> {
   }
 }
 
-/// Uma casa de 60, cantos de 14, número 22/800.
+/// Uma casa de 60, cantos de 14, número 22/800. Sobre a foto, 46 de
+/// altura e sem contorno.
 class _Casa extends StatelessWidget {
-  const _Casa({required this.digito, required this.seguinte});
+  const _Casa({
+    required this.digito,
+    required this.seguinte,
+    required this.sobreFoto,
+  });
 
   final String? digito;
   final bool seguinte;
+  final bool sobreFoto;
 
   @override
   Widget build(BuildContext context) {
+    if (sobreFoto) {
+      return Container(
+        height: 46,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: CorExtra.branco,
+          borderRadius: BorderRadius.circular(Raio.botaoPequeno),
+        ),
+        child: seguinte
+            ? const SizedBox(
+                width: 2,
+                height: 22,
+                child: ColoredBox(color: Cor.laranja),
+              )
+            : Text(
+                digito ?? '',
+                style: Letra.destaque.copyWith(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+      );
+    }
     return Container(
       height: 60,
       alignment: Alignment.center,

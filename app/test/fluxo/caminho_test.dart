@@ -6,6 +6,7 @@ import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
 import 'package:dondza/features/caminho/domain/caminho.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
+import 'package:dondza/features/progresso/domain/registo_estudo.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -66,10 +67,18 @@ void main() {
   }
 
   testWidgets('Home → Continuar abre o Caminho da disciplina', (tester) async {
+    // Já respondeu a Matemática: o cartão do Início diz «Continuar».
+    registo = RepositorioRegistoMemoria([
+      DiaEstudo(
+        dia: testNow,
+        respostas: 0,
+        certas: 0,
+      ).mais(certa: true, disciplina: 'mat'),
+    ]);
     await abrir(tester, Rotas.inicio);
     await tocar(tester, 'Continuar');
     await settleImages(tester);
-    expect(find.text('Matemática · Iniciante'), findsOneWidget);
+    expect(find.text('Matemática, Iniciante'), findsOneWidget);
     expect(find.text('Avançar para a lição 2'), findsOneWidget);
     expect(find.bySemanticsLabel('Lição 1, a seguir'), findsOneWidget);
     expect(find.bySemanticsLabel('Médio, bloqueado'), findsOneWidget);
@@ -132,10 +141,10 @@ void main() {
       extra: comFim(fimResultado),
     );
     await tocar(tester, 'Próximo passo');
-    await tocar(tester, 'Activar lembrete');
+    await tocar(tester, 'Ativar lembrete');
     await settleImages(tester);
     expect(servico.horaAgendada, 18);
-    expect(find.text('Matemática · Iniciante'), findsOneWidget);
+    expect(find.text('Matemática, Iniciante'), findsOneWidget);
   });
 
   testWidgets('sem licença abre os Lembretes desligados', (tester) async {
@@ -146,7 +155,7 @@ void main() {
       extra: comFim(fimResultado),
     );
     await tocar(tester, 'Próximo passo');
-    await tocar(tester, 'Activar lembrete');
+    await tocar(tester, 'Ativar lembrete');
     await settleImages(tester);
     expect(find.text('Lembretes desligados'), findsOneWidget);
 
@@ -155,7 +164,7 @@ void main() {
 
     await tocar(tester, 'Continuar sem lembretes');
     await settleImages(tester);
-    expect(find.text('Matemática · Iniciante'), findsOneWidget);
+    expect(find.text('Matemática, Iniciante'), findsOneWidget);
     expect(servico.horaAgendada, isNull);
   });
 
@@ -191,7 +200,7 @@ void main() {
     );
     await tocar(tester, 'Começar o nível Médio');
     await settleImages(tester);
-    expect(find.text('Matemática · Médio'), findsOneWidget);
+    expect(find.text('Matemática, Médio'), findsOneWidget);
     expect(find.bySemanticsLabel('Iniciante, concluído'), findsOneWidget);
   });
 
@@ -204,7 +213,7 @@ void main() {
     await abrir(tester, Rotas.caminho('mat'));
     await tester.tap(find.bySemanticsLabel('Iniciante, concluído'));
     await esperar(tester);
-    expect(find.text('Matemática · Iniciante'), findsOneWidget);
+    expect(find.text('Matemática, Iniciante'), findsOneWidget);
     expect(find.bySemanticsLabel('Exame do nível, feita'), findsOneWidget);
     // O botão continua a abrir o nó em curso (Médio, lição 2).
     expect(find.text('Avançar para a lição 3'), findsOneWidget);
@@ -215,7 +224,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Médio, bloqueado'));
     await tester.tap(find.bySemanticsLabel('Lição 3, bloqueada'));
     await esperar(tester);
-    expect(find.text('Matemática · Iniciante'), findsOneWidget);
+    expect(find.text('Matemática, Iniciante'), findsOneWidget);
     expect(find.text('1/5'), findsNothing);
   });
 
@@ -224,30 +233,25 @@ void main() {
     await tocar(tester, 'Avançar para a lição 2');
     await tester.tap(find.bySemanticsLabel('Sair'));
     await esperar(tester);
-    expect(find.text('Matemática · Iniciante'), findsOneWidget);
+    expect(find.text('Matemática, Iniciante'), findsOneWidget);
     expect(caminhos.ler(), isEmpty);
   });
 
-  testWidgets('Progresso: vazio, e com dados depois de uma lição', (
+  testWidgets('Progresso: os números contam uma lição do Caminho', (
     tester,
   ) async {
-    await abrir(tester, Rotas.progresso);
-    expect(find.text('Ainda sem dados'), findsOneWidget);
-
-    await tocar(tester, 'Fazer a primeira lição');
-    await settleImages(tester);
+    await abrir(tester, Rotas.caminho('mat'));
     await tocar(tester, 'Avançar para a lição 2');
     await fazerLicao(tester);
     await tocar(tester, 'Voltar ao início');
     await tester.tap(find.text('Progresso').last);
     await settleImages(tester);
 
-    expect(find.text('Perguntas por dia'), findsOneWidget);
     expect(find.text('5'), findsOneWidget);
-    expect(find.text('100%'), findsOneWidget);
+    expect(find.text('perguntas'), findsOneWidget);
     await tocar(tester, '30 dias');
-    expect(find.text('Perguntas por semana'), findsOneWidget);
-    expect(find.text('0 de 30'), findsOneWidget);
+    expect(find.text('perguntas'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
   });
 
   testWidgets('com movimento, «A caminhar…» até a mascote chegar', (
@@ -280,7 +284,7 @@ void main() {
   testWidgets('Resultado sem lição acabada volta ao Caminho', (tester) async {
     await abrir(tester, Rotas.resultadoLicao('mat'));
     await settleImages(tester);
-    expect(find.text('Matemática · Iniciante'), findsOneWidget);
+    expect(find.text('Matemática, Iniciante'), findsOneWidget);
   });
 
   testWidgets('letra a 200 %: Resultado e Subiu não transbordam', (

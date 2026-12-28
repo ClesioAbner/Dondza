@@ -33,9 +33,6 @@ class NumerosPerfil {
   /// «12.º».
   String get textoLugar => '$lugarLiga.º';
 
-  /// «12.º lugar esta semana».
-  String get textoLiga => '$textoLugar lugar esta semana';
-
   /// «dias seguidos» (ou «dia seguido»).
   String get rotuloDias => diasSeguidos == 1 ? 'dia seguido' : 'dias seguidos';
 }

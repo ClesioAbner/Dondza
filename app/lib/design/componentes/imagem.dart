@@ -13,12 +13,17 @@ class Imagem extends StatelessWidget {
     this.largura,
     this.altura,
     this.ajuste = BoxFit.contain,
+    this.reduzir = false,
   });
 
   final String ficheiro;
   final double? largura;
   final double? altura;
   final BoxFit ajuste;
+
+  /// Descodifica a imagem só ao tamanho em que aparece (`cacheWidth`), para
+  /// as imagens grandes (as poses 3D, as capas) não gastarem memória.
+  final bool reduzir;
 
   static String caminho(String ficheiro) => 'assets/img/$ficheiro';
 
@@ -33,8 +38,22 @@ class Imagem extends StatelessWidget {
               height: altura,
               fit: ajuste,
             )
-          : Image.asset(caminho, width: largura, height: altura, fit: ajuste),
+          : Image.asset(
+              caminho,
+              width: largura,
+              height: altura,
+              fit: ajuste,
+              cacheWidth: _larguraCache(context),
+            ),
     );
+  }
+
+  /// A largura em píxeis do ecrã, quando se pede para [reduzir]. Uma
+  /// imagem quadrada só com a altura usa a altura.
+  int? _larguraCache(BuildContext context) {
+    final lado = largura ?? altura;
+    if (!reduzir || lado == null || !lado.isFinite) return null;
+    return (lado * MediaQuery.devicePixelRatioOf(context)).ceil();
   }
 }
 

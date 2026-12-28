@@ -85,7 +85,24 @@ class EcraDisciplina extends ConsumerWidget {
         textAlign: TextAlign.center,
         style: Letra.corpo.copyWith(fontSize: 14, height: 1.6),
       ),
+      const SizedBox(height: 22),
+      // O fluxo só abre o Caminho pelo «Continuar» do Início; daqui vê-se o
+      // de qualquer disciplina, com os 3 níveis.
+      CartaoLinha(
+        inicio: const Icone(Icones.bandeira, cor: Cor.verde, tamanho: 22),
+        titulo: 'Ver o caminho',
+        detalhe: 'Lições do nível Iniciante ao Difícil',
+        espacoDetalhe: 2,
+        alturaMinima: 64,
+        seta: true,
+        tamanhoSeta: 18,
+        onTap: () => context.push(Rotas.caminho(disciplina.id)),
+      ).entrar(context, atraso: _atrasoCaminho),
+      const SizedBox(height: 16),
       const Spacer(),
     ];
   }
+
+  /// Entra depois dos 3 cartões dos níveis.
+  static const _atrasoCaminho = Duration(milliseconds: 300);
 }

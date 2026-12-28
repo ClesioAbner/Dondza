@@ -29,6 +29,17 @@ abstract final class Icones {
   static const bandeira = 'M5 21V4h12l-2 4 2 4H5';
   static const sino = 'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4';
   static const enviar = 'M12 16V4M7 9l5-5 5 5M5 20h14';
+  static const alvo =
+      'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01';
+  static const lampada =
+      'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z';
+  static const trofeu =
+      'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4';
+  static const relatorio = 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6';
+
+  /// Dois cursores (as Definições na lista do Perfil).
+  static const ajustes =
+      'M4 8h9M19 8h1M4 16h1M11 16h9M16 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z';
   static const definicoes =
       'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2';
 }

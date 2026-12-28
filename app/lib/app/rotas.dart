@@ -1,4 +1,5 @@
 import '../core/nivel_trilha.dart';
+import '../features/disciplinas/domain/disciplina.dart';
 
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã (os do
 /// fluxo novo, `dondza-fluxo`, pelo nome; os antigos pelo código, ex.: B10).
@@ -13,7 +14,7 @@ abstract final class Rotas {
 
   // Entrar e registo (fluxo 1)
   static const login = '/entrar'; // Login
-  static const numero = '/entrar/numero'; // Numero
+  static const email = '/entrar/email'; // Email
   static const codigo = '/entrar/codigo'; // Codigo
   static const criarPerfil = '/registo/perfil'; // CriarPerfil, Classe
   static const objectivo = '/registo/objectivo'; // Objectivo
@@ -23,6 +24,20 @@ abstract final class Rotas {
 
   // Disciplinas (fluxo 3): Outras → D_xxx → Q_xxx; D_geo → Geo…
   static const disciplinas = '/disciplinas'; // Outras
+
+  // Escolhe → Percebe → Experimenta → Pratica (`actualizacao-fluxo`). O
+  // Percebe fica logo a seguir às Disciplinas: voltar leva a elas.
+  static const percebeSegmento = 'percebe/:id';
+  static String percebe(String id) => '$disciplinas/percebe/$id'; // Percebe
+
+  /// Experimenta: a pergunta de aquecimento, por cima do quadro.
+  static const experimentaSegmento = 'experimenta';
+  static String experimenta(String id) =>
+      '${percebe(id)}/$experimentaSegmento'; // Experimenta
+
+  /// Pratica: o quiz da disciplina, ou os quatro modos da Geografia.
+  static String praticar(String id) =>
+      id == Disciplina.geografia ? disciplina(id) : jogoDisciplina(id);
   static const disciplinaSegmento = ':id';
   static String disciplina(String id) => '$disciplinas/$id'; // D_xxx, D_geo
   static const jogoSegmento = 'jogo';

@@ -8,7 +8,6 @@ import 'objectivo.dart';
 class Perfil {
   const Perfil({
     required this.name,
-    this.phone,
     this.username,
     this.grade,
     this.province,
@@ -26,7 +25,6 @@ class Perfil {
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
     name: json['name']! as String,
-    phone: json['phone'] as String?,
     username: json['username'] as String?,
     grade: json['grade'] as String?,
     province: json['province'] as String?,
@@ -45,13 +43,10 @@ class Perfil {
   /// Nome completo (ex.: «Ana Macuácua»).
   final String name;
 
-  /// Só os 9 algarismos, sem +258. `null` se entrou com Google/Facebook.
-  final String? phone;
-
   /// Sem o «@». Se faltar, usa-se [suggestedUsername].
   final String? username;
 
-  /// Ex.: «10ª classe» (opcional).
+  /// Ex.: «10.ª classe» (opcional).
   final String? grade;
 
   /// Ex.: «Maputo Cidade» (opcional).
@@ -117,7 +112,6 @@ class Perfil {
 
   Perfil copyWith({
     String? name,
-    String? phone,
     String? username,
     String? grade,
     String? province,
@@ -134,7 +128,6 @@ class Perfil {
   }) {
     return Perfil(
       name: name ?? this.name,
-      phone: phone ?? this.phone,
       username: username ?? this.username,
       grade: grade ?? this.grade,
       province: province ?? this.province,
@@ -153,7 +146,6 @@ class Perfil {
 
   Map<String, Object?> toJson() => {
     'name': name,
-    'phone': phone,
     'username': username,
     'grade': grade,
     'province': province,

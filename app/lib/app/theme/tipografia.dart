@@ -1,4 +1,4 @@
-/// Escala tipográfica (`tokens.json → typography.scale`), em Inter.
+/// Escala tipográfica (`tokens.json → typography.scale`), em Nunito.
 ///
 /// O `letterSpacing` do ficheiro está em em; aqui já vem em dp
 /// (em × tamanho). A fonte vem dentro da app, por isso não há fallback.
@@ -7,7 +7,7 @@ library;
 import 'package:flutter/painting.dart';
 
 abstract final class Tipografia {
-  static const family = 'Inter';
+  static const family = 'Nunito';
 
   static const display = TextStyle(
     fontFamily: family,

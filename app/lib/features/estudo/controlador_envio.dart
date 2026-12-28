@@ -25,7 +25,7 @@ class ControladorEnvio extends Notifier<Envio?> {
   @override
   Envio? build() => null;
 
-  /// Abre o selector do Android e começa a ler o ficheiro escolhido.
+  /// Abre o seletor do Android e começa a ler o ficheiro escolhido.
   /// `false` se o aluno voltou atrás sem escolher.
   Future<bool> escolher() async {
     final ficheiro = await ref.read(seletorFicheirosProvider).escolher();

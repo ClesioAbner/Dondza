@@ -1,6 +1,6 @@
 {
   "username": "ana.macuacua",
-  "grade": "10ª classe",
+  "grade": "10.ª classe",
   "province": "Maputo Cidade",
   "league": "Liga Ouro",
   "wins": 12,
@@ -45,9 +45,9 @@
   },
   "offlinePacks": [
     { "category": "cultura", "name": "Cultura geral", "detail": "500 perguntas, 3 MB", "downloaded": true, "questions": 500 },
-    { "category": "matematica", "name": "Matemática, 10ª classe", "detail": "400 perguntas, 2 MB", "downloaded": false, "questions": 400 }
+    { "category": "matematica", "name": "Matemática, 10.ª classe", "detail": "400 perguntas, 2 MB", "downloaded": false, "questions": 400 }
   ],
-  "grades": ["8ª classe", "9ª classe", "10ª classe", "11ª classe", "12ª classe"],
+  "grades": ["8.ª classe", "9.ª classe", "10.ª classe", "11.ª classe", "12.ª classe"],
   "provinces": [
     "Maputo Cidade", "Maputo Província", "Gaza", "Inhambane", "Sofala",
     "Manica", "Tete", "Zambézia", "Nampula", "Cabo Delgado", "Niassa"

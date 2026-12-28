@@ -39,31 +39,31 @@ void main() {
     // A lição carrega de um ficheiro: dá-lhe mais uma volta.
     await settleImages(tester);
 
-    // 1 · escolha múltipla, certa.
+    // 1: escolha múltipla, certa.
     await tapText(tester, 'Zambeze');
     await expectScreen('B10_Pergunta');
     await tapText(tester, 'Verificar');
     await expectScreen('B11_Certo');
     await tapText(tester, 'Continuar');
 
-    // 2 · verdadeiro ou falso.
+    // 2: verdadeiro ou falso.
     await tapText(tester, 'Verdadeiro');
     await expectScreen('B14_VerdadeiroFalso');
     await tapText(tester, 'Verificar');
     await tapText(tester, 'Continuar');
 
-    // 3 · escolha múltipla, errada: perde uma vida.
+    // 3: escolha múltipla, errada: perde uma vida.
     await tapText(tester, '1964');
     await tapText(tester, 'Verificar');
     await expectScreen('B12_Errado');
     await tapText(tester, 'Continuar');
 
-    // 4 · verdadeiro ou falso.
+    // 4: verdadeiro ou falso.
     await tapText(tester, 'Verdadeiro');
     await tapText(tester, 'Verificar');
     await tapText(tester, 'Continuar');
 
-    // 5 · completar a frase (bónus).
+    // 5: completar a frase (bónus).
     await tapText(tester, 'cidadãos');
     await expectScreen('B15_Completa');
     await tapText(tester, 'Verificar');

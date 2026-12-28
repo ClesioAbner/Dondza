@@ -6,6 +6,7 @@ import '../core/account/controlador_conta.dart';
 import 'aparencia.dart';
 import 'navegacao.dart';
 import 'rotas.dart';
+import 'scroll_dondza.dart';
 
 /// Raiz da app Dondza.
 class DondzaApp extends ConsumerStatefulWidget {
@@ -36,6 +37,7 @@ class _EstadoApp extends ConsumerState<DondzaApp> {
       title: 'Dondza',
       debugShowCheckedModeBanner: false,
       theme: buildDondzaTheme(),
+      scrollBehavior: const ScrollDondza(),
       routerConfig: _router,
     );
   }

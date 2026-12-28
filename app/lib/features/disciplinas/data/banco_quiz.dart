@@ -89,6 +89,7 @@ class PerguntaBanco {
     required this.certa,
     required this.erradas,
     required this.revisto,
+    this.explicacao,
   });
 
   factory PerguntaBanco.fromJson(Map<String, Object?> json) => PerguntaBanco(
@@ -98,6 +99,7 @@ class PerguntaBanco {
     certa: json['certa'] as String,
     erradas: (json['erradas'] as List).cast<String>(),
     revisto: json['revisto'] as bool? ?? false,
+    explicacao: json['explicacao'] as String?,
   );
 
   final String id;
@@ -106,6 +108,10 @@ class PerguntaBanco {
   final String certa;
   final List<String> erradas;
   final bool revisto;
+
+  /// Porque a certa está certa (1 a 2 frases). Mostra-se só depois de
+  /// responder errado, como a chave.
+  final String? explicacao;
 }
 
 /// Um país com a sua bandeira (flag-icons, MIT).

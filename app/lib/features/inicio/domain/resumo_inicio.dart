@@ -1,114 +1,38 @@
-/// O que a Home (Início) mostra: o aluno, a meta do dia, a lição em curso e
-/// as disciplinas em destaque.
-library;
+import '../../disciplinas/domain/caderno.dart';
 
+/// O que o Início mostra: o caderno em curso (o cartão verde) e os três
+/// seguintes (a pilha).
 class ResumoInicio {
-  const ResumoInicio({
-    required this.foto,
-    required this.perguntasEmFalta,
-    required this.diasSeguidos,
-    required this.continuar,
-    required this.disciplinas,
-  });
+  const ResumoInicio({required this.atual, required this.seguintes});
 
-  factory ResumoInicio.fromJson(Map<String, Object?> json) {
+  /// Em curso fica a última disciplina jogada; numa conta nova, Matemática.
+  /// A pilha leva as três mais usadas a seguir, sem repetir, e completa-se
+  /// pela ordem do catálogo.
+  factory ResumoInicio.de(List<Caderno> cadernos, {String? ultima}) {
+    Caderno? comId(String? id) =>
+        cadernos.where((caderno) => caderno.id == id).firstOrNull;
+    final atual = comId(ultima) ?? comId(primeira) ?? cadernos.first;
+    final resto = [
+      for (final (i, caderno) in cadernos.indexed)
+        if (caderno != atual) (i, caderno),
+    ];
+    // Mais usadas primeiro; com o mesmo uso, a ordem do catálogo.
+    resto.sort(
+      (a, b) => b.$2.usos != a.$2.usos
+          ? b.$2.usos.compareTo(a.$2.usos)
+          : a.$1.compareTo(b.$1),
+    );
     return ResumoInicio(
-      foto: json['foto']! as String,
-      perguntasEmFalta: json['perguntasEmFalta']! as int,
-      diasSeguidos: json['diasSeguidos']! as int,
-      continuar: LicaoEmCurso.fromJson(
-        json['continuar']! as Map<String, Object?>,
-      ),
-      disciplinas: [
-        for (final item in json['disciplinas']! as List<Object?>)
-          DisciplinaDestaque.fromJson(item! as Map<String, Object?>),
-      ],
+      atual: atual,
+      seguintes: [for (final (_, caderno) in resto.take(_naPilha)) caderno],
     );
   }
 
-  /// Nome da foto em `assets/img/` (sem `.jpg`).
-  final String foto;
+  /// A disciplina do cartão numa conta nova.
+  static const primeira = 'mat';
 
-  /// Perguntas que faltam para a meta de hoje.
-  final int perguntasEmFalta;
+  static const _naPilha = 3;
 
-  /// Dias seguidos a jogar (a chama do topo).
-  final int diasSeguidos;
-
-  final LicaoEmCurso continuar;
-
-  /// As 3 do topo; a quarta casa é sempre «Ver todas».
-  final List<DisciplinaDestaque> disciplinas;
-
-  /// «Faltam 7 perguntas hoje» (ou «Falta 1 pergunta hoje»).
-  String get textoMeta => perguntasEmFalta == 1
-      ? 'Falta 1 pergunta hoje'
-      : 'Faltam $perguntasEmFalta perguntas hoje';
-
-  /// O `aria-label` da chama: «7 dias seguidos».
-  String get textoSequencia =>
-      diasSeguidos == 1 ? '1 dia seguido' : '$diasSeguidos dias seguidos';
-}
-
-/// A lição por acabar do cartão «Continua».
-class LicaoEmCurso {
-  const LicaoEmCurso({
-    this.idDisciplina = 'mat',
-    required this.disciplina,
-    required this.nivel,
-    required this.licao,
-    required this.totalLicoes,
-    required this.progresso,
-  });
-
-  factory LicaoEmCurso.fromJson(Map<String, Object?> json) {
-    return LicaoEmCurso(
-      idDisciplina: json['id'] as String? ?? 'mat',
-      disciplina: json['disciplina']! as String,
-      nivel: json['nivel']! as String,
-      licao: json['licao']! as int,
-      totalLicoes: json['totalLicoes']! as int,
-      progresso: (json['progresso']! as num).toDouble(),
-    );
-  }
-
-  /// O id da disciplina, para abrir o Caminho (`mat`).
-  final String idDisciplina;
-
-  final String disciplina;
-  final String nivel;
-  final int licao;
-  final int totalLicoes;
-
-  /// De 0 a 1: quanto da lição já está feito.
-  final double progresso;
-
-  /// «CONTINUA · INICIANTE».
-  String get rotulo => 'CONTINUA · ${nivel.toUpperCase()}';
-
-  /// «Lição 3 de 5».
-  String get textoLicao => 'Lição $licao de $totalLicoes';
-}
-
-/// Uma disciplina em destaque na Home.
-class DisciplinaDestaque {
-  const DisciplinaDestaque({
-    required this.id,
-    required this.nome,
-    required this.icone,
-  });
-
-  factory DisciplinaDestaque.fromJson(Map<String, Object?> json) {
-    return DisciplinaDestaque(
-      id: json['id']! as String,
-      nome: json['nome']! as String,
-      icone: json['icone']! as String,
-    );
-  }
-
-  final String id;
-  final String nome;
-
-  /// Ficheiro em `assets/img/` (ex.: `ic_matematica.png`).
-  final String icone;
+  final Caderno atual;
+  final List<Caderno> seguintes;
 }

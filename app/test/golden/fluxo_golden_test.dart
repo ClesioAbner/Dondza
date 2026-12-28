@@ -7,6 +7,7 @@ import 'package:dondza/core/imagens.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/conta/a_preparar_screen.dart';
 import 'package:dondza/features/conta/rascunho_conta.dart';
+import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart'
     show AssetImage, EditableText, FocusManager, precacheImage;
@@ -127,14 +128,14 @@ void main() {
     );
 
     testWidgets(
-      'Numero',
+      'Email',
       (tester) => _capturar(
         tester,
-        Rotas.numero,
-        'Numero',
+        Rotas.email,
+        'Email',
         perfil: null,
         preparar: (tester) async {
-          await _escrever(tester, '84 000 0000');
+          await _escrever(tester, 'ana.macuacua@gmail.com');
           FocusManager.instance.primaryFocus?.unfocus();
         },
       ),
@@ -144,11 +145,11 @@ void main() {
       'Codigo',
       (tester) => _capturar(
         tester,
-        Rotas.numero,
+        Rotas.email,
         'Codigo',
         perfil: null,
         preparar: (tester) async {
-          await _escrever(tester, '84 000 0000');
+          await _escrever(tester, 'ana.macuacua@gmail.com');
           await tester.pump();
           await _tocar(tester, 'Enviar código');
           await _escrever(tester, '481');
@@ -240,6 +241,43 @@ void main() {
     testWidgets(
       'Outras',
       (tester) => capturar(tester, Rotas.disciplinas, 'Outras'),
+    );
+
+    testWidgets(
+      'Percebe_mat',
+      (tester) => capturar(tester, Rotas.percebe('mat'), 'Percebe_mat'),
+    );
+
+    testWidgets(
+      'Percebe_art',
+      (tester) => capturar(tester, Rotas.percebe('art'), 'Percebe_art'),
+    );
+
+    for (final id in Disciplina.idsFluxo.keys) {
+      testWidgets(
+        'Experimenta_$id',
+        (tester) => capturar(tester, Rotas.experimenta(id), 'Experimenta_$id'),
+      );
+    }
+
+    testWidgets(
+      'Experimenta_certa',
+      (tester) => capturar(
+        tester,
+        Rotas.experimenta('mat'),
+        'Experimenta_certa',
+        preparar: (tester) => tester.tap(find.text('25')),
+      ),
+    );
+
+    testWidgets(
+      'Experimenta_errada',
+      (tester) => capturar(
+        tester,
+        Rotas.experimenta('mat'),
+        'Experimenta_errada',
+        preparar: (tester) => tester.tap(find.text('12')),
+      ),
     );
 
     testWidgets(

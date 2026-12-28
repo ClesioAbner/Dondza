@@ -28,7 +28,7 @@ void main() {
         'nextLeague': 'Diamante',
         'endsInDays': days,
         'promoted': 5,
-        'className': '10ª B',
+        'className': '10.ª B',
         'rankings': {
           for (final scope in Ambito.values)
             scope.name: [
@@ -81,7 +81,7 @@ void main() {
     expect(find.text('Hélder'), findsOneWidget);
 
     await tap(tester, find.text('Escola'));
-    expect(find.text('10ª B (a tua turma)'), findsOneWidget);
+    expect(find.text('10.ª B (a tua turma)'), findsOneWidget);
   });
 
   testWidgets('R01 → C15 pelo botão da turma, e volta', (tester) async {

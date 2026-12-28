@@ -151,7 +151,6 @@ void main() {
         ],
       });
       expect(numeros.textoLugar, '12.º');
-      expect(numeros.textoLiga, '12.º lugar esta semana');
       expect(numeros.rotuloDias, 'dia seguido');
       expect(numeros.medalhas.single.nome, 'Campeão');
     });

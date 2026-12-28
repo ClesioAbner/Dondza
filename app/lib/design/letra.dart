@@ -1,4 +1,5 @@
-/// Letra do design novo: Inter (`tokens.json → fonte`, pesos 400–800).
+/// Letra do design novo: Nunito (pesos 400–800), no lugar da Inter do
+/// `tokens.json`, por pedido do utilizador.
 ///
 /// Os tamanhos são os dos HTML. O `letter-spacing` dos HTML está em em; aqui
 /// já vem em dp (em × tamanho). A fonte vem dentro da app.
@@ -13,9 +14,10 @@ import 'package:flutter/painting.dart';
 import 'cores.dart';
 
 abstract final class Letra {
-  static const familia = 'Inter';
+  static const familia = 'Nunito';
 
-  /// O `line-height: normal` da Inter: (ascendente + descendente) / em.
+  /// A altura de linha dos HTML (`line-height: normal` da Inter, 1,21). Fica
+  /// igual com a Nunito para os ecrãs manterem as medidas dos PNG.
   static const alturaNormal = 1.21;
 
   /// Enunciado da pergunta: 28, peso 800, -0.025 em.
@@ -150,7 +152,7 @@ abstract final class Letra {
     color: Cor.textoSecundario,
   );
 
-  /// Rótulo em maiúsculas («CONTINUA · INICIANTE»): 12, peso 700, 0.08 em.
+  /// Rótulo em maiúsculas («CONTINUA, INICIANTE»): 12, peso 700, 0.08 em.
   static const rotulo = TextStyle(
     fontFamily: familia,
     fontSize: 12,

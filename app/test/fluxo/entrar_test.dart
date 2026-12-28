@@ -74,13 +74,11 @@ void main() {
     expect(find.byType(EcraInicio), findsOneWidget);
   });
 
-  testWidgets('número com conta: o código entra logo no Início', (
-    tester,
-  ) async {
+  testWidgets('email com conta: o código entra logo no Início', (tester) async {
     await pumpDondza(tester, Rotas.login, overrides: sessao(profile: null));
     await settleImages(tester);
-    await tocar(tester, 'Continuar com o número');
-    await escrever(tester, '841234567');
+    await tocar(tester, 'Continuar com email');
+    await escrever(tester, ' Ana.Macuacua@gmail.com');
     await tester.pump();
     await tocar(tester, 'Enviar código');
     await escrever(tester, '123456');
@@ -98,12 +96,12 @@ void main() {
     expect(find.byType(EcraInicio), findsOneWidget);
   });
 
-  testWidgets('número novo: o registo cria a conta e mostra o plano', (
+  testWidgets('email novo: o registo cria a conta e mostra o plano', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.numero, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
     await settleImages(tester);
-    await escrever(tester, '821112233');
+    await escrever(tester, 'tomas.cossa@gmail.com');
     await tester.pump();
     await tocar(tester, 'Enviar código');
     await escrever(tester, '123456');
@@ -136,8 +134,9 @@ void main() {
     expect(find.byType(EcraPlano), findsOneWidget);
     final perfil = contentor(tester).read(contaProvider).profile!;
     expect(perfil.name, 'Tomás Cossa');
+    expect(perfil.email, 'tomas.cossa@gmail.com');
     expect(perfil.city, 'Beira');
-    expect(perfil.grade, '10ª classe');
+    expect(perfil.grade, '10.ª classe');
     expect(perfil.objective, Objectivo.competir);
 
     await tocar(tester, 'Ir para o início');
@@ -147,9 +146,9 @@ void main() {
   testWidgets('sem os 6 números, «Confirmar» avisa e não entra', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.numero, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
     await settleImages(tester);
-    await escrever(tester, '821112233');
+    await escrever(tester, 'tomas.cossa@gmail.com');
     await tester.pump();
     await tocar(tester, 'Enviar código');
     await escrever(tester, '12a45');

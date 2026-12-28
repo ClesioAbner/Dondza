@@ -89,7 +89,7 @@ class Liga {
   /// Quantos sobem no fim da semana.
   final int promoted;
 
-  /// A turma da pessoa (ex.: «10ª B»).
+  /// A turma da pessoa (ex.: «10.ª B»).
   final String className;
 
   /// Cada classificação, já ordenada do primeiro para o último.

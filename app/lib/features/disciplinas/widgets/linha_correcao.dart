@@ -1,21 +1,11 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../design/design.dart';
-import '../domain/ronda.dart';
 
 /// O `<p role="status">` por cima do botão: vazio até verificar; depois
 /// diz se acertou ou qual era a certa. O leitor de ecrã anuncia-o.
 class LinhaCorrecao extends StatelessWidget {
   const LinhaCorrecao({super.key, required this.texto, required this.certa});
-
-  /// A linha de uma ronda do quiz.
-  LinhaCorrecao.daRonda(Ronda ronda, {Key? key})
-    : this.de(
-        opcoes: ronda.atual.opcoes,
-        indiceCerto: ronda.correcao?.indiceCerto,
-        certa: ronda.correcao?.certa ?? false,
-        key: key,
-      );
 
   /// Antes de verificar ([indiceCerto] `null`), vazia; depois, «Certo!» ou
   /// «A certa é: …».

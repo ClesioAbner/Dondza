@@ -10,7 +10,7 @@ import '../../design/design.dart';
 import 'acoes_conta.dart';
 import 'widgets/simbolos_redes.dart';
 
-/// Login: «Cria a tua conta», com Google, Facebook ou o número. Login
+/// Login: «Cria a tua conta», com Google, Facebook ou o email. Login
 /// obrigatório: sem conta não se joga.
 class EcraLogin extends ConsumerWidget {
   const EcraLogin({super.key});
@@ -57,9 +57,9 @@ class EcraLogin extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           Botao(
-            'Continuar com o número',
+            'Continuar com email',
             relevo: true,
-            onTap: () => context.push(Rotas.numero),
+            onTap: () => context.push(Rotas.email),
           ),
           const SizedBox(height: 14),
           const _Termos(),

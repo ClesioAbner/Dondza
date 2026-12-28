@@ -13,7 +13,7 @@ enum EscolhaLembrete { activar, agoraNao }
 /// Depois da primeira lição, pergunta uma vez se o aluno quer o lembrete
 /// diário e depois segue para [depois]:
 ///
-/// - «Activar lembrete» mostra o pedido do Android (Notificacao). Se deixar,
+/// - «Ativar lembrete» mostra o pedido do Android (Notificacao). Se deixar,
 ///   marca o lembrete; se não, abre os Lembretes desligados (SemPermissao).
 /// - «Agora não» segue sem lembrete.
 /// - O × ou tocar fora fecham a folha e ficam onde estavam.
@@ -80,7 +80,7 @@ class _ConteudoLembrete extends StatelessWidget {
           ),
         ),
         Botao(
-          'Activar lembrete',
+          'Ativar lembrete',
           relevo: true,
           onTap: () => Navigator.of(context).pop(EscolhaLembrete.activar),
         ),

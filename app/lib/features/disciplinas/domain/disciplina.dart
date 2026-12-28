@@ -18,11 +18,34 @@ class Disciplina {
   /// Ficheiro em `assets/img/` (PNG ou SVG).
   final String imagem;
 
-  /// Linha dos temas no D_xxx (ex.: «Luta de libertação · Independência»).
+  /// Linha dos temas no D_xxx (ex.: «Luta de libertação, independência»).
   final String temas;
 
   /// Quantas perguntas há em cada nível.
   final Map<NivelTrilha, int> porNivel;
+
+  /// O id de cada disciplina nos dados e nas imagens da actualização do
+  /// fluxo (`actualizacao-fluxo/dados/disciplinas.json`, `disc_matematica`).
+  static const idsFluxo = {
+    'mat': 'matematica',
+    'por': 'portugues',
+    'ing': 'ingles',
+    'fis': 'fisica',
+    'qui': 'quimica',
+    'inf': 'informatica',
+    'geo': 'geografia',
+    'his': 'historia_mocambique',
+    'hmu': 'historia_universal',
+    'ger': 'cultura_geral',
+    'art': 'artistas_mocambique',
+    'jog': 'jogos_tradicoes',
+  };
+
+  /// `matematica` para `mat`.
+  String get idFluxo => idsFluxo[id] ?? id;
+
+  /// A imagem 3D da disciplina nos cadernos (`disciplinas/disc_matematica.png`).
+  String get capa => 'disciplinas/disc_$idFluxo.png';
 
   /// A disciplina de Geografia tem um menu próprio (D_geo).
   static const geografia = 'geo';
@@ -39,7 +62,7 @@ class Disciplina {
   int get perguntasNaRonda =>
       total < perguntasPorRonda ? total : perguntasPorRonda;
 
-  /// «16 perguntas · Iniciante a Difícil».
+  /// «16 perguntas, de Iniciante a Difícil».
   String get resumo {
     final niveis = [
       for (final nivel in NivelTrilha.values)
@@ -47,7 +70,7 @@ class Disciplina {
     ];
     final texto = '$total ${total == 1 ? 'pergunta' : 'perguntas'}';
     if (niveis.length < 2) return texto;
-    return '$texto · ${niveis.first.label} a ${niveis.last.label}';
+    return '$texto, de ${niveis.first.label} a ${niveis.last.label}';
   }
 }
 

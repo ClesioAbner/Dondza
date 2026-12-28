@@ -4,7 +4,7 @@ import '../cores.dart';
 import '../icones.dart';
 import '../letra.dart';
 
-/// O aviso escuro de uma coisa feita («Treino guardado · +20 XP», JogarOk):
+/// O aviso escuro de uma coisa feita («Treino guardado: +20 XP», JogarOk):
 /// 52 de altura, cantos de 16, o visto verde-claro e o texto branco ao
 /// centro. O leitor de ecrã lê-o logo (`role="status"`).
 class AvisoFeito extends StatelessWidget {

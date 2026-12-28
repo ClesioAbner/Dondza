@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/widgets/componentes.dart';
 import 'data/repositorio_liga.dart';
@@ -21,10 +22,14 @@ class _ControladorAmbito extends Notifier<Ambito> {
   void choose(Ambito scope) => state = scope;
 }
 
-/// R01 · Ranking (raiz da aba Liga): a liga da semana, ou a classificação
-/// da turma ou da escola. O botão de cima abre o pódio da turma (C15).
+/// R01 · Ranking (aberto do Perfil, com a seta para voltar): a liga da
+/// semana, ou a classificação da turma ou da escola. O botão de cima abre
+/// o pódio da turma (C15).
 class EcraRanking extends ConsumerWidget {
   const EcraRanking({super.key});
+
+  /// A seta (alvo de 44, ícone de 26) fica com o ícone na margem de 20.
+  static const _recuoSeta = 10.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,11 +45,27 @@ class EcraRanking extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TituloAba(
-                title: 'Liga',
-                icon: Icones.users,
-                semanticLabel: 'Ranking da turma',
-                onPressed: () => context.push(Rotas.turma),
+              Row(
+                children: [
+                  // A seta encosta à margem, como nos outros ecrãs.
+                  Transform.translate(
+                    offset: const Offset(-_recuoSeta, 0),
+                    child: BotaoIcone(
+                      icon: Icones.back,
+                      iconSize: 26,
+                      semanticLabel: 'Voltar',
+                      onPressed: () => context.popOrGo(Rotas.perfil),
+                    ),
+                  ),
+                  Expanded(
+                    child: TituloAba(
+                      title: 'Liga',
+                      icon: Icones.users,
+                      semanticLabel: 'Ranking da turma',
+                      onPressed: () => context.push(Rotas.turma),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               Segmentos<Ambito>(

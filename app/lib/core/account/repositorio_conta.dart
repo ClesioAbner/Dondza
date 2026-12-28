@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'email.dart';
 import 'perfil.dart';
-import 'telemovel.dart';
 
 /// Contas sociais aceites no A05.
 enum RedeSocial { google, facebook }
@@ -16,14 +16,14 @@ abstract interface class RepositorioConta {
   Perfil? load();
   Future<void> save(Perfil? profile);
 
-  /// Envia o código de 6 números por SMS.
-  Future<void> sendCode(String phone);
+  /// Envia o código de 6 números para o [email] (no servidor).
+  Future<void> sendCode(String email);
 
-  /// `true` se o [code] é o que foi enviado para [phone].
-  Future<bool> checkCode(String phone, String code);
+  /// `true` se o [code] é o que foi enviado para [email].
+  Future<bool> checkCode(String email, String code);
 
-  /// O perfil já criado com este número (entrar), se existir.
-  Future<Perfil?> findByPhone(String phone);
+  /// O perfil já criado com este email (entrar), se existir.
+  Future<Perfil?> findByEmail(String email);
 
   /// A conta Google ou Facebook (nome e, no Google, o email).
   Future<Perfil> socialProfile(RedeSocial provider);
@@ -32,7 +32,7 @@ abstract interface class RepositorioConta {
   Future<Perfil?> findBySocial(RedeSocial provider);
 }
 
-/// Sem servidor: qualquer código de 6 números serve; o número e as redes
+/// Sem servidor: qualquer código de 6 números serve; o email e as redes
 /// sociais da «Ana Macuácua» dos ecrãs já têm conta. O perfil fica em
 /// shared_preferences.
 class RepositorioContaFalso implements RepositorioConta {
@@ -46,7 +46,7 @@ class RepositorioContaFalso implements RepositorioConta {
   static const sample = Perfil(
     name: sampleName,
     username: 'ana.macuacua',
-    grade: '10ª classe',
+    grade: '10.ª classe',
     province: 'Maputo Cidade',
     photo: 's_estudo',
     email: sampleEmail,
@@ -85,21 +85,17 @@ class RepositorioContaFalso implements RepositorioConta {
   }
 
   @override
-  Future<void> sendCode(String phone) async {}
+  Future<void> sendCode(String email) async {}
 
   @override
-  Future<bool> checkCode(String phone, String code) async =>
+  Future<bool> checkCode(String email, String code) async =>
       RegExp(r'^\d{6}$').hasMatch(code);
 
-  /// O número da Ana nos ecrãs (84 123 4567) já tem conta e entra logo;
-  /// qualquer outro é uma conta nova (pede o nome e a meta).
-  static const samplePhone = '841234567';
-
+  /// O email da Ana já tem conta e entra logo; qualquer outro é uma conta
+  /// nova (pede o nome e a meta).
   @override
-  Future<Perfil?> findByPhone(String phone) async =>
-      Telemovel.digits(phone) == samplePhone
-      ? sample.copyWith(phone: samplePhone)
-      : null;
+  Future<Perfil?> findByEmail(String email) async =>
+      Email.limpo(email) == sampleEmail ? sample : null;
 
   @override
   Future<Perfil> socialProfile(RedeSocial provider) async => switch (provider) {

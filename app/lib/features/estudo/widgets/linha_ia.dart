@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../design/design.dart';
 
-/// Por baixo de cada pergunta gerada (QuizDoc, Aberta): «Gerada por IA ·
+/// Por baixo de cada pergunta gerada (QuizDoc, Aberta): «Gerada por IA,
 /// página 3» e o botão «Reportar» com a bandeira (regras do fluxo).
 class LinhaIa extends StatelessWidget {
   const LinhaIa({super.key, required this.pagina, required this.onReportar});
@@ -17,7 +17,7 @@ class LinhaIa extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            pagina == null ? 'Gerada por IA' : 'Gerada por IA · página $pagina',
+            pagina == null ? 'Gerada por IA' : 'Gerada por IA, página $pagina',
             style: Letra.apoio.copyWith(fontSize: 12),
           ),
         ),

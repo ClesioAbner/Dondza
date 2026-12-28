@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/nivel_trilha.dart';
 import '../design/tema.dart';
+import '../features/aprender/experimenta_screen.dart';
+import '../features/aprender/percebe_screen.dart';
 import '../features/caminho/caminho_screen.dart';
 import '../features/caminho/domain/caminho.dart';
 import '../features/caminho/licao_screen.dart';
@@ -12,8 +14,8 @@ import '../features/conta/a_preparar_screen.dart';
 import '../features/conta/codigo_screen.dart';
 import '../features/conta/criar_perfil_screen.dart';
 import '../features/conta/dados_screen.dart';
+import '../features/conta/email_screen.dart';
 import '../features/conta/login_screen.dart';
-import '../features/conta/numero_screen.dart';
 import '../features/conta/objectivo_screen.dart';
 import '../features/conta/plano_screen.dart';
 import '../features/disciplinas/disciplina_screen.dart';
@@ -132,7 +134,7 @@ List<RouteBase> _entrada() => [
 /// (Classe) → Objectivo → Dados → APreparar → Plano.
 List<RouteBase> _registo() => [
   _fade(Rotas.login, _novo(const EcraLogin())),
-  _fade(Rotas.numero, _novo(const EcraNumero())),
+  _fade(Rotas.email, _novo(const EcraEmail())),
   _fade(Rotas.codigo, _novo(const EcraCodigo())),
   _fade(Rotas.criarPerfil, _novo(const EcraCriarPerfil())),
   _fade(Rotas.objectivo, _novo(const EcraObjectivo())),
@@ -228,6 +230,21 @@ GoRoute _disciplinas() => GoRoute(
   path: Rotas.disciplinas,
   pageBuilder: (_, state) => fadePage(state, _novo(const EcraDisciplinas())),
   routes: [
+    // Antes de `:id`, para «percebe» não ser lido como uma disciplina.
+    GoRoute(
+      path: Rotas.percebeSegmento,
+      pageBuilder: (_, state) =>
+          fadePage(state, _novo(EcraPercebe(id: state.pathParameters['id']!))),
+      routes: [
+        GoRoute(
+          path: Rotas.experimentaSegmento,
+          pageBuilder: (_, state) => fadePage(
+            state,
+            _novo(EcraExperimenta(id: state.pathParameters['id']!)),
+          ),
+        ),
+      ],
+    ),
     GoRoute(
       path: Rotas.disciplinaSegmento,
       pageBuilder: (_, state) {

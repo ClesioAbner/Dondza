@@ -34,12 +34,17 @@ flutter:
 
   assets:
     - assets/img/
+    # Da actualização do fluxo: capas dos cadernos, poses 3D do Dondo,
+    # desenhos dos quadros e ícones do menu.
+    - assets/img/disciplinas/
+    - assets/img/dondo3d/
+    - assets/img/quadros/
+    - assets/img/menu/
     - assets/licencas/
     # Os .json um a um: SCHEMA.md e REVER.md são para quem escreve as
     # perguntas e não vão dentro da app.
     - assets/data/categorias.json
     - assets/data/disciplinas.json
-    - assets/data/inicio.json
     - assets/data/licao_demo.json
     - assets/data/liga.json
     - assets/data/numeros_perfil.json
@@ -47,6 +52,8 @@ flutter:
     - assets/data/trilha.json
     # Disciplinas e jogos do fluxo novo (dondza-fluxo/dados).
     - assets/data/quiz/
+    # Explicações, perguntas de aquecimento e mapa (actualizacao-fluxo/dados).
+    - assets/data/aprender/
     # Banco de perguntas (formato em assets/data/SCHEMA.md).
     - assets/data/perguntas/matematica/
     - assets/data/perguntas/portugues/
@@ -56,18 +63,18 @@ flutter:
     - assets/data/perguntas/geografia/
     - assets/data/perguntas/historia-mocambique/
 
-  # Inter vem dentro da app (sem download): funciona offline e poupa dados.
+  # Nunito vem dentro da app (sem download): funciona offline e poupa dados.
   # Licença em assets/fonts/OFL.txt.
   fonts:
-    - family: Inter
+    - family: Nunito
       fonts:
-        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Nunito-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Inter-Medium.ttf
+        - asset: assets/fonts/Nunito-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Inter-SemiBold.ttf
+        - asset: assets/fonts/Nunito-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Inter-Bold.ttf
+        - asset: assets/fonts/Nunito-Bold.ttf
           weight: 700
-        - asset: assets/fonts/Inter-ExtraBold.ttf
+        - asset: assets/fonts/Nunito-ExtraBold.ttf
           weight: 800

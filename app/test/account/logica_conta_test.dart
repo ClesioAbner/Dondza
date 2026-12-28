@@ -1,24 +1,23 @@
 import 'package:dondza/core/account/controlador_conta.dart';
+import 'package:dondza/core/account/email.dart';
 import 'package:dondza/core/account/meta_diaria.dart';
 import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
-import 'package:dondza/core/account/telemovel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('Telemovel', () {
-    test('aceita só números de Moçambique (82–87, 9 algarismos)', () {
-      expect(Telemovel.isValid('84 123 4567'), isTrue);
-      expect(Telemovel.isValid('871234567'), isTrue);
-      expect(Telemovel.isValid('81 123 4567'), isFalse);
-      expect(Telemovel.isValid('84 123 456'), isFalse);
+  group('Email', () {
+    test('aceita algo@algo.xx, sem espaços', () {
+      expect(Email.valido('ana@gmail.com'), isTrue);
+      expect(Email.valido(' Ana.Macuacua@Gmail.com '), isTrue);
+      expect(Email.valido('ana@gmail'), isFalse);
+      expect(Email.valido('ana gmail.com'), isFalse);
+      expect(Email.valido('@gmail.com'), isFalse);
     });
 
-    test('formata como no design', () {
-      expect(Telemovel.format('841234567'), '84 123 4567');
-      expect(Telemovel.format('8412'), '84 12');
-      expect(Telemovel.international('841234567'), '+258 84 123 4567');
+    test('limpa os espaços e as maiúsculas', () {
+      expect(Email.limpo(' Ana@Gmail.COM '), 'ana@gmail.com');
     });
   });
 
@@ -32,13 +31,13 @@ void main() {
     test('ida e volta em JSON', () {
       const ana = Perfil(
         name: 'Ana Macuácua',
-        phone: '841234567',
+        email: 'ana@gmail.com',
         goal: MetaDiaria.serio,
         reminder: false,
       );
       final copy = Perfil.fromJson(ana.toJson());
       expect(copy.name, ana.name);
-      expect(copy.phone, ana.phone);
+      expect(copy.email, ana.email);
       expect(copy.goal, MetaDiaria.serio);
       expect(copy.reminder, isFalse);
     });

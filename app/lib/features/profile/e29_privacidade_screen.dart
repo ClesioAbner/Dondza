@@ -58,7 +58,7 @@ class EcraPrivacidade extends ConsumerWidget {
               Expanded(
                 child: Text(
                   'Na Dondza não há conversas livres. Nas batalhas só há '
-                  'reacções prontas, para jogarmos em segurança.',
+                  'reações prontas, para jogarmos em segurança.',
                   style: Tipografia.body.copyWith(fontSize: 14, height: 1.45),
                 ),
               ),

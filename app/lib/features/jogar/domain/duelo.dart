@@ -43,7 +43,7 @@ enum ResultadoDuelo {
       : empate;
 }
 
-/// Uma batalha que já acabou (Batalhas: «Vitória · 6 contra 4 ·
+/// Uma batalha que já acabou (Batalhas: «Vitória, 6 contra 4 em
 /// Matemática»).
 class BatalhaPassada {
   const BatalhaPassada({
@@ -71,8 +71,9 @@ class BatalhaPassada {
     ResultadoDuelo.empate => 'Empate',
   };
 
-  /// «6 contra 4 · Matemática».
-  String get detalhe => '$tu contra $outro · ${RegrasDuelo.nomeDe(disciplina)}';
+  /// «6 contra 4 em Matemática».
+  String get detalhe =>
+      '$tu contra $outro em ${RegrasDuelo.nomeDe(disciplina)}';
 }
 
 /// Um duelo novo, como o servidor o manda: as perguntas sem a resposta

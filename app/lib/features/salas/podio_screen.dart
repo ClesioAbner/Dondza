@@ -34,7 +34,7 @@ class EcraPodio extends ConsumerWidget {
         const TituloEcra('Fim do jogo!', centrado: true),
         const SizedBox(height: 10),
         SubtituloEcra(
-          '${origem.nome} · ${origem.medida(partida.total)}',
+          '${origem.nome}, ${origem.medida(partida.total)}',
           centrado: true,
         ),
         // Fora do pódio, diz-se onde ficou.

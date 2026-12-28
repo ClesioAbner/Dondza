@@ -26,7 +26,7 @@ class ControladorAtividade extends Notifier<List<Atividade>> {
       await ref.read(repositorioAtividadeProvider).guardar(state);
     } on Object catch (erro) {
       // Não guardar a actividade não pode parar o jogo.
-      debugPrint('Actividade por guardar: $erro');
+      debugPrint('Atividade por guardar: $erro');
     }
   }
 }
@@ -45,7 +45,7 @@ final atividadeHojeProvider = Provider<List<Atividade>>((ref) {
   ]..sort((a, b) => a.hora.compareTo(b.hora));
 });
 
-/// O aviso do JogarOk («Treino guardado · +20 XP»), depois de um treino.
+/// O aviso do JogarOk («Treino guardado: +20 XP»), depois de um treino.
 /// A aba Jogar mostra-o ao voltar e apaga-o.
 class ControladorAvisoJogar extends Notifier<String?> {
   @override

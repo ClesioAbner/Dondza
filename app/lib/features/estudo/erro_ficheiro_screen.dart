@@ -27,7 +27,7 @@ class EcraErroFicheiro extends ConsumerWidget {
           titulo: 'Não conseguimos ler',
           texto: scan
               ? 'Este PDF é só imagem. Envia um com texto que se possa '
-                    'seleccionar.'
+                    'selecionar.'
               : 'Aceitamos PDF ou DOCX até 10 MB.',
         ),
         const Spacer(),

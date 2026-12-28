@@ -31,6 +31,14 @@ class RepositorioQuizPng implements RepositorioQuiz {
     'mat-png': 1,
   };
 
+  /// As explicações, iguais às do banco (his-006 e mat-006).
+  static const _explicacoes = {
+    'his-png': 'A FRELIMO foi fundada em 1962, em Dar es Salaam, na Tanzânia.',
+    'mat-png':
+        'Tira 5 aos dois lados: 3x = 12. Divide por 3: x = 4. Confirma: '
+        '3 × 4 + 5 = 17.',
+  };
+
   @override
   Future<List<Disciplina>> disciplinas() => _banco.disciplinas();
 
@@ -71,7 +79,11 @@ class RepositorioQuizPng implements RepositorioQuiz {
   @override
   Future<Correcao> verificar(String idPergunta, int escolhida) async {
     final base = _certas.keys.firstWhere(idPergunta.startsWith);
-    return Correcao(escolhida: escolhida, indiceCerto: _certas[base]!);
+    return Correcao(
+      escolhida: escolhida,
+      indiceCerto: _certas[base]!,
+      explicacao: _explicacoes[base],
+    );
   }
 
   /// A lição do PNG da Pergunta: a pergunta «3/5» é a do ecrã; as outras

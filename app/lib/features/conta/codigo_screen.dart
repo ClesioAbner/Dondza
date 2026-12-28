@@ -8,20 +8,19 @@ import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/account/perfil.dart';
 import '../../core/account/repositorio_conta.dart';
-import '../../core/account/telemovel.dart';
 import '../../design/design.dart';
 import 'acoes_conta.dart';
 import 'rascunho_conta.dart';
 
-/// Codigo: as 6 casas do código por SMS e o tempo até se poder pedir
-/// outro. Com conta, entra; sem ela, segue para o CriarPerfil.
+/// Codigo: as 6 casas do código enviado por email e o tempo até se poder
+/// pedir outro. Com conta, entra; sem ela, segue para o CriarPerfil.
 class EcraCodigo extends ConsumerStatefulWidget {
   const EcraCodigo({super.key});
 
   /// O tempo até se poder pedir outro código.
   static const espera = Duration(seconds: 60);
 
-  /// Os números do código por SMS.
+  /// Os números do código.
   static const casas = 6;
 
   @override
@@ -61,11 +60,11 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
     });
   }
 
-  String get _numero => ref.read(rascunhoContaProvider).phone ?? '';
+  String get _email => ref.read(rascunhoContaProvider).email ?? '';
 
   Future<void> _pedirOutro() async {
     try {
-      await ref.read(repositorioContaProvider).sendCode(_numero);
+      await ref.read(repositorioContaProvider).sendCode(_email);
     } on Object {
       if (mounted) avisarFalha(context, _falhaRede);
       return;
@@ -86,8 +85,8 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
     final bool certo;
     final Perfil? perfil;
     try {
-      certo = await repositorio.checkCode(_numero, _codigo.text);
-      perfil = certo ? await repositorio.findByPhone(_numero) : null;
+      certo = await repositorio.checkCode(_email, _codigo.text);
+      perfil = certo ? await repositorio.findByEmail(_email) : null;
     } on Object {
       if (mounted) {
         setState(() => _aConfirmar = false);
@@ -110,14 +109,14 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
 
   @override
   Widget build(BuildContext context) {
-    final numero = ref.watch(rascunhoContaProvider).phone ?? '';
+    final email = ref.watch(rascunhoContaProvider).email ?? '';
     return EcraPasso(
-      onVoltar: () => context.popOrGo(Rotas.numero),
+      onVoltar: () => context.popOrGo(Rotas.email),
       filhos: [
         const SizedBox(height: 8),
         const TituloEcra('Escreve o código'),
         const SizedBox(height: 10),
-        SubtituloEcra('Enviado para ${Telemovel.international(numero)}.'),
+        SubtituloEcra('Enviado para $email. Se não o vires, procura no spam.'),
         const SizedBox(height: 28),
         CampoCodigo(
           controller: _codigo,

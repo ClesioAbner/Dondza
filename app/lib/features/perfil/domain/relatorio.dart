@@ -25,7 +25,7 @@ enum Avaliacao {
 /// O nome e a imagem de uma disciplina, do catálogo.
 typedef InfoDisciplina = ({String nome, String imagem});
 
-/// Uma disciplina do relatório: «Matemática · 8 perguntas · Muito bem».
+/// Uma disciplina do relatório: «Matemática, 8 perguntas, Muito bem».
 class LinhaRelatorio {
   const LinhaRelatorio({
     required this.nome,

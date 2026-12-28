@@ -19,7 +19,7 @@ void main() {
     '/apresentacao/2',
     '/apresentacao/3',
     Rotas.login,
-    Rotas.numero,
+    Rotas.email,
     Rotas.codigo,
     Rotas.criarPerfil,
     Rotas.objectivo,

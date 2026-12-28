@@ -73,7 +73,7 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Topo(
-                titulo: '$nome · ${_visto.label}',
+                titulo: '$nome, ${_visto.label}',
                 onVoltar: () => context.popOrGo(Rotas.inicio),
               ),
               Segmentos(

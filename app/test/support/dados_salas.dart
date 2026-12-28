@@ -5,11 +5,11 @@ library;
 import 'dart:math';
 
 import 'package:dondza/core/nivel_trilha.dart';
+import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
 import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/salas/controlador_jogo_grupo.dart';
-import 'package:dondza/features/salas/data/partilha.dart';
 import 'package:dondza/features/salas/data/repositorio_salas.dart';
 import 'package:dondza/features/salas/domain/jogo_grupo.dart';
 import 'package:dondza/features/salas/domain/sala.dart';

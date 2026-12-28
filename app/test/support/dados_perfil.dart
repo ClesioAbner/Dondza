@@ -17,7 +17,7 @@ import 'sessao.dart';
 /// O aluno dos PNG do Perfil.
 const ayrton = Perfil(
   name: 'Ayrton Macamo',
-  grade: '10ª classe',
+  grade: '10.ª classe',
   city: 'Maputo',
   province: 'Maputo',
   school: 'Escola Secundária Josina Machel',
@@ -56,7 +56,7 @@ class NumerosFalham implements RepositorioNumeros {
   }
 }
 
-/// O Perfil com o [registo] do dia, a [fotografia] que o selector devolve
+/// O Perfil com o [registo] do dia, a [fotografia] que o seletor devolve
 /// e os [numeros] dados.
 List<Override> comPerfil({
   List<DiaEstudo> registo = const [],
