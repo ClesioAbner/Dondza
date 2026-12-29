@@ -5,6 +5,7 @@ library;
 
 import '../../disciplinas/domain/pergunta_quiz.dart';
 import '../../jogar/domain/jogador.dart';
+import 'cultura.dart';
 import 'sala.dart';
 
 /// De onde vem o jogo.
@@ -45,7 +46,8 @@ class JogoDaSala extends OrigemJogo {
   int get hashCode => Object.hash(codigo, config);
 }
 
-/// O Duelo de bandeiras: «4 amigos, 8 rondas», a tocar na bandeira certa.
+/// O Duelo de bandeiras: «4 amigos, 8 rondas». «De que país é?» e, a quem
+/// acerta, uma pergunta de cultura que vale o carimbo do país.
 class DueloBandeiras extends OrigemJogo {
   const DueloBandeiras();
 
@@ -88,6 +90,7 @@ class RespostaGrupo {
     required this.escolhida,
     required this.indiceCerto,
     required this.outrosCertos,
+    this.curiosidade,
   });
 
   /// `null`: o tempo acabou.
@@ -96,6 +99,10 @@ class RespostaGrupo {
 
   /// Os ids dos outros jogadores que acertaram.
   final Set<String> outrosCertos;
+
+  /// Quando a pergunta era de cultura (a bandeira de Moçambique, no Duelo
+  /// de bandeiras): o que se mostra a seguir.
+  final Curiosidade? curiosidade;
 
   bool get certa => escolhida == indiceCerto;
 }

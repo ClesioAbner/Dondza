@@ -33,7 +33,8 @@ class OpcaoResposta extends StatelessWidget {
     required this.texto,
     required this.onTap,
     this.estado = EstadoOpcao.normal,
-  }) : _tamanho = _Tamanho.normal;
+  }) : _tamanho = _Tamanho.normal,
+       centrada = false;
 
   /// A opção dos jogos das disciplinas (Q_xxx, Geo…): 56 de altura e
   /// letra de 16.
@@ -42,6 +43,7 @@ class OpcaoResposta extends StatelessWidget {
     required this.texto,
     required this.onTap,
     this.estado = EstadoOpcao.normal,
+    this.centrada = false,
   }) : _tamanho = _Tamanho.compacta;
 
   /// A opção do estudo com documentos (QuizDoc): 60 de altura e letra de 17.
@@ -50,13 +52,17 @@ class OpcaoResposta extends StatelessWidget {
     required this.texto,
     required this.onTap,
     this.estado = EstadoOpcao.normal,
-  }) : _tamanho = _Tamanho.estudo;
+  }) : _tamanho = _Tamanho.estudo,
+       centrada = false;
 
   final String texto;
   final EstadoOpcao estado;
 
   /// `null` depois de verificar: a opção deixa de se poder tocar.
   final VoidCallback? onTap;
+
+  /// O texto ao centro (as grelhas de 2 × 2 do Duelo de bandeiras).
+  final bool centrada;
 
   final _Tamanho _tamanho;
 
@@ -88,6 +94,7 @@ class OpcaoResposta extends StatelessWidget {
             Expanded(
               child: Text(
                 texto,
+                textAlign: centrada ? TextAlign.center : null,
                 style: switch (_tamanho) {
                   _Tamanho.normal => Letra.opcao,
                   _Tamanho.estudo => Letra.opcao.copyWith(fontSize: 17),

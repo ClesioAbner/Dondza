@@ -10,6 +10,12 @@ abstract final class Icones {
   static const inicio = 'M4 11l8-7 8 7v9h-5v-6H9v6H4z';
   static const estudar = 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6';
   static const jogar = 'M8 5l11 7-11 7z';
+
+  /// Dois lápis cruzados, como o separador Jogar (Desafios dos amigos).
+  static const desafio =
+      'M3.5 20.5l1.2-4.7L16.6 3.9a1.7 1.7 0 0 1 2.4 0l1.1 1.1a1.7 1.7 0 0 1 '
+      '0 2.4L8.2 19.3zM20.5 20.5l-1.2-4.7L7.4 3.9a1.7 1.7 0 0 0-2.4 0l-1.1 '
+      '1.1a1.7 1.7 0 0 0 0 2.4L15.8 19.3z';
   static const progresso = 'M5 20V11M12 20V4M19 20v-6';
   static const perfil =
       'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0';
@@ -35,6 +41,11 @@ abstract final class Icones {
       'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01';
   static const lampada =
       'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z';
+
+  /// O globo da capa do passaporte (Volta ao mundo).
+  static const globo =
+      'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 '
+      '3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z';
   static const trofeu =
       'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4';
   static const relatorio = 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6';

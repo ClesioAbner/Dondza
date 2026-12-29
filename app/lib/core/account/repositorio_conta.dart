@@ -5,10 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'email.dart';
+import 'forma_entrada.dart';
 import 'perfil.dart';
 
 /// As contas sociais da folha de entrar.
-enum RedeSocial { google, facebook }
+enum RedeSocial {
+  google,
+  facebook;
+
+  /// A mesma rede, como forma de entrar («Entras com Google»).
+  FormaEntrada get forma => FormaEntrada.values.byName(name);
+}
 
 /// Conta e autenticação. Sem backend: [RepositorioContaFalso].
 abstract interface class RepositorioConta {
@@ -49,6 +56,7 @@ class RepositorioContaFalso implements RepositorioConta {
     province: 'Maputo Cidade',
     photo: 's_estudo',
     email: sampleEmail,
+    entrada: FormaEntrada.google,
   );
 
   final SharedPreferencesWithCache? _prefs;

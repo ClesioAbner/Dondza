@@ -14,13 +14,18 @@ import '../lembretes/servico_lembretes.dart';
 import 'data/repositorio_mensagens.dart';
 import 'widgets/folha_escolha.dart';
 import 'widgets/folha_mensagem.dart';
+import 'widgets/folha_sair.dart';
 
-/// Definições, em grupos (pedido do utilizador, em vez das linhas soltas do
-/// fluxo): «Geral» (meta, lembrete, notificações, o email da conta e a
-/// privacidade),
-/// «Ajuda» (reportar um problema, dar uma sugestão) e «Sobre» (partilhar e
-/// avaliar a app, os Termos e a Política de privacidade); em baixo, terminar sessão e apagar a conta.
-class EcraDefinicoes extends ConsumerWidget {
+/// Definições (`2-definicoes-claro`), em grupos de um só cartão:
+/// «Marrar» (meta, lembrete, desafios dos amigos), «Conta» (com que entras,
+/// privacidade) e, a pedido do utilizador, «Ajuda» e «Sobre». O grupo
+/// «Tema» do fluxo fica escondido até haver modo escuro. Em baixo,
+/// terminar sessão (com confirmação) e apagar a conta.
+///
+/// Sem licença de notificações, os dois interruptores aparecem desligados
+/// e ligá-los pede a licença. Ao voltar das definições do Android, a
+/// licença lê-se outra vez.
+class EcraDefinicoes extends ConsumerStatefulWidget {
   const EcraDefinicoes({super.key});
 
   /// As metas que se podem escolher (perguntas por dia).
@@ -29,16 +34,39 @@ class EcraDefinicoes extends ConsumerWidget {
   /// As horas do lembrete: das 6:00 às 21:00.
   static final horas = [for (var h = 6; h <= 21; h++) h];
 
+  @override
+  ConsumerState<EcraDefinicoes> createState() => _EstadoDefinicoes();
+}
+
+class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
   /// O espaço entre os grupos.
   static const _entreGrupos = 18.0;
 
   /// O `--d` de cada grupo que entra a subir.
   static const _atraso = Duration(milliseconds: 60);
 
+  late final AppLifecycleListener _vida;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    // Pode ter mudado a licença nas definições do Android.
+    _vida = AppLifecycleListener(
+      onResume: () => ref.invalidate(permissaoNotificacoesProvider),
+    );
+  }
+
+  @override
+  void dispose() {
+    _vida.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final perfil = ref.watch(contaProvider).profile;
     if (perfil == null) return const SizedBox.shrink();
+    final permitido = ref.watch(permissaoNotificacoesProvider).value ?? true;
 
     return EcraPasso(
       titulo: 'Definições',
@@ -46,44 +74,56 @@ class EcraDefinicoes extends ConsumerWidget {
       filhos: [
         const SizedBox(height: 8),
         GrupoLinhas(
-          titulo: 'Geral',
+          titulo: 'Marrar',
           linhas: [
             LinhaGrupo(
               icone: Icones.alvo,
               titulo: 'Meta diária',
               valor: '${perfil.dailyQuestions} perguntas',
-              onTap: () => _mudarMeta(context, ref, perfil),
-            ),
-            LinhaGrupo(
-              icone: Icones.relogio,
-              titulo: 'Hora do lembrete',
-              valor: textoHora(perfil.reminderHour),
-              onTap: () => _mudarHora(context, ref, perfil),
+              onTap: () => _mudarMeta(perfil),
             ),
             LinhaGrupo(
               icone: Icones.sino,
-              titulo: 'Notificações',
+              titulo: 'Lembrete',
+              subtitulo: 'Todos os dias às ${textoHora(perfil.reminderHour)}',
+              onTap: () => _mudarHora(perfil),
               fim: Interruptor(
-                ligado: perfil.reminder,
-                rotulo: 'Notificações',
-                onChanged: (ligar) =>
-                    _notificacoes(context, ref, perfil, ligar),
+                ligado: permitido && perfil.reminder,
+                rotulo: 'Lembrete',
+                onChanged: (ligar) => _lembrete(perfil, ligar),
               ),
             ),
-            // Só mostra com que email entrou: não há nada a mudar aqui.
-            if (perfil.email case final email?)
-              LinhaGrupo(
-                icone: Icones.perfil,
-                titulo: 'Conta',
-                valor: Email.escondido(email),
+            LinhaGrupo(
+              icone: Icones.desafio,
+              titulo: 'Desafios dos amigos',
+              subtitulo: 'Avisar quando te desafiarem',
+              fim: Interruptor(
+                ligado: permitido && perfil.avisosDesafios,
+                rotulo: 'Desafios dos amigos',
+                onChanged: _desafios,
               ),
+            ),
+          ],
+        ).entrar(context),
+        const SizedBox(height: _entreGrupos),
+        GrupoLinhas(
+          titulo: 'Conta',
+          linhas: [
+            LinhaGrupo(
+              icone: Icones.perfil,
+              titulo: 'Entras com',
+              subtitulo: perfil.email == null
+                  ? null
+                  : Email.escondido(perfil.email!),
+              valor: perfil.entrada?.nome,
+            ),
             LinhaGrupo(
               icone: Icones.cadeado,
               titulo: 'Privacidade e dados',
               onTap: () => context.push(Rotas.privacidade),
             ),
           ],
-        ).entrar(context),
+        ).entrar(context, atraso: _atraso),
         const SizedBox(height: _entreGrupos),
         GrupoLinhas(
           titulo: 'Ajuda',
@@ -91,15 +131,15 @@ class EcraDefinicoes extends ConsumerWidget {
             LinhaGrupo(
               icone: Icones.bandeira,
               titulo: 'Reportar um problema',
-              onTap: () => _escrever(context, TipoMensagem.problema),
+              onTap: () => _escrever(TipoMensagem.problema),
             ),
             LinhaGrupo(
               icone: Icones.lampada,
               titulo: 'Dar uma sugestão',
-              onTap: () => _escrever(context, TipoMensagem.sugestao),
+              onTap: () => _escrever(TipoMensagem.sugestao),
             ),
           ],
-        ).entrar(context, atraso: _atraso),
+        ).entrar(context, atraso: _atraso * 2),
         const SizedBox(height: _entreGrupos),
         GrupoLinhas(
           titulo: 'Sobre',
@@ -108,7 +148,6 @@ class EcraDefinicoes extends ConsumerWidget {
               icone: Icones.enviar,
               titulo: 'Partilhar a app',
               onTap: () => _abrir(
-                context,
                 () => ref.read(partilhaProvider).partilhar(Partilha.convite),
                 falha: 'Não foi possível partilhar.',
               ),
@@ -117,7 +156,6 @@ class EcraDefinicoes extends ConsumerWidget {
               icone: Icones.estrela,
               titulo: 'Avaliar a app',
               onTap: () => _abrir(
-                context,
                 ref.read(partilhaProvider).abrirLoja,
                 falha: 'Não foi possível abrir a Play Store.',
               ),
@@ -133,108 +171,124 @@ class EcraDefinicoes extends ConsumerWidget {
               onTap: () => context.push(Rotas.politicaPrivacidade),
             ),
           ],
-        ).entrar(context, atraso: _atraso * 2),
+        ).entrar(context, atraso: _atraso * 3),
         const SizedBox(height: 8),
         const Spacer(),
-        Botao.texto(
-          'Terminar sessão',
-          onTap: () {
-            ref.read(contaProvider.notifier).signOut();
-            context.go(Rotas.capa);
-          },
-        ),
-        Botao.textoPerigo(
-          'Apagar conta',
-          onTap: () => context.push(Rotas.apagarConta),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Botao.texto('Terminar sessão', onTap: () => _sair(perfil)),
+            ),
+            Flexible(
+              child: Botao.textoPerigo(
+                'Apagar conta',
+                onTap: () => context.push(Rotas.apagarConta),
+              ),
+            ),
+          ],
         ),
       ],
     );
   }
 
+  /// Pergunta antes de sair; ao sair, volta à Capa.
+  Future<void> _sair(Perfil perfil) async {
+    final sair = await abrirFolhaSair(context, perfil.entrada);
+    if (sair != true || !mounted) return;
+    ref.read(contaProvider.notifier).signOut();
+    context.go(Rotas.capa);
+  }
+
   /// «Reportar um problema» e «Dar uma sugestão»: a folha para escrever e,
   /// depois de enviar, o obrigado.
-  Future<void> _escrever(BuildContext context, TipoMensagem tipo) async {
+  Future<void> _escrever(TipoMensagem tipo) async {
     final enviou = await abrirFolhaMensagem(context, tipo);
-    if (enviou != true || !context.mounted) return;
+    if (enviou != true || !mounted) return;
     avisarFalha(context, 'Obrigado! Recebemos a tua mensagem.');
   }
 
   /// Abre outra app (a partilha, a Play Store); se falhar, diz [falha].
   Future<void> _abrir(
-    BuildContext context,
     Future<void> Function() accao, {
     required String falha,
   }) async {
     try {
       await accao();
     } on Object {
-      if (context.mounted) avisarFalha(context, falha);
+      if (mounted) avisarFalha(context, falha);
     }
   }
 
-  Future<void> _mudarMeta(
-    BuildContext context,
-    WidgetRef ref,
-    Perfil perfil,
-  ) async {
+  void _mudarPerfil(Perfil Function(Perfil) mudanca) =>
+      ref.read(contaProvider.notifier).update(mudanca);
+
+  Future<void> _mudarMeta(Perfil perfil) async {
     final meta = await abrirFolhaEscolha(
       context,
       titulo: 'Meta diária',
-      opcoes: metas,
+      opcoes: EcraDefinicoes.metas,
       atual: perfil.dailyQuestions,
       texto: (n) => '$n',
     );
     if (meta == null) return;
-    ref
-        .read(contaProvider.notifier)
-        .update((p) => p.copyWith(dailyQuestions: meta));
+    _mudarPerfil((p) => p.copyWith(dailyQuestions: meta));
   }
 
-  Future<void> _mudarHora(
-    BuildContext context,
-    WidgetRef ref,
-    Perfil perfil,
-  ) async {
+  /// Tocar na linha do Lembrete: muda a hora; com o lembrete ligado, passa
+  /// a avisar à hora nova.
+  Future<void> _mudarHora(Perfil perfil) async {
     final hora = await abrirFolhaEscolha(
       context,
       titulo: 'Hora do lembrete',
-      opcoes: horas,
+      opcoes: EcraDefinicoes.horas,
       atual: perfil.reminderHour,
       texto: textoHora,
     );
     if (hora == null) return;
-    ref
-        .read(contaProvider.notifier)
-        .update((p) => p.copyWith(reminderHour: hora));
-    // Com o lembrete ligado, passa a avisar à hora nova.
+    _mudarPerfil((p) => p.copyWith(reminderHour: hora));
     if (perfil.reminder) {
       await semFalhar(() => ref.read(servicoLembretesProvider).agendar(hora));
     }
   }
 
-  /// Ligar pede a licença do Android (sem ela, os Lembretes desligados);
-  /// desligar desmarca o lembrete.
-  Future<void> _notificacoes(
-    BuildContext context,
-    WidgetRef ref,
-    Perfil perfil,
-    bool ligar,
-  ) async {
+  /// O interruptor do Lembrete: desligar desmarca o aviso; ligar pede a
+  /// licença, se faltar, e marca-o à hora escolhida.
+  Future<void> _lembrete(Perfil perfil, bool ligar) async {
     final servico = ref.read(servicoLembretesProvider);
     if (!ligar) {
       await semFalhar(servico.cancelar);
-      ref
-          .read(contaProvider.notifier)
-          .update((p) => p.copyWith(reminder: false));
+      _mudarPerfil((p) => p.copyWith(reminder: false));
       return;
     }
+    if (!await _comLicenca()) return;
+    await semFalhar(() => servico.agendar(perfil.reminderHour));
+    _mudarPerfil((p) => p.copyWith(reminder: true));
+  }
+
+  /// O interruptor dos Desafios dos amigos: ligar também pede a licença.
+  Future<void> _desafios(bool ligar) async {
+    if (ligar && !await _comLicenca()) return;
+    _mudarPerfil((p) => p.copyWith(avisosDesafios: ligar));
+  }
+
+  /// Já tem licença, ou pede-a agora. Recusada, abre o SemPermissao, que
+  /// leva às definições do Android; volta-se depois às Definições.
+  Future<bool> _comLicenca() async {
+    final servico = ref.read(servicoLembretesProvider);
+    if (await semFalhar(servico.temPermissao) ?? false) return true;
     final deixou = await semFalhar(servico.pedirPermissao) ?? false;
-    if (!context.mounted) return;
+    ref.invalidate(permissaoNotificacoesProvider);
+    if (!mounted) return false;
     if (!deixou) {
       context.go(Rotas.lembretesDepois(Rotas.definicoes));
-      return;
+      return false;
     }
-    await semFalhar(() => servico.agendar(perfil.reminderHour));
-    ref.read(contaProvider.notifier).update((p) => p.copyWith(reminder: true));
+    // Com a licença nova, o lembrete que já estava ligado passa a avisar.
+    final perfil = ref.read(contaProvider).profile;
+    if (perfil != null && perfil.reminder) {
+      await semFalhar(() => servico.agendar(perfil.reminderHour));
+    }
+    return true;
   }
 }

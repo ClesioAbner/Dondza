@@ -63,6 +63,17 @@ class EcraPrivacidade extends ConsumerWidget {
         const SizedBox(height: _entreGrupos),
         const TituloGrupo('Os teus dados'),
         const _Dados().entrar(context, atraso: _atraso * 3),
+        const SizedBox(height: _entreGrupos),
+        GrupoLinhas(
+          titulo: 'Fotografias',
+          linhas: [
+            LinhaGrupo(
+              icone: Icones.globo,
+              titulo: 'Créditos das fotografias',
+              onTap: () => context.push(Rotas.creditos),
+            ),
+          ],
+        ).entrar(context, atraso: _atraso * 4),
         const SizedBox(height: 8),
         const Spacer(),
         Botao.textoPerigo(

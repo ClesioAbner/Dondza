@@ -13,6 +13,7 @@ import '../jogar/aviso_jogar.dart';
 import '../jogar/controlador_duelo.dart';
 import '../jogar/data/repositorio_duelos.dart';
 import '../lembretes/servico_lembretes.dart';
+import '../mundo/controlador_mundo.dart';
 import '../perfil/data/repositorio_mensagens.dart';
 import '../perfil/data/repositorio_numeros.dart';
 import '../progresso/controlador_registo.dart';
@@ -41,6 +42,9 @@ final List<ProviderOrFamily> _estadosGuardados = [
   repositorioDuelosProvider,
   controladorJogoGrupoProvider,
   repositorioSalasProvider,
+  voltaProvider,
+  dicasProvider,
+  passaporteProvider,
 ];
 
 extension ApagarConta on WidgetRef {

@@ -34,6 +34,7 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { chamada, resposta ->
                 when (chamada.method) {
                     "pedirPermissao" -> pedirPermissao(resposta)
+                    "temPermissao" -> resposta.success(temPermissao())
                     "agendar" -> {
                         Lembretes.agendar(this, chamada.argument<Int>("hora") ?: 18)
                         resposta.success(null)
@@ -77,6 +78,15 @@ class MainActivity : FlutterActivity() {
                     else -> resposta.notImplemented()
                 }
             }
+    }
+
+    /** Se a app pode mostrar notificações agora (sem perguntar nada). */
+    private fun temPermissao(): Boolean {
+        val licenca = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        return licenca &&
+            getSystemService(NotificationManager::class.java).areNotificationsEnabled()
     }
 
     private fun pedirPermissao(resposta: MethodChannel.Result) {

@@ -51,14 +51,19 @@ class TituloGrupo extends StatelessWidget {
   }
 }
 
-/// Uma linha de um [GrupoLinhas]: o ícone verde, o título, um valor
-/// cinzento opcional («10 perguntas») e a seta «›»; ou, no lugar da seta,
-/// o widget [fim] (o interruptor das notificações).
+/// Uma linha de um [GrupoLinhas]: o ícone verde, o título (e, se houver,
+/// o [subtitulo] cinzento por baixo), um valor cinzento opcional
+/// («10 perguntas») e a seta «›»; ou, no lugar da seta, o widget [fim] (um
+/// interruptor).
+///
+/// Com [onTap] e [fim] ao mesmo tempo (Lembrete), tocar no texto faz
+/// [onTap] e o [fim] responde sozinho, cada um com o seu rótulo.
 class LinhaGrupo extends StatelessWidget {
   const LinhaGrupo({
     super.key,
     required this.icone,
     required this.titulo,
+    this.subtitulo,
     this.valor,
     this.onTap,
     this.fim,
@@ -67,6 +72,7 @@ class LinhaGrupo extends StatelessWidget {
   /// Um traço de [Icones].
   final String icone;
   final String titulo;
+  final String? subtitulo;
   final String? valor;
 
   /// Com ele, a linha é um botão com a seta.
@@ -84,41 +90,62 @@ class LinhaGrupo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final subtitulo = this.subtitulo;
     final valor = this.valor;
     final fim = this.fim;
     final onTap = this.onTap;
-    final linha = Container(
+    final texto = Row(
+      children: [
+        Icone(icone, cor: Cor.verde, tamanho: _tamanhoIcone),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(titulo, style: _estiloTitulo),
+              if (subtitulo != null) Text(subtitulo, style: _estiloValor),
+            ],
+          ),
+        ),
+        if (valor != null) ...[
+          const SizedBox(width: 12),
+          Text(valor, style: _estiloValor),
+        ],
+        if (onTap != null && fim == null) ...[
+          const SizedBox(width: 8),
+          const Icone(
+            Icones.seguinte,
+            cor: Cor.textoSecundario,
+            tamanho: _tamanhoSeta,
+          ),
+        ],
+      ],
+    );
+    final rotulo = [titulo, ?subtitulo, ?valor].join(', ');
+    Widget caixa(Widget filho) => Container(
       constraints: const BoxConstraints(minHeight: _alturaMinima),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(
-        children: [
-          Icone(icone, cor: Cor.verde, tamanho: _tamanhoIcone),
-          const SizedBox(width: 14),
-          Expanded(child: Text(titulo, style: _estiloTitulo)),
-          if (valor != null) ...[
-            const SizedBox(width: 12),
-            Text(valor, style: _estiloValor),
-          ],
-          if (onTap != null && fim == null) ...[
-            const SizedBox(width: 8),
-            const Icone(
-              Icones.seguinte,
-              cor: Cor.textoSecundario,
-              tamanho: _tamanhoSeta,
-            ),
-          ],
-          if (fim != null) ...[const SizedBox(width: 12), fim],
-        ],
-      ),
+      alignment: Alignment.centerLeft,
+      child: filho,
     );
-    if (onTap == null) {
-      // Só de leitura («Conta», o email): lida como uma frase.
-      return fim == null ? MergeSemantics(child: linha) : linha;
+
+    if (fim == null) {
+      if (onTap == null) {
+        // Só de leitura («Entras com»): lida como uma frase.
+        return MergeSemantics(child: caixa(texto));
+      }
+      return Tocavel(onTap: onTap, rotulo: rotulo, child: caixa(texto));
     }
-    return Tocavel(
-      onTap: onTap,
-      rotulo: [titulo, ?valor].join(', '),
-      child: linha,
+    return Row(
+      children: [
+        Expanded(
+          child: onTap == null
+              ? MergeSemantics(child: caixa(texto))
+              : Tocavel(onTap: onTap, rotulo: rotulo, child: caixa(texto)),
+        ),
+        Padding(padding: const EdgeInsets.fromLTRB(0, 8, 16, 8), child: fim),
+      ],
     );
   }
 }

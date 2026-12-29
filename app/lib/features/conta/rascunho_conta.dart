@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/account/forma_entrada.dart';
 import '../../core/account/perfil.dart';
 
 /// O que já se sabe de uma conta nova, entre ecrãs (Email → Codigo → Nome,
@@ -10,13 +11,16 @@ import '../../core/account/perfil.dart';
 /// no Perfil.
 @immutable
 class RascunhoConta {
-  const RascunhoConta({this.name = '', this.email});
+  const RascunhoConta({this.name = '', this.email, this.entrada});
 
   /// Da conta Google ou Facebook, se foi por aí; senão, vazio.
   final String name;
 
   /// O email confirmado pelo código, ou o da rede social.
   final String? email;
+
+  /// Google, Facebook ou o código por email.
+  final FormaEntrada? entrada;
 
   /// O plano de partida: 10 perguntas por dia, lembrete às 18:00.
   static const perguntasPorDia = 10;
@@ -29,6 +33,7 @@ class RascunhoConta {
   Perfil toProfile() => Perfil(
     name: name.trim(),
     email: email,
+    entrada: entrada,
     dailyQuestions: perguntasPorDia,
     reminderHour: horaLembrete,
   );
@@ -39,16 +44,20 @@ class ControladorRascunho extends Notifier<RascunhoConta> {
   RascunhoConta build() => const RascunhoConta();
 
   /// Começa uma conta nova com o email confirmado pelo código (Codigo).
-  void comEmail(String email) => state = RascunhoConta(email: email);
+  void comEmail(String email) =>
+      state = RascunhoConta(email: email, entrada: FormaEntrada.email);
 
   /// Começa uma conta nova com Google ou Facebook: o nome e o email vêm da
   /// conta.
-  void comRedeSocial(Perfil social) =>
-      state = RascunhoConta(name: social.name, email: social.email);
+  void comRedeSocial(Perfil social, FormaEntrada entrada) => state =
+      RascunhoConta(name: social.name, email: social.email, entrada: entrada);
 
   /// O nome escrito no Nome.
-  void comNome(String nome) =>
-      state = RascunhoConta(name: nome, email: state.email);
+  void comNome(String nome) => state = RascunhoConta(
+    name: nome,
+    email: state.email,
+    entrada: state.entrada,
+  );
 
   void reset() => state = const RascunhoConta();
 }

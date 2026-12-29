@@ -48,6 +48,8 @@ class RepositorioQuizPng implements RepositorioQuiz {
   @override
   Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte) async {
     if (fonte is FonteLicao) return _licao;
+    // Os lugares da Volta ao mundo: as perguntas verdadeiras.
+    if (fonte is FonteLugar) return _banco.novaRonda(fonte);
     final (primeira, total) = switch (fonte) {
       FonteDisciplina() => (_qHis, 10),
       FonteTreino(disciplina: 'mat', :final quantidade) => (
@@ -61,6 +63,7 @@ class RepositorioQuizPng implements RepositorioQuiz {
       FonteGeo(modo: ModoGeo.mapa) => (_geoMapa, 8),
       FonteGeo(modo: ModoGeo.cultura) => (_geoCultura, 6),
       FonteLicao() => throw StateError('As lições vêm de _licao.'),
+      FonteLugar() => throw StateError('Os lugares vêm do banco.'),
     };
     return [
       primeira,
@@ -79,7 +82,8 @@ class RepositorioQuizPng implements RepositorioQuiz {
 
   @override
   Future<Correcao> verificar(String idPergunta, int escolhida) async {
-    final base = _certas.keys.firstWhere(idPergunta.startsWith);
+    final base = _certas.keys.where(idPergunta.startsWith).firstOrNull;
+    if (base == null) return _banco.verificar(idPergunta, escolhida);
     return Correcao(
       escolhida: escolhida,
       indiceCerto: _certas[base]!,

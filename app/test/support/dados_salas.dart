@@ -9,8 +9,11 @@ import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
 import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
+import 'package:dondza/features/salas/controlador_cultura.dart';
 import 'package:dondza/features/salas/controlador_jogo_grupo.dart';
+import 'package:dondza/features/salas/data/repositorio_bandeiras.dart';
 import 'package:dondza/features/salas/data/repositorio_salas.dart';
+import 'package:dondza/features/salas/domain/cultura.dart';
 import 'package:dondza/features/salas/domain/jogo_grupo.dart';
 import 'package:dondza/features/salas/domain/sala.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -35,7 +38,16 @@ RepositorioSalasFalso salasTeste({double acerto = 0, bool abertas = false}) =>
       acerto: acerto,
       abertas: abertas ? [RepositorioSalasFalso.exemplo] : const [],
       novoCodigo: () => codigoPng,
+      bandeiras: RepositorioBandeirasLocal(
+        sorte: Random(1),
+        ordem: ordemBandeiras,
+      ),
     );
+
+/// Os países do Duelo de bandeiras nos testes: o Quénia (com a pergunta de
+/// cultura), Moçambique (só a de cultura), o Brasil (com ela), e cinco sem
+/// ela.
+const ordemBandeiras = ['ke', 'mz', 'br', 'ao', 'zm', 'mw', 'gh', 'na'];
 
 /// As salas dadas, com o quiz do PNG e uma partilha falsa.
 List<Override> comSalas(RepositorioSalas salas, {Partilha? partilha}) => [
@@ -60,11 +72,44 @@ class _JogoFixo extends ControladorJogoGrupo {
 
 /// A pergunta do PNG do Duelo4.
 const perguntaDuelo4 = PerguntaQuiz(
-  id: 'geo-escolhe-ng',
-  enunciado: 'Toca na bandeira: Nigéria',
-  opcoes: ['Tanzânia', 'Jamaica', 'Espanha', 'Nigéria'],
-  forma: FormaPergunta.escolherImagem,
-  imagensOpcoes: ['fl_tz.svg', 'fl_jm.svg', 'fl_es.svg', 'fl_ng.svg'],
+  id: 'bandeira-ke',
+  enunciado: 'De que país é?',
+  opcoes: ['Malawi', 'Quénia', 'Gana', 'Zâmbia'],
+  forma: FormaPergunta.imagem,
+  imagem: 'fl_ke.svg',
+);
+
+/// A pergunta de cultura do PNG (`2-cultura`).
+const culturaPng = PerguntaQuiz(
+  id: 'cultura-ke',
+  enunciado: 'Em Nairobi dizem-te «Jambo!». O que quer dizer?',
+  opcoes: ['Obrigado', 'Olá', 'Adeus', 'Desculpa'],
+  forma: FormaPergunta.fotografia,
+  imagem: 'lugares/pais_ke.jpg',
+  credito: 'Magnific, foto 13785214',
+  cultura: (codigo: 'ke', nome: 'Quénia'),
+);
+
+/// A curiosidade do Quénia (`3-carimbado`).
+const curiosidadePng = Curiosidade(
+  codigo: 'ke',
+  pais: 'Quénia',
+  sabias: '«Jambo» é olá, em suaíli. Também se fala no norte de Cabo Delgado.',
+);
+
+/// A ronda de Moçambique do PNG (`4-a-nossa-bandeira`).
+const perguntaMocambique = PerguntaQuiz(
+  id: 'cultura-mz',
+  enunciado: 'O que representa o verde da bandeira?',
+  opcoes: [
+    'As riquezas do solo',
+    'O continente africano',
+    'A paz',
+    'As riquezas do subsolo',
+  ],
+  imagem: 'fl_mz.svg',
+  forma: FormaPergunta.imagem,
+  cultura: (codigo: 'mz', nome: 'Moçambique'),
 );
 
 /// O Duelo4 do PNG: a 1.ª de 8 rondas, os quatro a zero.
@@ -74,6 +119,31 @@ PartidaGrupo duelo4Png() => PartidaGrupo(
   jogadores: [Jogador.tu, ...RepositorioDuelosFalso.adversarios],
   perguntas: List.filled(DueloBandeiras.rondas, perguntaDuelo4),
 );
+
+/// O Duelo de bandeiras do PNG da cultura: tu com 4, o Nelson com 3.
+PartidaGrupo duelo4Cultura({PerguntaQuiz pergunta = perguntaDuelo4}) =>
+    PartidaGrupo(
+      id: 'grupo-png',
+      origem: const DueloBandeiras(),
+      jogadores: [Jogador.tu, ...RepositorioDuelosFalso.adversarios],
+      perguntas: List.filled(DueloBandeiras.rondas, pergunta),
+      indice: 3,
+      pontos: const {'tu': 3, 'ad': 3, 'mk': 2, 'ne': 3},
+    );
+
+/// A pergunta de cultura (ou o fim dela) já aberta.
+List<Override> comCultura(CulturaDuelo cultura) => [
+  controladorCulturaProvider.overrideWith(() => _CulturaFixa(cultura)),
+];
+
+class _CulturaFixa extends ControladorCultura {
+  _CulturaFixa(this._cultura);
+
+  final CulturaDuelo _cultura;
+
+  @override
+  CulturaDuelo? build() => _cultura;
+}
 
 /// O Pódio do PNG: Português, 10 perguntas; tu em 1.º, a Adélia em 2.º e o
 /// Mário em 3.º.

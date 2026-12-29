@@ -3,6 +3,15 @@ import 'package:flutter/widgets.dart';
 import '../../../design/design.dart';
 import '../domain/numeros_perfil.dart';
 
+/// Cinzento: tira a cor da imagem de uma medalha que ainda falta (aqui e
+/// no Perfil).
+const semCorMedalha = ColorFilter.matrix([
+  0.33, 0.33, 0.33, 0, 0, //
+  0.33, 0.33, 0.33, 0, 0, //
+  0.33, 0.33, 0.33, 0, 0, //
+  0, 0, 0, 0.5, 0, //
+]);
+
 /// As medalhas em três colunas, num cartão branco (Medalhas). As que faltam
 /// ficam desbotadas, com o cadeado e o que é preciso fazer: o estado nunca
 /// se vê só pela cor.
@@ -53,14 +62,6 @@ class _Medalha extends StatelessWidget {
   static const _imagem = 56.0;
   static const _cadeado = 22.0;
 
-  /// Cinzento: tira a cor da imagem da medalha que falta.
-  static const _semCor = ColorFilter.matrix([
-    0.33, 0.33, 0.33, 0, 0, //
-    0.33, 0.33, 0.33, 0, 0, //
-    0.33, 0.33, 0.33, 0, 0, //
-    0, 0, 0, 0.5, 0, //
-  ]);
-
   @override
   Widget build(BuildContext context) {
     final ganha = medalha.ganha;
@@ -80,7 +81,7 @@ class _Medalha extends StatelessWidget {
                 if (ganha)
                   imagem
                 else
-                  ColorFiltered(colorFilter: _semCor, child: imagem),
+                  ColorFiltered(colorFilter: semCorMedalha, child: imagem),
                 if (!ganha)
                   Positioned(
                     right: -4,

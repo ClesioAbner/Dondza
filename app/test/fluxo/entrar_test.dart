@@ -1,6 +1,7 @@
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/account/controlador_conta.dart';
+import 'package:dondza/core/account/forma_entrada.dart';
 import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/features/conta/email_screen.dart';
@@ -102,6 +103,11 @@ void main() {
     await settleImages(tester);
     await confirmarEmail(tester, ' Ana.Macuacua@gmail.com');
     expect(contentor(tester).read(contaProvider).signedIn, isTrue);
+    // As Definições mostram «Entras com Email».
+    expect(
+      contentor(tester).read(contaProvider).profile!.entrada,
+      FormaEntrada.email,
+    );
     expect(find.byType(EcraInicio), findsOneWidget);
   });
 
@@ -111,6 +117,11 @@ void main() {
     await tocar(tester, 'Começar');
     await tocar(tester, 'Continuar com Google');
     expect(contentor(tester).read(contaProvider).signedIn, isTrue);
+    // As Definições mostram «Entras com Google».
+    expect(
+      contentor(tester).read(contaProvider).profile!.entrada,
+      FormaEntrada.google,
+    );
     expect(find.byType(EcraInicio), findsOneWidget);
   });
 
@@ -133,6 +144,11 @@ void main() {
     expect(
       contentor(tester).read(contaProvider).profile!.name,
       RepositorioContaFalso.sampleName,
+    );
+    // As Definições mostram «Entras com Facebook».
+    expect(
+      contentor(tester).read(contaProvider).profile!.entrada,
+      FormaEntrada.facebook,
     );
   });
 
@@ -158,6 +174,7 @@ void main() {
     final perfil = contentor(tester).read(contaProvider).profile!;
     expect(perfil.name, 'Tomás Cossa');
     expect(perfil.email, 'tomas.cossa@gmail.com');
+    expect(perfil.entrada, FormaEntrada.email);
     // A classe, a escola e a cidade escolhem-se depois, no Perfil.
     expect(perfil.grade, isNull);
     expect(perfil.school, isNull);

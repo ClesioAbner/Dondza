@@ -34,6 +34,7 @@ import '../features/lembretes/sem_permissao_screen.dart';
 import '../features/liga/liga_screen.dart';
 import '../features/perfil/apagar_conta_screen.dart';
 import '../features/perfil/conta_apagada_screen.dart';
+import '../features/perfil/creditos_screen.dart';
 import '../features/perfil/definicoes_screen.dart';
 import '../features/perfil/editar_perfil_screen.dart';
 import '../features/perfil/medalhas_screen.dart';
@@ -49,6 +50,7 @@ import '../features/salas/sala_screen.dart';
 import '../features/shell/estrutura_abas.dart';
 import 'guarda_conta.dart';
 import 'navegacao_estudo.dart';
+import 'navegacao_mundo.dart';
 import 'paginas.dart';
 import 'rotas.dart';
 
@@ -77,6 +79,7 @@ GoRouter buildRouter({
       _lembretes(),
       _disciplinas(),
       ...rotasEstudo(),
+      rotaMundo(),
       _fade(Rotas.liga, const EcraLiga()),
       _abas(),
     ],
@@ -259,6 +262,7 @@ List<RouteBase> _profile() => [
   _fade(Rotas.relatorio, const EcraRelatorio()),
   _fade(Rotas.definicoes, const EcraDefinicoes()),
   _fade(Rotas.privacidade, const EcraPrivacidade()),
+  _fade(Rotas.creditos, const EcraCreditos()),
   _fade(Rotas.apagarConta, const EcraApagarConta()),
   _fade(Rotas.contaApagada, const EcraContaApagada()),
 ];

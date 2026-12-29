@@ -201,4 +201,11 @@ abstract final class CorExtra {
   /// verde e do [laranjaTexto].
   static const azulJogador = Color(0xFF1D4E89);
   static const roxoJogador = Color(0xFF6B3FA0);
+
+  /// O papel do passaporte (`9-passaporte`) e os arcos desenhados nele.
+  static const papelPassaporte = Color(0xFFFAF6EC);
+  static const arcoPassaporte = Color(0xFFE6DCC6);
+
+  /// As tintas dos carimbos do passaporte, uma a seguir à outra.
+  static const tintas = [Cor.laranja, Cor.verde, azulJogador, tijolo];
 }

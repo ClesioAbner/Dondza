@@ -304,10 +304,15 @@ void main() {
       final jogo = await salasTeste().perguntas(const DueloBandeiras());
       expect(jogo.perguntas, hasLength(DueloBandeiras.rondas));
       expect(jogo.jogadores.map((j) => j.iniciais), ['Tu', 'AD', 'MK', 'NE']);
-      expect(
-        jogo.perguntas.every((p) => p.forma == FormaPergunta.escolherImagem),
-        isTrue,
-      );
+      // «De que país é?», menos Moçambique, que vem logo com a cultura.
+      expect(jogo.perguntas.map((p) => p.id).take(3), [
+        'bandeira-ke',
+        'cultura-mz',
+        'bandeira-br',
+      ]);
+      expect(jogo.perguntas.first.enunciado, 'De que país é?');
+      expect(jogo.perguntas.first.forma, FormaPergunta.imagem);
+      expect(jogo.perguntas[1].cultura?.codigo, 'mz');
     });
   });
 

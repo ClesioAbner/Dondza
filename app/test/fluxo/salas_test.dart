@@ -1,16 +1,21 @@
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/partilha.dart';
+import 'package:dondza/design/design.dart';
 import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/jogar/jogar_screen.dart';
+import 'package:dondza/features/mundo/controlador_mundo.dart';
+import 'package:dondza/features/salas/controlador_cultura.dart';
 import 'package:dondza/features/salas/criar_sala_screen.dart';
 import 'package:dondza/features/salas/data/repositorio_salas.dart';
 import 'package:dondza/features/salas/domain/sala.dart';
 import 'package:dondza/features/salas/jogo_grupo_screen.dart';
 import 'package:dondza/features/salas/podio_screen.dart';
 import 'package:dondza/features/salas/sala_screen.dart';
+import 'package:dondza/features/salas/widgets/fim_cultura.dart';
 import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter/widgets.dart' show EditableText;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -332,6 +337,125 @@ void main() {
   });
 
   group('Duelo de bandeiras', () {
+    Future<void> escolher(WidgetTester tester, String opcao) async {
+      final alvo = find.widgetWithText(OpcaoResposta, opcao);
+      await tester.ensureVisible(alvo);
+      await tester.tap(alvo);
+      await esperar(tester);
+    }
+
+    Future<void> responder(WidgetTester tester, String opcao) async {
+      await escolher(tester, opcao);
+      await tocar(tester, 'Verificar');
+      await tocar(tester, 'Continuar');
+    }
+
+    /// Uma ronda qualquer: a primeira opção (e, se vier, a primeira da
+    /// pergunta de cultura), até à bandeira seguinte.
+    Future<void> jogarRonda(WidgetTester tester) async {
+      Future<void> primeira() async {
+        final alvo = find.byType(OpcaoResposta).first;
+        await tester.ensureVisible(alvo);
+        await tester.tap(alvo);
+        await esperar(tester);
+        await tocar(tester, 'Verificar');
+        await tocar(tester, 'Continuar');
+      }
+
+      await primeira();
+      if (find.text('Vale o carimbo').evaluate().isNotEmpty) await primeira();
+      if (find.byType(FimDaCultura).evaluate().isNotEmpty) {
+        await tocar(
+          tester,
+          find.text('Próxima bandeira').evaluate().isNotEmpty
+              ? 'Próxima bandeira'
+              : 'Continuar',
+        );
+      }
+    }
+
+    ProviderContainer containerDe(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(EcraJogoGrupo)));
+
+    testWidgets('bandeira certa → cultura → Carimbado; o carimbo fica', (
+      tester,
+    ) async {
+      await abrir(tester, Rotas.bandeiras, extra: comSalas(salasTeste()));
+      expect(find.text('De que país é?'), findsOneWidget);
+      expect(
+        find.text('Acerta e ganhas a pergunta do carimbo.'),
+        findsOneWidget,
+      );
+
+      await responder(tester, 'Quénia');
+      expect(find.text('Vale o carimbo'), findsOneWidget);
+      expect(
+        find.text('Em Nairobi dizem-te «Jambo!». O que quer dizer?'),
+        findsOneWidget,
+      );
+      // A cultura não é uma ronda nova.
+      expect(find.text('1/8'), findsOneWidget);
+
+      await responder(tester, 'Olá');
+      expect(find.text('Carimbado!'), findsOneWidget);
+      expect(find.text('«Jambo» é olá, em suaíli.'), findsOneWidget);
+      expect(
+        find.text('Também se fala no norte de Cabo Delgado.'),
+        findsOneWidget,
+      );
+      final container = containerDe(tester);
+      expect(container.read(voltaProvider).value!.temCarimbo('ke'), isTrue);
+      await tocar(tester, 'Próxima bandeira');
+
+      // Moçambique: sem «De que país é?», logo a pergunta de cultura. Não
+      // dá carimbo (os de cá são das províncias).
+      expect(find.text('2/8'), findsOneWidget);
+      expect(find.text('De que país é?'), findsNothing);
+      expect(
+        find.text('O que representa o verde da bandeira?'),
+        findsOneWidget,
+      );
+      await responder(tester, 'A paz');
+      expect(find.text('Quase!'), findsOneWidget);
+      expect(find.textContaining('O preto representa'), findsOneWidget);
+      expect(container.read(voltaProvider).value!.temCarimbo('mz'), isFalse);
+      await tocar(tester, 'Próxima bandeira');
+
+      // Brasil: a bandeira certa, a cultura errada. Vê a curiosidade, sem
+      // carimbo.
+      await responder(tester, 'Brasil');
+      await responder(tester, 'Inglês');
+      expect(find.text('Quase!'), findsOneWidget);
+      expect(
+        find.text('Moçambique e o Brasil falam a mesma língua oficial.'),
+        findsOneWidget,
+      );
+      expect(container.read(voltaProvider).value!.temCarimbo('br'), isFalse);
+      await tocar(tester, 'Próxima bandeira');
+
+      // Angola não tem pergunta de cultura: segue logo para a bandeira
+      // seguinte.
+      await responder(tester, 'Angola');
+      expect(find.text('5/8'), findsOneWidget);
+      expect(find.text('De que país é?'), findsOneWidget);
+
+      // Uma bandeira errada não dá a pergunta de cultura.
+      final errada = find.byWidgetPredicate(
+        (w) => w is OpcaoResposta && w.texto != 'Zâmbia',
+      );
+      await tester.tap(errada.first);
+      await esperar(tester);
+      await tocar(tester, 'Verificar');
+      await tocar(tester, 'Continuar');
+      expect(find.text('6/8'), findsOneWidget);
+
+      for (var i = 0; i < 3; i++) {
+        await jogarRonda(tester);
+      }
+      expect(find.byType(EcraPodio), findsOneWidget);
+      expect(find.text('Duelo de bandeiras, 8 rondas'), findsOneWidget);
+    });
+
     testWidgets('Jogar → 8 rondas → Pódio → de novo', (tester) async {
       await abrir(
         tester,
@@ -349,30 +473,40 @@ void main() {
       expect(find.textContaining(' s'), findsNothing);
 
       for (var i = 0; i < 8; i++) {
-        await tester.tap(find.bySemanticsLabel('Argentina'));
-        await esperar(tester);
-        await tocar(tester, 'Verificar');
-        await tocar(tester, 'Continuar');
+        await jogarRonda(tester);
       }
       expect(find.byType(EcraPodio), findsOneWidget);
-      expect(find.text('Duelo de bandeiras, 8 rondas'), findsOneWidget);
 
       await tocar(tester, 'Jogar de novo');
       await settleImages(tester);
       expect(find.byType(EcraJogoGrupo), findsOneWidget);
       expect(find.text('1/8'), findsOneWidget);
+      expect(find.text('De que país é?'), findsOneWidget);
       await tester.tap(find.bySemanticsLabel('Sair'));
       await esperar(tester);
       expect(find.byType(EcraJogar), findsOneWidget);
     });
 
+    testWidgets('sair a meio da cultura esquece-a', (tester) async {
+      await abrir(tester, Rotas.bandeiras, extra: comSalas(salasTeste()));
+      await responder(tester, 'Quénia');
+      expect(find.text('Vale o carimbo'), findsOneWidget);
+      final container = containerDe(tester);
+      await tester.tap(find.bySemanticsLabel('Sair'));
+      await esperar(tester);
+      expect(find.byType(EcraJogar), findsOneWidget);
+      expect(container.read(controladorCulturaProvider), isNull);
+      // Nem se chegou a pedir o carimbo.
+      expect(
+        container.read(voltaProvider).value?.temCarimbo('ke'),
+        isNot(true),
+      );
+    });
+
     testWidgets('o Pódio volta ao Jogar', (tester) async {
       await abrir(tester, Rotas.bandeiras, extra: comSalas(salasTeste()));
       for (var i = 0; i < 8; i++) {
-        await tester.tap(find.bySemanticsLabel('Argentina'));
-        await esperar(tester);
-        await tocar(tester, 'Verificar');
-        await tocar(tester, 'Continuar');
+        await jogarRonda(tester);
       }
       await tocar(tester, 'Voltar a Jogar');
       expect(find.byType(EcraJogar), findsOneWidget);
@@ -400,6 +534,30 @@ void main() {
     expect(find.text('Fim do jogo!'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  for (final (nome, cultura) in [
+    ('a pergunta de cultura', const CulturaDuelo.pergunta(culturaPng)),
+    (
+      'o Carimbado',
+      const CulturaDuelo.fim((curiosidade: curiosidadePng, ganhou: true)),
+    ),
+  ]) {
+    testWidgets('letra a 200 %: $nome', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await abrir(
+        tester,
+        Rotas.jogoGrupo,
+        extra: [
+          ...comSalas(salasTeste()),
+          ...comJogoGrupo(duelo4Cultura()),
+          ...comCultura(cultura),
+        ],
+      );
+      expect(find.byType(EcraJogoGrupo), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('letra a 200 %: a folha do código', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;

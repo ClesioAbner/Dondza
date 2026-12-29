@@ -4,6 +4,7 @@ library;
 
 import 'dart:async';
 
+import 'package:dondza/core/account/forma_entrada.dart';
 import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/data/seletor_fotografia.dart';
@@ -24,6 +25,7 @@ const ayrton = Perfil(
   photo: 's_aluno',
   email: 'ayrton.macamo@gmail.com',
   reminderHour: 18,
+  entrada: FormaEntrada.google,
 );
 
 /// O dia do Relatório: 8 de Matemática (7 certas) e 3 de Português
@@ -55,6 +57,34 @@ class NumerosFalham implements RepositorioNumeros {
     pedidos++;
     throw Exception('sem rede');
   }
+}
+
+/// Uma conta nova com o nome mais comprido que se aceita, sem classe,
+/// escola, cidade nem fotografia.
+const contaNova = Perfil(
+  name: 'Ana Maria da Conceição Macuácua Nhantumbo',
+  email: 'ana.nova@gmail.com',
+  entrada: FormaEntrada.email,
+);
+
+/// Os números de uma conta nova: tudo a zero e nenhuma medalha ganha.
+class NumerosContaNova implements RepositorioNumeros {
+  @override
+  Future<NumerosPerfil> ler() async => NumerosPerfil(
+    diasSeguidos: 0,
+    xp: 0,
+    lugarLiga: 30,
+    medalhas: [
+      for (final (nome, imagem) in [
+        ('Campeão', 'ic_trofeu.png'),
+        ('7 dias', 'ic_diario.png'),
+        ('Duelista', 'ic_batalha.png'),
+        ('Contas', 'ic_matematica.png'),
+        ('Sala cheia', 'ic_sala.png'),
+      ])
+        Medalha(nome: nome, imagem: imagem, como: 'Joga', ganha: false),
+    ],
+  );
 }
 
 /// O Perfil com o [registo] do dia, a [fotografia] que o seletor devolve

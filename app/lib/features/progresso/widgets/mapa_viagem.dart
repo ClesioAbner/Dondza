@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../../design/design.dart';
 import '../domain/mapa_mocambique.dart';
 import '../domain/viagem.dart';
+import 'relevo_provincias.dart';
 
 /// O mapa da viagem (`5-progresso`): as províncias em relevo (conquistadas
 /// a verde com padrão, a actual a laranja, as outras por abrir), o caminho
@@ -143,60 +144,22 @@ class _PintorViagem extends CustomPainter {
   final Viagem viagem;
   final double escala;
 
-  /// O lado de cada losango do padrão e a distância entre eles.
-  static const _losango = 8.0;
-  static const _passoPadrao = 22.0;
-
   @override
   void paint(Canvas canvas, Size size) {
     final indices = {
       for (final (i, paragem) in viagem.rota.indexed) paragem.provincia: i,
     };
-    final provincias = mapa.provincias.entries.toList();
-
-    canvas.save();
-    canvas.scale(escala);
-    final lado = MapaViagem.espessura / escala;
-    _sombra(canvas, provincias.map((e) => e.value), lado);
-
-    // A espessura primeiro, para não tapar as províncias vizinhas.
-    for (final MapEntry(:key, :value) in provincias) {
-      final paint = Paint()..color = _estilo(indices[key]).lado;
-      for (var passo = 1; passo <= 4; passo++) {
-        canvas.drawPath(value.shift(Offset(0, lado * passo / 4)), paint);
-      }
-    }
-    final contorno = Paint()
-      ..color = CorExtra.branco
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6 / escala
-      ..strokeJoin = StrokeJoin.round;
-    for (final MapEntry(:key, :value) in provincias) {
-      final estilo = _estilo(indices[key]);
-      canvas.drawPath(value, Paint()..color = estilo.face);
-      if (estilo.padrao) _padrao(canvas, value);
-      canvas.drawPath(value, contorno);
-    }
-    canvas.restore();
-
+    pintarRelevo(
+      canvas,
+      mapa,
+      escala: escala,
+      espessura: MapaViagem.espessura,
+      estilo: (provincia) => _estilo(indices[provincia]),
+    );
     _caminho(canvas);
   }
 
-  /// Uma sombra suave por baixo do país inteiro.
-  void _sombra(Canvas canvas, Iterable<Path> provincias, double lado) {
-    final tudo = Path();
-    for (final provincia in provincias) {
-      tudo.addPath(provincia, Offset(0, lado + 4 / escala));
-    }
-    canvas.drawPath(
-      tudo,
-      Paint()
-        ..color = CorExtra.sombraImagem
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 8 / escala),
-    );
-  }
-
-  ({Color face, Color lado, bool padrao}) _estilo(int? indice) {
+  EstiloProvincia _estilo(int? indice) {
     if (indice != null && viagem.conquistada(indice)) {
       return (face: Cor.verde, lado: Cor.sombraBotao, padrao: true);
     }
@@ -208,42 +171,6 @@ class _PintorViagem extends CustomPainter {
       lado: CorExtra.ladoPorAbrir,
       padrao: false,
     );
-  }
-
-  /// Losangos claros com um ponto entre eles, só dentro da província.
-  void _padrao(Canvas canvas, Path provincia) {
-    final caixa = provincia.getBounds();
-    final losango = Paint()..color = CorExtra.padrao;
-    final ponto = Paint()..color = CorExtra.padraoPonto;
-    canvas.save();
-    canvas.clipPath(provincia);
-    for (
-      var y = caixa.top;
-      y < caixa.bottom + _passoPadrao;
-      y += _passoPadrao
-    ) {
-      for (
-        var x = caixa.left;
-        x < caixa.right + _passoPadrao;
-        x += _passoPadrao
-      ) {
-        canvas.drawPath(
-          Path()
-            ..moveTo(x, y - _losango)
-            ..lineTo(x + _losango, y)
-            ..lineTo(x, y + _losango)
-            ..lineTo(x - _losango, y)
-            ..close(),
-          losango,
-        );
-        canvas.drawCircle(
-          Offset(x + _passoPadrao / 2, y + _passoPadrao / 2),
-          1.8,
-          ponto,
-        );
-      }
-    }
-    canvas.restore();
   }
 
   /// O caminho entre as cidades e as marcas de cada uma, já em dp.

@@ -11,6 +11,10 @@ enum FormaPergunta {
 
   /// As opções são 4 bandeiras para tocar (GeoEscolhe).
   escolherImagem,
+
+  /// Uma fotografia de um lugar real, com o crédito por cima (Volta ao
+  /// mundo e lugares de Moçambique nas batalhas).
+  fotografia,
 }
 
 /// Uma pergunta como chega ao cliente: sem a resposta certa. Quem corrige
@@ -25,6 +29,9 @@ class PerguntaQuiz {
     this.forma = FormaPergunta.texto,
     this.imagem,
     this.imagensOpcoes = const [],
+    this.credito,
+    this.dica,
+    this.cultura,
   });
 
   /// Estável: o mesmo id em todas as rondas (ex.: `his-007`).
@@ -48,6 +55,16 @@ class PerguntaQuiz {
 
   /// As imagens das opções, pela mesma ordem de [opcoes].
   final List<String> imagensOpcoes;
+
+  /// O autor e a licença da [imagem], numa [FormaPergunta.fotografia].
+  final String? credito;
+
+  /// A dica que se pode pedir (Volta ao mundo). Não diz a resposta.
+  final String? dica;
+
+  /// Numa pergunta de cultura do Duelo de bandeiras, o país dela: o
+  /// código (que é o carimbo) e o nome.
+  final ({String codigo, String nome})? cultura;
 }
 
 /// A correcção de uma resposta.

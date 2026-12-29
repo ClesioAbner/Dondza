@@ -2,17 +2,20 @@ import 'package:flutter/widgets.dart';
 
 import '../../../design/design.dart';
 import '../domain/pergunta_quiz.dart';
+import 'foto_pergunta.dart';
 import 'grelha_bandeiras.dart';
 import 'imagem_pergunta.dart';
 
 /// O meio de uma pergunta dos jogos (Q_xxx, Geo…, Duelo4): o nível, o
-/// enunciado, a imagem e as opções (em lista, ou a grelha de bandeiras).
+/// enunciado, a imagem (ou a fotografia de um lugar) e as opções (em
+/// lista, ou a grelha de bandeiras).
 class CorpoPergunta extends StatelessWidget {
   const CorpoPergunta({
     super.key,
     required this.pergunta,
     required this.estadoDe,
     required this.onEscolher,
+    this.depoisDaImagem,
   });
 
   final PerguntaQuiz pergunta;
@@ -20,6 +23,10 @@ class CorpoPergunta extends StatelessWidget {
 
   /// `null` depois de verificar.
   final ValueChanged<int>? onEscolher;
+
+  /// Por baixo da imagem, antes das opções: a dica do Dondo (Volta ao
+  /// mundo). Com ela, a fotografia encolhe.
+  final Widget? depoisDaImagem;
 
   /// `font-size: 23px; line-height: 1.25; font-weight: 800;
   /// letter-spacing: -.02em`.
@@ -51,8 +58,18 @@ class CorpoPergunta extends StatelessWidget {
         ).entrar(context),
         if (pergunta.imagem case final imagem?) ...[
           const SizedBox(height: 14),
-          ImagemPergunta(imagem),
+          if (pergunta.forma == FormaPergunta.fotografia)
+            FotoPergunta(
+              foto: imagem,
+              credito: pergunta.credito,
+              altura: depoisDaImagem == null
+                  ? FotoPergunta.alturaNormal
+                  : FotoPergunta.alturaComDica,
+            )
+          else
+            ImagemPergunta(imagem),
         ],
+        ?depoisDaImagem,
         if (pergunta.forma == FormaPergunta.escolherImagem) ...[
           const SizedBox(height: 20),
           GrelhaBandeiras(

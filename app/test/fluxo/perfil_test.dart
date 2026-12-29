@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/account/controlador_conta.dart';
+import 'package:dondza/core/account/forma_entrada.dart';
 import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/conta/apagar_conta.dart';
@@ -17,7 +18,7 @@ import 'package:dondza/features/perfil/medalhas_screen.dart';
 import 'package:dondza/features/perfil/widgets/pedir_classe.dart';
 import 'package:dondza/features/progresso/controlador_registo.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
-import 'package:flutter/widgets.dart' show EditableText;
+import 'package:flutter/widgets.dart' show EditableText, Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -147,7 +148,7 @@ void main() {
     ) async {
       await abrir(tester, Rotas.perfil);
       await tocar(tester, find.bySemanticsLabel(RegExp('^Definições, ')));
-      expect(find.text('Hora do lembrete'), findsOneWidget);
+      expect(find.text('Meta diária'), findsOneWidget);
       await tocar(tester, find.bySemanticsLabel('Voltar'));
 
       await tocar(tester, find.bySemanticsLabel('Ver todas as medalhas'));
@@ -168,6 +169,24 @@ void main() {
       expect(find.text('Praticar mais'), findsOneWidget);
       await tocarTexto(tester, 'Ver a semana');
       expect(find.textContaining('esta semana'), findsOneWidget);
+    });
+
+    testWidgets('conta nova: nome comprido, sem escola, foto nem medalhas', (
+      tester,
+    ) async {
+      numeros = NumerosContaNova();
+      await abrir(tester, Rotas.perfil, perfil: contaNova);
+      expect(tester.takeException(), isNull);
+      // O nome fica em duas linhas, no máximo.
+      final nome = tester.widget<Text>(find.text(contaNova.name));
+      expect(nome.maxLines, 2);
+      // Sem classe, cidade nem escola, a linha por baixo do nome desaparece.
+      expect(find.textContaining('classe,'), findsNothing);
+      expect(find.textContaining('E. S.'), findsNothing);
+      // Sem medalhas: as quatro primeiras, a cinzento e ditas «por ganhar».
+      expect(find.bySemanticsLabel('Campeão, por ganhar'), findsOne);
+      expect(find.bySemanticsLabel('Contas, por ganhar'), findsOne);
+      expect(find.text('Sala cheia'), findsNothing);
     });
 
     testWidgets('os números falham → «Tentar outra vez»', (tester) async {
@@ -237,55 +256,112 @@ void main() {
       expect(find.text('20 perguntas'), findsOneWidget);
       expect(perfilAtual(tester).dailyQuestions, 20);
 
-      await tocarTexto(tester, 'Hora do lembrete');
+      // Tocar na linha do Lembrete muda a hora.
+      await tocarTexto(tester, 'Lembrete');
       await tocarTexto(tester, '20:00');
       await tocarTexto(tester, 'Guardar');
-      expect(find.text('20:00'), findsOneWidget);
+      expect(find.text('Todos os dias às 20:00'), findsOneWidget);
       expect(perfilAtual(tester).reminderHour, 20);
       // O lembrete estava ligado: passa a avisar às 20:00.
       expect(servico.horaAgendada, 20);
     });
 
-    testWidgets('notificações: desligar, ligar e recusar a licença', (
+    Finder interruptor(String nome) =>
+        find.bySemanticsLabel(RegExp('^$nome, (Ligado|Desligado)\$'));
+
+    testWidgets('lembrete: desligar, ligar e recusar a licença', (
       tester,
     ) async {
       servico.horaAgendada = 18;
       await abrir(tester, Rotas.definicoes);
-      final interruptor = find.bySemanticsLabel(RegExp('^Notificações'));
+      final lembrete = interruptor('Lembrete');
 
-      await tocar(tester, interruptor);
+      await tocar(tester, lembrete);
       expect(perfilAtual(tester).reminder, isFalse);
       expect(servico.horaAgendada, isNull);
-      expect(find.bySemanticsLabel('Notificações, Desligado'), findsOne);
+      expect(find.bySemanticsLabel('Lembrete, Desligado'), findsOne);
 
-      await tocar(tester, interruptor);
+      await tocar(tester, lembrete);
       expect(perfilAtual(tester).reminder, isTrue);
       expect(servico.horaAgendada, 18);
 
-      await tocar(tester, interruptor);
-      servico.deixa = false;
-      await tocar(tester, interruptor);
+      // A licença foi tirada nas definições do Android e o aluno recusa-a.
+      await tocar(tester, lembrete);
+      servico
+        ..permitido = false
+        ..deixa = false;
+      await tocar(tester, lembrete);
       expect(find.byType(EcraSemPermissao), findsOneWidget);
       expect(perfilAtual(tester).reminder, isFalse);
     });
 
-    testWidgets('terminar sessão leva à Capa', (tester) async {
+    testWidgets('sem licença, os dois aparecem desligados; ligar pede-a', (
+      tester,
+    ) async {
+      servico = ServicoLembretesFalso(permitido: false);
       await abrir(tester, Rotas.definicoes);
+      expect(find.bySemanticsLabel('Lembrete, Desligado'), findsOne);
+      expect(find.bySemanticsLabel('Desafios dos amigos, Desligado'), findsOne);
+
+      await tocar(tester, interruptor('Desafios dos amigos'));
+      expect(servico.permitido, isTrue);
+      expect(perfilAtual(tester).avisosDesafios, isTrue);
+      expect(find.bySemanticsLabel('Desafios dos amigos, Ligado'), findsOne);
+      // O lembrete já estava ligado no perfil: com a licença, passa a avisar.
+      expect(find.bySemanticsLabel('Lembrete, Ligado'), findsOne);
+      expect(servico.horaAgendada, 18);
+    });
+
+    testWidgets('desafios dos amigos: desligar e voltar a ligar', (
+      tester,
+    ) async {
+      await abrir(tester, Rotas.definicoes);
+      await tocar(tester, interruptor('Desafios dos amigos'));
+      expect(perfilAtual(tester).avisosDesafios, isFalse);
+      expect(find.bySemanticsLabel('Desafios dos amigos, Desligado'), findsOne);
+      await tocar(tester, interruptor('Desafios dos amigos'));
+      expect(perfilAtual(tester).avisosDesafios, isTrue);
+    });
+
+    testWidgets('terminar sessão pergunta antes e leva à Capa', (tester) async {
+      await abrir(tester, Rotas.definicoes);
+      await tocarTexto(tester, 'Terminar sessão');
+      expect(find.text('Terminar sessão?'), findsOneWidget);
+      expect(find.textContaining('entra outra vez com Google'), findsOneWidget);
+      await tocarTexto(tester, 'Cancelar');
+      expect(find.text('Terminar sessão?'), findsNothing);
+      expect(contentor(tester).read(contaProvider).signedIn, isTrue);
+
+      await tocarTexto(tester, 'Terminar sessão');
       await tocarTexto(tester, 'Terminar sessão');
       expect(find.byType(EcraCapa), findsOneWidget);
       expect(contentor(tester).read(contaProvider).signedIn, isFalse);
     });
 
-    testWidgets('os grupos Geral, Ajuda e Sobre, com as linhas', (
+    testWidgets('«Entras com» mostra como entrou', (tester) async {
+      await abrir(
+        tester,
+        Rotas.definicoes,
+        perfil: ayrton.copyWith(entrada: FormaEntrada.facebook),
+      );
+      expect(find.text('Facebook'), findsOneWidget);
+      expect(find.text('Google'), findsNothing);
+    });
+
+    testWidgets('os grupos Marrar, Conta, Ajuda e Sobre, sem o Tema', (
       tester,
     ) async {
       await abrir(tester, Rotas.definicoes);
       for (final texto in [
-        'Geral',
+        'Marrar',
         'Meta diária',
-        'Hora do lembrete',
-        'Notificações',
+        'Lembrete',
+        'Todos os dias às 18:00',
+        'Desafios dos amigos',
+        'Avisar quando te desafiarem',
         'Conta',
+        'Entras com',
+        'Google',
         'Privacidade e dados',
         'Ajuda',
         'Reportar um problema',
@@ -298,7 +374,9 @@ void main() {
       ]) {
         expect(find.text(texto), findsOneWidget, reason: texto);
       }
-      for (final grupo in ['Geral', 'Ajuda', 'Sobre']) {
+      // Sem modo escuro ainda, o grupo «Tema» fica escondido.
+      expect(find.text('Tema'), findsNothing);
+      for (final grupo in ['Marrar', 'Conta', 'Ajuda', 'Sobre']) {
         expect(
           tester.getSemantics(find.text(grupo)),
           isSemantics(label: grupo, isHeader: true),
@@ -363,7 +441,7 @@ void main() {
       await tocarTexto(tester, 'Apagar conta');
       expect(find.text('Apagar a tua conta?'), findsOneWidget);
       await tocarTexto(tester, 'Cancelar');
-      expect(find.text('Hora do lembrete'), findsOneWidget);
+      expect(find.text('Meta diária'), findsOneWidget);
       expect(dadosApagados, isFalse);
     });
 
@@ -418,7 +496,7 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await abrir(tester, Rotas.definicoes);
-      await tocarTexto(tester, 'Hora do lembrete');
+      await tocarTexto(tester, 'Lembrete');
       expect(tester.takeException(), isNull);
       await tocarTexto(tester, 'Guardar');
       await tocarTexto(tester, 'Apagar conta');

@@ -11,6 +11,7 @@ import '../../design/design.dart';
 import 'data/repositorio_numeros.dart';
 import 'domain/numeros_perfil.dart';
 import 'widgets/foto_perfil.dart';
+import 'widgets/grelha_medalhas.dart';
 import 'widgets/pedir_classe.dart';
 
 /// Perfil: a raiz da aba Perfil. O topo verde com «Editar», a fotografia,
@@ -80,8 +81,7 @@ class _Conteudo extends StatelessWidget {
                       onAcao: () => context.push(Rotas.medalhas),
                     ),
                     const SizedBox(height: 4),
-                    _Medalhas(numeros.ganhas)
-                        .entrar(context, atraso: _atraso(0.16)),
+                    _Medalhas(numeros).entrar(context, atraso: _atraso(0.16)),
                     const SizedBox(height: 18),
                     GrupoLigacoes([
                       Ligacao(
@@ -99,7 +99,7 @@ class _Conteudo extends StatelessWidget {
                       Ligacao(
                         icone: Icones.ajustes,
                         titulo: 'Definições',
-                        detalhe: 'Tema, lembretes e conta',
+                        detalhe: 'Lembretes e conta',
                         onTap: () => context.push(Rotas.definicoes),
                       ),
                     ]).entrar(context, atraso: _atraso(0.2)),
@@ -210,20 +210,26 @@ class _Topo extends StatelessWidget {
                       children: [
                         Text(
                           perfil.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: branco.copyWith(
                             fontSize: 26,
                             letterSpacing: -0.9,
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          _detalhe(perfil),
-                          style: Letra.corpo.copyWith(
-                            fontSize: 16,
-                            height: 1.35,
-                            color: CorExtra.verdeClaro,
+                        // Sem classe, cidade nem escola, a linha desaparece.
+                        if (_detalhe(perfil) case final detalhe
+                            when detalhe.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            detalhe,
+                            style: Letra.corpo.copyWith(
+                              fontSize: 16,
+                              height: 1.35,
+                              color: CorExtra.verdeClaro,
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ),
@@ -272,36 +278,57 @@ class _Numeros extends StatelessWidget {
   ]);
 }
 
-/// As 4 últimas medalhas ganhas, num cartão branco.
+/// As 4 últimas medalhas ganhas, num cartão branco. Sem nenhuma, as 4
+/// primeiras a cinzento, «por ganhar» (o estado não fica só na cor).
 class _Medalhas extends StatelessWidget {
-  const _Medalhas(this.medalhas);
+  const _Medalhas(this.numeros);
 
-  final List<Medalha> medalhas;
+  final NumerosPerfil numeros;
 
   static const _mostradas = 4;
   static const _imagem = 60.0;
 
   @override
   Widget build(BuildContext context) {
+    final ganhas = numeros.ganhas;
+    final nenhuma = ganhas.isEmpty;
+    final mostradas = (nenhuma ? numeros.medalhas : ganhas).take(_mostradas);
     return Cartao(
       sombra: Sombra.suave,
       padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final (i, medalha) in medalhas.take(_mostradas).indexed) ...[
+          for (final (i, medalha) in mostradas.indexed) ...[
             if (i > 0) const SizedBox(width: 8),
             Expanded(
-              child: Column(
-                children: [
-                  Imagem(medalha.imagem, largura: _imagem, altura: _imagem),
-                  const SizedBox(height: 8),
-                  Text(
-                    medalha.nome,
-                    textAlign: TextAlign.center,
-                    style: Letra.botao.copyWith(fontSize: 15),
-                  ),
-                ],
+              child: Semantics(
+                label: nenhuma ? '${medalha.nome}, por ganhar' : null,
+                excludeSemantics: nenhuma,
+                child: Column(
+                  children: [
+                    if (nenhuma)
+                      ColorFiltered(
+                        colorFilter: semCorMedalha,
+                        child: Imagem(
+                          medalha.imagem,
+                          largura: _imagem,
+                          altura: _imagem,
+                        ),
+                      )
+                    else
+                      Imagem(medalha.imagem, largura: _imagem, altura: _imagem),
+                    const SizedBox(height: 8),
+                    Text(
+                      medalha.nome,
+                      textAlign: TextAlign.center,
+                      style: Letra.botao.copyWith(
+                        fontSize: 15,
+                        color: nenhuma ? Cor.textoSecundario : Cor.texto,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

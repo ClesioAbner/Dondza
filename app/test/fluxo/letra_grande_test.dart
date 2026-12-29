@@ -44,6 +44,16 @@ void main() {
     // A sala da Adélia: espera e abre o jogo.
     Rotas.sala('482915'),
     Rotas.bandeiras,
+    // A Volta ao mundo.
+    Rotas.mundo,
+    Rotas.lugar('ilha'),
+    Rotas.perguntasLugar('ilha'),
+    Rotas.listaMundo('mocambique'),
+    Rotas.listaMundo('asia'),
+    Rotas.mapaMundo,
+    Rotas.passaporte,
+    Rotas.privacidade,
+    Rotas.creditos,
   ];
 
   for (final rota in [...semConta, ...comConta]) {

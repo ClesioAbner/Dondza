@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
+import '../disciplinas/domain/pergunta_quiz.dart';
+import '../disciplinas/widgets/foto_pergunta.dart';
 import '../estudo/widgets/redirecionar.dart';
 import 'controlador_duelo.dart';
 import 'domain/duelo.dart';
@@ -81,7 +83,17 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
                         header: true,
                         child: Text(pergunta.enunciado, style: Letra.pergunta),
                       ).entrar(context),
-                      const SizedBox(height: 32),
+                      // Um lugar de Moçambique, nas perguntas misturadas.
+                      if (pergunta.forma == FormaPergunta.fotografia &&
+                          pergunta.imagem != null) ...[
+                        const SizedBox(height: 16),
+                        FotoPergunta(
+                          foto: pergunta.imagem!,
+                          credito: pergunta.credito,
+                        ),
+                        const SizedBox(height: 20),
+                      ] else
+                        const SizedBox(height: 32),
                       for (final (i, opcao) in pergunta.opcoes.indexed) ...[
                         if (i > 0) const SizedBox(height: 12),
                         OpcaoResposta(

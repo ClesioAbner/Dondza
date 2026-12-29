@@ -2,6 +2,7 @@
 // `actualizacao-fluxo/actualizacao-fluxo/ecras/6-jogar/`.
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
+import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
 import 'package:dondza/features/jogar/data/repositorio_amigos.dart';
 import 'package:dondza/features/jogar/domain/duelo.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -156,6 +157,27 @@ void main() {
       });
     });
 
+    // `10-batalha-de-bandeiras/5-lugar-de-mocambique`: nas misturadas, um
+    // lugar de Moçambique com a fotografia.
+    testWidgets('Duelo_Lugar', (tester) async {
+      await comSombras(() async {
+        await pumpDondza(
+          tester,
+          Rotas.duelo,
+          overrides: [
+            ...sessao(),
+            ...comDuelos(duelosTeste()),
+            ...comPartida(
+              partidaPng(perguntas: [perguntaLugar], tu: 4, adversario: 3),
+            ),
+          ],
+          bottomInset: gestosFluxo,
+        );
+        await settleImages(tester);
+        await expectScreen('Duelo_Lugar');
+      });
+    });
+
     testWidgets(
       'VitoriaB',
       (tester) => capturarFluxo(
@@ -207,3 +229,13 @@ void main() {
     );
   });
 }
+
+/// A pergunta do PNG `5-lugar-de-mocambique`.
+const perguntaLugar = PerguntaQuiz(
+  id: 'gorongosa-0',
+  enunciado: 'Que lugar é este?',
+  opcoes: ['Chimanimani', 'Parque da Gorongosa', 'Cahora Bassa', 'Bazaruto'],
+  forma: FormaPergunta.fotografia,
+  imagem: 'lugares/v_gorongosa.jpg',
+  credito: 'Judy Gallagher, CC BY 2.0',
+);

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'forma_entrada.dart';
 import 'objectivo.dart';
 
 /// O perfil de quem criou conta (Nome) ou entrou (Google, Facebook, email).
@@ -18,6 +19,8 @@ class Perfil {
     this.objective,
     this.dailyQuestions = 10,
     this.photoPath,
+    this.entrada,
+    this.avisosDesafios = true,
   });
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
@@ -33,6 +36,8 @@ class Perfil {
     objective: Objectivo.fromName(json['objective'] as String?),
     dailyQuestions: json['dailyQuestions'] as int? ?? 10,
     photoPath: json['photoPath'] as String?,
+    entrada: FormaEntrada.deNome(json['entrada'] as String?),
+    avisosDesafios: json['avisosDesafios'] as bool? ?? true,
   );
 
   /// Nome completo (ex.: «Ana Macuácua»).
@@ -68,6 +73,13 @@ class Perfil {
   /// pasta da app. Tem prioridade sobre [photo].
   final String? photoPath;
 
+  /// Como entrou nesta sessão (Google, Facebook ou email); `null` nos
+  /// perfis guardados antes de se saber.
+  final FormaEntrada? entrada;
+
+  /// Avisar quando um amigo o desafia (Definições → «Desafios dos amigos»).
+  final bool avisosDesafios;
+
   /// Primeiro nome (ex.: «Ana»).
   String get firstName => _words.first;
 
@@ -90,6 +102,8 @@ class Perfil {
     Objectivo? objective,
     int? dailyQuestions,
     String? photoPath,
+    FormaEntrada? entrada,
+    bool? avisosDesafios,
   }) {
     return Perfil(
       name: name ?? this.name,
@@ -104,6 +118,8 @@ class Perfil {
       objective: objective ?? this.objective,
       dailyQuestions: dailyQuestions ?? this.dailyQuestions,
       photoPath: photoPath ?? this.photoPath,
+      entrada: entrada ?? this.entrada,
+      avisosDesafios: avisosDesafios ?? this.avisosDesafios,
     );
   }
 
@@ -120,5 +136,7 @@ class Perfil {
     'objective': objective?.name,
     'dailyQuestions': dailyQuestions,
     'photoPath': photoPath,
+    'entrada': entrada?.name,
+    'avisosDesafios': avisosDesafios,
   };
 }

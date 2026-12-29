@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/nivel_trilha.dart';
+import '../../mundo/data/repositorio_mundo.dart';
+import '../../mundo/domain/lugar.dart';
 import '../domain/disciplina.dart';
 import '../domain/fonte_ronda.dart';
 import '../domain/pergunta_quiz.dart';
@@ -29,12 +31,16 @@ abstract interface class RepositorioQuiz {
 
 /// O banco local, com a chave das respostas guardada só aqui.
 class RepositorioQuizLocal implements RepositorioQuiz {
-  RepositorioQuizLocal({AssetBundle? bundle, Random? sorte})
+  RepositorioQuizLocal({AssetBundle? bundle, Random? sorte, this._lugares})
     : _bundle = bundle ?? rootBundle,
       _sorte = sorte ?? Random();
 
   final AssetBundle _bundle;
   final Random _sorte;
+
+  /// Os lugares da Volta ao mundo: as perguntas misturadas levam a
+  /// fotografia de um de Moçambique. Sem eles, vão só com as do banco.
+  final Future<List<Lugar>> Function()? _lugares;
 
   /// Índice da opção certa de cada pergunta sorteada.
   final _chave = <String, int>{};
@@ -93,7 +99,12 @@ class RepositorioQuizLocal implements RepositorioQuiz {
         banco.disciplina(disciplina),
         quantidade: quantidade,
       ),
-      FonteMistura(:final quantidade) => _rondaMistura(banco, quantidade),
+      FonteMistura(:final quantidade) => _rondaMistura(
+        banco,
+        quantidade,
+        lugar: await _lugarDeMocambique(),
+      ),
+      FonteLugar(:final lugar) => _rondaLugar(lugar),
     };
   }
 
@@ -134,14 +145,20 @@ class RepositorioQuizLocal implements RepositorioQuiz {
   }
 
   /// As perguntas de todas as disciplinas, baralhadas: [quantidade] delas,
-  /// por ordem de nível.
-  List<PerguntaQuiz> _rondaMistura(BancoQuiz banco, int quantidade) {
+  /// por ordem de nível. Com [lugar], uma é «Que lugar é este?», com a
+  /// fotografia, num sítio ao acaso.
+  List<PerguntaQuiz> _rondaMistura(
+    BancoQuiz banco,
+    int quantidade, {
+    Lugar? lugar,
+  }) {
     final todas = [
       for (final disciplina in banco.disciplinas) ...disciplina.perguntas,
     ]..shuffle(_sorte);
-    final ronda = todas.take(quantidade).toList()
+    final doBanco = lugar == null ? quantidade : quantidade - 1;
+    final ronda = todas.take(doBanco).toList()
       ..sort((a, b) => a.nivel.index.compareTo(b.nivel.index));
-    return [
+    final perguntas = [
       for (final p in ronda)
         _pergunta(
           id: p.id,
@@ -153,6 +170,32 @@ class RepositorioQuizLocal implements RepositorioQuiz {
           explicacao: p.explicacao,
         ),
     ];
+    if (lugar != null) {
+      perguntas.insert(
+        _sorte.nextInt(perguntas.length + 1),
+        _perguntaDoLugar(lugar, 0),
+      );
+    }
+    return perguntas;
+  }
+
+  /// Um lugar de Moçambique ao acaso, para as perguntas misturadas; `null`
+  /// sem lugares. Se não se lêem, a ronda vai sem fotografia: as perguntas
+  /// do banco chegam para jogar.
+  Future<Lugar?> _lugarDeMocambique() async {
+    final lugares = _lugares;
+    if (lugares == null) return null;
+    final List<Lugar> todos;
+    try {
+      todos = await lugares();
+    } on Object {
+      return null;
+    }
+    final deCa = [
+      for (final lugar in todos)
+        if (lugar.emMocambique && lugar.perguntas.isNotEmpty) lugar,
+    ];
+    return deCa.isEmpty ? null : deCa[_sorte.nextInt(deCa.length)];
   }
 
   /// As perguntas de uma lição: até [Disciplina.perguntasPorLicao] do
@@ -250,6 +293,31 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     );
   }
 
+  /// As cinco perguntas do lugar, pela ordem (a primeira é sempre «Que
+  /// lugar é este?»), todas com a fotografia.
+  List<PerguntaQuiz> _rondaLugar(Lugar lugar) => [
+    for (var i = 0; i < lugar.perguntas.length; i++) _perguntaDoLugar(lugar, i),
+  ];
+
+  /// A pergunta [i] de [lugar], com a fotografia.
+  PerguntaQuiz _perguntaDoLugar(Lugar lugar, int i) {
+    final p = lugar.perguntas[i];
+    return _pergunta(
+      id: lugar.idPergunta(i),
+      enunciado: p.pergunta,
+      certa: p.opcoes[p.certa],
+      erradas: [
+        for (final (j, opcao) in p.opcoes.indexed)
+          if (j != p.certa) opcao,
+      ],
+      revisto: lugar.revisto,
+      forma: FormaPergunta.fotografia,
+      imagem: lugar.foto,
+      credito: lugar.credito,
+      dica: p.dica,
+    );
+  }
+
   /// Baralha as opções e guarda onde ficou a certa.
   PerguntaQuiz _pergunta({
     required String id,
@@ -260,6 +328,8 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     bool revisto = false,
     FormaPergunta forma = FormaPergunta.texto,
     String? imagem,
+    String? credito,
+    String? dica,
     String? explicacao,
   }) {
     final opcoes = [certa, ...erradas]..shuffle(_sorte);
@@ -273,6 +343,8 @@ class RepositorioQuizLocal implements RepositorioQuiz {
       revisto: revisto,
       forma: forma,
       imagem: imagem,
+      credito: credito,
+      dica: dica,
     );
   }
 
@@ -285,7 +357,9 @@ class RepositorioQuizLocal implements RepositorioQuiz {
 }
 
 final repositorioQuizProvider = Provider<RepositorioQuiz>(
-  (_) => RepositorioQuizLocal(),
+  (ref) => RepositorioQuizLocal(
+    lugares: ref.watch(repositorioMundoProvider).lugares,
+  ),
 );
 
 /// As 12 disciplinas (Outras).

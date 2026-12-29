@@ -9,6 +9,9 @@ abstract interface class ServicoLembretes {
   /// Mostra o pedido do sistema (Notificacao). `true` se o aluno deixou.
   Future<bool> pedirPermissao();
 
+  /// Se pode mostrar notificações agora, sem perguntar nada ao aluno.
+  Future<bool> temPermissao();
+
   /// Um aviso por dia, à [hora] (0–23).
   Future<void> agendar(int hora);
 
@@ -29,6 +32,10 @@ class ServicoLembretesAndroid implements ServicoLembretes {
       await _canal.invokeMethod<bool>('pedirPermissao') ?? false;
 
   @override
+  Future<bool> temPermissao() async =>
+      await _canal.invokeMethod<bool>('temPermissao') ?? false;
+
+  @override
   Future<void> agendar(int hora) =>
       _canal.invokeMethod<void>('agendar', {'hora': hora});
 
@@ -42,15 +49,22 @@ class ServicoLembretesAndroid implements ServicoLembretes {
 
 /// Para os testes: responde o que se lhe disser e lembra-se do que fez.
 class ServicoLembretesFalso implements ServicoLembretes {
-  ServicoLembretesFalso({this.deixa = true});
+  ServicoLembretesFalso({this.deixa = true, bool? permitido})
+    : permitido = permitido ?? deixa;
 
   /// A resposta ao pedido do sistema.
   bool deixa;
+
+  /// Se já pode mostrar notificações (muda com o pedido).
+  bool permitido;
   int? horaAgendada;
   var definicoesAbertas = 0;
 
   @override
-  Future<bool> pedirPermissao() async => deixa;
+  Future<bool> pedirPermissao() async => permitido = deixa;
+
+  @override
+  Future<bool> temPermissao() async => permitido;
 
   @override
   Future<void> agendar(int hora) async => horaAgendada = hora;
@@ -111,3 +125,11 @@ Future<T?> semFalhar<T>(Future<T> Function() accao) async {
     return null;
   }
 }
+
+/// Se a app pode mostrar notificações agora (Definições). Sem resposta do
+/// Android (canal em falta), conta como sim: vale o que está no perfil.
+final permissaoNotificacoesProvider = FutureProvider.autoDispose<bool>(
+  (ref) async =>
+      await semFalhar(ref.read(servicoLembretesProvider).temPermissao) ?? true,
+  retry: (_, _) => null,
+);

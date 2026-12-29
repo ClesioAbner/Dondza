@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
+import '../../core/account/forma_entrada.dart';
 import '../../core/account/perfil.dart';
 import '../../core/account/repositorio_conta.dart';
 import '../../design/design.dart';
@@ -102,7 +103,7 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
     });
     if (!certo) return;
     if (perfil != null) {
-      ref.entrar(context, perfil);
+      ref.entrar(context, perfil, FormaEntrada.email);
     } else {
       context.pushReplacement(Rotas.nome);
     }

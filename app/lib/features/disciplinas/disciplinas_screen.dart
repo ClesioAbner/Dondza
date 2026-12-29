@@ -5,13 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
+import '../mundo/widgets/cartao_volta.dart';
 import 'controlador_cadernos.dart';
 import 'data/repositorio_quiz.dart';
 import 'domain/caderno.dart';
 import 'widgets/pilha_cadernos.dart';
 
 /// Disciplinas (`actualizacao-fluxo → 2-disciplinas`): «Os teus cadernos»,
-/// os 12 numa pilha, com o Dondo sentado em cima.
+/// o cartão «Volta ao mundo» com o Dondo sentado em cima, e os 12 cadernos
+/// numa pilha.
 class EcraDisciplinas extends ConsumerWidget {
   const EcraDisciplinas({super.key});
 
@@ -50,11 +52,14 @@ class _Conteudo extends StatelessWidget {
 
   final List<Caderno> cadernos;
 
-  /// O Dondo: 158 de lado, 20 da direita, sentado 5 dentro do primeiro
-  /// caderno.
+  /// O Dondo: 158 de lado, 20 da direita, sentado 5 dentro do cartão da
+  /// Volta ao mundo.
   static const _dondo = 158.0;
   static const _direitaDondo = 20.0;
   static const _sentado = 5.0;
+
+  /// O cartão sai 4 da margem dos cadernos, de cada lado.
+  static const _margemCartao = Margem.abas - 4;
 
   static const _titulo = TextStyle(
     fontFamily: Letra.familia,
@@ -85,17 +90,14 @@ class _Conteudo extends StatelessWidget {
             ),
           ).entrar(context),
           const SizedBox(height: 24),
-          // O Dondo vai preso à pilha: fica sentado no primeiro caderno
-          // mesmo quando o título cresce com a letra grande.
+          // O Dondo vai preso ao cartão: fica sentado nele mesmo quando o
+          // título cresce com a letra grande.
           Stack(
             clipBehavior: Clip.none,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
-                child: PilhaCadernos(
-                  cadernos: cadernos,
-                  onAbrir: (caderno) => context.go(Rotas.percebe(caderno.id)),
-                ),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: _margemCartao),
+                child: CartaoVolta(),
               ),
               Positioned(
                 top: _sentado - _dondo,
@@ -110,6 +112,14 @@ class _Conteudo extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+            child: PilhaCadernos(
+              cadernos: cadernos,
+              onAbrir: (caderno) => context.go(Rotas.percebe(caderno.id)),
+            ),
           ),
         ],
       ),

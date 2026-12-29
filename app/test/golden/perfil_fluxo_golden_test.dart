@@ -19,6 +19,22 @@ void main() {
       ...lembretes(ServicoLembretesFalso()),
     ];
 
+    // Conta nova (sem desenho no fluxo): nome comprido, sem escola nem
+    // fotografia, as medalhas a cinzento.
+    testWidgets(
+      'PerfilNovo',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.perfil,
+        'PerfilNovo',
+        perfil: contaNova,
+        extra: [
+          ...comPerfil(numeros: NumerosContaNova()),
+          ...lembretes(ServicoLembretesFalso()),
+        ],
+      ),
+    );
+
     for (final (rota, nome) in [
       (Rotas.perfil, 'Perfil'),
       (Rotas.editarPerfil, 'EditarPerfil'),
@@ -28,6 +44,7 @@ void main() {
       // Sem desenho no fluxo: seguem os cartões e os grupos do Perfil.
       (Rotas.medalhas, 'Medalhas'),
       (Rotas.privacidade, 'Privacidade'),
+      (Rotas.creditos, 'Creditos'),
       (Rotas.liga, 'Liga'),
     ]) {
       testWidgets(

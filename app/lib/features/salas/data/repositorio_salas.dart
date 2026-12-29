@@ -5,10 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../disciplinas/data/repositorio_quiz.dart';
 import '../../disciplinas/domain/fonte_ronda.dart';
+import '../../disciplinas/domain/pergunta_quiz.dart';
 import '../../jogar/data/repositorio_duelos.dart';
 import '../../jogar/domain/jogador.dart';
+import '../domain/cultura.dart';
 import '../domain/jogo_grupo.dart';
 import '../domain/sala.dart';
+import 'repositorio_bandeiras.dart';
 
 /// As salas com amigos e os jogos a quatro (salas e Duelo de bandeiras).
 ///
@@ -52,6 +55,18 @@ abstract interface class RepositorioSalas {
   /// Manda a resposta da pergunta [pergunta]; [escolhida] é `null` se o
   /// tempo acabou. Devolve a correcção e quem mais acertou.
   Future<RespostaGrupo> responder(String jogo, String pergunta, int? escolhida);
+
+  /// No Duelo de bandeiras, a pergunta de cultura do país da bandeira
+  /// [pergunta], que tens de ter acertado; `null` se o país não a tem.
+  Future<PerguntaQuiz?> cultura(String jogo, String pergunta);
+
+  /// Manda a resposta da pergunta de cultura. Vale só o carimbo: os pontos
+  /// do jogo não mudam.
+  Future<RespostaBandeira> responderCultura(
+    String jogo,
+    String pergunta,
+    int escolhida,
+  );
 }
 
 /// Sem servidor: as perguntas vêm do banco do quiz; os colegas entram na
@@ -65,7 +80,9 @@ class RepositorioSalasFalso implements RepositorioSalas {
     this.acerto = 0.6,
     List<Sala>? abertas,
     this._novoCodigo,
-  }) : _sorte = sorte ?? Random() {
+    RepositorioBandeiras? bandeiras,
+  }) : _sorte = sorte ?? Random(),
+       _bandeiras = bandeiras ?? RepositorioBandeirasLocal(sorte: sorte) {
     // Por omissão, a sala do PNG do Codigo_Sala: a Adélia à espera, com o
     // Mário.
     for (final sala in abertas ?? [exemplo]) {
@@ -74,6 +91,7 @@ class RepositorioSalasFalso implements RepositorioSalas {
   }
 
   final RepositorioQuiz _quiz;
+  final RepositorioBandeiras _bandeiras;
   final Random _sorte;
   final Duration chegada;
   final double acerto;
@@ -239,14 +257,13 @@ class RepositorioSalasFalso implements RepositorioSalas {
       ),
       DueloBandeiras() => (
         [Jogador.tu, ..._adversarios],
-        (await _quiz.novaRonda(const FonteGeo(ModoGeo.escolhe)))
-            .take(DueloBandeiras.rondas)
-            .toList(),
+        await _bandeiras.ronda(DueloBandeiras.rondas),
       ),
     };
     final id = 'grupo-${++_contador}';
     _jogo = _Jogo(
       id: id,
+      bandeiras: origem is DueloBandeiras,
       outros: [
         for (final j in jogadores)
           if (!j.souEu) j.id,
@@ -281,16 +298,57 @@ class RepositorioSalasFalso implements RepositorioSalas {
       throw StateError('A pergunta $pergunta não está em jogo.');
     }
     // A chave fica no banco: pede-se a correcção como o servidor faria.
-    final correcao = await _quiz.verificar(pergunta, escolhida ?? 0);
-    if (atual.respondidas.length == atual.perguntas.length) _jogo = null;
+    final correcao = atual.bandeiras
+        ? await _bandeiras.verificar(pergunta, escolhida)
+        : RespostaBandeira(
+            indiceCerto: (await _quiz.verificar(
+              pergunta,
+              escolhida ?? 0,
+            )).indiceCerto,
+          );
+    if (escolhida == correcao.indiceCerto) atual.certas.add(pergunta);
+    // O Duelo de bandeiras fica aberto: depois da última bandeira ainda
+    // pode vir a pergunta de cultura.
+    if (!atual.bandeiras &&
+        atual.respondidas.length == atual.perguntas.length) {
+      _jogo = null;
+    }
     return RespostaGrupo(
       escolhida: escolhida,
       indiceCerto: correcao.indiceCerto,
+      curiosidade: correcao.curiosidade,
       outrosCertos: {
         for (final outro in atual.outros)
           if (_sorte.nextDouble() < acerto) outro,
       },
     );
+  }
+
+  @override
+  Future<PerguntaQuiz?> cultura(String jogo, String pergunta) async {
+    final atual = _jogo;
+    if (atual == null || atual.id != jogo || !atual.certas.contains(pergunta)) {
+      throw StateError('A bandeira $pergunta não foi acertada neste jogo.');
+    }
+    final cultura = await _bandeiras.cultura(pergunta);
+    if (cultura != null) atual.culturas.add(cultura.id);
+    return cultura;
+  }
+
+  @override
+  Future<RespostaBandeira> responderCultura(
+    String jogo,
+    String pergunta,
+    int escolhida,
+  ) async {
+    final atual = _jogo;
+    if (atual == null ||
+        atual.id != jogo ||
+        !atual.culturas.contains(pergunta) ||
+        !atual.respondidas.add(pergunta)) {
+      throw StateError('A pergunta $pergunta não está em jogo.');
+    }
+    return _bandeiras.verificar(pergunta, escolhida);
   }
 }
 
@@ -355,12 +413,26 @@ class _SalaViva {
 
 /// O jogo em curso, do lado do «servidor».
 class _Jogo {
-  _Jogo({required this.id, required this.outros, required this.perguntas});
+  _Jogo({
+    required this.id,
+    required this.bandeiras,
+    required this.outros,
+    required this.perguntas,
+  });
 
   final String id;
+
+  /// O Duelo de bandeiras: as perguntas são do [RepositorioBandeiras].
+  final bool bandeiras;
   final List<String> outros;
   final List<String> perguntas;
   final respondidas = <String>{};
+
+  /// As que acertaste: só essas dão a pergunta de cultura.
+  final certas = <String>{};
+
+  /// As perguntas de cultura dadas.
+  final culturas = <String>{};
 }
 
 final repositorioSalasProvider = Provider<RepositorioSalas>(

@@ -2,6 +2,7 @@
 // comparar com `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png`.
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
+import 'package:dondza/features/salas/controlador_cultura.dart';
 import 'package:dondza/features/salas/data/repositorio_salas.dart';
 import 'package:dondza/features/salas/domain/sala.dart';
 import 'package:flutter/widgets.dart' show EditableText, FocusManager;
@@ -109,6 +110,56 @@ void main() {
         Rotas.jogoGrupo,
         'Duelo4',
         extra: [...comSalas(salasTeste()), ...comJogoGrupo(duelo4Png())],
+      ),
+    );
+
+    // `10-batalha-de-bandeiras/2-cultura` e `3-carimbado`.
+    testWidgets(
+      'Duelo4_Cultura',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.jogoGrupo,
+        'Duelo4_Cultura',
+        extra: [
+          ...comSalas(salasTeste()),
+          ...comJogoGrupo(duelo4Cultura()),
+          ...comCultura(const CulturaDuelo.pergunta(culturaPng)),
+        ],
+      ),
+    );
+
+    for (final (nome, ganhou) in [
+      ('Duelo4_Carimbado', true),
+      ('Duelo4_Quase', false),
+    ]) {
+      testWidgets(
+        nome,
+        (tester) => capturarFluxo(
+          tester,
+          Rotas.jogoGrupo,
+          nome,
+          extra: [
+            ...comSalas(salasTeste()),
+            ...comJogoGrupo(duelo4Cultura()),
+            ...comCultura(
+              CulturaDuelo.fim((curiosidade: curiosidadePng, ganhou: ganhou)),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // `4-a-nossa-bandeira`: Moçambique vem logo com a pergunta de cultura.
+    testWidgets(
+      'Duelo4_Mocambique',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.jogoGrupo,
+        'Duelo4_Mocambique',
+        extra: [
+          ...comSalas(salasTeste()),
+          ...comJogoGrupo(duelo4Cultura(pergunta: perguntaMocambique)),
+        ],
       ),
     );
   });

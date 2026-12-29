@@ -1,4 +1,5 @@
 import '../../../core/nivel_trilha.dart';
+import '../../mundo/domain/lugar.dart';
 
 /// De onde vêm as perguntas de uma ronda.
 sealed class FonteRonda {
@@ -124,4 +125,21 @@ final class FonteMistura extends FonteRonda {
 
   @override
   int get hashCode => Object.hash(FonteMistura, quantidade);
+}
+
+/// As cinco perguntas de um lugar da Volta ao mundo, com a fotografia.
+final class FonteLugar extends FonteRonda {
+  const FonteLugar(this.lugar);
+
+  final Lugar lugar;
+
+  @override
+  String get disciplina => 'geo';
+
+  @override
+  bool operator ==(Object other) =>
+      other is FonteLugar && other.lugar.id == lugar.id;
+
+  @override
+  int get hashCode => Object.hash(FonteLugar, lugar.id);
 }

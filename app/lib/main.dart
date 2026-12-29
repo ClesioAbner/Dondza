@@ -12,6 +12,7 @@ import 'features/conta/apagar_conta.dart';
 import 'features/estudo/data/gerador_perguntas.dart';
 import 'features/estudo/data/repositorio_estudo.dart';
 import 'features/lembretes/servico_lembretes.dart';
+import 'features/mundo/data/repositorio_mundo.dart';
 import 'features/progresso/data/repositorio_registo.dart';
 
 Future<void> main() async {
@@ -23,8 +24,8 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const ['flag-icons'], texto);
   });
 
-  // O perfil, as definições, o Caminho, o registo e os
-  // documentos de estudo são lidos antes do primeiro ecrã.
+  // O perfil, as definições, o Caminho, o registo, os documentos de estudo
+  // e a Volta ao mundo são lidos antes do primeiro ecrã.
   final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(
       allowList: {
@@ -33,6 +34,8 @@ Future<void> main() async {
         RepositorioLembretesLocal.chave,
         RepositorioEstudoLocal.chave,
         RepositorioEstudoLocal.chaveConsentimento,
+        RepositorioMundoLocal.chave,
+        RepositorioMundoLocal.chaveDicas,
         RepositorioContaFalso.key,
         RepositorioDefinicoesLocal.key,
       },
@@ -56,6 +59,9 @@ Future<void> main() async {
         ),
         repositorioLembretesProvider.overrideWithValue(
           RepositorioLembretesLocal(prefs),
+        ),
+        repositorioMundoProvider.overrideWithValue(
+          RepositorioMundoLocal(prefs),
         ),
         repositorioEstudoProvider.overrideWith(
           (ref) => RepositorioEstudoLocal(
