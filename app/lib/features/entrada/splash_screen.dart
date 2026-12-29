@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,14 +10,14 @@ import '../../app/rotas.dart';
 import '../../core/account/controlador_conta.dart';
 import '../../design/design.dart';
 
-/// Splash: o símbolo, «dondza» e «Um degrau de cada vez.». Passa sozinho
-/// quando a animação acaba (ou ao tocar): para o Início com sessão, para a
-/// Capa sem ela.
+/// Splash: o laranja da Dondza, «Dondza» em grande e o Dondo a acenar, a
+/// sair por baixo do ecrã. Continua o splash do sistema (o mesmo laranja e
+/// o mesmo Dondo). Passa sozinho (ou ao tocar): para o Início com sessão,
+/// para a Capa sem ela.
 class EcraSplash extends ConsumerStatefulWidget {
   const EcraSplash({super.key});
 
-  /// O tempo das animações dos HTML (a última entra aos 0,7 s e dura 0,55 s)
-  /// e um pouco para se ler.
+  /// O bastante para o Dondo entrar e acenar uma vez.
   static const espera = Duration(milliseconds: 1800);
 
   @override
@@ -44,35 +46,64 @@ class _EstadoSplash extends ConsumerState<EcraSplash> {
     context.go(comSessao ? Rotas.inicio : Rotas.capa);
   }
 
-  static const _atrasoPalavra = Duration(milliseconds: 500);
-  static const _atrasoFrase = Duration(milliseconds: 700);
+  static const _atrasoDondo = Duration(milliseconds: 250);
+
+  /// Onde começa «Dondza», em fracção da altura (como na referência).
+  static const _topoPalavra = 0.19;
+
+  /// O Dondo: 480 num ecrã de 852, menos em ecrãs baixos, para não tapar
+  /// a palavra; os pés ficam um pouco abaixo da borda.
+  static const _dondoMaximo = 480.0;
+  static const _dondoFraccao = 0.56;
+  static const _abaixoDaBorda = 21.0;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: CorExtra.branco,
-      body: Tocavel(
-        onTap: _seguir,
-        rotulo: 'Continuar',
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: SizedBox.expand(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SimboloDondza(tamanho: 112).surgir(context),
-                  // 18 de intervalo e 4 da linha onde o HTML põe o símbolo.
-                  const SizedBox(height: 22),
-                  const PalavraDondza(tamanho: 42)
-                      .entrar(context, atraso: _atrasoPalavra),
-                  const SizedBox(height: 18),
-                  Text(
-                    'Um degrau de cada vez.',
-                    style: Letra.corpo.copyWith(height: Letra.alturaNormal),
-                  ).entrar(context, atraso: _atrasoFrase),
-                ],
+    final altura = MediaQuery.sizeOf(context).height;
+    final dondo = math.min(_dondoMaximo, altura * _dondoFraccao);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: Cor.laranja,
+        body: Tocavel(
+          onTap: _seguir,
+          rotulo: 'Dondza. Continuar',
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0, 0.15),
+                radius: 0.9,
+                colors: CorExtra.splashLaranja,
               ),
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              clipBehavior: Clip.hardEdge,
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: -_abaixoDaBorda,
+                  height: dondo,
+                  child: OverflowBox(
+                    maxWidth: dondo,
+                    child: DondoReaccao(
+                      EstadoDondo.recebe,
+                      tamanho: dondo,
+                      adormecerApos: null,
+                    ),
+                  ).entrar(context, atraso: _atrasoDondo),
+                ),
+                Positioned(
+                  left: Margem.ecra,
+                  right: Margem.ecra,
+                  top: altura * _topoPalavra,
+                  child: const FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: PalavraDondza(tamanho: 104),
+                  ).surgir(context),
+                ),
+              ],
             ),
           ),
         ),

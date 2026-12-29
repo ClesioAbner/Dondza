@@ -54,7 +54,7 @@ Future<void> perguntarLembrete(
   if (context.mounted) context.go(depois);
 }
 
-/// A hora do lembrete quando o perfil não tem nenhuma (Plano: 18:00).
+/// A hora do lembrete quando o perfil não tem nenhuma (conta nova: 18:00).
 const horaLembrete = 18;
 
 /// «18:00».

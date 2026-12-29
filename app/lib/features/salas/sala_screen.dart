@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
+import '../../core/account/controlador_conta.dart';
+import '../../core/account/perfil.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
 import '../jogar/domain/jogador.dart';
@@ -13,12 +16,17 @@ import 'controlador_jogo_grupo.dart';
 import 'data/repositorio_salas.dart';
 import 'domain/jogo_grupo.dart';
 import 'domain/sala.dart';
+import 'widgets/carteiras_sala.dart';
+import 'widgets/escolha_lugares.dart';
 import 'widgets/folha_jogador.dart';
-import 'widgets/vaga_jogador.dart';
+import 'widgets/folha_jogo.dart';
+import 'widgets/quadro_codigo.dart';
 
-/// Sala: a sala de espera, ao vivo. O código para partilhar, quem já entrou
-/// (tocar num colega abre a folha do Jogador) e «Começar jogo», só para
-/// quem criou a sala. Quando o jogo começa, abre-se o jogo.
+/// Sala: a sala de espera da turma, ao vivo. O código a giz no quadro
+/// (tocar copia-o), «Quantos jogam?» e as carteiras de quem já entrou.
+/// Quem manda na sala muda o jogo e os lugares, chama mais colegas e
+/// começa; os outros esperam por essa pessoa. Quando o jogo começa, abre-se
+/// o jogo. Cada um joga por si.
 class EcraSala extends ConsumerStatefulWidget {
   const EcraSala({super.key, required this.codigo});
 
@@ -34,28 +42,40 @@ class _EstadoSala extends ConsumerState<EcraSala> {
 
   RepositorioSalas get _repositorio => ref.read(repositorioSalasProvider);
 
+  static const _semLigacao = 'Sem ligação. Tenta outra vez.';
+
   void _sair() {
     unawaited(_repositorio.sair(widget.codigo).catchError((Object _) {}));
-    context.popOrGo(Rotas.criarSala);
+    context.popOrGo(Rotas.jogar);
   }
 
-  Future<void> _partilhar(Sala sala, {required bool noWhatsApp}) async {
+  /// Corre [accao] no servidor; se falhar, avisa.
+  Future<void> _pedir(Future<void> Function() accao) async {
     try {
-      await ref
-          .read(partilhaProvider)
-          .partilhar(sala.convite, noWhatsApp: noWhatsApp);
+      await accao();
+    } on Object {
+      if (mounted) avisarFalha(context, _semLigacao);
+    }
+  }
+
+  Future<void> _copiar(Sala sala) async {
+    await Clipboard.setData(ClipboardData(text: sala.codigo));
+    if (mounted) avisarFalha(context, 'Código copiado.');
+  }
+
+  /// «Chamar mais»: a folha de partilha do Android, com o código.
+  Future<void> _chamar(Sala sala) async {
+    try {
+      await ref.read(partilhaProvider).partilhar(sala.convite);
     } on Object {
       if (mounted) avisarFalha(context, 'Não foi possível partilhar.');
     }
   }
 
-  /// «Começar jogo» (quem criou a sala): a sala avisa todos.
-  Future<void> _pedirInicio() async {
-    try {
-      await _repositorio.comecar(widget.codigo);
-    } on Object {
-      if (mounted) avisarFalha(context, 'Sem ligação. Tenta outra vez.');
-    }
+  Future<void> _mudarJogo(Sala sala) async {
+    final config = await abrirFolhaJogo(context, atual: sala.config);
+    if (config == null || config == sala.config || !mounted) return;
+    await _pedir(() => _repositorio.mudarJogo(widget.codigo, config));
   }
 
   /// A sala diz que começou: as perguntas e o jogo.
@@ -68,13 +88,14 @@ class _EstadoSala extends ConsumerState<EcraSala> {
           .comecar(JogoDaSala(codigo: sala.codigo, config: sala.config));
       if (mounted) context.go(Rotas.jogoGrupo);
     } on Object {
-      if (mounted) avisarFalha(context, 'Sem ligação. Tenta outra vez.');
+      if (mounted) avisarFalha(context, _semLigacao);
     } finally {
       _aComecar = false;
     }
   }
 
-  Future<void> _colega(Jogador jogador) async {
+  Future<void> _colega(String id, Sala sala) async {
+    final jogador = sala.jogadores.firstWhere((j) => j.id == id);
     final accao = await abrirFolhaJogador(context, jogador);
     if (accao == null || !mounted) return;
     try {
@@ -87,7 +108,7 @@ class _EstadoSala extends ConsumerState<EcraSala> {
           if (mounted) avisarFalha(context, 'Bloqueaste ${jogador.nome}.');
       }
     } on Object {
-      if (mounted) avisarFalha(context, 'Sem ligação. Tenta outra vez.');
+      if (mounted) avisarFalha(context, _semLigacao);
     }
   }
 
@@ -99,11 +120,10 @@ class _EstadoSala extends ConsumerState<EcraSala> {
         unawaited(_jogar(sala));
       }
     });
-    final sala = ref.watch(provider);
-    return switch (sala) {
+    return switch (ref.watch(provider)) {
       AsyncData(:final value) => _salaDeEspera(value),
       AsyncError(:final error) => EcraPasso(
-        titulo: 'Sala de espera',
+        titulo: 'Sala da turma',
         onVoltar: _sair,
         filhos: [
           Expanded(
@@ -114,7 +134,7 @@ class _EstadoSala extends ConsumerState<EcraSala> {
         ],
       ),
       _ => EcraPasso(
-        titulo: 'Sala de espera',
+        titulo: 'Sala da turma',
         onVoltar: _sair,
         filhos: const [Expanded(child: ACarregar())],
       ),
@@ -122,99 +142,130 @@ class _EstadoSala extends ConsumerState<EcraSala> {
   }
 
   Widget _salaDeEspera(Sala sala) {
-    final vazios = Sala.lugares - sala.jogadores.length;
+    final perfil = ref.watch(contaProvider).profile;
+    final largura = MediaQuery.sizeOf(context).width - 2 * Margem.ecra;
     return EcraPasso(
-      titulo: 'Sala de espera',
       onVoltar: _sair,
+      rotuloTopo: 'Sair da sala',
+      direitaTopo: sala.souAnfitriao
+          ? _MudarJogo(onTap: () => _mudarJogo(sala))
+          : null,
       filhos: [
-        const SizedBox(height: 12),
-        _CartaoCodigo(
-          sala: sala,
-          onPartilhar: () => _partilhar(sala, noWhatsApp: true),
-        ).entrar(context),
-        const SizedBox(height: 18),
         Semantics(
           header: true,
           child: Text(
-            '${sala.jogadores.length} de ${Sala.lugares} jogadores',
-            style: Letra.contador.copyWith(color: Cor.textoSecundario),
+            'Sala de ${_nome(sala.anfitriao, perfil)}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Letra.pergunta.copyWith(
+              fontSize: 34,
+              height: 1.15,
+              letterSpacing: -1.2,
+            ),
           ),
-        ),
+        ).entrar(context),
+        const SizedBox(height: 12),
+        QuadroCodigo(
+          sala: sala,
+          onCopiar: () => _copiar(sala),
+        ).entrar(context, atraso: const Duration(milliseconds: 80)),
         const SizedBox(height: 16),
-        // Com a letra grande, os lugares descem para outra linha.
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          runSpacing: 12,
-          children: [
-            for (final (i, jogador) in sala.jogadores.indexed)
-              VagaJogador(
-                jogador: jogador,
-                cor: VagaJogador.cores[i % VagaJogador.cores.length],
-                onTap: jogador.souEu ? null : () => _colega(jogador),
-              ).surgir(context),
-            for (var i = 0; i < vazios; i++)
-              VagaJogador.convidar(
-                onTap: () => _partilhar(sala, noWhatsApp: false),
-              ),
-          ],
+        EscolhaLugares(
+          sala: sala,
+          onEscolher: sala.souAnfitriao
+              ? (n) => _pedir(() => _repositorio.mudarLugares(widget.codigo, n))
+              : null,
         ),
         const Spacer(),
+        const SizedBox(height: 20),
+        CarteirasSala(
+          lugares: sala.lugares,
+          largura: largura,
+          ocupantes: [for (final j in sala.jogadores) _ocupante(j, perfil)],
+          onTocar: (ocupante) => _colega(ocupante.id, sala),
+        ),
+        const SizedBox(height: 12),
+        const Spacer(),
       ],
-      rodape: sala.souAnfitriao
-          ? Botao(
-              'Começar jogo',
-              relevo: true,
-              onTap: sala.podeComecar ? _pedirInicio : null,
-            )
-          : Botao('À espera de ${sala.anfitriao.nome}…', onTap: null),
+      rodape: _Botoes(
+        sala: sala,
+        anfitriao: _nome(sala.anfitriao, perfil),
+        onChamar: () => _chamar(sala),
+        onComecar: () => _pedir(() => _repositorio.comecar(widget.codigo)),
+      ),
     );
   }
+
+  /// Tu apareces com o teu primeiro nome e a tua fotografia.
+  static String _nome(Jogador jogador, Perfil? perfil) =>
+      jogador.souEu && perfil != null ? perfil.firstName : jogador.nome;
+
+  static Ocupante _ocupante(Jogador jogador, Perfil? perfil) => Ocupante(
+    id: jogador.souEu && perfil != null ? perfil.identificador : jogador.id,
+    nome: _nome(jogador, perfil),
+    foto: jogador.souEu ? perfil?.photo : jogador.foto,
+    ficheiro: jogador.souEu ? perfil?.photoPath : null,
+    souEu: jogador.souEu,
+  );
 }
 
-/// O cartão do código: «Código da sala», «482 915» e «Partilhar no
-/// WhatsApp». O cartão inteiro partilha (alvo grande).
-class _CartaoCodigo extends StatelessWidget {
-  const _CartaoCodigo({required this.sala, required this.onPartilhar});
+/// «Mudar o jogo», em verde, no canto do topo.
+class _MudarJogo extends StatelessWidget {
+  const _MudarJogo({required this.onTap});
 
-  /// Os textos de 13 ficam numa linha da letra de 16 (a do cartão no HTML).
-  static const _linha = 16 * Letra.alturaNormal / 13;
-
-  final Sala sala;
-  final VoidCallback onPartilhar;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Tocavel(
-      onTap: onPartilhar,
-      rotulo:
-          'Código da sala: ${sala.codigo.split('').join(' ')}. '
-          'Partilhar no WhatsApp',
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          color: CorExtra.branco,
-          borderRadius: BorderRadius.circular(Raio.cartao),
-          boxShadow: Sombra.cartao,
-        ),
-        child: Column(
-          children: [
-            Text('Código da sala', style: Letra.apoio.copyWith(height: _linha)),
-            const SizedBox(height: 6),
-            Text(
-              sala.textoCodigo,
-              style: Letra.destaque.copyWith(
-                fontSize: 48,
-                letterSpacing: 48 * 0.08,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Partilhar no WhatsApp',
-              style: Letra.contador.copyWith(color: Cor.verde, height: _linha),
-            ),
-          ],
+      onTap: onTap,
+      child: SizedBox(
+        height: Altura.toque,
+        child: Center(
+          widthFactor: 1,
+          child: Text(
+            'Mudar o jogo',
+            style: Letra.seccao.copyWith(color: Cor.verdeEscuro),
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Em baixo: «Chamar mais» enquanto houver lugares e «Começar» (com 2 ou
+/// mais) para quem manda na sala; os outros vêem «À espera de …».
+class _Botoes extends StatelessWidget {
+  const _Botoes({
+    required this.sala,
+    required this.anfitriao,
+    required this.onChamar,
+    required this.onComecar,
+  });
+
+  final Sala sala;
+
+  /// O nome de quem manda na sala.
+  final String anfitriao;
+  final VoidCallback onChamar;
+  final VoidCallback onComecar;
+
+  @override
+  Widget build(BuildContext context) {
+    final principal = sala.souAnfitriao
+        ? Botao(
+            'Começar',
+            relevo: true,
+            onTap: sala.podeComecar ? onComecar : null,
+          )
+        : Botao('À espera de $anfitriao', onTap: null);
+    if (sala.cheia) return principal;
+    return Row(
+      children: [
+        Expanded(child: Botao.suave('Chamar mais', onTap: onChamar)),
+        const SizedBox(width: 12),
+        Expanded(child: principal),
+      ],
     );
   }
 }

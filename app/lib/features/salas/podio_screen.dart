@@ -24,7 +24,7 @@ class EcraPodio extends ConsumerWidget {
     final origem = partida.origem;
     final (voltar, deNovo) = switch (origem) {
       JogoDaSala(:final codigo) => (Rotas.sala(codigo), Rotas.sala(codigo)),
-      DueloBandeiras() => (Rotas.batalhas, Rotas.bandeiras),
+      DueloBandeiras() => (Rotas.jogar, Rotas.bandeiras),
     };
     final lugar = partida.lugarDeTu;
     return EcraPasso(

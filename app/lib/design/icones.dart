@@ -16,6 +16,8 @@ abstract final class Icones {
   static const chama =
       'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z';
   static const mais = 'M12 5v14M5 12h14';
+  static const outraVez =
+      'M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3M5 3v5h5M19 21v-5h-5';
   static const fechar = 'M6 6l12 12M18 6L6 18';
   static const certo = 'M5 12.5l4.5 4.5L19 7';
   static const voltar = 'M15 5l-7 7 7 7';
@@ -40,6 +42,9 @@ abstract final class Icones {
   /// Dois cursores (as Definições na lista do Perfil).
   static const ajustes =
       'M4 8h9M19 8h1M4 16h1M11 16h9M16 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z';
+
+  /// Um envelope (Continuar com email).
+  static const email = 'M3 6h18v12H3zM3 7l9 6 9-6';
   static const definicoes =
       'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2';
 }

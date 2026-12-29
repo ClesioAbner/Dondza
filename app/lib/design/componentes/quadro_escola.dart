@@ -15,6 +15,8 @@ class QuadroEscola extends StatefulWidget {
     required this.desenho,
     this.descricao,
     this.escrever = false,
+    this.altura = alturaOmissao,
+    this.giz = true,
   });
 
   /// O que está escrito no quadro (a imagem do tema, ou o miolo da
@@ -26,8 +28,13 @@ class QuadroEscola extends StatefulWidget {
   final String? descricao;
   final bool escrever;
 
-  /// A altura toda, da moldura à calha.
-  static const altura = 292.0;
+  /// A altura toda, da moldura à calha: 292 no Percebe, menos na Sala.
+  final double altura;
+
+  /// Os dois paus de giz na calha (a Sala tem lá o Dondo).
+  final bool giz;
+
+  static const alturaOmissao = 292.0;
   static const moldura = 11.0;
   static const alturaCalha = 11.0;
 
@@ -80,7 +87,7 @@ class _QuadroEscolaState extends State<QuadroEscola>
       );
     }
     return SizedBox(
-      height: QuadroEscola.altura,
+      height: widget.altura,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -92,11 +99,12 @@ class _QuadroEscolaState extends State<QuadroEscola>
             child: _Moldura(child: desenho),
           ),
           // Os dois paus de giz pousados na madeira de baixo.
-          const Positioned(
-            right: QuadroEscola.saliencia + _Giz.daDireita,
-            bottom: QuadroEscola.alturaCalha + 1,
-            child: _Giz(),
-          ),
+          if (widget.giz)
+            const Positioned(
+              right: QuadroEscola.saliencia + _Giz.daDireita,
+              bottom: QuadroEscola.alturaCalha + 1,
+              child: _Giz(),
+            ),
           const Positioned(
             left: 0,
             right: 0,

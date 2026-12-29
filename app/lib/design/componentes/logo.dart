@@ -1,38 +1,46 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../cores.dart';
 import '../letra.dart';
+import '../medidas.dart';
+import 'imagem.dart';
 
-/// O símbolo da Dondza: o «D» branco com o degrau verde e o ponto laranja,
-/// num quadrado verde de cantos redondos (o SVG dos HTML).
-class SimboloDondza extends StatelessWidget {
-  const SimboloDondza({super.key, this.tamanho = 36});
+/// O ícone da Dondza: o Dondo a acenar num quadrado laranja de cantos
+/// redondos, o mesmo do ícone da app (`marca/preparar_marca.ps1`).
+class IconeDondza extends StatelessWidget {
+  const IconeDondza({super.key, this.tamanho = 46});
 
   final double tamanho;
-
-  static const _svg =
-      '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-      '<rect width="64" height="64" rx="18" fill="#336A4C"/>'
-      '<path d="M16 13h15c12 0 21 8 21 19s-9 19-21 19H16z" fill="#FFFFFF"/>'
-      '<path d="M22 43h8v-8h8v-8h7" fill="none" stroke="#336A4C" '
-      'stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-      '<circle cx="26" cy="23" r="4.5" fill="#EA580C"/>'
-      '</svg>';
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'DONDZA',
+      label: 'Dondza',
       image: true,
-      child: SvgPicture.string(_svg, width: tamanho, height: tamanho),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(boxShadow: Sombra.suave),
+        child: ClipRRect(
+          // Os cantos do ícone adaptativo do Android: cerca de 22 %.
+          borderRadius: BorderRadius.circular(tamanho * 0.22),
+          child: Imagem(
+            'marca/icone_dondza.png',
+            largura: tamanho,
+            altura: tamanho,
+            reduzir: true,
+          ),
+        ),
+      ),
     );
   }
 }
 
-/// A palavra «dondza» em minúsculas, peso 800, -0.045 em.
+/// A palavra «Dondza»: Nunito 800, apertada (-0,04 em).
 class PalavraDondza extends StatelessWidget {
-  const PalavraDondza({super.key, this.tamanho = 26, this.cor = Cor.texto});
+  const PalavraDondza({
+    super.key,
+    this.tamanho = 38,
+    this.cor = CorExtra.branco,
+  });
 
   final double tamanho;
   final Color cor;
@@ -41,10 +49,14 @@ class PalavraDondza extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: Text(
-        'dondza',
+        'Dondza',
+        maxLines: 1,
+        // O logo não cresce com a letra do telemóvel: é um desenho.
+        textScaler: TextScaler.noScaling,
         style: Letra.titulo.copyWith(
           fontSize: tamanho,
-          letterSpacing: -0.045 * tamanho,
+          height: 1,
+          letterSpacing: -0.04 * tamanho,
           color: cor,
         ),
       ),

@@ -9,20 +9,27 @@
       { "name": "Cátia", "points": 1420 },
       { "name": "Beto", "points": 1380, "photo": "s_aluno" },
       { "name": "Hélder", "points": 1290, "photo": "s_splash" },
-      { "name": "Ana", "points": 1140, "me": true },
       { "name": "Eva", "points": 1090, "photo": "s_livro" },
       { "name": "Dinis", "points": 980 },
       { "name": "Fátima", "points": 940 },
-      { "name": "Gil", "points": 870 }
+      { "name": "Gil", "points": 870 },
+      { "name": "Inês", "points": 810 },
+      { "name": "Jorge", "points": 760 },
+      { "name": "Lúcia", "points": 690 },
+      { "name": "Mário", "points": 600 },
+      { "name": "Ana", "points": 520, "me": true },
+      { "name": "Nádia", "points": 470 },
+      { "name": "Óscar", "points": 410 },
+      { "name": "Paulo", "points": 350 }
     ],
     "turma": [
-      { "name": "Ana", "points": 1140, "me": true },
-      { "name": "Beto", "points": 980, "photo": "s_aluno" },
-      { "name": "Cátia", "points": 910 },
-      { "name": "Dinis", "points": 870 },
-      { "name": "Eva", "points": 820, "photo": "s_livro" },
-      { "name": "Hélder", "points": 790, "photo": "s_splash" },
-      { "name": "Fátima", "points": 760 }
+      { "name": "Rui", "points": 760 },
+      { "name": "Ana", "points": 520, "me": true },
+      { "name": "Sara", "points": 490, "photo": "s_estudo" },
+      { "name": "Tomás", "points": 450 },
+      { "name": "Vera", "points": 380 },
+      { "name": "Zito", "points": 300 },
+      { "name": "Célia", "points": 270 }
     ],
     "escola": [
       { "name": "10.ª B", "points": 6310, "me": true },

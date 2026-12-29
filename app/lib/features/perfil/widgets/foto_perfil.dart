@@ -1,72 +1,40 @@
-import 'dart:io';
-
 import 'package:flutter/widgets.dart';
 
 import '../../../core/account/perfil.dart';
-import '../../../core/imagens.dart';
 import '../../../design/design.dart';
 
-/// A fotografia redonda do aluno, com um anel por fora (o `box-shadow` dos
-/// HTML: não ocupa espaço). Mostra a fotografia escolhida, a de exemplo ou,
-/// sem nenhuma, as iniciais.
+/// O [Avatar] de quem tem sessão: a fotografia escolhida, a de exemplo ou o
+/// bicho dela.
 class FotoPerfil extends StatelessWidget {
   const FotoPerfil({
     super.key,
     required this.perfil,
     required this.tamanho,
-    required this.anel,
-    required this.corAnel,
+    this.anel = 0,
+    this.corAnel = CorExtra.branco,
+    this.redondo = true,
   });
 
   final Perfil perfil;
   final double tamanho;
 
-  /// A largura do anel: 3 no Perfil, 4 no EditarPerfil.
+  /// A largura do anel: 3 no Perfil, 4 no EditarPerfil, 0 no menu.
   final double anel;
   final Color corAnel;
 
+  /// Quadrada na fotografia presa no caderno (Encontrámos).
+  final bool redondo;
+
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      image: true,
-      label: 'Fotografia de perfil',
-      child: Container(
-        width: tamanho,
-        height: tamanho,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: CorExtra.verdeClaro,
-          boxShadow: [BoxShadow(color: corAnel, spreadRadius: anel)],
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: _imagem(),
-      ),
+    return Avatar(
+      id: perfil.identificador,
+      tamanho: tamanho,
+      foto: perfil.photo,
+      ficheiro: perfil.photoPath,
+      anel: anel,
+      corAnel: corAnel,
+      redondo: redondo,
     );
-  }
-
-  Widget _imagem() {
-    final ficheiro = perfil.photoPath;
-    final exemplo = perfil.photo;
-    final iniciais = Center(
-      child: Text(
-        perfil.initials,
-        style: Letra.titulo.copyWith(
-          fontSize: tamanho * 0.36,
-          color: Cor.verdeEscuro,
-        ),
-      ),
-    );
-    if (ficheiro != null) {
-      return Image.file(
-        File(ficheiro),
-        fit: BoxFit.cover,
-        // A fotografia pode ter sido apagada: ficam as iniciais.
-        errorBuilder: (_, _, _) => iniciais,
-      );
-    }
-    if (exemplo != null) {
-      return Image.asset(Imagens.photo(exemplo), fit: BoxFit.cover);
-    }
-    return iniciais;
   }
 }

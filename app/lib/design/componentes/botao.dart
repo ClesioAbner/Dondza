@@ -12,8 +12,10 @@ import 'tocavel.dart';
 /// - [Botao.new]: verde, o principal. Com [relevo], a base verde-escura
 ///   dos ecrãs de registo (`box-shadow: 0 4px 0 #1F4632`).
 /// - [Botao.claro]: branco e à medida do texto, dentro de um cartão verde.
-/// - [Botao.branco]: branco a toda a largura, sobre foto (Capa, Walk).
-/// - [Botao.laranja]: laranja, o último passo da apresentação (Walk3).
+/// - [Botao.branco]: branco a toda a largura, sobre foto (Capa) ou num
+///   cartão verde («Jogar agora», com um [simbolo] e [relevo]).
+/// - [Botao.suave]: verde muito claro com texto escuro («Cancelar» da
+///   procura).
 /// - [Botao.contorno]: branco com contorno, para Google e Facebook.
 /// - [Botao.contornoClaro]: transparente com contorno branco, sobre foto.
 /// - [Botao.texto]: só o texto verde-escuro, 48 de altura, o segundo botão
@@ -31,31 +33,27 @@ class Botao extends StatelessWidget {
     this.icone,
     this.relevo = false,
   }) : _estilo = _Estilo.principal,
-       simbolo = null,
-       forte = false;
+       simbolo = null;
 
   const Botao.claro(this.texto, {super.key, required this.onTap, this.icone})
     : _estilo = _Estilo.claro,
       relevo = false,
-      simbolo = null,
-      forte = false;
+      simbolo = null;
 
   const Botao.branco(
     this.texto, {
     super.key,
     required this.onTap,
-    this.forte = false,
+    this.simbolo,
+    this.relevo = false,
   }) : _estilo = _Estilo.branco,
-       icone = null,
-       relevo = false,
-       simbolo = null;
+       icone = null;
 
-  const Botao.laranja(this.texto, {super.key, required this.onTap})
-    : _estilo = _Estilo.laranja,
+  const Botao.suave(this.texto, {super.key, required this.onTap})
+    : _estilo = _Estilo.suave,
       icone = null,
       relevo = false,
-      simbolo = null,
-      forte = true;
+      simbolo = null;
 
   const Botao.contorno(
     this.texto, {
@@ -64,43 +62,37 @@ class Botao extends StatelessWidget {
     this.simbolo,
   }) : _estilo = _Estilo.contorno,
        icone = null,
-       relevo = false,
-       forte = false;
+       relevo = false;
 
   const Botao.contornoClaro(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.contornoClaro,
       icone = null,
       relevo = false,
-      simbolo = null,
-      forte = false;
+      simbolo = null;
 
   const Botao.texto(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.texto,
       icone = null,
       relevo = false,
-      simbolo = null,
-      forte = false;
+      simbolo = null;
 
   const Botao.perigo(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.perigo,
       icone = null,
       relevo = false,
-      simbolo = null,
-      forte = false;
+      simbolo = null;
 
   const Botao.textoPerigo(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.textoPerigo,
       icone = null,
       relevo = false,
-      simbolo = null,
-      forte = false;
+      simbolo = null;
 
   const Botao.linha(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.linha,
       icone = null,
       relevo = false,
-      simbolo = null,
-      forte = false;
+      simbolo = null;
 
   final String texto;
 
@@ -116,9 +108,6 @@ class Botao extends StatelessWidget {
   /// A base verde-escura do botão principal.
   final bool relevo;
 
-  /// Texto a peso 800 em vez de 700 (os botões da apresentação).
-  final bool forte;
-
   final _Estilo _estilo;
 
   /// `opacity: 0.45` dos HTML.
@@ -128,7 +117,7 @@ class Botao extends StatelessWidget {
   Widget build(BuildContext context) {
     final cores = _estilo.cores;
     final claro = _estilo == _Estilo.claro;
-    final peso = claro || forte ? FontWeight.w800 : _estilo.peso;
+    final peso = _estilo.peso;
     final estilo = Letra.botao.copyWith(
       fontSize: _estilo.tamanhoLetra,
       fontWeight: peso,
@@ -193,9 +182,9 @@ enum _Estilo {
   principal(Altura.botao, FontWeight.w700),
   claro(Altura.toque, FontWeight.w800),
   branco(Altura.botao, FontWeight.w700),
-  laranja(Altura.botao, FontWeight.w800),
   contorno(Altura.botao, FontWeight.w700),
   contornoClaro(52, FontWeight.w600),
+  suave(Altura.botao, FontWeight.w800),
   texto(Altura.toque, FontWeight.w700),
   perigo(Altura.botao, FontWeight.w700),
   textoPerigo(Altura.toque, FontWeight.w700),
@@ -227,12 +216,12 @@ enum _Estilo {
     principal => (fundo: Cor.verde, texto: CorExtra.branco, contorno: null),
     claro ||
     branco => (fundo: CorExtra.branco, texto: Cor.verdeEscuro, contorno: null),
-    laranja => (fundo: Cor.laranja, texto: CorExtra.branco, contorno: null),
     contorno => (
       fundo: CorExtra.branco,
       texto: Cor.texto,
       contorno: CorExtra.contorno,
     ),
+    suave => (fundo: CorExtra.botaoSuave, texto: Cor.texto, contorno: null),
     contornoClaro => (
       fundo: null,
       texto: CorExtra.branco,

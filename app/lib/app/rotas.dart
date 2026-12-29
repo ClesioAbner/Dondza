@@ -2,25 +2,20 @@ import '../core/nivel_trilha.dart';
 import '../features/disciplinas/domain/disciplina.dart';
 
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã (os do
-/// fluxo novo, `dondza-fluxo`, pelo nome; os antigos pelo código, ex.: B10).
+/// `dondza-fluxo` e da `actualizacao-fluxo`, pelo nome).
 abstract final class Rotas {
-  // Entrada (fluxo 1): Splash → Capa → Walk1–3 → Login
+  // Entrada (fluxo 1): Splash → Capa (com a folha «Cria a tua conta»)
   static const splash = '/'; // Splash
   static const capa = '/capa'; // Capa
 
-  /// Walk1, Walk2 e Walk3.
-  static String walk(int pagina) => '/apresentacao/$pagina';
-  static const walkSegmento = '/apresentacao/:pagina';
-
-  // Entrar e registo (fluxo 1)
-  static const login = '/entrar'; // Login
+  // Entrar e registo (fluxo 1): Email → Codigo → (conta nova) Nome
   static const email = '/entrar/email'; // Email
   static const codigo = '/entrar/codigo'; // Codigo
-  static const criarPerfil = '/registo/perfil'; // CriarPerfil, Classe
-  static const objectivo = '/registo/objectivo'; // Objectivo
-  static const dados = '/registo/dados'; // Dados
-  static const aPreparar = '/registo/a-preparar'; // APreparar
-  static const plano = '/registo/plano'; // Plano
+  static const nome = '/registo/nome'; // Nome
+
+  // Textos legais (com ou sem sessão)
+  static const termos = '/legal/termos'; // Termos
+  static const politicaPrivacidade = '/legal/privacidade'; // Política
 
   // Disciplinas (fluxo 3): Outras → D_xxx → Q_xxx; D_geo → Geo…
   static const disciplinas = '/disciplinas'; // Outras
@@ -83,59 +78,38 @@ abstract final class Rotas {
   static const estudoFimSegmento = '/estudo/fim/:id';
   static String estudoFim(String id) => '/estudo/fim/$id'; // FimEstudo
 
-  // Escolher o tema (a partir da trilha ou das estatísticas)
-  static const categorias = '/categorias'; // J02
-
-  // Lição (ecrã inteiro, sem barra inferior)
-  static const pergunta = '/licao/pergunta'; // B10
-  static const certo = '/licao/certo'; // B11
-  static const errado = '/licao/errado'; // B12
-  static const resultado = '/licao/resultado'; // B13
-  static const verdadeiroFalso = '/licao/verdadeiro-falso'; // B14
-  static const completar = '/licao/completar'; // B15
-  static const semVidas = '/sem-vidas'; // X03
-  static const sequencia = '/sequencia'; // X01
-
   // Abas (fluxo novo): Início, Estudar, Jogar, Progresso, Perfil
   static const inicio = '/inicio'; // Home
   static const estudar = '/estudar'; // Estudar
   static const progresso = '/progresso'; // Prog7
 
-  // Trilha antiga, dentro da aba Início até à etapa 4 (Caminho)
-  static const trilha = '/inicio/$trilhaSegment'; // T04 / T01 / T03
-  static const trilhaSegment = 'trilha';
-  static const novoNivel = '$trilha/$novoNivelSegment'; // X02
-  static const novoNivelSegment = 'novo-nivel';
   static const jogar = '/jogar'; // Jogar, JogarVazio, JogarOk, Praticar
-  static const liga = '/liga'; // R01
-  static const turma = '/liga/turma'; // C15
+  static const liga = '/liga'; // Liga (Liga, Turma, Escola)
   static const perfil = '/perfil'; // Perfil, SkPerfil
 
   // Perfil (ecrã inteiro, por cima das abas)
-  static const medalhas = '/perfil/medalhas'; // E22
-  static const estatisticas = '/perfil/estatisticas'; // E23
+  static const medalhas = '/perfil/medalhas'; // Medalhas
   static const editarPerfil = '/perfil/editar'; // EditarPerfil, ClasseEditar
   static const relatorio = '/perfil/relatorio'; // Relatorio
   static const definicoes = '/perfil/definicoes'; // Definicoes
-  static const poupancaDados = '/perfil/definicoes/dados'; // E25
-  static const notificacoes = '/perfil/definicoes/notificacoes'; // E26
-  static const contaSeguranca = '/perfil/definicoes/conta'; // E27
-  static const privacidade = '/perfil/definicoes/privacidade'; // E29
-  static const apagarConta = '/perfil/definicoes/conta/apagar'; // ApagarConta
+  static const privacidade = '/perfil/definicoes/privacidade'; // Privacidade
+  static const apagarConta = '/perfil/definicoes/apagar'; // ApagarConta
   static const contaApagada = '/conta-apagada'; // ContaApagada
 
   // Jogar (ecrã inteiro, por cima das abas)
   static const treinoSegmento = '/jogar/treino/:disciplina/:quantidade';
   static String treino(String disciplina, int quantidade) =>
       '/jogar/treino/$disciplina/$quantidade'; // treino de Praticar
-  static const batalhas = '/batalhas'; // Batalhas
   static const procurarSegmento = '/batalhas/procurar';
 
-  /// Procurar; com [contra], a desforra contra essa pessoa.
-  static String procurar(String disciplina, {String? contra}) => Uri(
+  /// À procura (Batalha rápida); com [contra], a desforra contra essa
+  /// pessoa.
+  static String procurar({String? contra}) => Uri(
     path: procurarSegmento,
-    queryParameters: {'d': disciplina, 'contra': ?contra},
+    queryParameters: contra == null ? null : {'contra': contra},
   ).toString();
+  static const encontramos = '/batalhas/encontramos'; // Encontrámos
+  static const amigo = '/jogar/amigo'; // Desafia um amigo
   static const duelo = '/batalhas/duelo'; // Duelo
   static const fimDuelo = '/batalhas/fim'; // VitoriaB (e derrota, empate)
   static const bandeiras = '/batalhas/bandeiras'; // Duelo4
@@ -146,7 +120,4 @@ abstract final class Rotas {
   static String sala(String codigo) => '/salas/espera/$codigo'; // Sala
   static const jogoGrupo = '/salas/jogo'; // o jogo de uma sala
   static const podio = '/salas/podio'; // Podio (e o fim do Duelo4)
-
-  /// Página de amostra dos componentes (desenvolvimento).
-  static const amostra = '/amostra';
 }

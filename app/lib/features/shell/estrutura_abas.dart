@@ -23,12 +23,7 @@ class EstruturaAbas extends ConsumerWidget {
         atual: Aba.values[navegacao.currentIndex],
         foto: perfil == null
             ? const SizedBox.shrink()
-            : FotoPerfil(
-                perfil: perfil,
-                tamanho: MenuDondza.tamanhoFoto,
-                anel: 0,
-                corAnel: Colors.transparent,
-              ),
+            : FotoPerfil(perfil: perfil, tamanho: MenuDondza.tamanhoFoto),
         onEscolher: (aba) => navegacao.goBranch(
           aba.index,
           // Tocar na aba em que já se está volta ao início dela.

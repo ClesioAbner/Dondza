@@ -20,16 +20,24 @@ abstract interface class RepositorioSalas {
   Future<Sala> criar(ConfigSala config);
 
   /// Entra na sala de [codigo] (6 algarismos). Sem sala:
-  /// [SalaNaoEncontrada].
+  /// [SalaNaoEncontrada]; sem lugar: [SalaCheia].
   Future<Sala> entrar(String codigo);
 
   /// A sala ao vivo: quem entra, quem sai e quando o jogo começa.
   Stream<Sala> acompanhar(String codigo);
 
+  /// O anfitrião muda quantas carteiras tem a sala (um de
+  /// [Sala.opcoesLugares], nunca menos do que as pessoas sentadas).
+  Future<void> mudarLugares(String codigo, int lugares);
+
+  /// O anfitrião muda o jogo («Mudar o jogo»).
+  Future<void> mudarJogo(String codigo, ConfigSala config);
+
   /// O anfitrião começa o jogo.
   Future<void> comecar(String codigo);
 
-  /// Sair da sala (o anfitrião fecha-a).
+  /// Sair da sala. Se saiu o anfitrião, a sala passa para quem chegou a
+  /// seguir; sem ninguém, fecha.
   Future<void> sair(String codigo);
 
   /// Reportar o nome ou o comportamento de [jogador].
@@ -74,14 +82,28 @@ class RepositorioSalasFalso implements RepositorioSalas {
   /// acaso.
   final String Function()? _novoCodigo;
 
-  static const _colegas = RepositorioDuelosFalso.adversarios;
+  static const _adversarios = RepositorioDuelosFalso.adversarios;
+
+  /// Os colegas que entram nas salas que crias, por esta ordem (os nomes
+  /// das imagens).
+  static const colegas = [
+    Jogador(id: 'ne', nome: 'Nelson', iniciais: 'NE'),
+    Jogador(id: 'me', nome: 'Mércia', iniciais: 'ME'),
+    Jogador(id: 'ce', nome: 'Célia', iniciais: 'CE'),
+    Jogador(id: 'ad', nome: 'Adélia', iniciais: 'AD'),
+    Jogador(id: 'iv', nome: 'Ivan', iniciais: 'IV'),
+    Jogador(id: 'zi', nome: 'Zito', iniciais: 'ZI'),
+  ];
+
+  /// Quantos colegas entram numa sala nova: «3 de 4», como na imagem.
+  static const quantosEntram = 2;
 
   /// Uma sala aberta por outra pessoa, para entrar com o código.
   static final exemplo = Sala(
     codigo: '482915',
     config: const ConfigSala(),
-    anfitriao: _colegas[0],
-    jogadores: [_colegas[0], _colegas[1]],
+    anfitriao: _adversarios[0],
+    jogadores: [_adversarios[0], _adversarios[1]],
   );
 
   final _salas = <String, _SalaViva>{};
@@ -101,6 +123,10 @@ class RepositorioSalasFalso implements RepositorioSalas {
     String codigo;
     do {
       codigo = _novoCodigo?.call() ?? '${100000 + _sorte.nextInt(900000)}';
+      // Um código fixo (testes) que já está aberto daria voltas para sempre.
+      if (_novoCodigo != null && _salas.containsKey(codigo)) {
+        throw StateError('O código $codigo já está aberto.');
+      }
     } while (_salas.containsKey(codigo));
     final viva = _SalaViva(
       Sala(
@@ -110,12 +136,10 @@ class RepositorioSalasFalso implements RepositorioSalas {
         jogadores: const [Jogador.tu],
       ),
     );
-    // Dois colegas aceitam o convite: «3 de 4 jogadores», como no PNG.
-    for (final colega in _colegas.take(2)) {
+    // Dois colegas aceitam o convite e sentam-se, um de cada vez.
+    for (final colega in colegas.take(quantosEntram)) {
       if (bloqueados.contains(colega.id)) continue;
-      viva.aSeguir.add(
-        (sala) => sala.copyWith(jogadores: [...sala.jogadores, colega]),
-      );
+      viva.aSeguir.add((sala) => sala.comJogador(colega));
     }
     _salas[codigo] = viva;
     return viva.sala;
@@ -125,10 +149,8 @@ class RepositorioSalasFalso implements RepositorioSalas {
   Future<Sala> entrar(String codigo) async {
     final viva = _viva(codigo.replaceAll(RegExp(r'\D'), ''));
     if (!viva.sala.jogadores.contains(Jogador.tu)) {
-      if (viva.sala.cheia) throw SalaNaoEncontrada(codigo);
-      viva.mudar(
-        viva.sala.copyWith(jogadores: [...viva.sala.jogadores, Jogador.tu]),
-      );
+      if (viva.sala.cheia) throw SalaCheia(codigo);
+      viva.mudar(viva.sala.comJogador(Jogador.tu));
       // Quem criou a sala começa pouco depois de entrares.
       viva.aSeguir.add((sala) => sala.copyWith(comecou: true));
     }
@@ -137,6 +159,30 @@ class RepositorioSalasFalso implements RepositorioSalas {
 
   @override
   Stream<Sala> acompanhar(String codigo) => _viva(codigo).acompanhar(chegada);
+
+  @override
+  Future<void> mudarLugares(String codigo, int lugares) async {
+    final viva = _doAnfitriao(codigo);
+    if (!Sala.opcoesLugares.contains(lugares) || !viva.sala.cabe(lugares)) {
+      throw ArgumentError.value(lugares, 'lugares');
+    }
+    viva.mudar(viva.sala.copyWith(lugares: lugares));
+  }
+
+  @override
+  Future<void> mudarJogo(String codigo, ConfigSala config) async {
+    final viva = _doAnfitriao(codigo);
+    viva.mudar(viva.sala.copyWith(config: config));
+  }
+
+  /// Só o anfitrião muda a sala: o servidor recusa os outros.
+  _SalaViva _doAnfitriao(String codigo) {
+    final viva = _viva(codigo);
+    if (!viva.sala.souAnfitriao) {
+      throw StateError('Só quem manda na sala a pode mudar.');
+    }
+    return viva;
+  }
 
   @override
   Future<void> comecar(String codigo) async {
@@ -148,17 +194,18 @@ class RepositorioSalasFalso implements RepositorioSalas {
   Future<void> sair(String codigo) async {
     final viva = _salas[codigo];
     if (viva == null) return;
-    if (viva.sala.souAnfitriao) {
+    sairJogador(codigo, Jogador.tu.id);
+  }
+
+  /// [jogador] sai da sala (também simula um colega a sair, nos testes).
+  void sairJogador(String codigo, String jogador) {
+    final viva = _salas[codigo];
+    if (viva == null) return;
+    final fica = viva.sala.semJogador(jogador);
+    if (fica == null) {
       _salas.remove(codigo)?.fechar();
     } else {
-      viva.mudar(
-        viva.sala.copyWith(
-          jogadores: [
-            for (final j in viva.sala.jogadores)
-              if (!j.souEu) j,
-          ],
-        ),
-      );
+      viva.mudar(fica);
     }
   }
 
@@ -172,14 +219,8 @@ class RepositorioSalasFalso implements RepositorioSalas {
   Future<void> bloquear(String codigo, String jogador) async {
     final viva = _viva(codigo);
     bloqueados.add(jogador);
-    viva.mudar(
-      viva.sala.copyWith(
-        jogadores: [
-          for (final j in viva.sala.jogadores)
-            if (j.id != jogador) j,
-        ],
-      ),
-    );
+    final fica = viva.sala.semJogador(jogador);
+    if (fica != null) viva.mudar(fica);
   }
 
   @override
@@ -188,14 +229,16 @@ class RepositorioSalasFalso implements RepositorioSalas {
       JogoDaSala(:final codigo, :final config) => (
         _jogadoresDaSala(codigo),
         await _quiz.novaRonda(
-          FonteTreino(
-            disciplina: config.disciplina,
-            quantidade: config.perguntas,
-          ),
+          config.misturadas
+              ? FonteMistura(config.perguntas)
+              : FonteTreino(
+                  disciplina: config.disciplina,
+                  quantidade: config.perguntas,
+                ),
         ),
       ),
       DueloBandeiras() => (
-        [Jogador.tu, ..._colegas],
+        [Jogador.tu, ..._adversarios],
         (await _quiz.novaRonda(const FonteGeo(ModoGeo.escolhe)))
             .take(DueloBandeiras.rondas)
             .toList(),
@@ -264,31 +307,44 @@ class _SalaViva {
   final _mudancas = StreamController<Sala>.broadcast();
   Timer? _relogio;
 
+  /// Quantos estão a ver a sala agora.
+  var _aVer = 0;
+
   void mudar(Sala nova) {
     sala = nova;
     _mudancas.add(nova);
   }
 
   /// O estado actual e as mudanças. As simuladas só correm com alguém a ver,
-  /// e param quando deixa de ver.
-  Stream<Sala> acompanhar(Duration chegada) async* {
-    _relogio ??= Timer.periodic(chegada, (_) {
-      if (aSeguir.isEmpty) {
-        _relogio?.cancel();
-        _relogio = null;
-        return;
-      }
-      mudar(aSeguir.removeAt(0)(sala));
-    });
-    try {
-      yield sala;
-      yield* _mudancas.stream;
-    } finally {
-      if (!_mudancas.hasListener) {
-        _relogio?.cancel();
-        _relogio = null;
-      }
-    }
+  /// e param logo que o último deixa de ver (no próprio `cancel`, sem esperar
+  /// por mais nada).
+  Stream<Sala> acompanhar(Duration chegada) {
+    StreamSubscription<Sala>? escuta;
+    late final StreamController<Sala> saida;
+    saida = StreamController<Sala>(
+      onListen: () {
+        _aVer++;
+        _relogio ??= Timer.periodic(chegada, (_) => _proxima());
+        saida.add(sala);
+        escuta = _mudancas.stream.listen(saida.add, onDone: saida.close);
+      },
+      onCancel: () {
+        if (--_aVer == 0) _pararRelogio();
+        return escuta?.cancel();
+      },
+    );
+    return saida.stream;
+  }
+
+  /// A mudança simulada seguinte; sem mais nenhuma, o relógio pára.
+  void _proxima() {
+    if (aSeguir.isEmpty) return _pararRelogio();
+    mudar(aSeguir.removeAt(0)(sala));
+  }
+
+  void _pararRelogio() {
+    _relogio?.cancel();
+    _relogio = null;
   }
 
   void fechar() {

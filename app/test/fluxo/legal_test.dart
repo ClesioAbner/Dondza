@@ -1,0 +1,86 @@
+import 'package:dondza/app/rotas.dart';
+import 'package:dondza/features/legal/documento_legal_screen.dart';
+import 'package:dondza/features/legal/textos_legais.dart';
+import 'package:flutter/widgets.dart' show SizedBox;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/abrir_app.dart';
+import '../support/captura.dart';
+import '../support/sessao.dart';
+
+/// Os Termos e a Política de privacidade abrem-se antes de haver conta (na
+/// folha de entrar) e depois (nas Definições).
+void main() {
+  setUpAll(loadAppFonts);
+
+  Future<void> tocar(WidgetTester tester, String texto) async {
+    final alvo = find.text(texto).last;
+    await tester.ensureVisible(alvo);
+    await tester.tap(alvo);
+    await settleImages(tester);
+  }
+
+  Future<void> abrirFolha(WidgetTester tester) async {
+    await pumpDondza(tester, Rotas.capa, overrides: sessao(profile: null));
+    await settleImages(tester);
+    await tocar(tester, 'Começar');
+  }
+
+  testWidgets('sem conta, «Termos» abre o texto e voltar regressa à folha', (
+    tester,
+  ) async {
+    await abrirFolha(tester);
+    await tocar(tester, 'Termos');
+    expect(find.byType(EcraDocumentoLegal), findsOneWidget);
+    expect(find.text('Jogar com respeito'), findsOneWidget);
+    expect(find.text(DocumentoLegal.actualizado), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Voltar'));
+    await settleImages(tester);
+    expect(find.byType(EcraDocumentoLegal), findsNothing);
+    expect(find.text('Cria a tua conta'), findsOneWidget);
+  });
+
+  testWidgets('sem conta, «Política de privacidade» abre o texto', (
+    tester,
+  ) async {
+    await abrirFolha(tester);
+    await tocar(tester, 'Política de privacidade');
+    expect(find.text('O que guardamos'), findsOneWidget);
+  });
+
+  testWidgets('as ligações da folha têm 48 de altura e nome para o leitor', (
+    tester,
+  ) async {
+    await abrirFolha(tester);
+    for (final texto in ['Termos', 'Política de privacidade']) {
+      expect(find.bySemanticsLabel(texto), findsOneWidget, reason: texto);
+      final caixa = tester.getSize(
+        find.ancestor(of: find.text(texto), matching: find.byType(SizedBox)),
+      );
+      expect(caixa.height, greaterThanOrEqualTo(48), reason: texto);
+    }
+  });
+
+  testWidgets('com conta, as Definições abrem os dois textos', (tester) async {
+    await pumpDondza(tester, Rotas.definicoes, overrides: sessao());
+    await settleImages(tester);
+    await tocar(tester, 'Termos');
+    expect(find.text('As perguntas'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Voltar'));
+    await settleImages(tester);
+    await tocar(tester, 'Política de privacidade');
+    expect(find.text('Os teus direitos'), findsOneWidget);
+  });
+
+  test('cada parte tem título e pelo menos um parágrafo', () {
+    for (final documento in DocumentoLegal.values) {
+      expect(documento.seccoes, isNotEmpty);
+      for (final seccao in documento.seccoes) {
+        expect(seccao.titulo, isNotEmpty);
+        expect(seccao.paragrafos, isNotEmpty, reason: seccao.titulo);
+      }
+    }
+  });
+}

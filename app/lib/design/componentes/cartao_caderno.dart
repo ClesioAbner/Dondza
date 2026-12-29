@@ -20,8 +20,9 @@ class CartaoCaderno extends StatelessWidget {
     required this.onTap,
     this.estado,
     this.desvio = 0,
-    this.grande = false,
+    this.tamanho = TamanhoCaderno.pilha,
     this.destaque = false,
+    this.bandeira = false,
   });
 
   final String nome;
@@ -36,14 +37,15 @@ class CartaoCaderno extends StatelessWidget {
   /// Quanto sai para a direita (negativo: para a esquerda).
   final double desvio;
 
-  /// No Início os cadernos são um pouco maiores (54, imagem de 38).
-  final bool grande;
+  /// 49 nas Disciplinas, 54 no Início e 58 no Jogar.
+  final TamanhoCaderno tamanho;
 
   /// O estado a verde e mais forte: «Começar».
   final bool destaque;
 
-  static const altura = 49.0;
-  static const alturaGrande = 54.0;
+  /// A [imagem] é uma bandeira: mais pequena, deitada e de cantos
+  /// redondos, como no Duelo de bandeiras do Jogar.
+  final bool bandeira;
 
   /// O espaço entre dois cadernos da pilha.
   static const intervalo = 2.0;
@@ -54,8 +56,6 @@ class CartaoCaderno extends StatelessWidget {
   static double desvioDe(int posicao) => desvios[posicao % desvios.length];
 
   static const _lombada = 12.0;
-  static const _imagem = 34.0;
-  static const _imagemGrande = 38.0;
 
   /// Os cantos: pequenos do lado da lombada, redondos do outro.
   static const _cantos = BorderRadius.horizontal(
@@ -84,9 +84,7 @@ class CartaoCaderno extends StatelessWidget {
         onTap: onTap,
         rotulo: estado == null ? nome : '$nome, $estado',
         child: Container(
-          constraints: BoxConstraints(
-            minHeight: grande ? alturaGrande : altura,
-          ),
+          constraints: BoxConstraints(minHeight: tamanho.altura),
           decoration: const BoxDecoration(
             color: CorExtra.branco,
             borderRadius: _cantos,
@@ -114,12 +112,25 @@ class CartaoCaderno extends StatelessWidget {
                       child: ColoredBox(color: Cor.verde),
                     ),
                     const SizedBox(width: 15),
-                    Center(
-                      child: Imagem(
-                        imagem,
-                        largura: grande ? _imagemGrande : _imagem,
-                        altura: grande ? _imagemGrande : _imagem,
-                        reduzir: true,
+                    SizedBox(
+                      width: tamanho.imagem,
+                      child: Center(
+                        child: bandeira
+                            ? ClipRRect(
+                                borderRadius: BorderRadius.circular(4),
+                                child: Imagem(
+                                  imagem,
+                                  largura: tamanho.imagem * 0.88,
+                                  altura: tamanho.imagem * 0.6,
+                                  ajuste: BoxFit.cover,
+                                ),
+                              )
+                            : Imagem(
+                                imagem,
+                                largura: tamanho.imagem,
+                                altura: tamanho.imagem,
+                                reduzir: true,
+                              ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -158,4 +169,16 @@ class CartaoCaderno extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A altura de um caderno e o tamanho da sua imagem, conforme o ecrã.
+enum TamanhoCaderno {
+  pilha(49, 34),
+  inicio(54, 38),
+  jogar(58, 44);
+
+  const TamanhoCaderno(this.altura, this.imagem);
+
+  final double altura;
+  final double imagem;
 }

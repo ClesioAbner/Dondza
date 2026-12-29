@@ -18,17 +18,14 @@ void main() {
     '/apresentacao/1',
     '/apresentacao/2',
     '/apresentacao/3',
-    Rotas.login,
     Rotas.email,
     Rotas.codigo,
-    Rotas.criarPerfil,
-    Rotas.objectivo,
-    Rotas.dados,
-    Rotas.aPreparar,
+    Rotas.nome,
+    Rotas.termos,
+    Rotas.politicaPrivacidade,
   ];
   final comConta = [
     Rotas.inicio,
-    Rotas.plano,
     Rotas.licao('mat', NivelTrilha.iniciante, 0),
     Rotas.caminho('mat'),
     Rotas.progresso,
@@ -40,9 +37,9 @@ void main() {
     Rotas.jogoGeo('bandeira'),
     Rotas.jogoGeo('escolhe'),
     Rotas.jogar,
-    Rotas.batalhas,
-    // Encontra o adversário e abre o Duelo.
-    Rotas.procurar('mat'),
+    // Encontra o adversário e abre o Encontrámos.
+    Rotas.procurar(),
+    Rotas.amigo,
     Rotas.criarSala,
     // A sala da Adélia: espera e abre o jogo.
     Rotas.sala('482915'),

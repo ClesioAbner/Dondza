@@ -1,19 +1,16 @@
 import 'package:flutter/foundation.dart';
 
-import 'meta_diaria.dart';
 import 'objectivo.dart';
 
-/// O perfil de quem criou conta (A04 / A09) ou entrou (A05).
+/// O perfil de quem criou conta (Nome) ou entrou (Google, Facebook, email).
 @immutable
 class Perfil {
   const Perfil({
     required this.name,
-    this.username,
     this.grade,
     this.province,
     this.photo,
     this.email,
-    this.goal = MetaDiaria.normal,
     this.reminder = true,
     this.reminderHour = 19,
     this.school,
@@ -25,12 +22,10 @@ class Perfil {
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
     name: json['name']! as String,
-    username: json['username'] as String?,
     grade: json['grade'] as String?,
     province: json['province'] as String?,
     photo: json['photo'] as String?,
     email: json['email'] as String?,
-    goal: MetaDiaria.fromName(json['goal'] as String?),
     reminder: json['reminder'] as bool? ?? true,
     reminderHour: json['reminderHour'] as int? ?? 19,
     school: json['school'] as String?,
@@ -43,9 +38,6 @@ class Perfil {
   /// Nome completo (ex.: «Ana Macuácua»).
   final String name;
 
-  /// Sem o «@». Se faltar, usa-se [suggestedUsername].
-  final String? username;
-
   /// Ex.: «10.ª classe» (opcional).
   final String? grade;
 
@@ -55,23 +47,21 @@ class Perfil {
   /// Foto de exemplo em `assets/img/<photo>.jpg`; `null` mostra as iniciais.
   final String? photo;
 
-  /// Conta Google ligada (E27).
+  /// O email com que entrou (Google, Facebook ou o código por email).
   final String? email;
 
-  final MetaDiaria goal;
-
-  /// Lembrete diário ligado (H38, E26).
+  /// Lembrete diário ligado (Definições).
   final bool reminder;
   final int reminderHour;
 
-  /// Escola (opcional) e cidade, do registo novo (CriarPerfil).
+  /// Escola (opcional) e cidade, escritas no EditarPerfil.
   final String? school;
   final String? city;
 
   /// O que quer melhorar primeiro (Objectivo).
   final Objectivo? objective;
 
-  /// Meta diária em perguntas (Dados, Plano).
+  /// Meta diária em perguntas (10 numa conta nova).
   final int dailyQuestions;
 
   /// A fotografia escolhida no EditarPerfil: o caminho da cópia guardada na
@@ -81,43 +71,18 @@ class Perfil {
   /// Primeiro nome (ex.: «Ana»).
   String get firstName => _words.first;
 
-  /// Iniciais para o avatar (ex.: «AM»).
-  String get initials {
-    final letters = [_words.first, if (_words.length > 1) _words.last];
-    return letters.map((w) => w.isEmpty ? '' : w[0].toUpperCase()).join();
-  }
-
-  /// «ana.macuacua»: primeiro e último nome, sem acentos.
-  String get suggestedUsername {
-    final parts = [_words.first, if (_words.length > 1) _words.last];
-    return parts.map(_plain).join('.');
-  }
-
-  /// O nome de utilizador a mostrar, sem o «@».
-  String get handle => username ?? suggestedUsername;
+  /// O que identifica a pessoa e escolhe o bicho do avatar. Até haver
+  /// servidor (que dará um id próprio), é o email com que entrou.
+  String get identificador => email ?? name;
 
   List<String> get _words => name.trim().split(RegExp(r'\s+'));
 
-  static const _accents = {
-    'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'é': 'e', 'ê': 'e', //
-    'í': 'i', 'ó': 'o', 'ô': 'o', 'õ': 'o', 'ú': 'u', 'ç': 'c',
-  };
-
-  static String _plain(String word) => word
-      .toLowerCase()
-      .split('')
-      .map((c) => _accents[c] ?? c)
-      .where((c) => RegExp('[a-z0-9]').hasMatch(c))
-      .join();
-
   Perfil copyWith({
     String? name,
-    String? username,
     String? grade,
     String? province,
     String? photo,
     String? email,
-    MetaDiaria? goal,
     bool? reminder,
     int? reminderHour,
     String? school,
@@ -128,12 +93,10 @@ class Perfil {
   }) {
     return Perfil(
       name: name ?? this.name,
-      username: username ?? this.username,
       grade: grade ?? this.grade,
       province: province ?? this.province,
       photo: photo ?? this.photo,
       email: email ?? this.email,
-      goal: goal ?? this.goal,
       reminder: reminder ?? this.reminder,
       reminderHour: reminderHour ?? this.reminderHour,
       school: school ?? this.school,
@@ -146,12 +109,10 @@ class Perfil {
 
   Map<String, Object?> toJson() => {
     'name': name,
-    'username': username,
     'grade': grade,
     'province': province,
     'photo': photo,
     'email': email,
-    'goal': goal.name,
     'reminder': reminder,
     'reminderHour': reminderHour,
     'school': school,

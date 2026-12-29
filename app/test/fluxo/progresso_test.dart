@@ -185,7 +185,7 @@ void main() {
       await settleImages(tester);
     }
 
-    testWidgets('com 520 XP: os números, a Beira e as barras', (tester) async {
+    testWidgets('com 520 XP: o mapa, a Beira e os lápis', (tester) async {
       final semantica = tester.ensureSemantics();
       await abrir(
         tester,
@@ -197,10 +197,11 @@ void main() {
       );
       expect(find.text('Beira'), findsOneWidget);
       expect(find.text('Faltam 80 XP para Chimoio'), findsOneWidget);
-      expect(find.text('84'), findsOneWidget);
-      expect(find.text('perguntas'), findsOneWidget);
-      expect(find.text('520 XP'), findsOneWidget);
-      expect(find.text('Perguntas por dia'), findsOneWidget);
+      expect(find.text('Chegaste à'), findsOneWidget);
+      // A cidade actual não leva nome no mapa; as outras levam.
+      expect(find.text('Chimoio'), findsOneWidget);
+      expect(find.text('Pemba'), findsOneWidget);
+      expect(find.text('84 perguntas esta semana'), findsOneWidget);
       expect(
         find.bySemanticsLabel('Hoje, domingo: 16 perguntas'),
         findsOneWidget,
@@ -210,18 +211,18 @@ void main() {
       semantica.dispose();
     });
 
-    testWidgets('«30 dias»: uma barra por semana', (tester) async {
+    testWidgets('«30 dias»: um lápis por semana', (tester) async {
       final semantica = tester.ensureSemantics();
       await abrir(tester, mais: comRegisto(registoExemplo()));
+      await tester.ensureVisible(find.text('30 dias'));
       await tester.tap(find.text('30 dias'));
       await settleImages(tester);
-      expect(find.text('perguntas'), findsOneWidget);
-      expect(find.text('Perguntas por semana'), findsOneWidget);
+      expect(find.textContaining('perguntas em 30 dias'), findsOneWidget);
       expect(find.text('S4'), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('^Esta semana: ')), findsOneWidget);
       await tester.tap(find.text('7 dias'));
       await settleImages(tester);
-      expect(find.text('perguntas'), findsOneWidget);
+      expect(find.text('84 perguntas esta semana'), findsOneWidget);
       semantica.dispose();
     });
 
@@ -242,7 +243,7 @@ void main() {
         find.text('O Português está a pedir ajuda. Vamos?'),
         findsOneWidget,
       );
-      final botao = find.text('Praticar Português');
+      final botao = find.text('Marrar Português');
       await tester.ensureVisible(botao);
       await tester.tap(botao);
       await settleImages(tester);

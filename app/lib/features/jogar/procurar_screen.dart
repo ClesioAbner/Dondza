@@ -5,19 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
-import '../caminho/controlador_caminho.dart';
 import 'controlador_duelo.dart';
 import 'data/repositorio_duelos.dart';
 import 'domain/duelo.dart';
 
-/// Procurar: «A procurar adversário…» enquanto o servidor junta duas
-/// pessoas. Encontrou: o Duelo. «Cancelar» volta a Batalhas. Sem rede, o
-/// erro com «Tentar outra vez».
+/// À procura (`6-jogar/2-a-procura`): o Dondo a pensar no meio de círculos,
+/// com os bichos de quem também procura à volta, e uma barra de 10
+/// segundos. Primeiro procura-se alguém do mesmo nível; a meio, qualquer
+/// um. Se ninguém aparecer, joga-se contra o Dondo (treino).
+///
+/// «Cancelar» (ou voltar) sai da fila e volta a Jogar.
 class EcraProcurar extends ConsumerStatefulWidget {
-  const EcraProcurar({super.key, required this.disciplina, this.contra});
-
-  /// O id da disciplina (`mat`).
-  final String disciplina;
+  const EcraProcurar({super.key, this.contra});
 
   /// Na desforra, o id do adversário.
   final String? contra;
@@ -26,7 +25,15 @@ class EcraProcurar extends ConsumerStatefulWidget {
   ConsumerState<EcraProcurar> createState() => _EstadoProcurar();
 }
 
-class _EstadoProcurar extends ConsumerState<EcraProcurar> {
+class _EstadoProcurar extends ConsumerState<EcraProcurar>
+    with SingleTickerProviderStateMixin {
+  late final _tempo = AnimationController(
+    vsync: this,
+    duration: RegrasDuelo.procura,
+    // Mede tempo a sério: com as animações reduzidas não pode encurtar.
+    animationBehavior: AnimationBehavior.preserve,
+  );
+
   var _falhou = false;
 
   /// A procura em curso; ao cancelar, a que chegar já não conta.
@@ -38,113 +45,229 @@ class _EstadoProcurar extends ConsumerState<EcraProcurar> {
     _procurar();
   }
 
+  @override
+  void dispose() {
+    _tempo.dispose();
+    super.dispose();
+  }
+
   Future<void> _procurar() async {
     final procura = _procura = Object();
     setState(() => _falhou = false);
+    _tempo.forward(from: 0);
     try {
-      final adversario = await ref
+      final encontro = await ref
           .read(repositorioDuelosProvider)
-          .procurar(widget.disciplina, contra: widget.contra);
+          .procurar(contra: widget.contra);
       if (!mounted || procura != _procura) return;
-      await ref
-          .read(controladorDueloProvider.notifier)
-          .comecar(widget.disciplina, adversario);
-      if (mounted && procura == _procura) context.go(Rotas.duelo);
+      ref.read(encontroProvider.notifier).guardar(encontro);
+      context.go(Rotas.encontramos);
     } on Object {
-      if (mounted && procura == _procura) setState(() => _falhou = true);
+      if (mounted && procura == _procura) {
+        _tempo.stop();
+        setState(() => _falhou = true);
+      }
     }
   }
 
   void _cancelar() {
     _procura = null;
-    context.popOrGo(Rotas.batalhas);
+    ref.read(repositorioDuelosProvider).sair();
+    context.popOrGo(Rotas.jogar);
   }
 
   @override
   Widget build(BuildContext context) {
-    final nivel = ref.watch(caminhoProvider(widget.disciplina)).nivel;
-    return EcraPasso(
-      onVoltar: _cancelar,
-      filhos: _falhou
-          ? [Expanded(child: ErroCarregar(onTentar: _procurar))]
-          : [
-              const Spacer(),
-              const Center(child: _Halo()),
-              const SizedBox(height: 32),
-              const TituloEcra('A procurar adversário…', centrado: true),
-              const SizedBox(height: 10),
-              SubtituloEcra(
-                '${RegrasDuelo.nomeDe(widget.disciplina)}, ${nivel.label}',
-                centrado: true,
-              ),
-              const Spacer(),
-            ],
-      rodape: Botao.texto('Cancelar', onTap: _cancelar),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (saiu, _) {
+        if (!saiu) _cancelar();
+      },
+      child: Scaffold(
+        backgroundColor: Cor.fundo,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(Margem.ecra, 0, Margem.ecra, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _falhou
+                      ? ErroCarregar(onTentar: _procurar)
+                      : _Procura(tempo: _tempo),
+                ),
+                Botao.suave('Cancelar', onTap: _cancelar),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
 
-/// O círculo branco de 200 com o Dondo a pensar e o halo laranja que se
-/// espalha (`halo 1.6s`). Com movimento reduzido fica parado.
-class _Halo extends StatefulWidget {
-  const _Halo();
+/// O radar, o título e a barra dos 10 segundos. Faz scroll quando não
+/// cabe (ecrã pequeno, letra grande).
+class _Procura extends StatelessWidget {
+  const _Procura({required this.tempo});
+
+  final AnimationController tempo;
 
   @override
-  State<_Halo> createState() => _EstadoHalo();
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, limites) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: limites.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(height: 12),
+              const _Radar(),
+              const SizedBox(height: 28),
+              AnimatedBuilder(
+                animation: tempo,
+                builder: (context, _) {
+                  // A meio do tempo, aceita-se alguém de outro nível.
+                  final qualquer = tempo.value >= 0.5;
+                  return Semantics(
+                    liveRegion: true,
+                    header: true,
+                    child: Text(
+                      qualquer
+                          ? 'À procura de alguém para jogar'
+                          : 'À procura de alguém do teu nível',
+                      textAlign: TextAlign.center,
+                      style: Letra.tituloAba.copyWith(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -1.2,
+                        height: 1.1,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 14),
+              Text(
+                'Se ninguém aparecer em ${RegrasDuelo.procura.inSeconds} '
+                'segundos, jogas contra o Dondo.',
+                textAlign: TextAlign.center,
+                style: Letra.corpo.copyWith(
+                  fontSize: 18,
+                  color: Cor.textoSecundario,
+                ),
+              ),
+              const SizedBox(height: 40),
+              SizedBox(
+                width: 200,
+                child: AnimatedBuilder(
+                  animation: tempo,
+                  builder: (context, _) => BarraProgresso(
+                    valor: tempo.value,
+                    rotulo: 'Tempo da procura',
+                    altura: 8,
+                    cor: Cor.laranja,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _EstadoHalo extends State<_Halo> with SingleTickerProviderStateMixin {
-  late final _controlador = AnimationController(
+/// Três círculos, o Dondo a pensar no meio e quatro bichos à volta, a
+/// flutuar devagar (parados com movimento reduzido).
+class _Radar extends StatefulWidget {
+  const _Radar();
+
+  @override
+  State<_Radar> createState() => _EstadoRadar();
+}
+
+class _EstadoRadar extends State<_Radar> with SingleTickerProviderStateMixin {
+  late final _flutuar = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1600),
+    duration: const Duration(milliseconds: 2400),
   );
 
-  /// O `box-shadow` vai de 0 a 18 e de 50 % a transparente.
-  static const _alcance = 18.0;
+  static const _lado = 340.0;
+
+  /// Os bichos à volta: qual, onde fica (a partir do centro) e o tamanho.
+  static const _bichos = [
+    ('bicho_leao.svg', Offset(-118, -112), 54.0),
+    ('bicho_elefante.svg', Offset(124, -106), 48.0),
+    ('bicho_coruja.svg', Offset(-140, 86), 46.0),
+    ('bicho_tartaruga.svg', Offset(138, 82), 50.0),
+  ];
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (context.semMovimento) {
-      _controlador.stop();
-    } else if (!_controlador.isAnimating) {
-      _controlador.repeat();
+      _flutuar.stop();
+    } else if (!_flutuar.isAnimating) {
+      _flutuar.repeat(reverse: true);
     }
   }
 
   @override
   void dispose() {
-    _controlador.dispose();
+    _flutuar.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: 'A procurar',
-      child: AnimatedBuilder(
-        animation: _controlador,
-        builder: (context, child) {
-          final t = Curves.easeOut.transform(_controlador.value);
-          return Container(
-            width: 200,
-            height: 200,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: CorExtra.branco,
-              shape: BoxShape.circle,
-              boxShadow: [
-                if (_controlador.isAnimating)
-                  BoxShadow(
-                    color: Cor.laranja.withValues(alpha: 0.5 * (1 - t)),
-                    spreadRadius: _alcance * t,
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: _lado,
+        child: Stack(
+          alignment: Alignment.center,
+          clipBehavior: Clip.none,
+          children: [
+            for (final (diametro, cor) in const [
+              (_lado, CorExtra.radarFora),
+              (250.0, CorExtra.radarMeio),
+              (166.0, CorExtra.radarDentro),
+            ])
+              Container(
+                width: diametro,
+                height: diametro,
+                decoration: BoxDecoration(color: cor, shape: BoxShape.circle),
+              ),
+            const DondoReaccao(EstadoDondo.espera, tamanho: 220),
+            for (final (i, (bicho, sitio, tamanho)) in _bichos.indexed)
+              AnimatedBuilder(
+                animation: _flutuar,
+                builder: (context, child) {
+                  // Cada um sobe e desce desfasado dos outros.
+                  final fase = i.isEven ? _flutuar.value : 1 - _flutuar.value;
+                  return Transform.translate(
+                    offset: sitio + Offset(0, 4 - 8 * fase),
+                    child: child,
+                  );
+                },
+                child: Container(
+                  width: tamanho + 8,
+                  height: tamanho + 8,
+                  padding: const EdgeInsets.all(4),
+                  decoration: const BoxDecoration(
+                    color: CorExtra.branco,
+                    shape: BoxShape.circle,
+                    boxShadow: Sombra.suave,
                   ),
-              ],
-            ),
-            child: child,
-          );
-        },
-        child: const Imagem('masc_pensa.png', largura: 150, altura: 150),
+                  child: ClipOval(
+                    child: Imagem('bichos/$bicho', ajuste: BoxFit.cover),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -93,6 +93,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
         banco.disciplina(disciplina),
         quantidade: quantidade,
       ),
+      FonteMistura(:final quantidade) => _rondaMistura(banco, quantidade),
     };
   }
 
@@ -117,6 +118,28 @@ class RepositorioQuizLocal implements RepositorioQuiz {
   }) {
     final sorteadas = [...disciplina.perguntas]..shuffle(_sorte);
     final ronda = sorteadas.take(quantidade).toList()
+      ..sort((a, b) => a.nivel.index.compareTo(b.nivel.index));
+    return [
+      for (final p in ronda)
+        _pergunta(
+          id: p.id,
+          enunciado: p.enunciado,
+          certa: p.certa,
+          erradas: p.erradas,
+          nivel: p.nivel,
+          revisto: p.revisto,
+          explicacao: p.explicacao,
+        ),
+    ];
+  }
+
+  /// As perguntas de todas as disciplinas, baralhadas: [quantidade] delas,
+  /// por ordem de nível.
+  List<PerguntaQuiz> _rondaMistura(BancoQuiz banco, int quantidade) {
+    final todas = [
+      for (final disciplina in banco.disciplinas) ...disciplina.perguntas,
+    ]..shuffle(_sorte);
+    final ronda = todas.take(quantidade).toList()
       ..sort((a, b) => a.nivel.index.compareTo(b.nivel.index));
     return [
       for (final p in ronda)

@@ -4,6 +4,7 @@ import '../cores.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
+import 'imagem.dart';
 import 'tocavel.dart';
 
 /// Cartão branco de uma linha: título à esquerda e valor a verde à direita
@@ -114,7 +115,7 @@ class CartaoEscolha extends StatelessWidget {
     required this.onTap,
   });
 
-  /// Caminho em `assets/img/`.
+  /// O ficheiro em `assets/img/`.
   final String imagem;
   final String titulo;
   final String detalhe;
@@ -145,7 +146,7 @@ class CartaoEscolha extends StatelessWidget {
             : null,
         child: Row(
           children: [
-            Image.asset(imagem, width: 56, height: 56, fit: BoxFit.contain),
+            Imagem(imagem, largura: 56, altura: 56),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

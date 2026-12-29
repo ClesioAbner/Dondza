@@ -1,4 +1,5 @@
-/// A batalha 1 contra 1 (Batalhas → Procurar → Duelo → VitoriaB).
+/// A batalha 1 contra 1 (Jogar → À procura → Encontrámos → Duelo →
+/// VitoriaB).
 library;
 
 import '../../disciplinas/domain/pergunta_quiz.dart';
@@ -7,21 +8,25 @@ import 'jogador.dart';
 export 'jogador.dart';
 
 abstract final class RegrasDuelo {
-  /// «7 perguntas, 15 segundos cada».
-  static const perguntas = 7;
+  /// «10 perguntas misturadas», 15 segundos cada.
+  static const perguntas = 10;
   static const segundos = 15;
+
+  /// Quanto dura a procura. A meio, aceita-se alguém de outro nível; no
+  /// fim, joga-se contra o Dondo.
+  static const procura = Duration(seconds: 10);
 
   /// «6 contra 4» dá «+60 XP».
   static const xpPorCerta = 10;
 
-  /// As disciplinas das batalhas (Batalhas): o id do banco e o nome curto.
+  /// As disciplinas das salas: o id do banco e o nome curto.
   static const disciplinas = [
     (valor: 'mat', texto: 'Matemática'),
     (valor: 'por', texto: 'Português'),
     (valor: 'ger', texto: 'Cultura'),
   ];
 
-  /// «Matemática», ou o id se não for de batalha.
+  /// «Matemática», ou o id se não for de sala.
   static String nomeDe(String disciplina) {
     for (final d in disciplinas) {
       if (d.valor == disciplina) return d.texto;
@@ -43,37 +48,23 @@ enum ResultadoDuelo {
       : empate;
 }
 
-/// Uma batalha que já acabou (Batalhas: «Vitória, 6 contra 4 em
-/// Matemática»).
-class BatalhaPassada {
-  const BatalhaPassada({
+/// Quem a procura encontrou: o adversário (ou o [Jogador.dondo]) e o
+/// teu nível e vitórias, como o servidor os manda.
+class Encontro {
+  const Encontro({
     required this.adversario,
-    required this.disciplina,
-    required this.tu,
-    required this.outro,
+    required this.nivel,
+    required this.vitorias,
   });
 
   final Jogador adversario;
 
-  /// O id (`mat`).
-  final String disciplina;
+  /// O teu nível («Iniciante») e as tuas vitórias.
+  final String nivel;
+  final int vitorias;
 
-  /// As certas de cada um.
-  final int tu;
-  final int outro;
-
-  ResultadoDuelo get resultado => ResultadoDuelo.de(tu, outro);
-
-  /// «Vitória», «Derrota» ou «Empate».
-  String get titulo => switch (resultado) {
-    ResultadoDuelo.vitoria => 'Vitória',
-    ResultadoDuelo.derrota => 'Derrota',
-    ResultadoDuelo.empate => 'Empate',
-  };
-
-  /// «6 contra 4 em Matemática».
-  String get detalhe =>
-      '$tu contra $outro em ${RegrasDuelo.nomeDe(disciplina)}';
+  /// Ninguém apareceu: é treino com o Dondo e não conta para a liga.
+  bool get treino => adversario.bot;
 }
 
 /// Um duelo novo, como o servidor o manda: as perguntas sem a resposta

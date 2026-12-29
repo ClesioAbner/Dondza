@@ -2,9 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/relogio.dart';
-import '../jogar/controlador_atividade.dart';
-import '../jogar/domain/atividade.dart';
 import '../progresso/controlador_registo.dart';
 import 'data/repositorio_salas.dart';
 import 'domain/jogo_grupo.dart';
@@ -67,7 +64,10 @@ class ControladorJogoGrupo extends Notifier<PartidaGrupo?> {
             .registar(
               certa: resposta.certa,
               disciplina: switch (partida.origem) {
-                JogoDaSala(:final config) => config.disciplina,
+                // As misturadas contam no dia, não no boletim de uma
+                // disciplina.
+                JogoDaSala(:final config) =>
+                  config.misturadas ? null : config.disciplina,
                 DueloBandeiras() => 'geo',
               },
             ),
@@ -77,26 +77,12 @@ class ControladorJogoGrupo extends Notifier<PartidaGrupo?> {
     }
   }
 
-  /// «Continuar»: a pergunta seguinte ou, depois da última, o fim (que
-  /// entra na lista «Hoje» da aba Jogar).
+  /// «Continuar»: a pergunta seguinte ou, depois da última, o fim (o
+  /// Pódio).
   void seguinte() {
     final partida = state;
     if (partida == null || !partida.respondida) return;
-    final depois = partida.seguinte();
-    state = depois;
-    if (!depois.terminada) return;
-    final hora = ref.read(relogioProvider)();
-    final lugar = depois.lugarDeTu;
-    unawaited(
-      ref.read(atividadeProvider.notifier).registar(switch (depois.origem) {
-        JogoDaSala(:final nome) => Atividade.sala(
-          disciplina: nome,
-          lugar: lugar,
-          hora: hora,
-        ),
-        DueloBandeiras() => Atividade.bandeiras(lugar: lugar, hora: hora),
-      }),
-    );
+    state = partida.seguinte();
   }
 
   /// O × a meio: o jogo não conta.

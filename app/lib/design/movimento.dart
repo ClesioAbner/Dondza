@@ -12,6 +12,9 @@ abstract final class Movimento {
   /// `cubic-bezier(.2,.8,.2,1)`, a curva de todas as entradas.
   static const curva = Cubic(0.2, 0.8, 0.2, 1);
 
+  /// A passagem de um ecrã para outro: aparece em 0,3 s.
+  static const transicao = Duration(milliseconds: 300);
+
   /// `.in`: sobe 16 dp e aparece em 0,55 s.
   static const entrada = Duration(milliseconds: 550);
   static const subidaEntrada = 16.0;
@@ -28,14 +31,6 @@ abstract final class Movimento {
   /// `.zoom`: de 108 % a 100 % em 1,6 s.
   static const zoom = Duration(milliseconds: 1600);
   static const escalaZoom = 1.08;
-
-  /// `.spin`: uma volta em 1,4 s.
-  static const rodar = Duration(milliseconds: 1400);
-
-  /// A Capa troca de foto a cada 4 s, com 0,8 s de passagem (`@keyframes cv`
-  /// de 20 s para 5 fotos).
-  static const fotoCapa = Duration(seconds: 4);
-  static const passagemFoto = Duration(milliseconds: 800);
 
   /// `.float`: sobe 8 dp e volta, em 3 s (1,5 s para cada lado).
   static const flutuar = Duration(milliseconds: 1500);
@@ -115,13 +110,6 @@ extension EfeitosMovimento on Widget {
       duration: Movimento.zoom,
       curve: Movimento.curva,
     );
-  }
-
-  /// `.spin`: roda sem parar (o anel do APreparar).
-  Widget rodar(BuildContext context) {
-    if (context.semMovimento) return this;
-    return animate(onPlay: (controller) => controller.repeat())
-        .rotate(begin: 0, end: 1, duration: Movimento.rodar);
   }
 
   /// `.grow`: enche da esquerda para a direita.

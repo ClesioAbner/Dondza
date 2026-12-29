@@ -147,12 +147,24 @@ void main() {
         'xp': 520,
         'lugarLiga': 12,
         'medalhas': [
-          {'nome': 'Campeão', 'imagem': 'ic_trofeu.png'},
+          {
+            'nome': 'Campeão',
+            'imagem': 'ic_trofeu.png',
+            'como': 'Fica em 1.º na turma',
+            'ganha': true,
+          },
+          {
+            'nome': '30 dias',
+            'imagem': 'ic_diario.png',
+            'como': 'Joga 30 dias seguidos',
+            'ganha': false,
+          },
         ],
       });
       expect(numeros.textoLugar, '12.º');
       expect(numeros.rotuloDias, 'dia seguido');
-      expect(numeros.medalhas.single.nome, 'Campeão');
+      expect(numeros.ganhas.single.nome, 'Campeão');
+      expect(numeros.porGanhar.single.como, 'Joga 30 dias seguidos');
     });
 
     test('a escola abreviada no topo', () {

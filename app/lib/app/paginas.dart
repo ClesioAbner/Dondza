@@ -1,28 +1,29 @@
-/// Transições entre ecrãs (`motion.duration.transition` = 300 ms).
+/// Transições entre ecrãs e o «voltar».
 library;
 
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/movimento.dart';
-import 'tokens.dart';
+import '../design/movimento.dart';
 
-/// Fade de 300 ms (150 ms com movimento reduzido).
+/// Aparece em 0,3 s; com o movimento reduzido do sistema, logo.
 CustomTransitionPage<void> fadePage(GoRouterState state, Widget child) {
   return CustomTransitionPage(
     key: state.pageKey,
     child: child,
-    transitionDuration: Movimento.transition,
-    reverseTransitionDuration: Movimento.transition,
-    transitionsBuilder: (context, animation, _, child) => FadeTransition(
-      opacity: CurvedAnimation(parent: animation, curve: Movimento.out),
-      child: child,
-    ),
+    transitionDuration: Movimento.transicao,
+    reverseTransitionDuration: Movimento.transicao,
+    transitionsBuilder: (context, animation, _, child) => context.semMovimento
+        ? child
+        : FadeTransition(
+            opacity: CurvedAnimation(parent: animation, curve: Movimento.curva),
+            child: child,
+          ),
   );
 }
 
 /// Sem transição: o ecrã seguinte anima-se a si próprio
-/// (ex.: B10 → B11, o painel de feedback sobe sozinho).
+/// (as abas, a Pergunta do Caminho).
 NoTransitionPage<void> instantPage(GoRouterState state, Widget child) {
   return NoTransitionPage(key: state.pageKey, child: child);
 }
@@ -36,8 +37,4 @@ extension VoltarOuIr on BuildContext {
       go(fallback);
     }
   }
-
-  /// Duração de uma transição, já com o movimento reduzido.
-  Duration get transitionDuration =>
-      reduceMotion ? Movimento.reduced : Movimento.transition;
 }

@@ -19,13 +19,7 @@ class GrupoLinhas extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 6),
-          child: Semantics(
-            header: true,
-            child: Text(titulo, style: Letra.botao),
-          ),
-        ),
+        TituloGrupo(titulo),
         Container(
           padding: const EdgeInsets.symmetric(vertical: 4),
           decoration: BoxDecoration(
@@ -36,6 +30,23 @@ class GrupoLinhas extends StatelessWidget {
           child: Column(children: linhas),
         ),
       ],
+    );
+  }
+}
+
+/// O título de um grupo («Geral», «Ganhas», «Os teus dados»): 16, peso
+/// 700, um pouco para dentro. Também por cima dos blocos que não são um
+/// [GrupoLinhas] (os Segmentos da Privacidade, as grelhas das Medalhas).
+class TituloGrupo extends StatelessWidget {
+  const TituloGrupo(this.texto, {super.key});
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 6),
+      child: Semantics(header: true, child: Text(texto, style: Letra.botao)),
     );
   }
 }
@@ -100,7 +111,10 @@ class LinhaGrupo extends StatelessWidget {
         ],
       ),
     );
-    if (onTap == null) return linha;
+    if (onTap == null) {
+      // Só de leitura («Conta», o email): lida como uma frase.
+      return fim == null ? MergeSemantics(child: linha) : linha;
+    }
     return Tocavel(
       onTap: onTap,
       rotulo: [titulo, ?valor].join(', '),

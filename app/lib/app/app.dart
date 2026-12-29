@@ -1,9 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/account/controlador_conta.dart';
-import 'aparencia.dart';
+import '../design/tema.dart';
 import 'navegacao.dart';
 import 'rotas.dart';
 import 'scroll_dondza.dart';
@@ -36,9 +37,15 @@ class _EstadoApp extends ConsumerState<DondzaApp> {
     return MaterialApp.router(
       title: 'Dondza',
       debugShowCheckedModeBanner: false,
-      theme: buildDondzaTheme(),
+      theme: temaDondza(),
       scrollBehavior: const ScrollDondza(),
       routerConfig: _router,
+      // A barra de estado escura por omissão. Os ecrãs escuros (Splash, Capa,
+      // entrar, Perfil) põem a sua clara por cima; ao sair deles, volta esta.
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.dark,
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

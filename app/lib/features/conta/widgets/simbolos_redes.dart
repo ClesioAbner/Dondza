@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Os símbolos do Google e do Facebook dos botões do Login (os SVG dos
+/// Os símbolos do Google e do Facebook dos botões da folha de entrar (os SVG dos
 /// HTML, a 20 × 20). São decorativos: o texto do botão diz a rede.
 class SimboloGoogle extends StatelessWidget {
   const SimboloGoogle({super.key});

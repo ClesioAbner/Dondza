@@ -8,13 +8,13 @@ import '../../core/account/perfil.dart';
 import '../../core/account/repositorio_conta.dart';
 import 'rascunho_conta.dart';
 
-/// Os passos de entrar que vários ecrãs partilham (Login, Codigo,
-/// APreparar).
+/// Os passos de entrar que vários ecrãs partilham (Capa, Codigo, Nome).
 extension AcoesConta on WidgetRef {
   RepositorioConta get _repositorio => read(repositorioContaProvider);
 
-  /// Google ou Facebook (Login): com conta, entra e vai para o Início; sem
-  /// ela, o nome vem da rede social e segue para o CriarPerfil.
+  /// Google ou Facebook (folha da Capa): com conta, entra e vai para o
+  /// Início; sem ela, o nome vem da rede social e segue para o Nome, onde
+  /// se confirma.
   Future<void> entrarComRede(BuildContext context, RedeSocial rede) async {
     final perfil = await _repositorio.findBySocial(rede);
     if (!context.mounted) return;
@@ -24,7 +24,7 @@ extension AcoesConta on WidgetRef {
     }
     final social = await _repositorio.socialProfile(rede);
     read(rascunhoContaProvider.notifier).comRedeSocial(social);
-    if (context.mounted) context.push(Rotas.criarPerfil).ignore();
+    if (context.mounted) context.push(Rotas.nome).ignore();
   }
 
   /// Entra com uma conta que já existia.
@@ -34,24 +34,12 @@ extension AcoesConta on WidgetRef {
     context.go(Rotas.inicio);
   }
 
-  /// Cria a conta com o que se escreveu no registo (APreparar).
-  ///
-  /// O rascunho fica até ao fim do registo: do Plano, a seta ← volta aos
-  /// Dados e quem voltar a avançar actualiza a conta que já criou, em vez
-  /// de criar outra.
-  void criarConta() {
-    final perfil = read(rascunhoContaProvider).toProfile();
-    final conta = read(contaProvider.notifier);
-    if (read(contaProvider).signedIn) {
-      conta.update((_) => perfil);
-    } else {
-      conta.create(perfil);
-    }
-  }
-
-  /// Fim do registo (Plano → Início): o rascunho já não é preciso.
-  void terminarRegisto(BuildContext context) {
-    read(rascunhoContaProvider.notifier).reset();
+  /// Cria a conta com o [nome] escrito no Nome e abre o Início.
+  void criarConta(BuildContext context, String nome) {
+    final rascunho = read(rascunhoContaProvider.notifier)..comNome(nome);
+    read(contaProvider.notifier)
+        .create(read(rascunhoContaProvider).toProfile());
+    rascunho.reset();
     context.go(Rotas.inicio);
   }
 }

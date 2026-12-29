@@ -41,7 +41,7 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
 
   /// Para onde volta o × e o Pódio sem jogo.
   String get _volta =>
-      widget.aComecar is DueloBandeiras ? Rotas.batalhas : Rotas.jogar;
+      widget.aComecar is DueloBandeiras ? Rotas.jogar : Rotas.jogar;
 
   @override
   void initState() {

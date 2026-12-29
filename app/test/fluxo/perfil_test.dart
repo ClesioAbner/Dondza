@@ -6,15 +6,15 @@ import 'package:dondza/core/account/controlador_conta.dart';
 import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/conta/apagar_conta.dart';
-import 'package:dondza/features/conta/login_screen.dart';
 import 'package:dondza/features/entrada/capa_screen.dart';
-import 'package:dondza/features/league/r01_ranking_screen.dart';
 import 'package:dondza/features/lembretes/sem_permissao_screen.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
+import 'package:dondza/features/liga/liga_screen.dart';
 import 'package:dondza/features/perfil/data/repositorio_mensagens.dart';
 import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/data/seletor_fotografia.dart';
-import 'package:dondza/features/profile/e22_medalhas_screen.dart';
+import 'package:dondza/features/perfil/medalhas_screen.dart';
+import 'package:dondza/features/perfil/widgets/pedir_classe.dart';
 import 'package:dondza/features/progresso/controlador_registo.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
 import 'package:flutter/widgets.dart' show EditableText;
@@ -118,6 +118,30 @@ void main() {
       expect(find.text('Vê quem está à tua frente'), findsOneWidget);
     });
 
+    testWidgets('com classe, o Perfil não a pede', (tester) async {
+      await abrir(tester, Rotas.perfil);
+      expect(find.byType(PedirClasse), findsNothing);
+    });
+
+    testWidgets('sem classe, o cartão pede-a e guarda a escolha', (
+      tester,
+    ) async {
+      await abrir(
+        tester,
+        Rotas.perfil,
+        perfil: const Perfil(name: 'Tomás Cossa'),
+      );
+      expect(find.text('Qual é a tua classe?'), findsOneWidget);
+
+      await tocarTexto(tester, 'Qual é a tua classe?');
+      expect(find.text('Em que classe estás?'), findsOneWidget);
+      await tocarTexto(tester, '11.ª');
+      await tocarTexto(tester, 'Guardar');
+
+      expect(perfilAtual(tester).grade, '11.ª classe');
+      expect(find.byType(PedirClasse), findsNothing);
+    });
+
     testWidgets('as ligações: Definições, medalhas, Liga e Relatório', (
       tester,
     ) async {
@@ -133,9 +157,9 @@ void main() {
 
       // A Liga tem a seta para voltar ao Perfil.
       await tocarTexto(tester, 'Liga');
-      expect(find.byType(EcraRanking), findsOneWidget);
+      expect(find.byType(EcraLiga), findsOneWidget);
       await tocar(tester, find.bySemanticsLabel('Voltar'));
-      expect(find.byType(EcraRanking), findsNothing);
+      expect(find.byType(EcraLiga), findsNothing);
       expect(find.text('Vê quem está à tua frente'), findsOneWidget);
 
       await tocarTexto(tester, 'Relatório do dia');
@@ -143,7 +167,7 @@ void main() {
       expect(find.text('Muito bem'), findsOneWidget);
       expect(find.text('Praticar mais'), findsOneWidget);
       await tocarTexto(tester, 'Ver a semana');
-      expect(find.text('Perguntas por dia'), findsOneWidget);
+      expect(find.textContaining('esta semana'), findsOneWidget);
     });
 
     testWidgets('os números falham → «Tentar outra vez»', (tester) async {
@@ -245,10 +269,10 @@ void main() {
       expect(perfilAtual(tester).reminder, isFalse);
     });
 
-    testWidgets('terminar sessão leva ao Login', (tester) async {
+    testWidgets('terminar sessão leva à Capa', (tester) async {
       await abrir(tester, Rotas.definicoes);
       await tocarTexto(tester, 'Terminar sessão');
-      expect(find.byType(EcraLogin), findsOneWidget);
+      expect(find.byType(EcraCapa), findsOneWidget);
       expect(contentor(tester).read(contaProvider).signedIn, isFalse);
     });
 
@@ -269,6 +293,8 @@ void main() {
         'Sobre',
         'Partilhar a app',
         'Avaliar a app',
+        'Termos',
+        'Política de privacidade',
       ]) {
         expect(find.text(texto), findsOneWidget, reason: texto);
       }

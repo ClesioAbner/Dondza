@@ -25,6 +25,10 @@ void main() {
       (Rotas.definicoes, 'Definicoes'),
       (Rotas.relatorio, 'Relatorio'),
       (Rotas.apagarConta, 'ApagarConta'),
+      // Sem desenho no fluxo: seguem os cartões e os grupos do Perfil.
+      (Rotas.medalhas, 'Medalhas'),
+      (Rotas.privacidade, 'Privacidade'),
+      (Rotas.liga, 'Liga'),
     ]) {
       testWidgets(
         nome,
@@ -32,6 +36,21 @@ void main() {
             capturarFluxo(tester, rota, nome, perfil: ayrton, extra: extra),
       );
     }
+
+    testWidgets(
+      'Liga_Escola',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.liga,
+        'Liga_Escola',
+        perfil: ayrton,
+        extra: extra,
+        preparar: (tester) async {
+          await tester.tap(find.text('Escola'));
+          await esperar(tester);
+        },
+      ),
+    );
 
     testWidgets(
       'SkPerfil',

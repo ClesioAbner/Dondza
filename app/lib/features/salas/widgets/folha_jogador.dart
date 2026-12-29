@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../design/design.dart';
 import '../../jogar/domain/jogador.dart';
-import '../../jogar/widgets/linha_atividade.dart';
 
 /// O que se escolheu na folha do Jogador.
 enum AccaoJogador { reportar, bloquear }
@@ -24,7 +23,7 @@ Future<AccaoJogador?> abrirFolhaJogador(
         const SizedBox(height: 4),
         const Text('Jogador desta sala', style: Letra.apoio),
         const SizedBox(height: 10),
-        LinhaAtividade(
+        LinhaComIcone(
           icone: (
             traco: Icones.bandeira,
             cor: Cor.verde,
@@ -34,7 +33,7 @@ Future<AccaoJogador?> abrirFolhaJogador(
           onTap: () => escolher(AccaoJogador.reportar),
         ),
         const SizedBox(height: 10),
-        LinhaAtividade(
+        LinhaComIcone(
           icone: (
             traco: Icones.fechar,
             cor: CorExtra.perigo,

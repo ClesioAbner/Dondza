@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../core/imagens.dart';
 import '../../../design/design.dart';
 
 /// Cartão com foto «Desafia a tua turma» (`actualizacao-fluxo → 1-inicio`).
@@ -13,16 +12,8 @@ class CartaoSala extends StatelessWidget {
 
   static const _altura = 168.0;
 
-  /// `object-position: 75% 60%`.
-  static const _enquadramento = Alignment(0.5, 0.2);
-
-  /// `filter: brightness(1.25)`.
-  static const _maisLuz = ColorFilter.matrix([
-    1.25, 0, 0, 0, 0, //
-    0, 1.25, 0, 0, 0, //
-    0, 0, 1.25, 0, 0, //
-    0, 0, 0, 1, 0, //
-  ]);
+  /// Os alunos ficam à direita, longe do título.
+  static const _enquadramento = Alignment(0.3, 0);
 
   static const _titulo = TextStyle(
     fontFamily: Letra.familia,
@@ -45,13 +36,11 @@ class CartaoSala extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              ColorFiltered(
-                colorFilter: _maisLuz,
-                child: Image.asset(
-                  Imagens.file('foto_patio.jpg'),
-                  fit: BoxFit.cover,
-                  alignment: _enquadramento,
-                ),
+              Image.asset(
+                Imagem.caminho('inicio_turma.jpg'),
+                fit: BoxFit.cover,
+                alignment: _enquadramento,
+                cacheWidth: 1080,
               ),
               // Véu escuro da esquerda, para o texto se ler.
               const DecoratedBox(

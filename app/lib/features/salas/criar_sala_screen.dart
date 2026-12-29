@@ -7,11 +7,11 @@ import '../../app/rotas.dart';
 import '../../design/design.dart';
 import 'data/repositorio_salas.dart';
 import 'domain/sala.dart';
-import 'widgets/folha_codigo.dart';
 
-/// CriarSala: a disciplina, quantas perguntas e o tempo de cada uma.
-/// «Criar sala» abre a sala de espera; «Entrar com código» abre a folha do
-/// Codigo_Sala.
+/// CriarSala: abre logo uma sala nova com o jogo por omissão («10
+/// perguntas misturadas») e passa para ela. O jogo muda-se depois, na Sala
+/// («Mudar o jogo»). Enquanto a sala abre, a roda; se falhar, o erro e
+/// «Tentar outra vez».
 class EcraCriarSala extends ConsumerStatefulWidget {
   const EcraCriarSala({super.key});
 
@@ -20,76 +20,37 @@ class EcraCriarSala extends ConsumerStatefulWidget {
 }
 
 class _EstadoCriarSala extends ConsumerState<EcraCriarSala> {
-  var _config = const ConfigSala();
-  var _aCriar = false;
+  var _falhou = false;
 
-  Future<void> _criar() async {
-    setState(() => _aCriar = true);
-    try {
-      final sala = await ref.read(repositorioSalasProvider).criar(_config);
-      if (mounted) await context.push<void>(Rotas.sala(sala.codigo));
-    } on Object {
-      if (mounted) avisarFalha(context, 'Sem ligação. Tenta outra vez.');
-    } finally {
-      if (mounted) setState(() => _aCriar = false);
-    }
+  @override
+  void initState() {
+    super.initState();
+    _criar();
   }
 
-  Future<void> _entrarComCodigo() async {
-    final sala = await abrirFolhaCodigo(context);
-    if (sala != null && mounted) {
-      await context.push<void>(Rotas.sala(sala.codigo));
+  Future<void> _criar() async {
+    if (_falhou) setState(() => _falhou = false);
+    try {
+      final sala = await ref
+          .read(repositorioSalasProvider)
+          .criar(const ConfigSala());
+      // Voltar da Sala leva a quem a abriu (Jogar ou Início), não aqui.
+      if (mounted) context.pushReplacement(Rotas.sala(sala.codigo));
+    } on Object {
+      if (mounted) setState(() => _falhou = true);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return EcraPasso(
-      titulo: 'Criar sala',
+      titulo: 'Sala da turma',
       onVoltar: () => context.popOrGo(Rotas.jogar),
       filhos: [
-        const Center(child: Imagem('ic_sala.png', largura: 112, altura: 112))
-            .surgir(context),
-        const SizedBox(height: 18),
-        LinhaEscolhas(
-          titulo: 'Disciplina',
-          opcoes: ConfigSala.disciplinas,
-          escolhida: _config.disciplina,
-          onEscolher: (d) =>
-              setState(() => _config = _config.copyWith(disciplina: d)),
+        Expanded(
+          child: _falhou ? ErroCarregar(onTentar: _criar) : const ACarregar(),
         ),
-        const SizedBox(height: 18),
-        LinhaEscolhas(
-          titulo: 'Perguntas',
-          opcoes: [
-            for (final n in ConfigSala.opcoesPerguntas) (valor: n, texto: '$n'),
-          ],
-          escolhida: _config.perguntas,
-          onEscolher: (n) =>
-              setState(() => _config = _config.copyWith(perguntas: n)),
-        ),
-        const SizedBox(height: 18),
-        LinhaEscolhas(
-          titulo: 'Tempo por pergunta',
-          opcoes: [
-            for (final s in ConfigSala.opcoesSegundos)
-              (valor: s, texto: '$s s'),
-          ],
-          escolhida: _config.segundos,
-          onEscolher: (s) =>
-              setState(() => _config = _config.copyWith(segundos: s)),
-        ),
-        const Spacer(),
       ],
-      rodape: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Botao('Criar sala', relevo: true, onTap: _aCriar ? null : _criar),
-          const SizedBox(height: 8),
-          Botao.texto('Entrar com código', onTap: _entrarComCodigo),
-        ],
-      ),
     );
   }
 }

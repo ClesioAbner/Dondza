@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/account/controlador_conta.dart';
 import '../../core/relogio.dart';
 import 'data/repositorio_registo.dart';
 import 'domain/registo_estudo.dart';
@@ -42,28 +41,4 @@ class ControladorRegisto extends Notifier<List<DiaEstudo>> {
 
 final registoProvider = NotifierProvider<ControladorRegisto, List<DiaEstudo>>(
   ControladorRegisto.new,
-);
-
-/// As contas de um período (Prog7, Prog30); `null` se ainda não respondeu
-/// a nada (ProgVazio).
-final resumoProgressoProvider = Provider.family<ResumoProgresso?, Periodo>((
-  ref,
-  periodo,
-) {
-  final dias = ref.watch(registoProvider);
-  if (dias.isEmpty) return null;
-  return ResumoProgresso.de(
-    dias,
-    periodo: periodo,
-    hoje: ref.watch(relogioProvider)(),
-    meta: ref.watch(contaProvider).profile?.dailyQuestions ?? 10,
-  );
-});
-
-/// Os dias seguidos a jogar (a chama da aba Jogar).
-final diasSeguidosProvider = Provider<int>(
-  (ref) => diasSeguidos(
-    ref.watch(registoProvider),
-    hoje: ref.watch(relogioProvider)(),
-  ),
 );

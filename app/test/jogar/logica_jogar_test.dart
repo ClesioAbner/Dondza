@@ -4,11 +4,8 @@ import 'package:dondza/core/relogio.dart';
 import 'package:dondza/features/disciplinas/data/repositorio_quiz.dart';
 import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
 import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
-import 'package:dondza/features/jogar/controlador_atividade.dart';
 import 'package:dondza/features/jogar/controlador_duelo.dart';
-import 'package:dondza/features/jogar/data/repositorio_atividade.dart';
 import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
-import 'package:dondza/features/jogar/domain/atividade.dart';
 import 'package:dondza/features/jogar/domain/duelo.dart';
 import 'package:dondza/features/jogar/fim_duelo_screen.dart';
 import 'package:dondza/features/progresso/controlador_registo.dart';
@@ -54,118 +51,6 @@ void main() {
         ], hoje: primeiro),
         2,
       );
-    });
-  });
-
-  group('Atividade', () {
-    test('os textos das linhas do PNG', () {
-      final [licao, batalha, sala] = atividadeExemplo();
-      expect(
-        (licao.titulo, licao.detalhe, licao.textoHora),
-        ('Lição de Matemática', '4 de 5 certas, +40 XP', '08:20'),
-      );
-      expect(
-        (batalha.titulo, batalha.detalhe),
-        ('Batalha ganha', '6 contra 4'),
-      );
-      expect((sala.titulo, sala.detalhe), ('Sala de Português', '2.º lugar'));
-    });
-
-    test('batalhas perdidas e empatadas', () {
-      final hora = hojeAs(9, 5);
-      final perdida = Atividade.batalha(tu: 2, adversario: 5, hora: hora);
-      final empate = Atividade.batalha(tu: 3, adversario: 3, hora: hora);
-      expect(perdida.tipo, TipoAtividade.derrota);
-      expect(perdida.titulo, 'Batalha perdida');
-      expect(empate.tipo, TipoAtividade.empate);
-      expect(empate.textoHora, '09:05');
-    });
-
-    test('treino, ronda e exame', () {
-      final hora = hojeAs(10, 0);
-      expect(
-        Atividade.treino(
-          disciplina: 'Física',
-          certas: 2,
-          total: 5,
-          xp: 20,
-          hora: hora,
-        ).titulo,
-        'Treino de Física',
-      );
-      expect(
-        Atividade.ronda(
-          disciplina: 'Geografia',
-          certas: 8,
-          total: 10,
-          xp: 80,
-          hora: hora,
-        ).detalhe,
-        '8 de 10 certas, +80 XP',
-      );
-      expect(
-        Atividade.licao(
-          disciplina: 'Matemática',
-          exame: true,
-          certas: 9,
-          total: 10,
-          xp: 90,
-          hora: hora,
-        ).titulo,
-        'Exame de Matemática',
-      );
-    });
-
-    test('guarda e lê em JSON', () {
-      for (final atividade in atividadeExemplo()) {
-        final lida = Atividade.fromJson(atividade.toJson());
-        expect(lida.tipo, atividade.tipo);
-        expect(lida.titulo, atividade.titulo);
-        expect(lida.detalhe, atividade.detalhe);
-        expect(lida.hora, atividade.hora);
-      }
-    });
-  });
-
-  group('lista «Hoje»', () {
-    ProviderContainer container(List<Atividade> atividade) {
-      final c = ProviderContainer(
-        overrides: [
-          relogioProvider.overrideWithValue(() => testNow),
-          repositorioAtividadeProvider.overrideWithValue(
-            RepositorioAtividadeMemoria(atividade),
-          ),
-        ],
-      );
-      addTearDown(c.dispose);
-      return c;
-    }
-
-    test('só a de hoje, por ordem de hora', () {
-      final ontem = Atividade.batalha(
-        tu: 1,
-        adversario: 0,
-        hora: testNow.subtract(const Duration(days: 1)),
-      );
-      final c = container([...atividadeExemplo().reversed, ontem]);
-      expect(c.read(atividadeHojeProvider).map((a) => a.textoHora), [
-        '08:20',
-        '13:10',
-        '18:40',
-      ]);
-    });
-
-    test('registar junta e esquece o que tem mais de 7 dias', () async {
-      final antiga = Atividade.batalha(
-        tu: 1,
-        adversario: 0,
-        hora: testNow.subtract(const Duration(days: 9)),
-      );
-      final c = container([antiga]);
-      await c
-          .read(atividadeProvider.notifier)
-          .registar(Atividade.batalha(tu: 4, adversario: 2, hora: testNow));
-      expect(c.read(atividadeProvider).map((a) => a.detalhe), ['4 contra 2']);
     });
   });
 
@@ -221,18 +106,6 @@ void main() {
       expect(ResultadoDuelo.de(2, 2), ResultadoDuelo.empate);
       expect(partidaPng(tu: 6, adversario: 4).xp, 60);
     });
-
-    test('as últimas batalhas', () {
-      final [vitoria, derrota] = RepositorioDuelosFalso.exemplo;
-      expect(
-        (vitoria.titulo, vitoria.detalhe),
-        ('Vitória', '6 contra 4 em Matemática'),
-      );
-      expect(
-        (derrota.titulo, derrota.detalhe),
-        ('Derrota', '3 contra 5 em Português'),
-      );
-    });
   });
 
   group('TextosFimDuelo', () {
@@ -257,15 +130,30 @@ void main() {
         'Por 5 respostas. Boa batalha.',
       );
     });
+
+    test('contra o Dondo diz sempre que foi treino', () {
+      PartidaDuelo comDondo(int tu, int dondo) => PartidaDuelo(
+        id: 'd',
+        disciplina: FonteMistura.id,
+        adversario: Jogador.dondo,
+        perguntas: const [],
+        pontosTu: tu,
+        pontosAdversario: dondo,
+      );
+      final vitoria = TextosFimDuelo.de(comDondo(6, 4));
+      expect(
+        (vitoria.titulo, vitoria.subtitulo),
+        ('Ganhaste ao Dondo!', 'Foi um treino: não conta para a liga.'),
+      );
+      expect(TextosFimDuelo.de(comDondo(2, 5)).titulo, 'O Dondo ganhou');
+      expect(TextosFimDuelo.de(comDondo(3, 3)).titulo, 'Empate com o Dondo');
+    });
   });
 
   group('RepositorioDuelosFalso', () {
-    test('as perguntas chegam sem a resposta certa', () async {
+    test('as perguntas chegam misturadas e sem a resposta certa', () async {
       final repo = duelosTeste();
-      final duelo = await repo.comecar(
-        'mat',
-        RepositorioDuelosFalso.adversarios.first,
-      );
+      final duelo = (await repo.comecar(encontroAdelia))!;
       expect(duelo.perguntas, hasLength(RegrasDuelo.perguntas));
       // PerguntaQuiz só tem enunciado e opções: a certa vem na resposta.
       final resposta = await repo.responder(
@@ -279,34 +167,42 @@ void main() {
 
     test('não aceita a mesma pergunta duas vezes', () async {
       final repo = duelosTeste();
-      final duelo = await repo.comecar(
-        'mat',
-        RepositorioDuelosFalso.adversarios.first,
-      );
+      final duelo = (await repo.comecar(encontroAdelia))!;
       final id = duelo.perguntas.first.id;
       await repo.responder(duelo.id, id, 0);
       expect(() => repo.responder(duelo.id, id, 1), throwsStateError);
       expect(() => repo.responder('outro', id, 1), throwsStateError);
     });
 
-    test('a batalha acabada entra nas últimas (no máximo 3)', () async {
-      final repo = duelosTeste(acerto: 1);
-      final duelo = await repo.comecar(
-        'por',
-        RepositorioDuelosFalso.adversarios[2],
-      );
-      for (final pergunta in duelo.perguntas) {
-        await repo.responder(duelo.id, pergunta.id, null);
-      }
-      final ultimas = await repo.ultimas();
-      expect(ultimas, hasLength(RepositorioDuelosFalso.quantasUltimas));
-      expect(ultimas.first.adversario.nome, 'Neusa');
-      expect(ultimas.first.detalhe, '0 contra 7 em Português');
+    test('procurar põe na fila; sair ou começar tira', () async {
+      final repo = duelosTeste();
+      final encontro = await repo.procurar();
+      expect(repo.naFila, isTrue);
+      expect(encontro.treino, isFalse);
+      expect(encontro.nivel, RepositorioDuelosFalso.nivel);
+      await repo.sair();
+      expect(repo.naFila, isFalse);
+
+      await repo.comecar(await repo.procurar());
+      expect(repo.naFila, isFalse);
     });
 
     test('a desforra é contra a mesma pessoa', () async {
       final repo = duelosTeste();
-      expect((await repo.procurar('mat', contra: 'mk')).nome, 'Mário');
+      expect((await repo.procurar(contra: 'mk')).adversario.nome, 'Mário');
+    });
+
+    test('se o adversário sai, começar dá nada (só uma vez)', () async {
+      final repo = duelosTeste(adversarioSai: true);
+      expect(await repo.comecar(encontroAdelia), isNull);
+      expect(await repo.comecar(encontroAdelia), isNotNull);
+    });
+
+    test('o Dondo nunca sai e diz que é treino', () async {
+      final repo = duelosTeste(adversarioSai: true);
+      expect(encontroDondo.treino, isTrue);
+      expect(Jogador.dondo.bot, isTrue);
+      expect(await repo.comecar(encontroDondo), isNotNull);
     });
 
     test('o banco verdadeiro dá treinos do tamanho pedido', () async {
@@ -316,6 +212,16 @@ void main() {
       );
       expect(treino, hasLength(5));
       expect(treino.every((p) => p.id.startsWith('fis-')), isTrue);
+    });
+
+    test('o banco verdadeiro mistura as disciplinas', () async {
+      final quiz = RepositorioQuizLocal(sorte: Random(3));
+      final ronda = await quiz.novaRonda(
+        const FonteMistura(RegrasDuelo.perguntas),
+      );
+      expect(ronda, hasLength(RegrasDuelo.perguntas));
+      final disciplinas = {for (final p in ronda) p.id.split('-').first};
+      expect(disciplinas.length, greaterThan(1));
     });
   });
 
@@ -327,9 +233,6 @@ void main() {
           repositorioDuelosProvider.overrideWithValue(
             duelosTeste(acerto: acerto),
           ),
-          repositorioAtividadeProvider.overrideWithValue(
-            RepositorioAtividadeMemoria(),
-          ),
           repositorioRegistoProvider.overrideWithValue(
             RepositorioRegistoMemoria(const []),
           ),
@@ -339,13 +242,10 @@ void main() {
       return c;
     }
 
-    test('uma batalha inteira acaba na lista «Hoje»', () async {
+    test('uma batalha inteira conta as respostas do dia', () async {
       final c = container(acerto: 1);
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(
-        'mat',
-        RepositorioDuelosFalso.adversarios.first,
-      );
+      await controlador.comecar(encontroAdelia);
       for (var i = 0; i < RegrasDuelo.perguntas; i++) {
         // «x = 4» é a certa das perguntas do PNG.
         controlador.escolher(i.isEven ? 1 : 0);
@@ -354,19 +254,19 @@ void main() {
       }
       final partida = c.read(controladorDueloProvider)!;
       expect(partida.terminada, isTrue);
-      expect((partida.pontosTu, partida.pontosAdversario), (4, 7));
+      expect((partida.pontosTu, partida.pontosAdversario), (5, 10));
       await Future<void>.delayed(Duration.zero);
-      expect(c.read(atividadeHojeProvider).single.titulo, 'Batalha perdida');
-      expect(c.read(registoProvider).single.respostas, 7);
+      final dia = c.read(registoProvider).single;
+      expect((dia.respostas, dia.certas), (10, 5));
+      // As misturadas contam no dia, não no boletim de uma disciplina.
+      expect(dia.disciplinas, isEmpty);
+      expect(partida.resultado, ResultadoDuelo.derrota);
     });
 
     test('sem escolha, «Verificar» não manda nada', () async {
       final c = container();
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(
-        'mat',
-        RepositorioDuelosFalso.adversarios.first,
-      );
+      await controlador.comecar(encontroAdelia);
       await controlador.verificar();
       expect(c.read(controladorDueloProvider)!.respondida, isFalse);
     });
@@ -374,10 +274,7 @@ void main() {
     test('o tempo a acabar conta como errada', () async {
       final c = container();
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(
-        'mat',
-        RepositorioDuelosFalso.adversarios.first,
-      );
+      await controlador.comecar(encontroAdelia);
       controlador.escolher(1);
       await controlador.esgotar();
       final partida = c.read(controladorDueloProvider)!;
@@ -388,13 +285,10 @@ void main() {
     test('sair a meio esquece a batalha', () async {
       final c = container();
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(
-        'mat',
-        RepositorioDuelosFalso.adversarios.first,
-      );
+      await controlador.comecar(encontroAdelia);
       controlador.sair();
       expect(c.read(controladorDueloProvider), isNull);
-      expect(c.read(atividadeHojeProvider), isEmpty);
+      expect(c.read(registoProvider), isEmpty);
     });
   });
 }

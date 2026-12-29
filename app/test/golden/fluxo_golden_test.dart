@@ -2,15 +2,11 @@
 // `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png` (393 × 852, com 40 dp de
 // barra de estado e 20 dp de barra de gestos).
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
-import 'package:dondza/core/imagens.dart';
+import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/nivel_trilha.dart';
-import 'package:dondza/features/conta/a_preparar_screen.dart';
-import 'package:dondza/features/conta/rascunho_conta.dart';
 import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart'
-    show AssetImage, EditableText, FocusManager, precacheImage;
+import 'package:flutter/widgets.dart' show EditableText, FocusManager;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
@@ -44,15 +40,6 @@ Future<void> _ateAPergunta3(WidgetTester tester) async {
     await _tocar(tester, 'Verificar');
     await _tocar(tester, 'Continuar');
   }
-}
-
-/// Preenche o CriarPerfil com os valores dos HTML.
-Future<void> _preencherPerfil(WidgetTester tester) async {
-  await _escrever(tester, 'Ayrton Macamo');
-  await _escrever(tester, 'Escola Secundária Josina Machel', campo: 1);
-  await _escrever(tester, 'Maputo', campo: 2);
-  FocusManager.instance.primaryFocus?.unfocus();
-  await esperar(tester);
 }
 
 void main() {
@@ -100,7 +87,14 @@ void main() {
           overrides: sessao(profile: null),
           bottomInset: _gestos,
         );
-        await tester.pump(const Duration(milliseconds: 500));
+        // O Dondo carrega fora do relógio falso, que só anda 0,6 s: antes
+        // de a Splash passar à Capa.
+        for (var i = 0; i < 3; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump(const Duration(milliseconds: 200));
+        }
         await expectScreen('Splash');
       } finally {
         debugDisableShadows = true;
@@ -111,20 +105,19 @@ void main() {
       'Capa',
       (tester) => _capturar(tester, Rotas.capa, 'Capa', perfil: null),
     );
-
-    for (final pagina in [1, 2, 3]) {
-      testWidgets(
-        'Walk$pagina',
-        (tester) =>
-            _capturar(tester, Rotas.walk(pagina), 'Walk$pagina', perfil: null),
-      );
-    }
   });
 
   group('etapa 2: conta', () {
+    // A folha «Cria a tua conta» por cima da Capa.
     testWidgets(
-      'Login',
-      (tester) => _capturar(tester, Rotas.login, 'Login', perfil: null),
+      'Conta',
+      (tester) => _capturar(
+        tester,
+        Rotas.capa,
+        'Conta',
+        perfil: null,
+        preparar: (tester) => _tocar(tester, 'Começar'),
+      ),
     );
 
     testWidgets(
@@ -151,7 +144,7 @@ void main() {
         preparar: (tester) async {
           await _escrever(tester, 'ana.macuacua@gmail.com');
           await tester.pump();
-          await _tocar(tester, 'Enviar código');
+          await _tocar(tester, 'Mandar código');
           await _escrever(tester, '481');
           // O PNG mostra «0:42».
           await tester.pump(const Duration(seconds: 12));
@@ -160,72 +153,34 @@ void main() {
     );
 
     testWidgets(
-      'CriarPerfil',
+      'Nome',
       (tester) => _capturar(
         tester,
-        Rotas.criarPerfil,
-        'CriarPerfil',
-        perfil: null,
-        preparar: _preencherPerfil,
-      ),
-    );
-
-    testWidgets(
-      'Classe',
-      (tester) => _capturar(
-        tester,
-        Rotas.criarPerfil,
-        'Classe',
+        Rotas.nome,
+        'Nome',
         perfil: null,
         preparar: (tester) async {
-          await _preencherPerfil(tester);
-          await _tocar(tester, 'Classe');
+          await _escrever(tester, 'Ayrton Macamo');
+          FocusManager.instance.primaryFocus?.unfocus();
         },
       ),
     );
+  });
 
+  group('etapa 2: textos legais e classe', () {
     testWidgets(
-      'Objectivo',
-      (tester) => _capturar(tester, Rotas.objectivo, 'Objectivo', perfil: null),
+      'Termos',
+      (tester) => _capturar(tester, Rotas.termos, 'Termos', perfil: null),
     );
 
+    // Uma conta nova não tem classe: o Perfil pede-a.
     testWidgets(
-      'Dados',
-      (tester) => _capturar(tester, Rotas.dados, 'Dados', perfil: null),
-    );
-
-    // Sem esperar pelas imagens: ao fim de 1,6 s segue sozinho para o Plano.
-    testWidgets('APreparar', (tester) async {
-      debugDisableShadows = false;
-      try {
-        await pumpDondza(
-          tester,
-          Rotas.aPreparar,
-          overrides: sessao(profile: null),
-          bottomInset: _gestos,
-        );
-        final ecra = tester.element(find.byType(EcraAPreparar));
-        await tester.runAsync(
-          () => precacheImage(AssetImage(Imagens.mascot('pensa')), ecra),
-        );
-        await tester.pump(const Duration(milliseconds: 100));
-        expect(find.byType(EcraAPreparar), findsOneWidget);
-        await expectScreen('APreparar');
-      } finally {
-        debugDisableShadows = true;
-      }
-    });
-
-    // Uma conta nova tem o lembrete às 18h, como no PNG.
-    testWidgets(
-      'Plano',
+      'PerfilSemClasse',
       (tester) => _capturar(
         tester,
-        Rotas.plano,
-        'Plano',
-        perfil: RepositorioContaFalso.sample.copyWith(
-          reminderHour: RascunhoConta.horaLembrete,
-        ),
+        Rotas.perfil,
+        'PerfilSemClasse',
+        perfil: const Perfil(name: 'Tomás Cossa', email: 'tomas@gmail.com'),
       ),
     );
   });

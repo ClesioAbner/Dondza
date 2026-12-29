@@ -2,7 +2,7 @@ import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
-import 'package:dondza/design/componentes/menu_dondza.dart';
+import 'package:dondza/design/design.dart';
 import 'package:dondza/features/aprender/percebe_screen.dart';
 import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
 import 'package:dondza/features/caminho/domain/caminho.dart';
@@ -156,12 +156,16 @@ void main() {
         'Inglês',
         'Física',
         'Criar sala',
-        'Duelo de bandeiras',
       ]) {
         expect(find.text(texto), findsWidgets, reason: texto);
       }
-      // O topo antigo saiu.
-      for (final texto in ['Olá!', 'Faltam 7 perguntas hoje', 'Lição 3 de 5']) {
+      // O topo antigo saiu, e o Duelo de bandeiras está só no Jogar.
+      for (final texto in [
+        'Duelo de bandeiras',
+        'Olá!',
+        'Faltam 7 perguntas hoje',
+        'Lição 3 de 5',
+      ]) {
         expect(find.text(texto), findsNothing, reason: texto);
       }
       expect(tester.takeException(), isNull);
@@ -236,12 +240,16 @@ void main() {
       expect(nome.overflow, TextOverflow.ellipsis);
     });
 
-    testWidgets('sem fotografia mostra as iniciais', (tester) async {
-      await abrir(
-        tester,
-        conta: sessao(profile: const Perfil(name: 'Ayrton Macamo')),
+    testWidgets('sem fotografia mostra o bicho, sempre o mesmo', (
+      tester,
+    ) async {
+      const ayrton = Perfil(name: 'Ayrton Macamo', email: 'ayrton@gmail.com');
+      await abrir(tester, conta: sessao(profile: ayrton));
+      final bicho = Avatar.bichoDe(ayrton.identificador);
+      expect(
+        find.byWidgetPredicate((w) => w is Imagem && w.ficheiro == bicho),
+        findsWidgets,
       );
-      expect(find.text('AM'), findsWidgets);
       expect(find.text('Ayrton Macamo'), findsOneWidget);
     });
 

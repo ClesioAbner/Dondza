@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'email.dart';
 import 'perfil.dart';
 
-/// Contas sociais aceites no A05.
+/// As contas sociais da folha de entrar.
 enum RedeSocial { google, facebook }
 
 /// Conta e autenticação. Sem backend: [RepositorioContaFalso].
@@ -45,7 +45,6 @@ class RepositorioContaFalso implements RepositorioConta {
   /// A conta de exemplo dos ecrãs, como se viesse do servidor.
   static const sample = Perfil(
     name: sampleName,
-    username: 'ana.macuacua',
     grade: '10.ª classe',
     province: 'Maputo Cidade',
     photo: 's_estudo',
@@ -92,7 +91,7 @@ class RepositorioContaFalso implements RepositorioConta {
       RegExp(r'^\d{6}$').hasMatch(code);
 
   /// O email da Ana já tem conta e entra logo; qualquer outro é uma conta
-  /// nova (pede o nome e a meta).
+  /// nova (pede o nome).
   @override
   Future<Perfil?> findByEmail(String email) async =>
       Email.limpo(email) == sampleEmail ? sample : null;

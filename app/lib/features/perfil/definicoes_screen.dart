@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/account/controlador_conta.dart';
+import '../../core/account/email.dart';
 import '../../core/account/perfil.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
@@ -15,12 +16,10 @@ import 'widgets/folha_escolha.dart';
 import 'widgets/folha_mensagem.dart';
 
 /// Definições, em grupos (pedido do utilizador, em vez das linhas soltas do
-/// fluxo): «Geral» (meta, lembrete, notificações, conta e privacidade),
+/// fluxo): «Geral» (meta, lembrete, notificações, o email da conta e a
+/// privacidade),
 /// «Ajuda» (reportar um problema, dar uma sugestão) e «Sobre» (partilhar e
-/// avaliar a app); em baixo, terminar sessão e apagar a conta.
-///
-/// «Conta» e «Privacidade e dados» abrem os ecrãs antigos (o fluxo novo
-/// não os redesenhou).
+/// avaliar a app, os Termos e a Política de privacidade); em baixo, terminar sessão e apagar a conta.
 class EcraDefinicoes extends ConsumerWidget {
   const EcraDefinicoes({super.key});
 
@@ -29,10 +28,6 @@ class EcraDefinicoes extends ConsumerWidget {
 
   /// As horas do lembrete: das 6:00 às 21:00.
   static final horas = [for (var h = 6; h <= 21; h++) h];
-
-  /// O texto de «Partilhar a app».
-  static const convite =
-      'Estou a estudar com o Dondza. Experimenta também: ${Partilha.linkLoja}';
 
   /// O espaço entre os grupos.
   static const _entreGrupos = 18.0;
@@ -75,11 +70,13 @@ class EcraDefinicoes extends ConsumerWidget {
                     _notificacoes(context, ref, perfil, ligar),
               ),
             ),
-            LinhaGrupo(
-              icone: Icones.perfil,
-              titulo: 'Conta',
-              onTap: () => context.push(Rotas.contaSeguranca),
-            ),
+            // Só mostra com que email entrou: não há nada a mudar aqui.
+            if (perfil.email case final email?)
+              LinhaGrupo(
+                icone: Icones.perfil,
+                titulo: 'Conta',
+                valor: Email.escondido(email),
+              ),
             LinhaGrupo(
               icone: Icones.cadeado,
               titulo: 'Privacidade e dados',
@@ -112,7 +109,7 @@ class EcraDefinicoes extends ConsumerWidget {
               titulo: 'Partilhar a app',
               onTap: () => _abrir(
                 context,
-                () => ref.read(partilhaProvider).partilhar(convite),
+                () => ref.read(partilhaProvider).partilhar(Partilha.convite),
                 falha: 'Não foi possível partilhar.',
               ),
             ),
@@ -125,6 +122,16 @@ class EcraDefinicoes extends ConsumerWidget {
                 falha: 'Não foi possível abrir a Play Store.',
               ),
             ),
+            LinhaGrupo(
+              icone: Icones.relatorio,
+              titulo: 'Termos',
+              onTap: () => context.push(Rotas.termos),
+            ),
+            LinhaGrupo(
+              icone: Icones.cadeado,
+              titulo: 'Política de privacidade',
+              onTap: () => context.push(Rotas.politicaPrivacidade),
+            ),
           ],
         ).entrar(context, atraso: _atraso * 2),
         const SizedBox(height: 8),
@@ -133,7 +140,7 @@ class EcraDefinicoes extends ConsumerWidget {
           'Terminar sessão',
           onTap: () {
             ref.read(contaProvider.notifier).signOut();
-            context.go(Rotas.login);
+            context.go(Rotas.capa);
           },
         ),
         Botao.textoPerigo(

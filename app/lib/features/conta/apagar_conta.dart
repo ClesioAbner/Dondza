@@ -5,12 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
 import '../../core/account/controlador_conta.dart';
-import '../../core/progress/controlador_progresso.dart';
 import '../../core/settings/repositorio_definicoes.dart';
 import '../caminho/controlador_caminho.dart';
 import '../estudo/controlador_envio.dart';
 import '../estudo/data/repositorio_estudo.dart';
-import '../jogar/controlador_atividade.dart';
+import '../jogar/aviso_jogar.dart';
 import '../jogar/controlador_duelo.dart';
 import '../jogar/data/repositorio_duelos.dart';
 import '../lembretes/servico_lembretes.dart';
@@ -30,7 +29,6 @@ final apagarDadosProvider = Provider<Future<void> Function()>(
 /// Os estados lidos do telemóvel: depois de apagar, voltam a ler (vazios).
 final List<ProviderOrFamily> _estadosGuardados = [
   registoProvider,
-  progressoProvider,
   caminhosProvider,
   definicoesProvider,
   repositorioEstudoProvider,
@@ -38,7 +36,6 @@ final List<ProviderOrFamily> _estadosGuardados = [
   envioProvider,
   numerosPerfilProvider,
   repositorioMensagensProvider,
-  atividadeProvider,
   avisoJogarProvider,
   controladorDueloProvider,
   repositorioDuelosProvider,

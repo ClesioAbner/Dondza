@@ -43,14 +43,14 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
   void _sair() {
     pararRelogio();
     _controlador.sair();
-    context.popOrGo(Rotas.batalhas);
+    context.popOrGo(Rotas.jogar);
   }
 
   @override
   Widget build(BuildContext context) {
     final partida = ref.watch(controladorDueloProvider);
     if (partida == null || partida.terminada) {
-      return const Redirecionar(Rotas.batalhas);
+      return const Redirecionar(Rotas.jogar);
     }
     acertarRelogio(
       pergunta: partida.atual.id,

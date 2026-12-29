@@ -1,8 +1,0 @@
-{
-  "categories": [
-    { "id": "cultura", "name": "Cultura geral", "subtitle": "Moçambique, África, mundo" },
-    { "id": "matematica", "name": "Matemática", "subtitle": "Contas, equações, lógica" },
-    { "id": "portugues", "name": "Português", "subtitle": "Gramática, leitura, autores" },
-    { "id": "fisica", "name": "Física", "subtitle": "Forças, energia, ondas" }
-  ]
-}

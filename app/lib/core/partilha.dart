@@ -9,6 +9,10 @@ abstract interface class Partilha {
   static const linkLoja =
       'https://play.google.com/store/apps/details?id=mz.dondza.dondza';
 
+  /// O convite para a app («Partilhar a app», «Convidar» um amigo).
+  static const convite =
+      'Estou a estudar com o Dondza. Experimenta também: $linkLoja';
+
   /// Abre o WhatsApp com [texto] se [noWhatsApp] e ele existir; senão, a
   /// folha de partilha do Android.
   Future<void> partilhar(String texto, {bool noWhatsApp = false});

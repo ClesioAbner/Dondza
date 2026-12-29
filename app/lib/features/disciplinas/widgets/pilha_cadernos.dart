@@ -36,7 +36,7 @@ class PilhaCadernos extends StatelessWidget {
                 ? caderno.textoLicao
                 : (comecar ? 'Começar' : null),
             desvio: CartaoCaderno.desvioDe(i),
-            grande: comecar,
+            tamanho: comecar ? TamanhoCaderno.inicio : TamanhoCaderno.pilha,
             destaque: comecar && !caderno.comecado,
             onTap: () => onAbrir(caderno),
           ).entrar(context, atraso: _atraso(i)),

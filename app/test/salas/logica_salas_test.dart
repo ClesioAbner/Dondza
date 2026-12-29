@@ -1,7 +1,5 @@
 import 'package:dondza/core/relogio.dart';
 import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
-import 'package:dondza/features/jogar/controlador_atividade.dart';
-import 'package:dondza/features/jogar/data/repositorio_atividade.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
 import 'package:dondza/features/salas/controlador_jogo_grupo.dart';
@@ -12,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/dados_salas.dart';
+import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
 /// As salas com amigos e os jogos a quatro (etapa 6, parte B).
@@ -30,7 +29,7 @@ void main() {
       expect(Sala.formatarCodigo('48'), '48');
       expect(Sala.formatarCodigo('4829'), '482 9');
       expect(sala.convite, contains('482 915'));
-      expect(sala.convite, contains('Português'));
+      expect(sala.convite, contains('10 perguntas misturadas'));
     });
 
     test('só o anfitrião começa, e com pelo menos 2', () {
@@ -48,12 +47,55 @@ void main() {
       expect(RepositorioSalasFalso.exemplo.podeComecar, isFalse);
     });
 
-    test('as regras por omissão são as do PNG', () {
+    test('o jogo por omissão é o do quadro: 10 perguntas misturadas', () {
       const config = ConfigSala();
       expect(
         (config.nomeDisciplina, config.perguntas, config.segundos),
-        ('Português', 10, 15),
+        ('Misturadas', 10, 15),
       );
+      expect(config.resumo, '10 perguntas misturadas');
+      expect(
+        const ConfigSala(disciplina: 'por', perguntas: 5).resumo,
+        '5 perguntas de Português',
+      );
+    });
+
+    const nelson = Jogador(id: 'ne', nome: 'Nelson', iniciais: 'NE');
+    Sala salaCom(List<Jogador> jogadores, {int lugares = 4}) => Sala(
+      codigo: codigoPng,
+      config: const ConfigSala(),
+      anfitriao: jogadores.first,
+      jogadores: jogadores,
+      lugares: lugares,
+    );
+
+    test('os lugares: 2, 4, 6, 8 e 10, nunca menos do que os sentados', () {
+      expect(Sala.opcoesLugares, [2, 4, 6, 8, 10]);
+      final sala = salaCom(const [Jogador.tu, adelia, mario]);
+      expect(sala.livres, 1);
+      expect(sala.cabe(2), isFalse);
+      expect(sala.cabe(4), isTrue);
+    });
+
+    test('dois a entrar para o último lugar: só o primeiro se senta', () {
+      final sala = salaCom(const [Jogador.tu, adelia, mario]);
+      final depois = sala.comJogador(neusa).comJogador(nelson);
+      expect(depois.jogadores, [Jogador.tu, adelia, mario, neusa]);
+      expect(depois.cheia, isTrue);
+      // Quem já está sentado não ocupa outro lugar.
+      expect(sala.comJogador(adelia).jogadores, hasLength(3));
+    });
+
+    test('quem manda sai: a sala passa a quem chegou a seguir', () {
+      final sala = salaCom(const [adelia, Jogador.tu, mario]);
+      final depois = sala.semJogador(adelia.id)!;
+      expect(depois.anfitriao, Jogador.tu);
+      expect(depois.souAnfitriao, isTrue);
+      expect(depois.jogadores, [Jogador.tu, mario]);
+      // Um colega a sair não muda quem manda.
+      expect(sala.semJogador(mario.id)!.anfitriao, adelia);
+      // O último a sair fecha a sala.
+      expect(salaCom(const [adelia]).semJogador(adelia.id), isNull);
     });
   });
 
@@ -122,12 +164,85 @@ void main() {
       final sala = await salas.criar(const ConfigSala(disciplina: 'mat'));
       expect(sala.codigo, codigoPng);
       expect(sala.souAnfitriao, isTrue);
+      expect(sala.lugares, Sala.lugaresOmissao);
       final vistas = await salas.acompanhar(codigoPng).take(3).toList();
       expect(vistas.last.jogadores.map((j) => j.nome), [
         'Tu',
-        'Adélia',
-        'Mário',
+        'Nelson',
+        'Mércia',
       ]);
+    });
+
+    test('mudar os lugares: 2, 4, 6, 8 e 10', () async {
+      final salas = salasTeste();
+      await salas.criar(const ConfigSala());
+      for (final n in Sala.opcoesLugares.reversed) {
+        await salas.mudarLugares(codigoPng, n);
+        expect((await salas.acompanhar(codigoPng).first).lugares, n);
+      }
+      // Não há lugares de 3.
+      await expectLater(
+        salas.mudarLugares(codigoPng, 3),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
+
+    test('não se tiram carteiras a quem já está sentado', () async {
+      final salas = salasTeste();
+      await salas.criar(const ConfigSala());
+      await salas.acompanhar(codigoPng).take(3).toList();
+      await expectLater(
+        salas.mudarLugares(codigoPng, 2),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
+
+    test('só quem manda muda a sala', () async {
+      final salas = salasTeste(abertas: true);
+      await salas.entrar(codigoPng);
+      await expectLater(
+        salas.mudarLugares(codigoPng, 6),
+        throwsA(isA<StateError>()),
+      );
+      await expectLater(
+        salas.mudarJogo(codigoPng, const ConfigSala(disciplina: 'mat')),
+        throwsA(isA<StateError>()),
+      );
+    });
+
+    test('mudar o jogo', () async {
+      final salas = salasTeste();
+      await salas.criar(const ConfigSala());
+      const novo = ConfigSala(disciplina: 'mat', perguntas: 5);
+      await salas.mudarJogo(codigoPng, novo);
+      expect((await salas.acompanhar(codigoPng).first).config, novo);
+    });
+
+    test('entrar numa sala cheia', () async {
+      final salas = RepositorioSalasFalso(
+        quiz: RepositorioQuizPng(),
+        chegada: Duration.zero,
+        abertas: [
+          const Sala(
+            codigo: codigoPng,
+            config: ConfigSala(),
+            anfitriao: adelia,
+            jogadores: [adelia, mario],
+            lugares: 2,
+          ),
+        ],
+      );
+      await expectLater(salas.entrar(codigoPng), throwsA(isA<SalaCheia>()));
+    });
+
+    test('quem criou sai: a sala passa ao colega seguinte', () async {
+      final salas = salasTeste();
+      await salas.criar(const ConfigSala());
+      await salas.acompanhar(codigoPng).take(3).toList();
+      salas.sairJogador(codigoPng, Jogador.tu.id);
+      final sala = await salas.acompanhar(codigoPng).first;
+      expect(sala.anfitriao.nome, 'Nelson');
+      expect(sala.jogadores.map((j) => j.nome), ['Nelson', 'Mércia']);
     });
 
     test('entrar com um código que não existe', () async {
@@ -158,7 +273,7 @@ void main() {
       expect(salas.reportados, ['ad']);
     });
 
-    test('o anfitrião a sair fecha a sala', () async {
+    test('o anfitrião sozinho a sair fecha a sala', () async {
       final salas = salasTeste();
       await salas.criar(const ConfigSala());
       await salas.sair(codigoPng);
@@ -202,9 +317,6 @@ void main() {
         overrides: [
           relogioProvider.overrideWithValue(() => testNow),
           ...comSalas(salasTeste(acerto: 1)),
-          repositorioAtividadeProvider.overrideWithValue(
-            RepositorioAtividadeMemoria(),
-          ),
           repositorioRegistoProvider.overrideWithValue(
             RepositorioRegistoMemoria(const []),
           ),
@@ -214,24 +326,23 @@ void main() {
       return c;
     }
 
-    test('um Duelo de bandeiras inteiro acaba na lista «Hoje»', () async {
-      final c = container();
-      final controlador = c.read(controladorJogoGrupoProvider.notifier);
-      await controlador.comecar(const DueloBandeiras());
-      for (var i = 0; i < DueloBandeiras.rondas; i++) {
-        controlador.escolher(0);
-        await controlador.verificar();
-        controlador.seguinte();
-      }
-      final partida = c.read(controladorJogoGrupoProvider)!;
-      expect(partida.terminada, isTrue);
-      // Os colegas acertam sempre; tu escolheste sempre a errada.
-      expect(partida.lugarDeTu, 4);
-      await Future<void>.delayed(Duration.zero);
-      final hoje = c.read(atividadeHojeProvider).single;
-      expect(hoje.titulo, 'Duelo de bandeiras');
-      expect(hoje.detalhe, '${partida.lugarDeTu}.º lugar');
-    });
+    test(
+      'um Duelo de bandeiras inteiro acaba com o lugar de cada um',
+      () async {
+        final c = container();
+        final controlador = c.read(controladorJogoGrupoProvider.notifier);
+        await controlador.comecar(const DueloBandeiras());
+        for (var i = 0; i < DueloBandeiras.rondas; i++) {
+          controlador.escolher(0);
+          await controlador.verificar();
+          controlador.seguinte();
+        }
+        final partida = c.read(controladorJogoGrupoProvider)!;
+        expect(partida.terminada, isTrue);
+        // Os colegas acertam sempre; tu escolheste sempre a errada.
+        expect(partida.lugarDeTu, 4);
+      },
+    );
 
     test('sair a meio esquece o jogo', () async {
       final c = container();

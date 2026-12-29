@@ -11,9 +11,10 @@ import '../../core/account/repositorio_conta.dart';
 import '../../design/design.dart';
 import 'acoes_conta.dart';
 import 'rascunho_conta.dart';
+import 'widgets/ecra_entrada.dart';
 
 /// Codigo: as 6 casas do código enviado por email e o tempo até se poder
-/// pedir outro. Com conta, entra; sem ela, segue para o CriarPerfil.
+/// pedir outro. Com conta, entra; sem ela, segue para o Nome.
 class EcraCodigo extends ConsumerStatefulWidget {
   const EcraCodigo({super.key});
 
@@ -103,21 +104,18 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
     if (perfil != null) {
       ref.entrar(context, perfil);
     } else {
-      context.pushReplacement(Rotas.criarPerfil);
+      context.pushReplacement(Rotas.nome);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final email = ref.watch(rascunhoContaProvider).email ?? '';
-    return EcraPasso(
+    return EcraEntrada(
       onVoltar: () => context.popOrGo(Rotas.email),
+      titulo: 'Escreve o código',
+      texto: 'Foi para $email.',
       filhos: [
-        const SizedBox(height: 8),
-        const TituloEcra('Escreve o código'),
-        const SizedBox(height: 10),
-        SubtituloEcra('Enviado para $email. Se não o vires, procura no spam.'),
-        const SizedBox(height: 28),
         CampoCodigo(
           controller: _codigo,
           casas: EcraCodigo.casas,
@@ -135,7 +133,6 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
         else
           _Reenviar(segundos: _segundos, onPedir: _pedirOutro),
         const SizedBox(height: 20),
-        const Spacer(),
       ],
       rodape: Botao(
         'Confirmar',
@@ -146,7 +143,7 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
   }
 }
 
-/// «Podes pedir outro código em 0:42.» e, quando o tempo acaba, o botão
+/// «Não chegou? Pede outro em 0:42» e, quando o tempo acaba, o botão
 /// para o pedir.
 class _Reenviar extends StatelessWidget {
   const _Reenviar({required this.segundos, required this.onPedir});
@@ -167,12 +164,11 @@ class _Reenviar extends StatelessWidget {
         TextSpan(
           style: estilo,
           children: [
-            const TextSpan(text: 'Podes pedir outro código em '),
+            const TextSpan(text: 'Não chegou? Pede outro em '),
             TextSpan(
               text: tempo,
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            const TextSpan(text: '.'),
           ],
         ),
       );

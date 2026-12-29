@@ -8,15 +8,7 @@ void main() {
       GuardaConta.redirect(signedIn: signedIn, path: path);
 
   test('sem sessão, qualquer ecrã da app vai para a capa', () {
-    for (final path in [
-      Rotas.inicio,
-      Rotas.trilha,
-      Rotas.perfil,
-      Rotas.jogar,
-      Rotas.pergunta,
-      Rotas.categorias,
-      Rotas.plano,
-    ]) {
+    for (final path in [Rotas.inicio, Rotas.perfil, Rotas.jogar]) {
       expect(go(path, signedIn: false), Rotas.capa, reason: path);
     }
   });
@@ -25,32 +17,21 @@ void main() {
     for (final path in [
       Rotas.splash,
       Rotas.capa,
-      Rotas.walk(1),
-      Rotas.walk(3),
-      Rotas.login,
       Rotas.email,
       Rotas.codigo,
-      Rotas.criarPerfil,
-      Rotas.objectivo,
-      Rotas.dados,
-      Rotas.aPreparar,
+      Rotas.nome,
     ]) {
       expect(go(path, signedIn: false), isNull, reason: path);
     }
   });
 
-  test('com sessão, a capa, a apresentação e o login saltam para o Início', () {
-    for (final path in [
-      Rotas.capa,
-      Rotas.walk(2),
-      Rotas.login,
-      Rotas.email,
-      Rotas.codigo,
-    ]) {
+  test('com sessão, a capa e entrar saltam para o Início', () {
+    for (final path in [Rotas.capa, Rotas.email, Rotas.codigo]) {
       expect(go(path, signedIn: true), Rotas.inicio, reason: path);
     }
     expect(go(Rotas.perfil, signedIn: true), isNull);
-    expect(go(Rotas.plano, signedIn: true), isNull);
+    // O Nome cria a conta: já com sessão, não salta antes de ir ao Início.
+    expect(go(Rotas.nome, signedIn: true), isNull);
     expect(go(Rotas.splash, signedIn: true), isNull);
   });
 }

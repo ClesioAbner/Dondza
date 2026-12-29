@@ -13,6 +13,18 @@ Future<T?> abrirFolha<T>(
   required String titulo,
   required Widget Function(BuildContext) conteudo,
 }) {
+  return abrirFolhaCom<T>(
+    context,
+    (context) => Folha(titulo: titulo, child: conteudo(context)),
+  );
+}
+
+/// Como [abrirFolha], mas quem chama desenha a [Folha]: serve quando o
+/// título muda com a folha aberta (Cria a tua conta ↔ Entra na tua conta).
+Future<T?> abrirFolhaCom<T>(
+  BuildContext context,
+  Widget Function(BuildContext) folha,
+) {
   return showModalBottomSheet<T>(
     context: context,
     // Por cima de tudo, também da barra das abas (Consentimento, Enviar).
@@ -24,7 +36,7 @@ Future<T?> abrirFolha<T>(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(Raio.folha)),
     ),
-    builder: (context) => Folha(titulo: titulo, child: conteudo(context)),
+    builder: folha,
   );
 }
 

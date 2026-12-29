@@ -13,7 +13,6 @@ import 'domain/resumo_inicio.dart';
 import 'widgets/cabecalho_inicio.dart';
 import 'widgets/cartao_continuar.dart';
 import 'widgets/cartao_sala.dart';
-import 'widgets/linha_duelo.dart';
 
 /// Início (`actualizacao-fluxo → 1-inicio`): a raiz da aba Início. O menu
 /// de baixo vem das abas (`EstruturaAbas`); este ecrã desenha só o
@@ -94,9 +93,6 @@ class _Conteudo extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           CartaoSala(onTap: () => context.push(Rotas.criarSala))
-              .entrar(context, atraso: _atrasoBaixo),
-          const SizedBox(height: 12),
-          LinhaDuelo(onTap: () => context.push(Rotas.bandeiras))
               .entrar(context, atraso: _atrasoBaixo),
         ],
       ),

@@ -17,7 +17,7 @@ class NumerosPerfil {
     lugarLiga: json['lugarLiga']! as int,
     medalhas: [
       for (final item in json['medalhas']! as List<Object?>)
-        MedalhaGanha.fromJson(item! as Map<String, Object?>),
+        Medalha.fromJson(item! as Map<String, Object?>),
     ],
   );
 
@@ -27,8 +27,14 @@ class NumerosPerfil {
   /// 1 é o primeiro.
   final int lugarLiga;
 
-  /// As últimas ganhas; o Perfil mostra as 4 primeiras.
-  final List<MedalhaGanha> medalhas;
+  /// Todas as medalhas, as ganhas primeiro (as mais recentes à frente).
+  final List<Medalha> medalhas;
+
+  /// As que já ganhou; o Perfil mostra as 4 primeiras.
+  List<Medalha> get ganhas => [...medalhas.where((m) => m.ganha)];
+
+  /// As que ainda faltam (Medalhas: «Por ganhar»).
+  List<Medalha> get porGanhar => [...medalhas.where((m) => !m.ganha)];
 
   /// «12.º».
   String get textoLugar => '$lugarLiga.º';
@@ -37,17 +43,28 @@ class NumerosPerfil {
   String get rotuloDias => diasSeguidos == 1 ? 'dia seguido' : 'dias seguidos';
 }
 
-/// Uma medalha ganha: «Campeão» com o troféu.
-class MedalhaGanha {
-  const MedalhaGanha({required this.nome, required this.imagem});
+/// Uma medalha: «Campeão», com o troféu e o que é preciso para a ganhar.
+class Medalha {
+  const Medalha({
+    required this.nome,
+    required this.imagem,
+    required this.como,
+    required this.ganha,
+  });
 
-  factory MedalhaGanha.fromJson(Map<String, Object?> json) => MedalhaGanha(
+  factory Medalha.fromJson(Map<String, Object?> json) => Medalha(
     nome: json['nome']! as String,
     imagem: json['imagem']! as String,
+    como: json['como']! as String,
+    ganha: json['ganha']! as bool,
   );
 
   final String nome;
 
   /// Ficheiro em `assets/img/`.
   final String imagem;
+
+  /// Como se ganha: «Joga 30 dias seguidos».
+  final String como;
+  final bool ganha;
 }

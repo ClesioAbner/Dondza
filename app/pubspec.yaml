@@ -40,28 +40,26 @@ flutter:
     - assets/img/dondo3d/
     - assets/img/quadros/
     - assets/img/menu/
+    # Da actualização de 2026-12-28: fotografias da Volta ao mundo (lugares
+    # reais, só cortadas; créditos em lugares.json) e os bichos do Avatar.
+    - assets/img/lugares/
+    - assets/img/bichos/
+    # O ícone da Dondza dentro da app (gerado por marca/preparar_marca.ps1).
+    - assets/img/marca/
     - assets/licencas/
-    # Os .json um a um: SCHEMA.md e REVER.md são para quem escreve as
-    # perguntas e não vão dentro da app.
-    - assets/data/categorias.json
+    # Os .json um a um: SCHEMA.md e o banco antigo (assets/data/perguntas,
+    # a passar para o quiz) não vão dentro da app.
     - assets/data/disciplinas.json
-    - assets/data/licao_demo.json
     - assets/data/liga.json
     - assets/data/numeros_perfil.json
-    - assets/data/perfil.json
-    - assets/data/trilha.json
     # Disciplinas e jogos do fluxo novo (dondza-fluxo/dados).
     - assets/data/quiz/
-    # Explicações, perguntas de aquecimento e mapa (actualizacao-fluxo/dados).
+    # Explicações e perguntas de aquecimento (actualizacao-fluxo/dados).
     - assets/data/aprender/
-    # Banco de perguntas (formato em assets/data/SCHEMA.md).
-    - assets/data/perguntas/matematica/
-    - assets/data/perguntas/portugues/
-    - assets/data/perguntas/ingles/
-    - assets/data/perguntas/fisica/
-    - assets/data/perguntas/quimica/
-    - assets/data/perguntas/geografia/
-    - assets/data/perguntas/historia-mocambique/
+    # Volta ao mundo, mapa de Moçambique e cultura das bandeiras.
+    - assets/data/mundo/
+    # Frases prontas de «Desafia um amigo» (só estas: há menores na app).
+    - assets/data/jogar/
 
   # Nunito vem dentro da app (sem download): funciona offline e poupa dados.
   # Licença em assets/fonts/OFL.txt.
@@ -78,3 +76,18 @@ flutter:
           weight: 700
         - asset: assets/fonts/Nunito-ExtraBold.ttf
           weight: 800
+
+# O ícone da app, a partir de marca/ (preparado por marca/preparar_marca.ps1).
+# Para voltar a gerar (fora das dependências da app, que usa outro cli_util):
+#   dart pub global activate flutter_launcher_icons
+#   dart pub global run flutter_launcher_icons
+flutter_launcher_icons:
+  android: ic_launcher
+  ios: false
+  image_path: marca/icone.png
+  adaptive_icon_background: "#EA580C"
+  adaptive_icon_foreground: marca/icone_frente.png
+  adaptive_icon_monochrome: marca/icone_mono.png
+  # As imagens já trazem a margem do ícone adaptativo (108 dp, 72 visíveis).
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 21

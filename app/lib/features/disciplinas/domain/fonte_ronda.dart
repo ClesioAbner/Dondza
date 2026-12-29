@@ -104,3 +104,24 @@ final class FonteTreino extends FonteRonda {
   @override
   int get hashCode => Object.hash(FonteTreino, disciplina, quantidade);
 }
+
+/// As perguntas da Batalha rápida: [quantidade] perguntas misturadas de
+/// todas as disciplinas.
+final class FonteMistura extends FonteRonda {
+  const FonteMistura(this.quantidade);
+
+  /// O id das perguntas misturadas, que não é de nenhuma disciplina.
+  static const id = 'mistura';
+
+  final int quantidade;
+
+  @override
+  String get disciplina => id;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FonteMistura && other.quantidade == quantidade;
+
+  @override
+  int get hashCode => Object.hash(FonteMistura, quantidade);
+}

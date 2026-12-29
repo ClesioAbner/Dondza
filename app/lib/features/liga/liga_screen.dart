@@ -1,0 +1,121 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/paginas.dart';
+import '../../app/rotas.dart';
+import '../../design/design.dart';
+import 'data/repositorio_liga.dart';
+import 'domain/classificacao.dart';
+import 'widgets/linha_liga.dart';
+
+/// Liga (aberta do Perfil, com a seta para voltar): a liga da semana, a
+/// turma ou as turmas da escola. Na liga, os primeiros sobem: têm a seta e
+/// a linha «Sobem para Diamante» fica a seguir ao último deles. O fluxo não
+/// a desenha: usa os cartões brancos do Perfil.
+class EcraLiga extends ConsumerStatefulWidget {
+  const EcraLiga({super.key});
+
+  @override
+  ConsumerState<EcraLiga> createState() => _EstadoLiga();
+}
+
+class _EstadoLiga extends ConsumerState<EcraLiga> {
+  var _ambito = Ambito.liga;
+
+  @override
+  Widget build(BuildContext context) {
+    final liga = ref.watch(ligaProvider);
+    final lugares = ref.watch(classificacaoProvider(_ambito));
+    return EcraPasso(
+      titulo: 'Liga',
+      onVoltar: () => context.popOrGo(Rotas.perfil),
+      filhos: [
+        const SizedBox(height: 8),
+        Segmentos(
+          escolhida: _ambito.index,
+          opcoes: [for (final a in Ambito.values) Segmento(a.label)],
+          onEscolher: (i) => setState(() => _ambito = Ambito.values[i]),
+        ),
+        const SizedBox(height: 14),
+        ...switch ((liga, lugares)) {
+          (AsyncData(:final value), final lugares?) => _lista(value, lugares),
+          (AsyncError(), _) => [
+            Expanded(
+              child: ErroCarregar(onTentar: () => ref.invalidate(ligaProvider)),
+            ),
+          ],
+          _ => const [Expanded(child: ACarregar())],
+        },
+      ],
+    );
+  }
+
+  List<Widget> _lista(Liga liga, List<Lugar> lugares) {
+    final sobem = _ambito == Ambito.liga ? liga.promoted : 0;
+    return [
+      if (_ambito == Ambito.liga) ...[
+        _CartaoLiga(liga).entrar(context),
+        const SizedBox(height: 12),
+      ],
+      Cartao(
+        // Outro âmbito entra outra vez.
+        key: ValueKey(_ambito),
+        sombra: Sombra.suave,
+        padding: const EdgeInsets.all(6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, lugar) in lugares.indexed) ...[
+              LinhaLiga(
+                lugar: i + 1,
+                pessoa: lugar,
+                nome: switch (_ambito) {
+                  Ambito.escola when lugar.me => '${lugar.name} (a tua turma)',
+                  _ => lugar.label,
+                },
+                sobe: i < sobem,
+                foto: _ambito != Ambito.escola,
+              ),
+              if (i + 1 == sobem && i + 1 < lugares.length)
+                LinhaSobem(liga: liga.nextLeague),
+            ],
+          ],
+        ),
+      ).entrar(context, atraso: const Duration(milliseconds: 60)),
+      const SizedBox(height: 16),
+    ];
+  }
+}
+
+/// O escudo, «Liga Ouro» e «Termina em 3 dias. Os 5 primeiros sobem…».
+class _CartaoLiga extends StatelessWidget {
+  const _CartaoLiga(this.liga);
+
+  final Liga liga;
+
+  @override
+  Widget build(BuildContext context) {
+    return Cartao(
+      sombra: Sombra.suave,
+      padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
+      child: MergeSemantics(
+        child: Row(
+          children: [
+            const Imagem('ic_liga.png', largura: 64, altura: 64),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(liga.league, style: Letra.tituloCartao),
+                  const SizedBox(height: 2),
+                  Text(liga.summary, style: Letra.apoio),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

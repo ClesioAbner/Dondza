@@ -8,8 +8,9 @@ import '../medidas.dart';
 /// Os campos de escrever do design novo.
 ///
 /// - [CampoTexto]: rótulo de 13 e caixa branca de 52 com contorno de 1,5
-///   (CriarPerfil).
+///   (EditarPerfil).
 /// - [CampoEmail]: o email, numa caixa de 60 com contorno verde (Email).
+/// - [CampoNome]: o nome, na mesma caixa (Nome).
 /// - [CampoCodigo]: as 6 casas do código enviado por email (Codigo).
 
 /// O rótulo por cima de um campo: 13, peso 700.
@@ -128,10 +129,103 @@ class CampoEmail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return _CaixaGrande(
+      rotulo: rotulo,
+      dica: 'nome@exemplo.com',
+      controller: controller,
+      onChanged: onChanged,
+      onEnviar: onEnviar,
+      autofocus: autofocus,
+      teclado: TextInputType.emailAddress,
+      accao: TextInputAction.send,
+      preencher: AutofillHints.email,
+      maiusculas: TextCapitalization.none,
+      corrigir: false,
+      filtros: [
+        FilteringTextInputFormatter.deny(RegExp(r'\s')),
+        LengthLimitingTextInputFormatter(254),
+      ],
+    );
+  }
+}
+
+/// O nome de quem cria conta (Nome), na mesma caixa do [CampoEmail].
+class CampoNome extends StatelessWidget {
+  const CampoNome({
+    super.key,
+    required this.controller,
+    this.onChanged,
+    this.onEnviar,
+    this.maximo = 40,
+  });
+
+  final TextEditingController controller;
+  final ValueChanged<String>? onChanged;
+
+  /// O «Concluído» do teclado.
+  final VoidCallback? onEnviar;
+
+  /// As letras que cabem.
+  final int maximo;
+
+  static const rotulo = 'Nome';
+
+  @override
+  Widget build(BuildContext context) {
+    return _CaixaGrande(
+      rotulo: rotulo,
+      dica: 'O teu nome',
+      controller: controller,
+      onChanged: onChanged,
+      onEnviar: onEnviar,
+      autofocus: true,
+      teclado: TextInputType.name,
+      accao: TextInputAction.done,
+      preencher: AutofillHints.name,
+      maiusculas: TextCapitalization.words,
+      corrigir: false,
+      filtros: [LengthLimitingTextInputFormatter(maximo)],
+    );
+  }
+}
+
+/// A caixa de 60 com contorno verde do [CampoEmail] e do [CampoNome].
+class _CaixaGrande extends StatelessWidget {
+  const _CaixaGrande({
+    required this.rotulo,
+    required this.dica,
+    required this.controller,
+    required this.onChanged,
+    required this.onEnviar,
+    required this.autofocus,
+    required this.teclado,
+    required this.accao,
+    required this.preencher,
+    required this.maiusculas,
+    required this.corrigir,
+    required this.filtros,
+  });
+
+  final String rotulo;
+  final String dica;
+  final TextEditingController controller;
+  final ValueChanged<String>? onChanged;
+  final VoidCallback? onEnviar;
+  final bool autofocus;
+  final TextInputType teclado;
+  final TextInputAction accao;
+  final String preencher;
+  final TextCapitalization maiusculas;
+  final bool corrigir;
+  final List<TextInputFormatter> filtros;
+
+  @override
+  Widget build(BuildContext context) {
+    final onEnviar = this.onEnviar;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _Rotulo(rotulo),
+        _Rotulo(rotulo),
         const SizedBox(height: 8),
         Container(
           height: 60,
@@ -148,21 +242,17 @@ class CampoEmail extends StatelessWidget {
               controller: controller,
               autofocus: autofocus,
               onChanged: onChanged,
-              onSubmitted: onEnviar == null ? null : (_) => onEnviar!(),
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.send,
-              autofillHints: const [AutofillHints.email],
-              autocorrect: false,
-              enableSuggestions: false,
-              inputFormatters: [
-                FilteringTextInputFormatter.deny(RegExp(r'\s')),
-                LengthLimitingTextInputFormatter(254),
-              ],
+              onSubmitted: onEnviar == null ? null : (_) => onEnviar(),
+              keyboardType: teclado,
+              textInputAction: accao,
+              textCapitalization: maiusculas,
+              autofillHints: [preencher],
+              autocorrect: corrigir,
+              enableSuggestions: corrigir,
+              inputFormatters: filtros,
               style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
               cursorColor: Cor.verde,
-              decoration: const InputDecoration.collapsed(
-                hintText: 'nome@exemplo.com',
-              ),
+              decoration: InputDecoration.collapsed(hintText: dica),
             ),
           ),
         ),

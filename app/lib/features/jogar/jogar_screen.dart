@@ -6,18 +6,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
 import '../../design/design.dart';
-import '../salas/data/repositorio_salas.dart';
-import '../salas/domain/sala.dart';
-import 'controlador_atividade.dart';
-import 'data/repositorio_duelos.dart';
+import '../salas/widgets/folha_codigo.dart';
+import 'aviso_jogar.dart';
 import 'domain/duelo.dart';
 import 'widgets/folha_treino.dart';
-import 'widgets/sala_com_codigo.dart';
-import 'widgets/ultima_batalha.dart';
 
-/// A aba Jogar (`actualizacao-fluxo → 6-jogar`): a última batalha em
-/// grande com a desforra, a sala da turma (criar ou entrar com o código),
-/// praticar sozinho com 5, 10 ou 20 perguntas e o Duelo de bandeiras.
+/// A aba Jogar (`6-jogar/1-jogar`): a «Batalha rápida» com um só botão,
+/// «Jogar agora», que encontra alguém sem ter de escolher. Por baixo, os
+/// outros modos em cadernos: com um amigo, a sala da turma, sozinho e o
+/// Duelo de bandeiras.
 class EcraJogar extends ConsumerStatefulWidget {
   const EcraJogar({super.key});
 
@@ -29,21 +26,18 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
   /// Quanto tempo o aviso do fim do treino fica à vista.
   static const duracaoAviso = Duration(seconds: 3);
 
-  final _codigo = TextEditingController();
-  String? _erroCodigo;
   Timer? _fimAviso;
 
   @override
   void dispose() {
     _fimAviso?.cancel();
-    _codigo.dispose();
     super.dispose();
   }
 
-  /// [quantidade] → «Começar treino» → o treino. Ao voltar, o aviso
-  /// «Treino guardado» (se chegou ao fim) fica uns segundos.
-  Future<void> _treinar(int quantidade) async {
-    final pedido = await abrirFolhaTreino(context, quantidade: quantidade);
+  /// «Sozinho»: a folha do treino → o treino. Ao voltar, o aviso «Treino
+  /// guardado» (se chegou ao fim) fica uns segundos.
+  Future<void> _sozinho() async {
+    final pedido = await abrirFolhaTreino(context);
     if (pedido == null || !mounted) return;
     await context.push<void>(
       Rotas.treino(pedido.disciplina, pedido.quantidade),
@@ -55,91 +49,142 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
     });
   }
 
-  /// Os 6 dígitos: entra na sala e abre a sala de espera.
-  Future<void> _entrar(String codigo) async {
-    setState(() => _erroCodigo = null);
-    try {
-      final sala = await ref.read(repositorioSalasProvider).entrar(codigo);
-      if (!mounted) return;
-      _codigo.clear();
-      FocusScope.of(context).unfocus();
-      await context.push<void>(Rotas.sala(sala.codigo));
-    } on SalaNaoEncontrada {
-      if (mounted) {
-        setState(() => _erroCodigo = 'Não há nenhuma sala com este código.');
-      }
-    } on Object {
-      if (mounted) avisarFalha(context, 'Sem ligação. Tenta outra vez.');
+  /// «Sala da turma»: criar uma sala ou entrar com o código.
+  Future<void> _sala() async {
+    final escolha = await abrirFolha<_Sala>(
+      context,
+      titulo: 'Sala da turma',
+      conteudo: (context) => Padding(
+        padding: const EdgeInsets.only(top: 18),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Botao(
+              'Criar sala',
+              relevo: true,
+              onTap: () => Navigator.of(context).pop(_Sala.criar),
+            ),
+            const SizedBox(height: 10),
+            Botao.contorno(
+              'Entrar com código',
+              onTap: () => Navigator.of(context).pop(_Sala.entrar),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || escolha == null) return;
+    switch (escolha) {
+      case _Sala.criar:
+        await context.push<void>(Rotas.criarSala);
+      case _Sala.entrar:
+        final sala = await abrirFolhaCodigo(context);
+        if (sala != null && mounted) {
+          await context.push<void>(Rotas.sala(sala.codigo));
+        }
     }
   }
-
-  /// A desforra contra a mesma pessoa, ou a primeira batalha.
-  void _desforra(BatalhaPassada? batalha) => batalha == null
-      ? context.push(Rotas.batalhas)
-      : context.push(
-          Rotas.procurar(batalha.disciplina, contra: batalha.adversario.id),
-        );
 
   /// As Dúvidas ainda não têm desenho no fluxo novo.
   void _duvidas() => avisarFalha(context, 'As Dúvidas chegam em breve.');
 
+  /// «5, 10 ou 20».
+  static String get _quantidades {
+    final todas = [for (final n in quantidadesTreino) '$n'];
+    final ultima = todas.removeLast();
+    return '${todas.join(', ')} ou $ultima';
+  }
+
   @override
   Widget build(BuildContext context) {
     final aviso = ref.watch(avisoJogarProvider);
+    final modos = [
+      (
+        nome: 'Com um amigo',
+        imagem: 'modo_amigo.png',
+        estado: 'Escolher',
+        destaque: true,
+        bandeira: false,
+        onTap: () => context.push(Rotas.amigo),
+      ),
+      (
+        nome: 'Sala da turma',
+        imagem: 'modo_sala.svg',
+        estado: 'Criar ou entrar',
+        destaque: false,
+        bandeira: false,
+        onTap: _sala,
+      ),
+      (
+        nome: 'Sozinho',
+        imagem: 'modo_sozinho.svg',
+        estado: _quantidades,
+        destaque: false,
+        bandeira: false,
+        onTap: _sozinho,
+      ),
+      (
+        nome: 'Duelo de bandeiras',
+        imagem: 'fl_mz.svg',
+        estado: '4 amigos',
+        destaque: false,
+        bandeira: true,
+        onTap: () => context.push(Rotas.bandeiras),
+      ),
+    ];
     return SafeArea(
       bottom: false,
       child: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Margem.abas,
-                    4,
-                    Margem.abas,
-                    0,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          const Expanded(child: TituloAba('Jogar')),
-                          _Ligacao('Tirar dúvidas', onTap: _duvidas),
-                        ],
+                Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          'Jogar',
+                          style: Letra.tituloAba.copyWith(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -1.2,
+                          ),
+                        ),
                       ),
-                      _Batalha(onDesforra: _desforra),
-                    ],
+                    ),
+                    _Ligacao('Tirar dúvidas', onTap: _duvidas),
+                  ],
+                ),
+                const SizedBox(height: 46),
+                _BatalhaRapida(onJogar: () => context.push(Rotas.procurar()))
+                    .entrar(context),
+                const SizedBox(height: 30),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Ou joga de outra forma',
+                    style: Letra.titulo.copyWith(fontSize: 22),
                   ),
                 ),
-                const SizedBox(height: 18),
-                SalaComCodigo(
-                  codigo: _codigo,
-                  erro: _erroCodigo,
-                  onCriar: () => context.push(Rotas.criarSala),
-                  onCodigo: _entrar,
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Margem.abas,
-                    20,
-                    Margem.abas,
-                    0,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _PraticarSozinho(onEscolher: _treinar),
-                      const SizedBox(height: 18),
-                      _DueloBandeiras(
-                        onTap: () => context.push(Rotas.bandeiras),
-                      ),
-                    ],
-                  ),
-                ),
+                const SizedBox(height: 12),
+                for (final (i, modo) in modos.indexed) ...[
+                  if (i > 0) const SizedBox(height: CartaoCaderno.intervalo),
+                  CartaoCaderno(
+                    nome: modo.nome,
+                    imagem: modo.imagem,
+                    estado: modo.estado,
+                    destaque: modo.destaque,
+                    bandeira: modo.bandeira,
+                    tamanho: TamanhoCaderno.jogar,
+                    desvio: CartaoCaderno.desvioDe(i),
+                    onTap: modo.onTap,
+                  ).entrar(context, atraso: Duration(milliseconds: 40 * i)),
+                ],
               ],
             ),
           ),
@@ -157,159 +202,124 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
   }
 }
 
-/// A última batalha e o botão da desforra, com os estados a carregar e
-/// erro.
-class _Batalha extends ConsumerWidget {
-  const _Batalha({required this.onDesforra});
+enum _Sala { criar, entrar }
 
-  final ValueChanged<BatalhaPassada?> onDesforra;
+/// O cartão verde «Batalha rápida», com o Dondo a festejar a sair por cima
+/// e o botão branco «Jogar agora».
+class _BatalhaRapida extends StatelessWidget {
+  const _BatalhaRapida({required this.onJogar});
 
-  /// O placar, o espaço e o botão.
-  static const _altura = UltimaBatalha.altura + 12 + Altura.botao;
+  final VoidCallback onJogar;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final ultimas = ref.watch(ultimasBatalhasProvider);
-    if (ultimas.hasError) {
-      return SizedBox(
-        height: _altura + 40,
-        child: ErroCarregar(
-          onTentar: () => ref.invalidate(ultimasBatalhasProvider),
-        ),
-      );
-    }
-    final lista = ultimas.value;
-    if (lista == null) {
-      return const SizedBox(height: _altura, child: ACarregar());
-    }
-    final ultima = lista.firstOrNull;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        UltimaBatalha(
-          batalha: ultima,
-          onTap: () => context.push(Rotas.batalhas),
-        ),
-        const SizedBox(height: 12),
-        Botao(
-          textoDesforra(ultima),
-          relevo: true,
-          onTap: () => onDesforra(ultima),
-        ),
-      ],
-    );
-  }
-}
-
-/// «Praticar sozinho»: quantas perguntas, em três cartões brancos.
-class _PraticarSozinho extends StatelessWidget {
-  const _PraticarSozinho({required this.onEscolher});
-
-  final ValueChanged<int> onEscolher;
+  static const _dondo = 230.0;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Stack(
+      clipBehavior: Clip.none,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  'Praticar sozinho',
-                  style: Letra.tituloAba.copyWith(
-                    fontSize: 23,
-                    letterSpacing: -0.8,
-                  ),
-                ),
-              ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(24, 30, 20, 20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Raio.cartaoGrande),
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Cor.verde, Cor.verdeEscuro],
             ),
-            Text(
-              'Quantas perguntas?',
-              style: Letra.corpo.copyWith(color: Cor.textoSecundario),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Row(
-          spacing: 8,
-          children: [
-            for (final n in quantidadesTreino)
-              Expanded(
-                child: Tocavel(
-                  rotulo: 'Praticar sozinho, $n perguntas',
-                  onTap: () => onEscolher(n),
-                  child: Container(
-                    height: 54,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: CorExtra.branco,
-                      borderRadius: BorderRadius.circular(Raio.botao),
-                      boxShadow: Sombra.suave,
-                    ),
-                    child: Text(
-                      '$n',
-                      style: Letra.tituloAba.copyWith(
-                        fontSize: 27,
-                        letterSpacing: -1,
+            boxShadow: Sombra.suave,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: 0.58,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        'Batalha rápida',
+                        style: Letra.tituloAba.copyWith(
+                          fontSize: 40,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -1.8,
+                          height: 1,
+                          color: CorExtra.branco,
+                        ),
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 14),
+                    Text(
+                      '${RegrasDuelo.perguntas} perguntas contra alguém do '
+                      'teu nível.',
+                      style: Letra.corpo.copyWith(
+                        fontSize: 18,
+                        color: CorExtra.textoSobreVerde,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-          ],
+              const SizedBox(height: 30),
+              Botao.branco(
+                'Jogar agora',
+                relevo: true,
+                simbolo: const _Triangulo(),
+                onTap: onJogar,
+              ),
+            ],
+          ),
+        ),
+        const Positioned(
+          right: -6,
+          top: -40,
+          child: ExcludeSemantics(
+            child: DondoReaccao(
+              EstadoDondo.explica,
+              pose: PoseDondo.festa,
+              tamanho: _dondo,
+            ),
+          ),
         ),
       ],
     );
   }
 }
 
-/// «Duelo de bandeiras», com três bandeiras à direita.
-class _DueloBandeiras extends StatelessWidget {
-  const _DueloBandeiras({required this.onTap});
-
-  final VoidCallback onTap;
-
-  /// Moçambique, Brasil, África do Sul.
-  static const _bandeiras = ['mz', 'br', 'za'];
+/// O triângulo laranja de «Jogar agora».
+class _Triangulo extends StatelessWidget {
+  const _Triangulo();
 
   @override
   Widget build(BuildContext context) {
-    return Tocavel(
-      onTap: onTap,
-      rotulo: 'Duelo de bandeiras',
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: Altura.toque),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                'Duelo de bandeiras',
-                style: Letra.tituloAba.copyWith(
-                  fontSize: 20,
-                  letterSpacing: -0.6,
-                ),
-              ),
-            ),
-            for (final (i, codigo) in _bandeiras.indexed) ...[
-              if (i > 0) const SizedBox(width: 3),
-              Bandeira(
-                codigo,
-                largura: 40,
-                altura: 29,
-                raio: 4,
-                anel: Bandeira.contornoFino,
-              ),
-            ],
-          ],
-        ),
-      ),
+    return const SizedBox(
+      width: 16,
+      height: 18,
+      child: CustomPaint(painter: _PintorTriangulo()),
     );
   }
+}
+
+class _PintorTriangulo extends CustomPainter {
+  const _PintorTriangulo();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 0)
+        ..lineTo(size.width, size.height / 2)
+        ..lineTo(0, size.height)
+        ..close(),
+      Paint()..color = Cor.laranja,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_PintorTriangulo antigo) => false;
 }
 
 /// Uma ligação verde no topo («Tirar dúvidas»), com 48 de alvo.

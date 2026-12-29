@@ -1,6 +1,8 @@
 // Capturas das salas e do Duelo de bandeiras (etapa 6, parte B), para
 // comparar com `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png`.
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/features/jogar/domain/jogador.dart';
+import 'package:dondza/features/salas/data/repositorio_salas.dart';
 import 'package:dondza/features/salas/domain/sala.dart';
 import 'package:flutter/widgets.dart' show EditableText, FocusManager;
 import 'package:flutter_riverpod/misc.dart';
@@ -10,29 +12,22 @@ import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/captura_fluxo.dart';
 import '../support/dados_salas.dart';
+import '../support/quiz_png.dart';
 
 void main() {
   setUpAll(loadAppFonts);
 
   group('salas', () {
     testWidgets(
-      'CriarSala',
-      (tester) => capturarFluxo(
-        tester,
-        Rotas.criarSala,
-        'CriarSala',
-        extra: comSalas(salasTeste()),
-      ),
-    );
-
-    testWidgets(
       'Codigo_Sala',
       (tester) => capturarFluxo(
         tester,
-        Rotas.criarSala,
+        Rotas.jogar,
         'Codigo_Sala',
         extra: comSalas(salasTeste(abertas: true)),
         preparar: (tester) async {
+          await tester.tap(find.text('Sala da turma'));
+          await esperar(tester);
           await tester.tap(find.text('Entrar com código'));
           await esperar(tester);
           await tester.enterText(find.byType(EditableText), codigoPng);
@@ -43,31 +38,59 @@ void main() {
       ),
     );
 
-    // A sala criada com o código do PNG; a Adélia e o Mário entram logo.
-    Future<List<Override>> salaCriada() async {
-      final salas = salasTeste();
-      await salas.criar(const ConfigSala());
-      return comSalas(salas);
+    // A tua sala com [lugares] carteiras e [sentados] pessoas (tu primeiro),
+    // como nas imagens 6-sala-de-02 a 6-sala-de-10.
+    List<Override> salaCom(int lugares, int sentados) => comSalas(
+      RepositorioSalasFalso(
+        quiz: RepositorioQuizPng(),
+        chegada: Duration.zero,
+        abertas: [
+          Sala(
+            codigo: codigoPng,
+            config: const ConfigSala(),
+            anfitriao: Jogador.tu,
+            jogadores: [
+              Jogador.tu,
+              ...RepositorioSalasFalso.colegas.take(sentados - 1),
+            ],
+            lugares: lugares,
+          ),
+        ],
+      ),
+    );
+
+    for (final (lugares, sentados) in [
+      (2, 2),
+      (4, 3),
+      (6, 4),
+      (8, 5),
+      (10, 7),
+    ]) {
+      final nome = lugares == 4 ? 'Sala' : 'Sala$lugares';
+      testWidgets(
+        nome,
+        (tester) => capturarFluxo(
+          tester,
+          Rotas.sala(codigoPng),
+          nome,
+          extra: salaCom(lugares, sentados),
+        ),
+      );
     }
 
-    testWidgets('Sala', (tester) async {
-      final extra = await salaCriada();
-      await capturarFluxo(tester, Rotas.sala(codigoPng), 'Sala', extra: extra);
-    });
-
-    testWidgets('Jogador', (tester) async {
-      final extra = await salaCriada();
-      await capturarFluxo(
+    testWidgets(
+      'Jogador',
+      (tester) => capturarFluxo(
         tester,
         Rotas.sala(codigoPng),
         'Jogador',
-        extra: extra,
+        extra: salaCom(4, 3),
         preparar: (tester) async {
-          await tester.tap(find.text('Mário'));
+          await tester.tap(find.text('Nelson'));
           await esperar(tester);
         },
-      );
-    });
+      ),
+    );
 
     testWidgets(
       'Podio',

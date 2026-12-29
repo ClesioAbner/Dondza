@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Enquanto a app arranca: fundo branco com o logótipo
-         (até ao primeiro ecrã do Flutter). Igual no modo escuro: a Dondza
-         só tem tema claro, por isso não há values-night. -->
+    <!-- Enquanto a app arranca: o laranja com o Dondo (drawable/launch_background),
+         até ao primeiro ecrã do Flutter, que é laranja também. A Dondza só tem
+         tema claro, por isso não há values-night. -->
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@drawable/launch_background</item>
     </style>
 
-    <!-- Por trás do Flutter depois de arrancar: o branco da superfície,
-         para não piscar outra cor entre o splash e o A00. -->
+    <!-- Por trás do Flutter depois de arrancar: o mesmo laranja, para não
+         piscar outra cor entre o splash do sistema e o da app. -->
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
-        <item name="android:windowBackground">@color/dz_surface</item>
+        <item name="android:windowBackground">@color/dz_accent</item>
     </style>
 </resources>

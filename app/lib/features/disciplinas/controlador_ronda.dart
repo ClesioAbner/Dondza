@@ -2,9 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/relogio.dart';
-import '../jogar/controlador_atividade.dart';
-import '../jogar/domain/atividade.dart';
+import '../jogar/aviso_jogar.dart';
 import '../progresso/controlador_registo.dart';
 import 'data/repositorio_quiz.dart';
 import 'domain/fonte_ronda.dart';
@@ -61,48 +59,16 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     if (ronda == null) return;
     final depois = ronda.seguinte();
     state = AsyncData(depois);
-    if (depois.terminada && !ronda.terminada) unawaited(_registarFim(depois));
+    if (depois.terminada && !ronda.terminada) _registarFim(depois);
   }
 
-  /// A ronda acabou: entra na lista «Hoje» da aba Jogar e, num treino, deixa
-  /// o aviso do JogarOk. As lições contam no Caminho ([ControladorCaminhos]).
-  Future<void> _registarFim(Ronda ronda) async {
-    final fonte = this.fonte;
-    if (fonte is FonteLicao) return;
-    final atividade = ref.read(atividadeProvider.notifier);
-    final hora = ref.read(relogioProvider)();
-    // O aviso não precisa do nome: fica logo pronto para o regresso.
-    if (fonte is FonteTreino) {
-      ref
-          .read(avisoJogarProvider.notifier)
-          .mostrar('Treino guardado: +${ronda.xp} XP');
-    }
-    final nome = fonte is FonteGeo
-        ? 'Geografia'
-        : await ref
-              .read(disciplinaProvider(fonte.disciplina).future)
-              .then((d) => d?.nome ?? '', onError: (Object _) => '');
-    if (fonte is FonteTreino) {
-      await atividade.registar(
-        Atividade.treino(
-          disciplina: nome,
-          certas: ronda.acertos,
-          total: ronda.total,
-          xp: ronda.xp,
-          hora: hora,
-        ),
-      );
-    } else {
-      await atividade.registar(
-        Atividade.ronda(
-          disciplina: nome,
-          certas: ronda.acertos,
-          total: ronda.total,
-          xp: ronda.xp,
-          hora: hora,
-        ),
-      );
-    }
+  /// A ronda acabou: num treino, deixa o aviso do JogarOk. As lições contam
+  /// no Caminho ([ControladorCaminhos]); o XP e as respostas, no registo.
+  void _registarFim(Ronda ronda) {
+    if (fonte is! FonteTreino) return;
+    ref
+        .read(avisoJogarProvider.notifier)
+        .mostrar('Treino guardado: +${ronda.xp} XP');
   }
 
   /// Uma ronda nova, com outras perguntas.

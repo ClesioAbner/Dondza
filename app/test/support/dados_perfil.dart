@@ -22,6 +22,7 @@ const ayrton = Perfil(
   province: 'Maputo',
   school: 'Escola Secundária Josina Machel',
   photo: 's_aluno',
+  email: 'ayrton.macamo@gmail.com',
   reminderHour: 18,
 );
 

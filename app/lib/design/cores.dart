@@ -29,7 +29,7 @@ abstract final class Cor {
   /// A moldura de madeira do quadro, de cima para baixo.
   static const madeira = [Color(0xFFC9925F), Color(0xFFA06A3F)];
 
-  /// Fundos escuros (Jogar, Walk).
+  /// Fundos escuros (Jogar).
   static const noite = Color(0xFF10241A);
 
   /// Erros e apagar a conta.
@@ -57,6 +57,10 @@ abstract final class CorExtra {
   static const laranjaFundo = Color(0xFFFFF1E6);
   static const laranjaTexto = Color(0xFF9A3412);
 
+  /// O laranja da Splash: mais claro ao meio, como uma luz por trás do
+  /// Dondo, e o [Cor.laranja] nas bordas (o mesmo do splash do sistema).
+  static const splashLaranja = [Color(0xFFF37A2E), Cor.laranja];
+
   /// Véu escuro sobre as fotos (cartão «Desafia a tua turma»): `#0B1A12` a
   /// 88 %, 50 % e 0 %.
   static const veuFoto = [
@@ -65,7 +69,7 @@ abstract final class CorExtra {
     Color(0x000B1A12),
   ];
 
-  /// Brancos transparentes sobre verde e sobre foto (Home, Capa, Walk).
+  /// Brancos transparentes sobre verde e sobre foto (Home, Capa).
   static const brancoCirculo = Color(0x14FFFFFF);
   static const brancoVidro = Color(0x2EFFFFFF);
   static const brancoTrilho = Color(0x40FFFFFF);
@@ -74,21 +78,20 @@ abstract final class CorExtra {
   static const brancoMeio = Color(0x80FFFFFF);
   static const brancoSuave = Color(0xD9FFFFFF);
 
-  /// Contorno dos campos e dos botões brancos (Login, CriarPerfil, Codigo).
+  /// Contorno dos campos e dos botões brancos (folha de entrar, EditarPerfil, Codigo).
   static const contorno = Color(0xFFC3CCC4);
 
   /// Fundo escuro das fotos (Capa) e véu das folhas de baixo (Classe).
   static const noite = Color(0xFF0B1A12);
   static const veuFolha = Color(0x990B1A12);
 
-  /// Apresentação (Walk1–3): fundo, véu da foto e texto de apoio.
-  static const noiteVerde = Cor.noite;
+  /// Texto de apoio sobre fundo escuro (Aquecimento).
   static const textoNoite = Color(0xFFC9D8CE);
 
-  /// Opção certa em miniatura (Walk1).
+  /// Fundo da opção certa (painel da resposta).
   static const verdeCerto = Color(0xFFDCEDE1);
 
-  /// Avatar de adversário (Walk3, duelos).
+  /// Avatar de adversário (duelos, Estudar).
   static const tijolo = Color(0xFFA03A14);
 
   /// Contorno fino das bandeiras (`0 0 0 1px #1F2A2220`, D_geo, GeoEscolhe).
@@ -113,11 +116,65 @@ abstract final class CorExtra {
 
   // O Progresso da actualização do fluxo (`5-progresso`).
 
-  /// As barras do Progresso; a de hoje é laranja.
-  static const barra = Color(0xFF8FB89E);
-
-  /// Os pontos das províncias por abrir, na viagem.
+  /// O círculo da inicial de quem não tem fotografia (Liga).
   static const porAbrir = Color(0xFFDDE4DC);
+
+  /// O fundo do botão suave («Cancelar» da procura).
+  static const botaoSuave = Color(0xFFE1EAE3);
+
+  /// Os três círculos de À procura, de fora para dentro.
+  static const radarFora = Color(0xFFECF2EE);
+  static const radarMeio = Color(0xFFE2ECE5);
+  static const radarDentro = Color(0xFFD3E4D8);
+
+  /// O caderno do Encontrámos: as linhas, a margem, as argolas e a
+  /// fita-cola das fotografias.
+  static const pauta = Color(0xFFE3E9E4);
+  static const margemCaderno = Color(0xFFF6C7B3);
+  static const argola = [
+    Color(0xFF9DB2A4),
+    Color(0xFFE9EFEA),
+    Color(0xFF9DB2A4),
+  ];
+  static const fitaCola = Color(0xCCFDBD95);
+
+  /// O fundo verde do Encontrámos, de cima para baixo.
+  static const verdeEncontro = [verdeTopo, Color(0xFF23533A)];
+
+  /// O texto de apoio sobre verde.
+  static const textoSobreVerde = Color(0xFFCDE3D4);
+
+  /// O mar à volta do mapa: de cima para baixo.
+  static const mar = [Color(0xFFEEF3EF), Color(0xFFE1EAE3)];
+
+  /// As ondas desenhadas no mar.
+  static const onda = Color(0xFFC3D4C8);
+
+  /// Província por abrir e a sua espessura.
+  static const provinciaPorAbrir = Color(0xFFE9F0EA);
+  static const ladoPorAbrir = Color(0xFFB2C3B6);
+
+  /// A espessura da província actual (laranja).
+  static const ladoLaranja = Color(0xFFC2410C);
+
+  /// O padrão das províncias conquistadas e os pontos dele.
+  static const padrao = Color(0x26FFFFFF);
+  static const padraoPonto = Color(0x73FFFFFF);
+
+  /// O pontilhado do caminho que falta e o anel das cidades por abrir.
+  static const pontilhado = Color(0xFF4E5D53);
+
+  /// O halo da cidade onde está o Dondo.
+  static const haloLaranja = Color(0x80F59A62);
+
+  /// Os lápis da semana: as três faces da madeira e a ponta.
+  static const lapisVerde = [
+    Color(0xFF2F6A4A),
+    Color(0xFF4B8A66),
+    Cor.verdeEscuro,
+  ];
+  static const lapisLaranja = [Cor.laranja, Color(0xFFF47C3C), ladoLaranja];
+  static const madeiraLapis = Color(0xFFEBCBA5);
 
   /// As marcas da fita do Boletim.
   static const pinta = Color(0xFFA7CAB2);

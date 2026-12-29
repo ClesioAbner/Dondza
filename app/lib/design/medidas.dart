@@ -67,7 +67,7 @@ abstract final class Sombra {
     BoxShadow(color: Color(0x0A1F2A22), offset: Offset(0, 6), blurRadius: 18),
   ];
 
-  /// Cartões que flutuam sobre uma foto (Walk): `0 18px 44px #06140C40`.
+  /// Cartões que flutuam sobre um desenho (Aquecimento): `0 18px 44px #06140C40`.
   static const flutuante = [
     BoxShadow(color: Color(0x4006140C), offset: Offset(0, 18), blurRadius: 44),
   ];

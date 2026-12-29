@@ -7,12 +7,9 @@ import 'repositorio_conta.dart';
 /// A sessão: [profile] `null` = ainda não entrou (só vê a capa e o login).
 @immutable
 class EstadoConta {
-  const EstadoConta({this.profile, this.justCreated = false});
+  const EstadoConta({this.profile});
 
   final Perfil? profile;
-
-  /// O perfil acabou de ser criado: o T04 mostra «Perfil criado…».
-  final bool justCreated;
 
   bool get signedIn => profile != null;
 }
@@ -25,25 +22,22 @@ class ControladorConta extends Notifier<EstadoConta> {
   EstadoConta build() =>
       EstadoConta(profile: ref.watch(repositorioContaProvider).load());
 
-  /// Criou perfil (H38).
-  void create(Perfil profile) => _set(profile, justCreated: true);
+  /// Criou a conta (Nome, no fim do registo).
+  void create(Perfil profile) => _set(profile);
 
-  /// Entrou com uma conta que já existia (A05 / A08).
+  /// Entrou com uma conta que já existia (Google, Facebook, Codigo).
   void signIn(Perfil profile) => _set(profile);
 
-  /// Mudou o nome, a meta ou os avisos (E26, E28).
+  /// Mudou o perfil, a meta ou o lembrete (EditarPerfil, Definições).
   void update(Perfil Function(Perfil) change) {
     if (state.profile case final profile?) _set(change(profile));
   }
 
-  /// O T04 já mostrou «Perfil criado…» (começou uma lição).
-  void dismissCreated() => state = EstadoConta(profile: state.profile);
-
-  /// Saiu ou apagou a conta (E27 / H44).
+  /// Terminou a sessão ou apagou a conta (Definições, ApagarConta).
   void signOut() => _set(null);
 
-  void _set(Perfil? profile, {bool justCreated = false}) {
-    state = EstadoConta(profile: profile, justCreated: justCreated);
+  void _set(Perfil? profile) {
+    state = EstadoConta(profile: profile);
     _repository.save(profile).ignore();
   }
 }

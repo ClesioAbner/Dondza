@@ -11,9 +11,11 @@ import '../../design/design.dart';
 import 'data/repositorio_numeros.dart';
 import 'domain/numeros_perfil.dart';
 import 'widgets/foto_perfil.dart';
+import 'widgets/pedir_classe.dart';
 
 /// Perfil: a raiz da aba Perfil. O topo verde com «Editar», a fotografia,
-/// o nome e a escola; o cartão dos números a meio do verde; as medalhas; e
+/// o nome e a escola; o cartão dos números a meio do verde; o pedido da
+/// classe, se ainda não a escolheu; as medalhas; e
 /// as ligações para a Liga, o Relatório do dia e as Definições. Enquanto os
 /// números chegam, os blocos cinzentos.
 class EcraPerfil extends ConsumerWidget {
@@ -62,6 +64,13 @@ class _Conteudo extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Numeros(numeros).entrar(context, atraso: _atraso(0.1)),
+                    if (perfil.grade == null) ...[
+                      const SizedBox(height: 14),
+                      const PedirClasse().entrar(
+                        context,
+                        atraso: _atraso(0.13),
+                      ),
+                    ],
                     const SizedBox(height: 18),
                     CabecalhoSeccao(
                       'Medalhas',
@@ -71,7 +80,7 @@ class _Conteudo extends StatelessWidget {
                       onAcao: () => context.push(Rotas.medalhas),
                     ),
                     const SizedBox(height: 4),
-                    _Medalhas(numeros.medalhas)
+                    _Medalhas(numeros.ganhas)
                         .entrar(context, atraso: _atraso(0.16)),
                     const SizedBox(height: 18),
                     GrupoLigacoes([
@@ -267,7 +276,7 @@ class _Numeros extends StatelessWidget {
 class _Medalhas extends StatelessWidget {
   const _Medalhas(this.medalhas);
 
-  final List<MedalhaGanha> medalhas;
+  final List<Medalha> medalhas;
 
   static const _mostradas = 4;
   static const _imagem = 60.0;

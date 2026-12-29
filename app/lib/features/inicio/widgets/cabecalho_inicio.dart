@@ -34,12 +34,7 @@ class CabecalhoInicio extends StatelessWidget {
         Tocavel(
           onTap: onPerfil,
           rotulo: 'O teu perfil',
-          child: FotoPerfil(
-            perfil: perfil,
-            tamanho: _foto,
-            anel: 0,
-            corAnel: const Color(0x00000000),
-          ),
+          child: FotoPerfil(perfil: perfil, tamanho: _foto),
         ),
         const SizedBox(width: 14),
         Expanded(

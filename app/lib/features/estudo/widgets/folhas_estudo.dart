@@ -75,7 +75,7 @@ class _Consentimento extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: Tocavel(
-            onTap: () => context.push(Rotas.privacidade),
+            onTap: () => context.push(Rotas.politicaPrivacidade),
             child: SizedBox(
               height: Altura.toque,
               child: Align(

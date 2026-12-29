@@ -247,11 +247,10 @@ void main() {
     await tester.tap(find.text('Progresso').last);
     await settleImages(tester);
 
-    expect(find.text('5'), findsOneWidget);
-    expect(find.text('perguntas'), findsOneWidget);
+    expect(find.text('5 perguntas esta semana'), findsOneWidget);
+    await tester.ensureVisible(find.text('30 dias'));
     await tocar(tester, '30 dias');
-    expect(find.text('perguntas'), findsOneWidget);
-    expect(find.text('5'), findsOneWidget);
+    expect(find.text('5 perguntas em 30 dias'), findsOneWidget);
   });
 
   testWidgets('com movimento, «A caminhar…» até a mascote chegar', (

@@ -2,11 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/relogio.dart';
+import '../disciplinas/domain/fonte_ronda.dart';
 import '../progresso/controlador_registo.dart';
-import 'controlador_atividade.dart';
 import 'data/repositorio_duelos.dart';
-import 'domain/atividade.dart';
 import 'domain/duelo.dart';
 
 /// A batalha 1 contra 1 em jogo (`null` fora de uma batalha). Fica depois
@@ -21,15 +19,18 @@ class ControladorDuelo extends Notifier<PartidaDuelo?> {
   @override
   PartidaDuelo? build() => null;
 
-  /// Procurar encontrou [adversario]: pede as perguntas e começa.
-  Future<void> comecar(String disciplina, Jogador adversario) async {
-    final novo = await _repositorio.comecar(disciplina, adversario);
+  /// Encontrámos: pede as perguntas e começa. Devolve `false` se o
+  /// adversário saiu antes do início.
+  Future<bool> comecar(Encontro encontro) async {
+    final novo = await _repositorio.comecar(encontro);
+    if (novo == null) return false;
     state = PartidaDuelo(
       id: novo.id,
-      disciplina: disciplina,
-      adversario: adversario,
+      disciplina: FonteMistura.id,
+      adversario: encontro.adversario,
       perguntas: novo.perguntas,
     );
+    return true;
   }
 
   void escolher(int opcao) {
@@ -64,34 +65,24 @@ class ControladorDuelo extends Notifier<PartidaDuelo?> {
       unawaited(
         ref
             .read(registoProvider.notifier)
-            .registar(certa: resposta.certa, disciplina: partida.disciplina),
+            // As misturadas contam no dia, não no boletim de uma disciplina.
+            .registar(
+              certa: resposta.certa,
+              disciplina: partida.disciplina == FonteMistura.id
+                  ? null
+                  : partida.disciplina,
+            ),
       );
     } finally {
       _aResponder = false;
     }
   }
 
-  /// «Continuar»: a pergunta seguinte ou, depois da última, o fim (que
-  /// entra na lista «Hoje» da aba Jogar).
+  /// «Continuar»: a pergunta seguinte ou, depois da última, o fim.
   void seguinte() {
     final partida = state;
     if (partida == null || !partida.respondida) return;
-    final depois = partida.seguinte();
-    state = depois;
-    if (depois.terminada) {
-      unawaited(
-        ref
-            .read(atividadeProvider.notifier)
-            .registar(
-              Atividade.batalha(
-                tu: depois.pontosTu,
-                adversario: depois.pontosAdversario,
-                hora: ref.read(relogioProvider)(),
-              ),
-            ),
-      );
-      ref.invalidate(ultimasBatalhasProvider);
-    }
+    state = partida.seguinte();
   }
 
   /// O × a meio: a batalha não conta.
@@ -100,3 +91,18 @@ class ControladorDuelo extends Notifier<PartidaDuelo?> {
 
 final controladorDueloProvider =
     NotifierProvider<ControladorDuelo, PartidaDuelo?>(ControladorDuelo.new);
+
+/// O encontro da última procura: À procura guarda-o e o Encontrámos
+/// mostra-o.
+class ControladorEncontro extends Notifier<Encontro?> {
+  @override
+  Encontro? build() => null;
+
+  // Um setter não serve: o Notifier só muda o estado por métodos.
+  // ignore: use_setters_to_change_properties
+  void guardar(Encontro? encontro) => state = encontro;
+}
+
+final encontroProvider = NotifierProvider<ControladorEncontro, Encontro?>(
+  ControladorEncontro.new,
+);

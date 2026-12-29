@@ -1,19 +1,17 @@
-import '../imagens.dart';
-
-/// O que o aluno quer melhorar primeiro (Objectivo, no registo).
+/// O que o aluno quer melhorar primeiro. Fica no perfil das contas antigas;
+/// o registo já não o pede.
 enum Objectivo {
   testes('Passar nos testes', 'Matemática e Português', 'ic_matematica.png'),
   saber('Saber mais', 'Cultura geral e ciências', 'ic_cultura.png'),
   competir('Competir', 'Batalhas com colegas', 'ic_batalha.png');
 
-  const Objectivo(this.titulo, this.detalhe, this._imagem);
+  const Objectivo(this.titulo, this.detalhe, this.imagem);
 
   final String titulo;
   final String detalhe;
-  final String _imagem;
 
-  /// Caminho da imagem em `assets/img/`.
-  String get imagem => Imagens.file(_imagem);
+  /// O ficheiro em `assets/img/`.
+  final String imagem;
 
   static Objectivo? fromName(String? name) {
     for (final objectivo in values) {
@@ -23,7 +21,7 @@ enum Objectivo {
   }
 }
 
-/// As classes que se podem escolher (Classe, no registo).
+/// As classes que se podem escolher (EditarPerfil).
 abstract final class Classes {
   static const todas = ['8.ª', '9.ª', '10.ª', '11.ª', '12.ª'];
 

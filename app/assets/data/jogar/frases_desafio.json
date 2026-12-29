@@ -1,0 +1,23 @@
+{
+  "nota": "Textos por rever pelo Clésio. Não acrescentar texto livre: há menores na app.",
+  "perdeu_a_ultima": [
+    "Quero jogar outra vez!",
+    "Agora ganho eu.",
+    "Vamos marrar juntos?"
+  ],
+  "ganhou_a_ultima": [
+    "Vamos jogar outra vez?",
+    "Duvido que me ganhes.",
+    "Vamos marrar juntos?"
+  ],
+  "empate": [
+    "Vamos desempatar!",
+    "Duvido que me ganhes.",
+    "Vamos marrar juntos?"
+  ],
+  "nunca_jogaram": [
+    "Queres jogar comigo?",
+    "Duvido que me ganhes.",
+    "Vamos marrar juntos?"
+  ]
+}

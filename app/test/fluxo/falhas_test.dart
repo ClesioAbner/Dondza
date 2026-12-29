@@ -2,7 +2,6 @@ import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/account/controlador_conta.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
-import 'package:dondza/features/conta/plano_screen.dart';
 import 'package:dondza/features/disciplinas/data/repositorio_quiz.dart';
 import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
 import 'package:flutter/services.dart';
@@ -30,32 +29,24 @@ void main() {
   ProviderContainer contentor(WidgetTester tester) =>
       ProviderScope.containerOf(tester.element(find.byType(DondzaApp)));
 
-  testWidgets('do Plano, voltar aos Dados e avançar não estraga a conta', (
-    tester,
-  ) async {
-    await pumpDondza(
-      tester,
-      Rotas.criarPerfil,
-      overrides: sessao(profile: null),
-    );
+  testWidgets('voltar do Nome não cria conta', (tester) async {
+    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
     await settleImages(tester);
-    await tester.enterText(find.byType(EditableText).at(0), 'Tomás Cossa');
-    await tester.enterText(find.byType(EditableText).at(2), 'Beira');
+    await tester.enterText(find.byType(EditableText).first, 'tomas@gmail.com');
     await tester.pump();
-    await tocar(tester, 'Guardar e continuar');
-    await tocar(tester, 'Seguinte');
-    await tocar(tester, 'Seguinte');
-    expect(find.byType(EcraPlano), findsOneWidget);
+    await tocar(tester, 'Mandar código');
+    await tester.enterText(find.byType(EditableText).first, '123456');
+    await tester.pump();
+    await tocar(tester, 'Confirmar');
+    expect(find.text('Como te chamas?'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('Voltar'));
     await settleImages(tester);
-    expect(find.text('Um caminho à tua medida.'), findsOneWidget);
-    await tocar(tester, 'Seguinte');
-    expect(find.byType(EcraPlano), findsOneWidget);
-    expect(contentor(tester).read(contaProvider).profile!.name, 'Tomás Cossa');
+    expect(find.text('Como te chamas?'), findsNothing);
+    expect(contentor(tester).read(contaProvider).signedIn, isFalse);
   });
 
-  testWidgets('sem rede, «Enviar código» avisa e volta a ficar activo', (
+  testWidgets('sem rede, «Mandar código» avisa e volta a ficar activo', (
     tester,
   ) async {
     await pumpDondza(
@@ -66,7 +57,7 @@ void main() {
     await settleImages(tester);
     await tester.enterText(find.byType(EditableText).first, 'ana@gmail.com');
     await tester.pump();
-    await tocar(tester, 'Enviar código');
+    await tocar(tester, 'Mandar código');
     expect(
       find.text('Não foi possível enviar o código. Tenta outra vez.'),
       findsOneWidget,
@@ -79,7 +70,7 @@ void main() {
     await settleImages(tester);
     await tester.enterText(find.byType(EditableText).first, 'tomas@gmail.com');
     await tester.pump();
-    await tocar(tester, 'Enviar código');
+    await tocar(tester, 'Mandar código');
     await tester.enterText(find.byType(EditableText).first, '12');
     await tocar(tester, 'Confirmar');
     expect(find.text('Código errado. Confirma os números.'), findsOneWidget);
@@ -91,11 +82,7 @@ void main() {
   testWidgets('tocar em qualquer parte da caixa abre o teclado', (
     tester,
   ) async {
-    await pumpDondza(
-      tester,
-      Rotas.criarPerfil,
-      overrides: sessao(profile: null),
-    );
+    await pumpDondza(tester, Rotas.editarPerfil, overrides: sessao());
     await settleImages(tester);
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pump();

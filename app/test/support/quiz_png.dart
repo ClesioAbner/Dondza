@@ -55,6 +55,7 @@ class RepositorioQuizPng implements RepositorioQuiz {
         quantidade,
       ),
       FonteTreino(:final quantidade) => (_qHis, quantidade),
+      FonteMistura(:final quantidade) => (_matDuelo, quantidade),
       FonteGeo(modo: ModoGeo.bandeira) => (_geoBandeira, 10),
       FonteGeo(modo: ModoGeo.escolhe) => (_geoEscolhe, 10),
       FonteGeo(modo: ModoGeo.mapa) => (_geoMapa, 8),

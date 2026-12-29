@@ -13,12 +13,19 @@ import '../domain/duelo.dart';
 /// servidor por agora: [RepositorioDuelosFalso] faz esse papel, com um
 /// adversário simulado (como no protótipo).
 abstract interface class RepositorioDuelos {
-  /// Procura um adversário para [disciplina]; com [contra], é a desforra
-  /// contra essa pessoa.
-  Future<Jogador> procurar(String disciplina, {String? contra});
+  /// Procura alguém para a Batalha rápida: primeiro do teu nível e, a meio
+  /// de [RegrasDuelo.procura], de qualquer nível. Se ninguém aparecer a
+  /// tempo, o encontro é com o [Jogador.dondo] (treino). Com [contra], é a
+  /// desforra contra essa pessoa.
+  Future<Encontro> procurar({String? contra});
 
-  /// Começa a batalha: as perguntas, sem a resposta certa.
-  Future<DueloNovo> comecar(String disciplina, Jogador adversario);
+  /// «Cancelar»: sai da fila.
+  Future<void> sair();
+
+  /// Começa a batalha: as perguntas misturadas, sem a resposta certa.
+  /// Devolve `null` se o adversário saiu antes do início (volta-se a
+  /// procurar, sem penalizar ninguém).
+  Future<DueloNovo?> comecar(Encontro encontro);
 
   /// Manda a resposta da pergunta [pergunta]; [escolhida] é `null` se o
   /// tempo acabou. Devolve a correcção e se o adversário acertou.
@@ -27,9 +34,6 @@ abstract interface class RepositorioDuelos {
     String pergunta,
     int? escolhida,
   );
-
-  /// As últimas batalhas, da mais recente para a mais antiga.
-  Future<List<BatalhaPassada>> ultimas();
 }
 
 /// Sem servidor: as perguntas vêm do banco do quiz e o adversário acerta
@@ -40,42 +44,53 @@ class RepositorioDuelosFalso implements RepositorioDuelos {
     Random? sorte,
     this.espera = const Duration(milliseconds: 2500),
     this.acertoAdversario = 0.6,
-    List<BatalhaPassada>? historico,
-  }) : _sorte = sorte ?? Random(),
-       _historico = [...(historico ?? exemplo)];
+    this.ninguem = false,
+    this.adversarioSai = false,
+  }) : _sorte = sorte ?? Random();
 
   final RepositorioQuiz _quiz;
   final Random _sorte;
 
-  /// O tempo de «A procurar adversário…».
+  /// O tempo até aparecer alguém.
   final Duration espera;
   final double acertoAdversario;
 
-  final List<BatalhaPassada> _historico;
+  /// Ninguém aparece: ao fim de [RegrasDuelo.procura], o Dondo.
+  final bool ninguem;
 
-  /// Quantas «Últimas batalhas» se mostram.
-  static const quantasUltimas = 3;
+  /// O próximo adversário sai antes do início (só uma vez).
+  bool adversarioSai;
+
+  /// Na fila: entre procurar e começar (ou sair).
+  bool get naFila => _naFila;
+  var _naFila = false;
+
+  /// O teu nível e as tuas vitórias, como o servidor os mandaria.
+  static const nivel = 'Iniciante';
+  static const vitorias = 12;
 
   /// Os colegas dos ecrãs.
   static const adversarios = [
-    Jogador(id: 'ad', nome: 'Adélia', iniciais: 'AD'),
-    Jogador(id: 'mk', nome: 'Mário', iniciais: 'MK'),
-    Jogador(id: 'ne', nome: 'Neusa', iniciais: 'NE'),
-  ];
-
-  /// As duas batalhas do PNG de Batalhas.
-  static const exemplo = [
-    BatalhaPassada(
-      adversario: Jogador(id: 'ad', nome: 'Adélia', iniciais: 'AD'),
-      disciplina: 'mat',
-      tu: 6,
-      outro: 4,
+    Jogador(
+      id: 'ad',
+      nome: 'Adélia',
+      iniciais: 'AD',
+      nivel: 'Iniciante',
+      vitorias: 9,
     ),
-    BatalhaPassada(
-      adversario: Jogador(id: 'mk', nome: 'Mário', iniciais: 'MK'),
-      disciplina: 'por',
-      tu: 3,
-      outro: 5,
+    Jogador(
+      id: 'mk',
+      nome: 'Mário',
+      iniciais: 'MK',
+      nivel: 'Iniciante',
+      vitorias: 14,
+    ),
+    Jogador(
+      id: 'ne',
+      nome: 'Neusa',
+      iniciais: 'NE',
+      nivel: 'Médio',
+      vitorias: 21,
     ),
   ];
 
@@ -83,26 +98,33 @@ class RepositorioDuelosFalso implements RepositorioDuelos {
   _Jogo? _jogo;
 
   @override
-  Future<Jogador> procurar(String disciplina, {String? contra}) async {
-    await Future<void>.delayed(espera);
+  Future<Encontro> procurar({String? contra}) async {
+    _naFila = true;
+    await Future<void>.delayed(ninguem ? RegrasDuelo.procura : espera);
+    Encontro com(Jogador adversario) =>
+        Encontro(adversario: adversario, nivel: nivel, vitorias: vitorias);
+    if (ninguem) return com(Jogador.dondo);
     for (final pessoa in adversarios) {
-      if (pessoa.id == contra) return pessoa;
+      if (pessoa.id == contra) return com(pessoa);
     }
-    return adversarios[_sorte.nextInt(adversarios.length)];
+    return com(adversarios[_sorte.nextInt(adversarios.length)]);
   }
 
   @override
-  Future<DueloNovo> comecar(String disciplina, Jogador adversario) async {
+  Future<void> sair() async => _naFila = false;
+
+  @override
+  Future<DueloNovo?> comecar(Encontro encontro) async {
+    if (adversarioSai && !encontro.treino) {
+      adversarioSai = false;
+      return null;
+    }
+    _naFila = false;
     final perguntas = await _quiz.novaRonda(
-      FonteTreino(disciplina: disciplina, quantidade: RegrasDuelo.perguntas),
+      const FonteMistura(RegrasDuelo.perguntas),
     );
     final id = 'duelo-${++_contador}';
-    _jogo = _Jogo(
-      id: id,
-      disciplina: disciplina,
-      adversario: adversario,
-      perguntas: [for (final p in perguntas) p.id],
-    );
+    _jogo = _Jogo(id: id, perguntas: [for (final p in perguntas) p.id]);
     return DueloNovo(id: id, perguntas: perguntas);
   }
 
@@ -126,53 +148,22 @@ class RepositorioDuelosFalso implements RepositorioDuelos {
       adversarioCerta: _sorte.nextDouble() < acertoAdversario,
     );
     jogo.respondidas.add(pergunta);
-    if (resposta.certa) jogo.tu++;
-    if (resposta.adversarioCerta) jogo.outro++;
-    if (jogo.respondidas.length == jogo.perguntas.length) {
-      _historico.insert(
-        0,
-        BatalhaPassada(
-          adversario: jogo.adversario,
-          disciplina: jogo.disciplina,
-          tu: jogo.tu,
-          outro: jogo.outro,
-        ),
-      );
-      _jogo = null;
-    }
+    // A última: o servidor guarda o resultado e, se não for treino com o
+    // Dondo, conta-o para a liga.
+    if (jogo.respondidas.length == jogo.perguntas.length) _jogo = null;
     return resposta;
   }
-
-  @override
-  Future<List<BatalhaPassada>> ultimas() async =>
-      List.unmodifiable(_historico.take(quantasUltimas));
 }
 
 /// A batalha em curso, do lado do «servidor».
 class _Jogo {
-  _Jogo({
-    required this.id,
-    required this.disciplina,
-    required this.adversario,
-    required this.perguntas,
-  });
+  _Jogo({required this.id, required this.perguntas});
 
   final String id;
-  final String disciplina;
-  final Jogador adversario;
   final List<String> perguntas;
   final respondidas = <String>{};
-  var tu = 0;
-  var outro = 0;
 }
 
 final repositorioDuelosProvider = Provider<RepositorioDuelos>(
   (ref) => RepositorioDuelosFalso(quiz: ref.watch(repositorioQuizProvider)),
 );
-
-/// As «Últimas batalhas» de Batalhas.
-final ultimasBatalhasProvider =
-    FutureProvider.autoDispose<List<BatalhaPassada>>(
-      (ref) => ref.watch(repositorioDuelosProvider).ultimas(),
-      retry: (_, _) => null,
-    );

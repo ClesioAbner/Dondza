@@ -47,6 +47,8 @@ class _EstadoEntrar extends ConsumerState<_EntrarComCodigo> {
       if (mounted) {
         setState(() => _erro = 'Não há nenhuma sala com este código.');
       }
+    } on SalaCheia {
+      if (mounted) setState(() => _erro = 'Esta sala já está cheia.');
     } on Object {
       if (mounted) setState(() => _erro = 'Sem ligação. Tenta outra vez.');
     } finally {

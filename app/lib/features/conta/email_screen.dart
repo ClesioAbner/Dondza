@@ -8,8 +8,9 @@ import '../../core/account/email.dart';
 import '../../core/account/repositorio_conta.dart';
 import '../../design/design.dart';
 import 'rascunho_conta.dart';
+import 'widgets/ecra_entrada.dart';
 
-/// Email: o endereço para onde vai o código de 6 números. «Enviar código»
+/// Email: o endereço para onde vai o código de 6 números. «Mandar código»
 /// só acende com um email que pareça válido; quem confirma é o servidor.
 class EcraEmail extends ConsumerStatefulWidget {
   const EcraEmail({super.key});
@@ -55,23 +56,19 @@ class _EstadoEmail extends ConsumerState<EcraEmail> {
 
   @override
   Widget build(BuildContext context) {
-    return EcraPasso(
-      onVoltar: () => context.popOrGo(Rotas.login),
+    return EcraEntrada(
+      onVoltar: () => context.popOrGo(Rotas.capa),
+      titulo: 'Qual é o teu email?',
+      texto: 'Mandamos-te um código de 6 números.',
       filhos: [
-        const SizedBox(height: 8),
-        const TituloEcra('Qual é o teu email?'),
-        const SizedBox(height: 10),
-        const SubtituloEcra('Vamos enviar-te um código de 6 números.'),
-        const SizedBox(height: 28),
         CampoEmail(
           controller: _email,
           onChanged: (_) => setState(() {}),
           onEnviar: _enviar,
         ).entrar(context, atraso: const Duration(milliseconds: 150)),
-        const Spacer(),
       ],
       rodape: Botao(
-        'Enviar código',
+        'Mandar código',
         relevo: true,
         onTap: _podeEnviar ? _enviar : null,
       ),

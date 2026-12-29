@@ -1,6 +1,5 @@
 import 'package:dondza/core/account/controlador_conta.dart';
 import 'package:dondza/core/account/email.dart';
-import 'package:dondza/core/account/meta_diaria.dart';
 import 'package:dondza/core/account/perfil.dart';
 import 'package:dondza/core/account/repositorio_conta.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,23 +21,25 @@ void main() {
   });
 
   group('Perfil', () {
-    test('primeiro nome e iniciais', () {
+    test('primeiro nome e identificador', () {
       const ana = Perfil(name: ' Ana  Macuácua ');
       expect(ana.firstName, 'Ana');
-      expect(ana.initials, 'AM');
+      expect(ana.identificador, ' Ana  Macuácua ');
+      expect(
+        const Perfil(name: 'Ana', email: 'ana@gmail.com').identificador,
+        'ana@gmail.com',
+      );
     });
 
     test('ida e volta em JSON', () {
       const ana = Perfil(
         name: 'Ana Macuácua',
         email: 'ana@gmail.com',
-        goal: MetaDiaria.serio,
         reminder: false,
       );
       final copy = Perfil.fromJson(ana.toJson());
       expect(copy.name, ana.name);
       expect(copy.email, ana.email);
-      expect(copy.goal, MetaDiaria.serio);
       expect(copy.reminder, isFalse);
     });
   });
@@ -55,13 +56,12 @@ void main() {
       addTearDown(container.dispose);
     });
 
-    test('criar conta guarda-a e marca «acabado de criar»', () {
+    test('criar conta guarda-a e entra', () {
       container
           .read(contaProvider.notifier)
           .create(const Perfil(name: 'Ana Macuácua'));
       final state = container.read(contaProvider);
       expect(state.signedIn, isTrue);
-      expect(state.justCreated, isTrue);
       expect(repository.load()?.name, 'Ana Macuácua');
     });
 

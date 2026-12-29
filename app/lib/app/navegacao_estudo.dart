@@ -12,11 +12,11 @@ import 'rotas.dart';
 
 /// Fluxo 5, estudar com documentos: Opcoes → Gerar → QuizDoc / Aberta →
 /// FimEstudo, com Reportar e os erros do ficheiro. Em ecrã inteiro, sem a
-/// barra das abas. [novo] dá o tema do fluxo novo.
-List<GoRoute> rotasEstudo(Widget Function(Widget) novo) {
+/// barra das abas.
+List<GoRoute> rotasEstudo() {
   GoRoute rota(String caminho, Widget Function(GoRouterState) ecra) => GoRoute(
     path: caminho,
-    pageBuilder: (_, state) => fadePage(state, novo(ecra(state))),
+    pageBuilder: (_, state) => fadePage(state, ecra(state)),
   );
   String id(GoRouterState state) => state.pathParameters['id']!;
 
