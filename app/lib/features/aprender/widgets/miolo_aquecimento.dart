@@ -19,6 +19,7 @@ enum Visual {
   imagem('imagem'),
   calendario('calendario'),
   capaLivro('capa_livro'),
+  planta('planta'),
 
   /// Um `visual` que a app ainda não conhece: só o texto, grande.
   simples('');
@@ -82,6 +83,12 @@ class MioloAquecimento extends StatelessWidget {
       Visual.forcaBloco => _ComTitulo(
         titulo: _tituloComResposta(texto),
         child: const Encaixar(child: ForcaNoBloco()),
+      ),
+      // A pergunta em cima, sem o sítio da resposta; a resposta aparece
+      // junto da planta.
+      Visual.planta => _ComTitulo(
+        titulo: Text(texto.replaceAll('{r}', '').trim()),
+        child: _ComResposta(lacuna, const Planta()),
       ),
       Visual.tabelaPeriodica => Encaixar(child: ElementoQuimico(texto, lacuna)),
       Visual.linhaDoTempo => Encaixar(child: LinhaDoTempo(texto, lacuna)),

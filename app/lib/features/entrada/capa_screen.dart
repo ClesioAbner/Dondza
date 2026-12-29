@@ -9,9 +9,10 @@ import '../../design/design.dart';
 import '../conta/acoes_conta.dart';
 import '../conta/widgets/folha_conta.dart';
 
-/// Capa: três alunos de uniforme numa rua de acácias, o nome, a frase e os
-/// dois caminhos: «Começar» e «Já tenho conta». Os dois abrem a folha de
-/// entrar, com Google, Facebook ou o email.
+/// Capa: três alunos de uniforme numa rua de acácias, a frase e os dois
+/// caminhos: «Começar» (o único botão cheio) e «Já tenho conta» (só texto).
+/// Sem logo. Os dois abrem a folha de entrar, com Google, Facebook ou o
+/// email.
 class EcraCapa extends ConsumerWidget {
   const EcraCapa({super.key});
 
@@ -19,6 +20,11 @@ class EcraCapa extends ConsumerWidget {
   /// a partir do meio, até ao verde-noite onde estão a frase e os botões.
   /// Quanto a fotografia sobe, em fracção da altura do ecrã.
   static const _subida = 0.19;
+
+  static const _ficheiro = 'capa_acacias.jpg';
+
+  /// A fotografia (a entrada carrega-a antes de a Capa abrir).
+  static String get fotografia => Imagem.caminho(_ficheiro);
 
   static const _sombra = LinearGradient(
     begin: Alignment.topCenter,
@@ -72,11 +78,7 @@ class EcraCapa extends ConsumerWidget {
               // e por baixo deles só a sombra, onde está o texto.
               child: const FractionalTranslation(
                 translation: Offset(0, -_subida),
-                child: Imagem(
-                  'capa_acacias.jpg',
-                  ajuste: BoxFit.cover,
-                  reduzir: true,
-                ),
+                child: Imagem(_ficheiro, ajuste: BoxFit.cover, reduzir: true),
               ),
             ),
             const DecoratedBox(decoration: BoxDecoration(gradient: _sombra)),
@@ -91,13 +93,7 @@ class EcraCapa extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Row(
-                      children: [
-                        IconeDondza(),
-                        SizedBox(width: 12),
-                        PalavraDondza(),
-                      ],
-                    ).entrar(context),
+                    // A Capa não tem logo: a fotografia e o título bastam.
                     const Spacer(),
                     Semantics(
                       header: true,
@@ -121,8 +117,8 @@ class EcraCapa extends ConsumerWidget {
                       'Começar',
                       onTap: () => _entrar(context, ref),
                     ).entrar(context, atraso: _atrasoComecar),
-                    const SizedBox(height: 10),
-                    Botao.contornoClaro(
+                    const SizedBox(height: 6),
+                    Botao.textoClaro(
                       'Já tenho conta',
                       onTap: () => _entrar(context, ref, jaTemConta: true),
                     ).entrar(context, atraso: _atrasoConta),

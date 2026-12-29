@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/nivel_trilha.dart';
 import '../../design/design.dart';
+import '../caminho/controlador_caminho.dart';
 import '../disciplinas/controlador_cadernos.dart';
 import '../disciplinas/domain/caderno.dart';
 import 'data/repositorio_aulas.dart';
@@ -40,9 +42,18 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
   String get _id => widget.id;
 
   /// Voltar em Experimenta leva ao quadro.
-  void _voltarAoQuadro() => context.go(Rotas.percebe(_id));
+  void _voltarAoQuadro() => context.voltarOuIr(Rotas.percebe(_id));
 
-  void _praticar() => context.push(Rotas.praticar(_id));
+  /// A Marra do passo em curso no caminho; com o caminho acabado, o
+  /// caminho (para repetir um passo).
+  void _praticar() {
+    final caminho = ref.read(caminhoProvider(_id));
+    context.push(
+      caminho.terminado
+          ? Rotas.caminho(_id)
+          : Rotas.licao(_id, caminho.nivel, caminho.passo),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +162,7 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
                 onTap: () => context.push(Rotas.caminho(_id)),
               ),
               const SizedBox(height: 10),
-              Botao(texto, relevo: true, onTap: accao),
+              Botao(texto, onTap: accao),
             ],
           ),
         ),

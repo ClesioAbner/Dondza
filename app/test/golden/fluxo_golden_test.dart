@@ -1,17 +1,21 @@
 // Capturas dos ecrãs do fluxo novo, para comparar com
 // o PNG do design com o mesmo ID (393 × 852, com 40 dp de
 // barra de estado e 20 dp de barra de gestos).
+import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/disciplinas/domain/disciplina.dart';
-import 'package:flutter/rendering.dart';
+import 'package:dondza/features/entrada/entrada_dondza.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart' show EditableText, FocusManager;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/captura_fluxo.dart';
+import '../support/dados_caminho.dart';
 import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
@@ -33,7 +37,7 @@ Future<void> _tocar(WidgetTester tester, String texto) async {
 /// Uma lição de Matemática com as perguntas do PNG ([quizPng]).
 final _licaoPng = Rotas.licao('mat', NivelTrilha.iniciante, 2);
 
-/// Responde às duas primeiras perguntas da lição: o PNG mostra a «3/5».
+/// Responde às duas primeiras perguntas da Marra: o PNG mostra a 3.ª.
 Future<void> _ateAPergunta3(WidgetTester tester) async {
   for (var i = 0; i < 2; i++) {
     await _tocar(tester, 'x = 4');
@@ -54,7 +58,10 @@ void main() {
         tester,
         _licaoPng,
         'Pergunta',
-        extra: quizPng(),
+        extra: [
+          ...quizPng(),
+          ...caminhoMat(progressoAte(NivelTrilha.iniciante, 2)),
+        ],
         preparar: _ateAPergunta3,
       ),
     );
@@ -67,7 +74,10 @@ void main() {
         tester,
         _licaoPng,
         'Pergunta_verificada',
-        extra: quizPng(),
+        extra: [
+          ...quizPng(),
+          ...caminhoMat(progressoAte(NivelTrilha.iniciante, 2)),
+        ],
         preparar: (tester) async {
           await _ateAPergunta3(tester);
           await _tocar(tester, 'x = 6');
@@ -78,27 +88,30 @@ void main() {
   });
 
   group('etapa 2: entrada', () {
-    testWidgets('Splash', (tester) async {
-      debugDisableShadows = false;
-      try {
-        await pumpDondza(
-          tester,
-          Rotas.splash,
+    // Arranque: o nome inteiro no laranja, antes de a Capa se abrir por
+    // dentro do «o» (`0-arranque`). Com as animações ligadas.
+    testWidgets('Arranque', (tester) async {
+      useDesignSurface(tester, bottomInset: _gestos);
+      rootBundle.clear();
+      await tester.pumpWidget(
+        ProviderScope(
           overrides: sessao(perfil: null),
-          bottomInset: _gestos,
+          child: const DondzaApp(),
+        ),
+      );
+      // As letras (SVG) carregam fora do relógio falso.
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
         );
-        // O Dondo carrega fora do relógio falso, que só anda 0,6 s: antes
-        // de a Splash passar à Capa.
-        for (var i = 0; i < 3; i++) {
-          await tester.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 50)),
-          );
-          await tester.pump(const Duration(milliseconds: 200));
-        }
-        await expectScreen('Splash');
-      } finally {
-        debugDisableShadows = true;
+        await tester.pump();
       }
+      // A última letra acaba de subir aos 985 ms.
+      await tester.pump(const Duration(milliseconds: 1100));
+      await expectScreen('Arranque');
+      // Deixa a entrada acabar, para não ficarem relógios pendentes.
+      await tester.pump(EntradaDondza.limite);
+      await tester.pump(const Duration(seconds: 2));
     });
 
     testWidgets(

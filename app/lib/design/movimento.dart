@@ -41,8 +41,8 @@ abstract final class Movimento {
   /// `.walk`: cada passo da mascote demora 0,34 s.
   static const passo = Duration(milliseconds: 340);
 
-  /// A mascote leva 1,6 s de um nó ao seguinte (T1: «A caminhar…»).
-  static const caminhar = Duration(milliseconds: 1600);
+  /// O Dondo leva 1,2 s de um passo ao seguinte (`3-a-andar`).
+  static const caminhar = Duration(milliseconds: 1200);
 
   /// `.ring`: o anel do Progresso enche em 1,2 s, depois de 0,2 s.
   static const anel = Duration(milliseconds: 1200);
@@ -63,6 +63,13 @@ abstract final class Movimento {
 
   /// O desenho do quadro escreve-se da esquerda para a direita em 900 ms.
   static const escreverQuadro = Duration(milliseconds: 900);
+
+  /// Tocar num botão: escurece 8 % e encolhe para 0,98 em 90 ms; ao
+  /// levantar o dedo, volta em 120 ms (`INTERFACE.md`, secção 2).
+  static const premir = Duration(milliseconds: 90);
+  static const soltar = Duration(milliseconds: 120);
+  static const escalaPremido = 0.98;
+  static const escurecerPremido = 0.08;
 }
 
 extension MovimentoContexto on BuildContext {

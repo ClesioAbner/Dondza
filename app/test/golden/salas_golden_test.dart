@@ -27,9 +27,7 @@ void main() {
         'Codigo_Sala',
         extra: comSalas(salasTeste(abertas: true)),
         preparar: (tester) async {
-          await tester.tap(find.text('Sala da turma'));
-          await esperar(tester);
-          await tester.tap(find.text('Entrar com código'));
+          await tester.tap(find.text('Entrar numa sala'));
           await esperar(tester);
           await tester.enterText(find.byType(EditableText), codigoPng);
           // Sem o cursor a piscar, como no PNG.

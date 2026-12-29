@@ -8,7 +8,7 @@ import 'package:dondza/features/conta/email_screen.dart';
 import 'package:dondza/features/conta/nome_screen.dart';
 import 'package:dondza/features/conta/rascunho_conta.dart';
 import 'package:dondza/features/entrada/capa_screen.dart';
-import 'package:dondza/features/entrada/splash_screen.dart';
+import 'package:dondza/features/entrada/entrada_dondza.dart';
 import 'package:dondza/features/inicio/home_screen.dart';
 import 'package:flutter/widgets.dart' show EditableText;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,11 +47,12 @@ void main() {
     await tocar(tester, 'Confirmar');
   }
 
-  testWidgets('sem sessão: splash → capa → folha «Cria a tua conta»', (
+  testWidgets('sem sessão: entrada → capa → folha «Cria a tua conta»', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.splash, overrides: sessao(perfil: null));
-    await tester.pump(EcraSplash.espera);
+    await pumpDondza(tester, Rotas.raiz, overrides: sessao(perfil: null));
+    // A entrada espera pela fotografia da Capa, no máximo o limite.
+    await tester.pump(EntradaDondza.limite);
     await settleImages(tester);
     expect(find.byType(EcraCapa), findsOneWidget);
 
@@ -88,11 +89,11 @@ void main() {
     expect(contentor(tester).read(contaProvider).entrou, isFalse);
   });
 
-  testWidgets('com sessão: o splash salta a capa e abre o Início', (
+  testWidgets('com sessão: a entrada salta a capa e abre o Início', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.splash, overrides: sessao());
-    await tester.pump(EcraSplash.espera);
+    await pumpDondza(tester, Rotas.raiz, overrides: sessao());
+    await tester.pump(EntradaDondza.limite);
     await settleImages(tester);
     expect(find.byType(EcraCapa), findsNothing);
     expect(find.byType(EcraInicio), findsOneWidget);

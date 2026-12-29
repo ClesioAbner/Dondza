@@ -2,10 +2,12 @@ import 'package:dondza/app/rotas.dart';
 import 'package:dondza/design/design.dart' show Imagem;
 import 'package:dondza/features/aprender/percebe_screen.dart';
 import 'package:dondza/features/caminho/caminho_screen.dart';
+import 'package:dondza/features/caminho/licao_screen.dart';
 import 'package:dondza/features/disciplinas/disciplina_screen.dart';
 import 'package:dondza/features/disciplinas/disciplinas_screen.dart';
+import 'package:dondza/features/disciplinas/domain/caderno.dart';
+import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:dondza/features/disciplinas/geografia_screen.dart';
-import 'package:dondza/features/disciplinas/quiz_screen.dart';
 import 'package:dondza/features/disciplinas/widgets/fim_ronda.dart';
 import 'package:dondza/features/disciplinas/widgets/painel_resposta.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,7 +35,7 @@ void main() {
     await settleImages(tester);
   }
 
-  testWidgets('Início → Ver todas → História → Percebe → Pratica', (
+  testWidgets('Início → Ver todas → História → caminho → Percebe → Marra', (
     tester,
   ) async {
     await abrir(tester, Rotas.inicio);
@@ -43,20 +45,44 @@ void main() {
     expect(find.text('Jogos e tradições'), findsOneWidget);
 
     await tocar(tester, 'História de Moçambique');
+    expect(find.byType(EcraCaminho), findsOneWidget);
+    await tocar(tester, 'Começar o passo 1');
     expect(find.byType(EcraPercebe), findsOneWidget);
     expect(find.text('Até à Independência'), findsOneWidget);
 
     await tocar(tester, 'Percebi, quero experimentar');
     await tocar(tester, 'Começar a praticar');
-    expect(find.byType(EcraQuiz), findsOneWidget);
-    expect(find.text('Em que ano foi fundada a FRELIMO?'), findsOneWidget);
+    expect(find.byType(EcraLicao), findsOneWidget);
+    expect(find.text('1/10'), findsOneWidget);
   });
 
-  testWidgets('um caderno do Início abre a explicação', (tester) async {
+  testWidgets('uma disciplina do Início abre o caminho dela', (tester) async {
     await abrir(tester, Rotas.inicio);
     await tocar(tester, 'Física');
-    expect(find.byType(EcraPercebe), findsOneWidget);
-    expect(find.text('O que é uma força?'), findsOneWidget);
+    expect(find.byType(EcraCaminho), findsOneWidget);
+    expect(find.text('Começar o passo 1'), findsOneWidget);
+  });
+
+  testWidgets('Disciplinas: as começadas primeiro, por uso', (tester) async {
+    final cadernos = [
+      for (final (i, id) in ['mat', 'por', 'fis', 'bio'].indexed)
+        Caderno(
+          disciplina: Disciplina(
+            id: id,
+            nome: id,
+            imagem: '',
+            temas: '',
+            porNivel: const {},
+          ),
+          usos: [0, 3, 9, 0][i],
+        ),
+    ];
+    expect(
+      [for (final c in EcraDisciplinas.ordenar(cadernos)) c.id],
+      [
+        'fis', 'por', 'mat', 'bio', //
+      ],
+    );
   });
 
   testWidgets('uma ronda inteira: verificar, continuar, fim e revisão', (

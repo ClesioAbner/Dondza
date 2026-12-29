@@ -1,0 +1,13 @@
+{
+ "nota": "Regras num só sítio. Podem mudar.",
+ "perguntas_por_passo": 10,
+ "certas_para_passar": 7,
+ "passos_por_nivel": 5,
+ "niveis": [
+  "Iniciante",
+  "Médio",
+  "Difícil"
+ ],
+ "passos_por_provincia": 3,
+ "conteudo": "Os passos estão em dados/perguntas/, um ficheiro por disciplina."
+}

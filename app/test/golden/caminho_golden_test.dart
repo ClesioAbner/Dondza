@@ -7,10 +7,11 @@ import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/design/movimento.dart';
 import 'package:dondza/features/caminho/caminho_screen.dart';
-import 'package:dondza/features/caminho/domain/caminho.dart';
+import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
 import 'package:dondza/features/disciplinas/data/repositorio_quiz.dart';
 import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,55 +27,90 @@ void main() {
   setUpAll(loadAppFonts);
 
   group('etapa 4: caminho', () {
-    // T1: a meio do caminho da lição 2 para a 3, com «A caminhar…».
-    testWidgets('T1', (tester) async {
-      await comSombras(() async {
-        await pumpDondza(
-          tester,
-          Rotas.caminho('mat'),
-          overrides: [
-            ...sessao(),
-            ...quizPng(),
-            ...caminhoMat(const ProgressoCaminho(passo: 2)),
-          ],
-          bottomInset: gestosFluxo,
-        );
-        await settleImages(tester);
-        // Com movimento, para a mascote andar.
-        tester.platformDispatcher.accessibilityFeaturesTestValue =
-            const FakeAccessibilityFeatures();
-        GoRouter.of(tester.element(find.byType(EcraCaminho)))
-            .go(Rotas.caminho('mat', andou: true));
-        await tester.pump();
-        await tester.pump(Movimento.caminhar * 0.4);
-        expect(find.text('A caminhar…'), findsOneWidget);
-        await expectScreen('T1');
-      });
-    });
+    // `2-caminho`: o caminho de Inglês, nos 5 momentos da referência.
+    List<Override> ingles(
+      int passados, {
+      NivelTrilha nivel = NivelTrilha.iniciante,
+    }) => [
+      ...quizPng(),
+      repositorioCaminhoProvider.overrideWithValue(
+        RepositorioCaminhoMemoria({'ing': progressoAte(nivel, passados)}),
+      ),
+    ];
 
     testWidgets(
-      'T2',
+      'CaminhoAComecar',
       (tester) => capturarFluxo(
         tester,
-        Rotas.caminho('mat'),
-        'T2',
-        extra: [
-          ...quizPng(),
-          ...caminhoMat(const ProgressoCaminho(nivel: NivelTrilha.medio)),
-        ],
+        Rotas.caminho('ing'),
+        'CaminhoAComecar',
+        extra: ingles(0),
       ),
     );
 
     testWidgets(
-      'T3',
+      'CaminhoPasso3',
       (tester) => capturarFluxo(
         tester,
-        Rotas.caminho('mat'),
-        'T3',
-        extra: [
-          ...quizPng(),
-          ...caminhoMat(const ProgressoCaminho(nivel: NivelTrilha.dificil)),
-        ],
+        Rotas.caminho('ing'),
+        'CaminhoPasso3',
+        extra: ingles(2),
+      ),
+    );
+
+    // A meio do caminho do passo 2 para o 3, com «A caminho do passo 3».
+    testWidgets('CaminhoAAndar', (tester) async {
+      await comSombras(() async {
+        await pumpDondza(
+          tester,
+          Rotas.caminho('ing'),
+          overrides: [...sessao(), ...ingles(2)],
+          bottomInset: gestosFluxo,
+        );
+        await settleImages(tester);
+        // Com movimento, para o Dondo andar.
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            const FakeAccessibilityFeatures();
+        GoRouter.of(tester.element(find.byType(EcraCaminho)))
+            .go(Rotas.caminho('ing', andou: true));
+        await tester.pump();
+        await tester.pump(Movimento.caminhar * 0.5);
+        expect(find.text('A caminho do passo 3'), findsOneWidget);
+        await expectScreen('CaminhoAAndar');
+      });
+    });
+
+    // Tocou no passo 5, fechado: o anel e a frase (antes dos 3 s).
+    testWidgets('CaminhoFechado', (tester) async {
+      await comSombras(() async {
+        await pumpDondza(
+          tester,
+          Rotas.caminho('ing'),
+          overrides: [...sessao(), ...ingles(2)],
+          bottomInset: gestosFluxo,
+        );
+        await settleImages(tester);
+        await tester.tap(
+          find.bySemanticsLabel(RegExp(r'^Passo 5, .*, fechado$')),
+        );
+        await tester.pump();
+        expect(
+          find.text('Ainda não. Passa primeiro o passo 3.'),
+          findsOneWidget,
+        );
+        await expectScreen('CaminhoFechado');
+        // Deixa a frase sair antes de o teste acabar.
+        await tester.pump(EcraCaminho.duracaoAviso);
+      });
+    });
+
+    testWidgets(
+      'CaminhoFeito',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.caminho('ing'),
+        'CaminhoFeito',
+        extra: ingles(0, nivel: NivelTrilha.medio),
       ),
     );
 

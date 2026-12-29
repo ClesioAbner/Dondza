@@ -1,0 +1,851 @@
+{
+ "disciplina": "informatica",
+ "passos": [
+  {
+   "nivel": "Iniciante",
+   "passo": 1,
+   "assunto": "As peças do computador",
+   "dondo": "boa",
+   "fala": "Se podes tocar, é hardware. Se só corre lá dentro, é software.",
+   "perguntas": [
+    {
+     "pergunta": "Qual destes é software?",
+     "opcoes": [
+      "Um ecrã",
+      "Um rato",
+      "Uma impressora",
+      "Um jogo"
+     ],
+     "certa": 3,
+     "explicacao": "É um programa.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Qual destes serve para meter dados no computador?",
+     "opcoes": [
+      "A coluna",
+      "O monitor",
+      "A impressora",
+      "O teclado"
+     ],
+     "certa": 3,
+     "explicacao": "É um dispositivo de entrada.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Qual destes serve para mostrar resultados?",
+     "opcoes": [
+      "O microfone",
+      "O rato",
+      "O monitor",
+      "O teclado"
+     ],
+     "certa": 2,
+     "explicacao": "É um dispositivo de saída.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Para que serve o Excel?",
+     "opcoes": [
+      "Fazer tabelas e contas",
+      "Editar vídeos",
+      "Proteger de vírus",
+      "Navegar na internet"
+     ],
+     "certa": 0,
+     "explicacao": "É uma folha de cálculo.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Que peça faz as contas do computador?",
+     "opcoes": [
+      "O ecrã",
+      "O processador",
+      "A coluna",
+      "O teclado"
+     ],
+     "certa": 1,
+     "explicacao": "Também se chama CPU.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Onde ficam guardados os teus ficheiros?",
+     "opcoes": [
+      "No disco ou no armazenamento",
+      "No ecrã",
+      "Na RAM",
+      "No teclado"
+     ],
+     "certa": 0,
+     "explicacao": "Continuam lá depois de desligares.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "O que é o Android?",
+     "opcoes": [
+      "Uma rede",
+      "Um ecrã",
+      "Um processador",
+      "Um sistema operativo"
+     ],
+     "certa": 3,
+     "explicacao": "Gere o telemóvel e as apps.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Qual destes é um sistema operativo de computador?",
+     "opcoes": [
+      "Chrome",
+      "Windows",
+      "Excel",
+      "WhatsApp"
+     ],
+     "certa": 1,
+     "explicacao": "Os outros são programas que correm nele.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Que memória perde tudo quando desligas?",
+     "opcoes": [
+      "Cartão de memória",
+      "RAM",
+      "Pen",
+      "Disco"
+     ],
+     "certa": 1,
+     "explicacao": "Só serve enquanto está ligado.",
+     "revisto": false,
+     "dificuldade": 3
+    },
+    {
+     "pergunta": "O que significa CPU?",
+     "opcoes": [
+      "Controlo por utilizador",
+      "Cópia de programas",
+      "Unidade central de processamento",
+      "Caixa para utilizadores"
+     ],
+     "certa": 2,
+     "explicacao": "Vem do inglês «central processing unit».",
+     "revisto": false,
+     "dificuldade": 3
+    }
+   ],
+   "quadro_linhas": [
+    {
+     "texto": "hardware",
+     "tamanho": "grande",
+     "destaque": "hardware"
+    },
+    {
+     "texto": "as peças: ecrã, teclado",
+     "tamanho": "pequeno"
+    },
+    {
+     "separador": true
+    },
+    {
+     "texto": "software",
+     "tamanho": "grande",
+     "destaque": "software"
+    },
+    {
+     "texto": "os programas: Android, Word, jogos",
+     "tamanho": "pequeno"
+    }
+   ],
+   "experimenta": {
+    "texto": "O teclado é {r}",
+    "opcoes": [
+     "um programa",
+     "software",
+     "hardware",
+     "uma app"
+    ],
+    "certa": 2,
+    "explicacao": "Podes tocar-lhe."
+   }
+  },
+  {
+   "nivel": "Iniciante",
+   "passo": 2,
+   "assunto": "A internet",
+   "dondo": "pensa",
+   "fala": "Milhões de aparelhos ligados uns aos outros. O teu é um deles.",
+   "perguntas": [
+    {
+     "pergunta": "O que é a internet?",
+     "opcoes": [
+      "Uma rede social",
+      "Um telemóvel",
+      "Um programa",
+      "Uma rede mundial de computadores"
+     ],
+     "certa": 3,
+     "explicacao": "Liga aparelhos do mundo inteiro.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "O que é o Chrome?",
+     "opcoes": [
+      "Um vírus",
+      "Um navegador",
+      "Um sistema de som",
+      "Um servidor"
+     ],
+     "certa": 1,
+     "explicacao": "Serve para abrir páginas.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "O que quer dizer Wi-Fi para ti, no dia-a-dia?",
+     "opcoes": [
+      "Uma bateria",
+      "Internet sem fios por perto",
+      "Um site",
+      "Um tipo de cabo"
+     ],
+     "certa": 1,
+     "explicacao": "Funciona por ondas de rádio.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "O que é o Google?",
+     "opcoes": [
+      "Um motor de busca",
+      "Uma pen",
+      "Um cabo",
+      "Um sistema solar"
+     ],
+     "certa": 0,
+     "explicacao": "Ajuda-te a encontrar páginas.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "O que faz um servidor?",
+     "opcoes": [
+      "Imprime folhas",
+      "Carrega a bateria",
+      "Guarda e envia páginas e dados",
+      "Tira fotografias"
+     ],
+     "certa": 2,
+     "explicacao": "Responde aos pedidos dos aparelhos.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Qual destes parece um endereço de e-mail?",
+     "opcoes": [
+      "www.exemplo.com",
+      "exemplo/celia",
+      "celia@exemplo.com",
+      "@celia"
+     ],
+     "certa": 2,
+     "explicacao": "Tem um nome, o @ e o domínio.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Que terminação têm os sites registados em Moçambique?",
+     "opcoes": [
+      ".mq",
+      ".ma",
+      ".mo",
+      ".mz"
+     ],
+     "certa": 3,
+     "explicacao": "Como em «.co.mz».",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "O que quer dizer descarregar?",
+     "opcoes": [
+      "Trazer um ficheiro da internet para o aparelho",
+      "Enviar um ficheiro",
+      "Desligar o aparelho",
+      "Apagar um ficheiro"
+     ],
+     "certa": 0,
+     "explicacao": "Enviar é o contrário.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Lês uma notícia estranha na internet. O que fazes primeiro?",
+     "opcoes": [
+      "Acredito, porque está escrito",
+      "Procuro outras fontes de confiança",
+      "Comento sem ler",
+      "Partilho logo"
+     ],
+     "certa": 1,
+     "explicacao": "Nem tudo o que se publica é verdade.",
+     "revisto": false,
+     "dificuldade": 3
+    },
+    {
+     "pergunta": "O que gasta mais dados?",
+     "opcoes": [
+      "Mandar uma mensagem de texto",
+      "Ler um e-mail curto",
+      "Ver um vídeo",
+      "Ver as horas"
+     ],
+     "certa": 2,
+     "explicacao": "O vídeo tem muito mais informação.",
+     "revisto": false,
+     "dificuldade": 3
+    }
+   ],
+   "quadro_linhas": [
+    {
+     "texto": "telemóvel → servidor",
+     "tamanho": "grande",
+     "destaque": "servidor"
+    },
+    {
+     "texto": "pedes a página",
+     "tamanho": "pequeno"
+    },
+    {
+     "texto": "servidor → telemóvel",
+     "tamanho": "grande",
+     "destaque": "telemóvel"
+    },
+    {
+     "texto": "recebes a página",
+     "tamanho": "pequeno"
+    },
+    {
+     "separador": true
+    },
+    {
+     "texto": "A internet é o caminho.",
+     "tamanho": "pequeno"
+    }
+   ],
+   "experimenta": {
+    "texto": "O programa que abre páginas da internet é {r}",
+    "opcoes": [
+     "o navegador",
+     "o servidor",
+     "o antivírus",
+     "o teclado"
+    ],
+    "certa": 0,
+    "explicacao": "Como o Chrome e o Firefox."
+   }
+  },
+  {
+   "nivel": "Iniciante",
+   "passo": 3,
+   "assunto": "Palavra-passe forte",
+   "dondo": "ups",
+   "fala": "A tua data de nascimento não serve. É a primeira que tentam!",
+   "perguntas": [
+    {
+     "pergunta": "O que torna forte uma palavra-passe?",
+     "opcoes": [
+      "Ser curta",
+      "Ser a data de nascimento",
+      "Ser comprida e misturada",
+      "Ser o teu nome"
+     ],
+     "certa": 2,
+     "explicacao": "Letras, números e sinais.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "A quem podes dizer o código que recebeste por SMS?",
+     "opcoes": [
+      "Ao melhor amigo",
+      "A quem ligar a pedir",
+      "A um sorteio",
+      "A ninguém"
+     ],
+     "certa": 3,
+     "explicacao": "Com esse código entram na tua conta.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "«Ganhaste 50 000 MT! Clica aqui.» O que fazes?",
+     "opcoes": [
+      "Não clico e apago",
+      "Mando os meus dados",
+      "Clico depressa",
+      "Partilho com a turma"
+     ],
+     "certa": 0,
+     "explicacao": "É quase sempre burla.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "De onde é mais seguro instalar apps no Android?",
+     "opcoes": [
+      "De um anúncio",
+      "De um link no WhatsApp",
+      "De um site desconhecido",
+      "Da Google Play"
+     ],
+     "certa": 3,
+     "explicacao": "As apps são verificadas antes.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Deves usar a mesma palavra-passe em todas as contas?",
+     "opcoes": [
+      "Sim",
+      "Só no e-mail",
+      "Não",
+      "Só nas redes sociais"
+     ],
+     "certa": 2,
+     "explicacao": "Se descobrem uma, entram em todas.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "O que é um vírus de computador?",
+     "opcoes": [
+      "Um programa feito para estragar ou roubar",
+      "Uma peça partida",
+      "Uma bactéria",
+      "Um cabo"
+     ],
+     "certa": 0,
+     "explicacao": "Pode vir num ficheiro ou numa app falsa.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Usaste um computador da escola. O que fazes no fim?",
+     "opcoes": [
+      "Saio da minha conta",
+      "Desligo só o ecrã",
+      "Guardo lá a palavra-passe",
+      "Deixo tudo aberto"
+     ],
+     "certa": 0,
+     "explicacao": "Outra pessoa vai usá-lo a seguir.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Alguém publica uma fotografia tua sem autorização. O que fazes?",
+     "opcoes": [
+      "Não digo nada a ninguém",
+      "Peço para tirar e falo com um adulto",
+      "Publico uma pior",
+      "Dou a minha palavra-passe"
+     ],
+     "certa": 1,
+     "explicacao": "Podes também denunciar na própria app.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "O que é o phishing?",
+     "opcoes": [
+      "Um tipo de ecrã",
+      "Uma mensagem falsa para te roubar dados",
+      "Um antivírus",
+      "Um jogo"
+     ],
+     "certa": 1,
+     "explicacao": "Finge ser de um banco ou de uma empresa.",
+     "revisto": false,
+     "dificuldade": 3
+    },
+    {
+     "pergunta": "O que é a verificação em dois passos?",
+     "opcoes": [
+      "Ter dois telemóveis",
+      "Pedir um código além da palavra-passe",
+      "Entrar em duas contas",
+      "Escrever a palavra-passe duas vezes"
+     ],
+     "certa": 1,
+     "explicacao": "Protege-te mesmo que descubram a palavra-passe.",
+     "revisto": false,
+     "dificuldade": 3
+    }
+   ],
+   "quadro_linhas": [
+    {
+     "texto": "123456",
+     "tamanho": "grande"
+    },
+    {
+     "texto": "fraca: todos a adivinham",
+     "tamanho": "pequeno"
+    },
+    {
+     "separador": true
+    },
+    {
+     "texto": "Coco!7chapa-Azul",
+     "tamanho": "grande",
+     "destaque": "Coco!7chapa-Azul"
+    },
+    {
+     "texto": "forte: comprida e misturada",
+     "tamanho": "pequeno"
+    }
+   ],
+   "experimenta": {
+    "texto": "A palavra-passe mais forte é {r}",
+    "opcoes": [
+     "123456",
+     "nelson",
+     "2010",
+     "Rio!42manga-Sol"
+    ],
+    "certa": 3,
+    "explicacao": "É comprida e mistura letras, números e sinais."
+   }
+  },
+  {
+   "nivel": "Iniciante",
+   "passo": 4,
+   "assunto": "Bits e bytes",
+   "dondo": "le",
+   "fala": "O computador só conhece 0 e 1. Junta-os em grupos para guardar uma letra. Conta-os!",
+   "perguntas": [
+    {
+     "pergunta": "Que valores pode ter um bit?",
+     "opcoes": [
+      "1 ou 2",
+      "De 0 a 9",
+      "0 ou 1",
+      "Qualquer letra"
+     ],
+     "certa": 2,
+     "explicacao": "Só dois: 0 ou 1.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Quantos bits tem um byte?",
+     "opcoes": [
+      "4",
+      "10",
+      "8",
+      "16"
+     ],
+     "certa": 2,
+     "explicacao": "1 byte = 8 bits.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Qual destes é o maior?",
+     "opcoes": [
+      "1 GB",
+      "1 MB",
+      "1 KB",
+      "1 byte"
+     ],
+     "certa": 0,
+     "explicacao": "A ordem é byte, KB, MB, GB.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Como se chama o sistema que só usa 0 e 1?",
+     "opcoes": [
+      "Romano",
+      "Decimal",
+      "Octal",
+      "Binário"
+     ],
+     "certa": 3,
+     "explicacao": "«Bi» quer dizer dois.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Quantos bits há em 2 bytes?",
+     "opcoes": [
+      "8",
+      "4",
+      "20",
+      "16"
+     ],
+     "certa": 3,
+     "explicacao": "2 × 8 = 16.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Quantas combinações diferentes se fazem com 2 bits?",
+     "opcoes": [
+      "4",
+      "2",
+      "3",
+      "8"
+     ],
+     "certa": 0,
+     "explicacao": "00, 01, 10 e 11.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Quanto vale o número binário 10?",
+     "opcoes": [
+      "3",
+      "1",
+      "2",
+      "10"
+     ],
+     "certa": 2,
+     "explicacao": "Um 2 e zero 1.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Uma fotografia tem 4 MB e outra tem 3 MB. Quanto ocupam as duas?",
+     "opcoes": [
+      "34 MB",
+      "7 MB",
+      "1 MB",
+      "12 MB"
+     ],
+     "certa": 1,
+     "explicacao": "4 + 3 = 7.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Quantas combinações diferentes cabem num byte?",
+     "opcoes": [
+      "100",
+      "256",
+      "128",
+      "8"
+     ],
+     "certa": 1,
+     "explicacao": "2 × 2, oito vezes, dá 256.",
+     "revisto": false,
+     "dificuldade": 3
+    },
+    {
+     "pergunta": "Quanto vale o número binário 101?",
+     "opcoes": [
+      "6",
+      "5",
+      "3",
+      "101"
+     ],
+     "certa": 1,
+     "explicacao": "4 + 0 + 1 = 5.",
+     "revisto": false,
+     "dificuldade": 3
+    }
+   ],
+   "quadro": "quadro_informatica.png",
+   "descricao_do_quadro": "Um bit só pode ser 0 ou 1. Um byte é um grupo de bits: 01000001 é a letra A.",
+   "experimenta": {
+    "texto": "1 byte = {r} bits",
+    "opcoes": [
+     "4",
+     "10",
+     "8",
+     "16"
+    ],
+    "certa": 2,
+    "explicacao": "Um byte são 8 bits."
+   },
+   "visual": "ecra_escuro"
+  },
+  {
+   "nivel": "Iniciante",
+   "passo": 5,
+   "assunto": "Passo a passo",
+   "dondo": "boa",
+   "fala": "Um algoritmo é uma receita: passos claros, pela ordem certa.",
+   "perguntas": [
+    {
+     "pergunta": "O que é um algoritmo?",
+     "opcoes": [
+      "Um cabo de rede",
+      "Um tipo de vírus",
+      "Uma sequência de passos para resolver um problema",
+      "Uma peça do computador"
+     ],
+     "certa": 2,
+     "explicacao": "A ordem dos passos conta.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Quem escreve programas é...",
+     "opcoes": [
+      "servidor",
+      "navegador",
+      "programador",
+      "jogador"
+     ],
+     "certa": 2,
+     "explicacao": "Também se diz «desenvolvedor de software».",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Como se chama um erro num programa?",
+     "opcoes": [
+      "Link",
+      "Bug",
+      "Chip",
+      "Bit"
+     ],
+     "certa": 1,
+     "explicacao": "Corrigir os erros chama-se «depurar».",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "O que acontece se trocares a ordem dos passos de um algoritmo?",
+     "opcoes": [
+      "O computador parte-se",
+      "Nunca muda nada",
+      "O resultado pode mudar",
+      "Fica sempre mais rápido"
+     ],
+     "certa": 2,
+     "explicacao": "Calçar os sapatos antes das meias não resulta.",
+     "revisto": false,
+     "dificuldade": 1
+    },
+    {
+     "pergunta": "Qual destas é uma linguagem de programação?",
+     "opcoes": [
+      "Word",
+      "Python",
+      "Google",
+      "Android"
+     ],
+     "certa": 1,
+     "explicacao": "Os outros são programas ou sistemas.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "«Se chover, levo guarda-chuva.» Num programa, isto é...",
+     "opcoes": [
+      "uma condição",
+      "um erro",
+      "uma repetição",
+      "uma variável"
+     ],
+     "certa": 0,
+     "explicacao": "Só faz se for verdade.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "«Repete 10 vezes.» Num programa, isto é...",
+     "opcoes": [
+      "um ecrã",
+      "uma condição",
+      "um vírus",
+      "um ciclo"
+     ],
+     "certa": 3,
+     "explicacao": "Também se chama repetição.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "Num programa, o que é uma variável?",
+     "opcoes": [
+      "Uma imagem",
+      "Um erro",
+      "Um sítio com nome que guarda um valor",
+      "Uma tecla"
+     ],
+     "certa": 2,
+     "explicacao": "O valor pode mudar.",
+     "revisto": false,
+     "dificuldade": 2
+    },
+    {
+     "pergunta": "x = 2. Depois, x = x + 3. Quanto vale x?",
+     "opcoes": [
+      "3",
+      "23",
+      "2",
+      "5"
+     ],
+     "certa": 3,
+     "explicacao": "2 + 3 = 5.",
+     "revisto": false,
+     "dificuldade": 3
+    },
+    {
+     "pergunta": "Repete 3 vezes: soma 2. Começas em 0. Quanto dá no fim?",
+     "opcoes": [
+      "6",
+      "5",
+      "3",
+      "2"
+     ],
+     "certa": 0,
+     "explicacao": "2 + 2 + 2 = 6.",
+     "revisto": false,
+     "dificuldade": 3
+    }
+   ],
+   "quadro_linhas": [
+    {
+     "texto": "1. ferver água",
+     "tamanho": "grande"
+    },
+    {
+     "texto": "2. juntar chá",
+     "tamanho": "grande"
+    },
+    {
+     "texto": "3. servir",
+     "tamanho": "grande"
+    },
+    {
+     "separador": true
+    },
+    {
+     "texto": "Se trocares a ordem, não resulta.",
+     "tamanho": "pequeno"
+    }
+   ],
+   "experimenta": {
+    "texto": "Um conjunto de passos por ordem chama-se {r}",
+    "opcoes": [
+     "ficheiro",
+     "servidor",
+     "vírus",
+     "algoritmo"
+    ],
+    "certa": 3,
+    "explicacao": "Como uma receita."
+   }
+  }
+ ]
+}

@@ -12,9 +12,8 @@ import 'package:dondza/features/aprender/widgets/miolo_aquecimento.dart';
 import 'package:dondza/features/caminho/caminho_screen.dart';
 import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
 import 'package:dondza/features/caminho/domain/caminho.dart';
+import 'package:dondza/features/caminho/licao_screen.dart';
 import 'package:dondza/features/disciplinas/domain/disciplina.dart';
-import 'package:dondza/features/disciplinas/geografia_screen.dart';
-import 'package:dondza/features/disciplinas/quiz_screen.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -225,7 +224,7 @@ void main() {
         mais: [
           repositorioCaminhoProvider.overrideWithValue(
             RepositorioCaminhoMemoria(const {
-              'mat': ProgressoCaminho(passo: 2),
+              'mat': ProgressoCaminho(passados: {'iniciante-1', 'iniciante-2'}),
             }),
           ),
         ],
@@ -249,10 +248,10 @@ void main() {
       expect(registo.ler(), isEmpty);
     });
 
-    testWidgets('na Geografia, praticar abre os quatro modos', (tester) async {
+    testWidgets('na Geografia, praticar abre a Marra do passo', (tester) async {
       await abrir(tester, Rotas.experimenta(Disciplina.geografia));
       await tocar(tester, 'Começar a praticar');
-      expect(find.byType(EcraGeografia), findsOneWidget);
+      expect(find.byType(EcraLicao), findsOneWidget);
     });
 
     for (final id in ['por', 'art', 'inf']) {
@@ -278,8 +277,10 @@ void main() {
       final errada = pergunta.opcoes[(pergunta.certa + 1) % 4];
       await abrir(tester, Rotas.disciplinas);
 
-      // Escolhe: o caderno de Física.
+      // Escolhe: Física abre o caminho, e o passo em curso o quadro.
       await tocar(tester, 'Física');
+      expect(find.byType(EcraCaminho), findsOneWidget);
+      await tocar(tester, 'Começar o passo 1');
       expect(find.byType(EcraPercebe), findsOneWidget);
 
       // Percebe → Experimenta.
@@ -298,7 +299,7 @@ void main() {
       await tocar(tester, certa);
       expect(find.text(pergunta.explicacao), findsOneWidget);
       await tocar(tester, 'Boa! Continuar a praticar');
-      expect(find.byType(EcraQuiz), findsOneWidget);
+      expect(find.byType(EcraLicao), findsOneWidget);
     },
   );
 }

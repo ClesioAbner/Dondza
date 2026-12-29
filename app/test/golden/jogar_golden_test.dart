@@ -89,20 +89,6 @@ void main() {
         },
       ),
     );
-
-    testWidgets(
-      'SalaTurma',
-      (tester) => capturarFluxo(
-        tester,
-        Rotas.jogar,
-        'SalaTurma',
-        extra: jogar,
-        preparar: (tester) async {
-          await tester.tap(find.text('Sala da turma'));
-          await esperar(tester);
-        },
-      ),
-    );
   });
 
   group('batalha rápida', () {

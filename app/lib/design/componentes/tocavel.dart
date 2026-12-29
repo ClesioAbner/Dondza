@@ -1,13 +1,14 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../movimento.dart';
 
-/// Área tocável do design novo: semântica de botão e o `scale(.97)` dos
-/// HTML enquanto o dedo está em cima.
+/// Área tocável do design: semântica de botão e o toque de `INTERFACE.md`
+/// (encolhe para 0,98 em 90 ms e volta em 120 ms). Conta quando o dedo
+/// levanta. Não vibra: a vibração é só para erros e para a régua.
 ///
 /// Botões, cartões, opções e abas usam todos este widget, para o toque e o
-/// leitor de ecrã se comportarem igual em toda a app.
+/// leitor de ecrã se comportarem igual em toda a app. Quem quiser também
+/// escurecer ao toque (o [Botao]) lê [Tocavel.premido].
 class Tocavel extends StatefulWidget {
   const Tocavel({
     super.key,
@@ -29,14 +30,15 @@ class Tocavel extends StatefulWidget {
   /// Para opções e abas que podem estar escolhidas.
   final bool? escolhido;
 
+  /// Se o dedo está em cima do [Tocavel] mais próximo (para escurecer).
+  static bool premido(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Premido>()?.premido ?? false;
+
   @override
   State<Tocavel> createState() => _EstadoTocavel();
 }
 
 class _EstadoTocavel extends State<Tocavel> {
-  /// O `:active` dos HTML: encolhe para 97 %.
-  static const _escalaPremido = 0.97;
-
   bool _premido = false;
 
   void _premir(bool valor) {
@@ -50,15 +52,12 @@ class _EstadoTocavel extends State<Tocavel> {
     if (widget.onTap == null) _premido = false;
   }
 
-  void _tocar() {
-    HapticFeedback.selectionClick();
-    widget.onTap?.call();
-  }
+  void _tocar() => widget.onTap?.call();
 
   @override
   Widget build(BuildContext context) {
     final ativo = widget.onTap != null;
-    final encolher = _premido && !context.semMovimento;
+    final semMovimento = context.semMovimento;
     return Semantics(
       button: true,
       enabled: ativo,
@@ -74,11 +73,24 @@ class _EstadoTocavel extends State<Tocavel> {
         onTapDown: ativo ? (_) => _premir(true) : null,
         onTapUp: ativo ? (_) => _premir(false) : null,
         onTapCancel: () => _premir(false),
-        child: Transform.scale(
-          scale: encolher ? _escalaPremido : 1,
-          child: widget.child,
+        child: AnimatedScale(
+          scale: _premido && !semMovimento ? Movimento.escalaPremido : 1,
+          duration: semMovimento
+              ? Duration.zero
+              : (_premido ? Movimento.premir : Movimento.soltar),
+          curve: _premido ? Curves.easeOutCubic : Curves.easeInCubic,
+          child: _Premido(premido: _premido, child: widget.child),
         ),
       ),
     );
   }
+}
+
+class _Premido extends InheritedWidget {
+  const _Premido({required this.premido, required super.child});
+
+  final bool premido;
+
+  @override
+  bool updateShouldNotify(_Premido antigo) => antigo.premido != premido;
 }

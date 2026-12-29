@@ -70,7 +70,6 @@ class _EstadoEscolhasTreino extends State<_EscolhasTreino> {
         const SizedBox(height: 20),
         Botao(
           'Começar treino',
-          relevo: true,
           onTap: () =>
               Navigator.of(context)
                   .pop((disciplina: _disciplina, quantidade: _quantidade)),

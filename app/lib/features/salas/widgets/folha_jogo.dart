@@ -64,11 +64,7 @@ class _EstadoEscolhaJogo extends State<_EscolhaJogo> {
           onEscolher: (s) => _mudar(_config.copyWith(segundos: s)),
         ),
         const SizedBox(height: 24),
-        Botao(
-          'Guardar',
-          relevo: true,
-          onTap: () => Navigator.of(context).pop(_config),
-        ),
+        Botao('Guardar', onTap: () => Navigator.of(context).pop(_config)),
         const SizedBox(height: 4),
       ],
     );

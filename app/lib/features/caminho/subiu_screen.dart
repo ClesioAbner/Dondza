@@ -38,7 +38,7 @@ class EcraSubiu extends ConsumerWidget {
         const SizedBox(height: 24),
         LinhaNumeros([
           (
-            valor: '${resumo.licoes}/${RegrasCaminho.licoesPorNivel}',
+            valor: '${resumo.licoes}/${RegrasCaminho.passosPorNivel}',
             rotulo: 'lições',
           ),
           (valor: '${resumo.xp}', rotulo: 'XP'),
@@ -47,11 +47,7 @@ class EcraSubiu extends ConsumerWidget {
         const Spacer(),
       ],
       rodape: seguinte == null
-          ? Botao(
-              'Voltar ao início',
-              relevo: true,
-              onTap: () => context.go(Rotas.inicio),
-            )
+          ? Botao('Voltar ao início', onTap: () => context.go(Rotas.inicio))
           : BotoesFim(
               principal: 'Começar o nível ${seguinte.texto}',
               onPrincipal: () => context.go(Rotas.caminho(disciplina)),

@@ -53,7 +53,7 @@ class EcraPodio extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Botao('Jogar de novo', relevo: true, onTap: () => context.go(deNovo)),
+          Botao('Jogar de novo', onTap: () => context.go(deNovo)),
           const SizedBox(height: 8),
           Botao.texto('Voltar a Jogar', onTap: () => context.go(Rotas.jogar)),
         ],

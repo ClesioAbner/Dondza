@@ -108,7 +108,6 @@ class _Consentimento extends StatelessWidget {
         ),
         Botao(
           'Aceito e continuo',
-          relevo: true,
           onTap: () => Navigator.of(context).pop(true),
         ),
         const SizedBox(height: 4),
@@ -186,7 +185,6 @@ class _Enviar extends StatelessWidget {
         const SizedBox(height: 12),
         Botao(
           'Escolher no telemóvel',
-          relevo: true,
           onTap: () => Navigator.of(context).pop(true),
         ),
         const SizedBox(height: 4),

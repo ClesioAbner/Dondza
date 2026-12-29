@@ -26,7 +26,6 @@ class EcraDisciplina extends ConsumerWidget {
         filhos: _conteudo(context, valor),
         rodape: Botao(
           'Jogar ${valor.perguntasNaRonda} perguntas',
-          relevo: true,
           onTap: () => context.push(Rotas.jogoDisciplina(id)),
         ),
       ),

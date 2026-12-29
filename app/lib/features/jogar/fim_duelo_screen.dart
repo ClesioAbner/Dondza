@@ -46,15 +46,10 @@ class EcraFimDuelo extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (partida.adversario.bot)
-            Botao(
-              'Jogar outra vez',
-              relevo: true,
-              onTap: () => context.go(Rotas.procurar()),
-            )
+            Botao('Jogar outra vez', onTap: () => context.go(Rotas.procurar()))
           else
             Botao(
               'Desforra',
-              relevo: true,
               onTap: () =>
                   context.go(Rotas.procurar(contra: partida.adversario.id)),
             ),

@@ -31,7 +31,7 @@ class BotoesFim extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Botao(principal, relevo: true, onTap: onPrincipal),
+        Botao(principal, onTap: onPrincipal),
         const SizedBox(height: 8),
         Botao.texto('Voltar ao início', onTap: () => context.go(Rotas.inicio)),
       ],

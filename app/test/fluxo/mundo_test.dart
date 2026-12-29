@@ -61,12 +61,9 @@ void main() {
   ProviderContainer contentor(WidgetTester tester) =>
       ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
 
-  testWidgets('primeiro lugar: Disciplinas → Volta ao mundo → Ponte', (
-    tester,
-  ) async {
-    await abrir(tester, Rotas.disciplinas);
-    expect(find.text('Começa em Moçambique'), findsOneWidget);
-    await tocar(tester, 'Volta ao mundo');
+  testWidgets('primeiro lugar: Volta ao mundo → Ponte', (tester) async {
+    // Nas Disciplinas, a entrada só volta na fase 2.
+    await abrir(tester, Rotas.mundo);
     expect(find.byType(EcraVoltaAoMundo), findsOneWidget);
     expect(find.text('0 de 18 lugares'), findsOneWidget);
     expect(find.text('A seguir: Ponte Maputo-Katembe'), findsOneWidget);

@@ -1,64 +1,75 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-import '../cores.dart';
-import '../letra.dart';
-import '../medidas.dart';
 import 'imagem.dart';
 
-/// O ícone da Dondza: o Dondo a acenar num quadrado laranja de cantos
-/// redondos, o mesmo do ícone da app (`marca/preparar_marca.ps1`).
-class IconeDondza extends StatelessWidget {
-  const IconeDondza({super.key, this.tamanho = 46});
+/// A cor do nome desenhado (um SVG por cor, em `assets/img/marca/`).
+enum CorLogo {
+  branco('nome-branco.svg'),
+  verde('nome-verde.svg'),
+  preto('nome-preto.svg');
 
-  final double tamanho;
+  const CorLogo(this.ficheiro);
+
+  final String ficheiro;
+}
+
+/// O logo da Dondza: o nome desenhado e, com [comIcone], o ícone da app à
+/// esquerda. O nome é sempre o SVG, nunca texto.
+///
+/// [altura] é a do ícone; o nome tem 0,6 dela e fica a 0,26 do ícone. Sem
+/// ícone, o nome tem a [altura] toda. Não cresce com a letra do telemóvel:
+/// é um desenho.
+class LogoDondza extends StatelessWidget {
+  const LogoDondza({
+    super.key,
+    this.altura = 46,
+    this.comIcone = true,
+    this.cor = CorLogo.verde,
+  });
+
+  final double altura;
+  final bool comIcone;
+  final CorLogo cor;
+
+  /// A caixa dos SVG do nome (`viewBox`), para a largura sair certa.
+  static const _proporcaoNome = 3226.4 / 695;
+  static const _nomeNoIcone = 0.6;
+  static const _intervalo = 0.26;
+
+  /// Os cantos do ícone adaptável do Android: cerca de 22 %.
+  static const _cantos = 0.22;
 
   @override
   Widget build(BuildContext context) {
+    final alturaNome = comIcone ? altura * _nomeNoIcone : altura;
+    final nome = SvgPicture.asset(
+      'assets/img/marca/${cor.ficheiro}',
+      height: alturaNome,
+      width: alturaNome * _proporcaoNome,
+    );
     return Semantics(
       label: 'Dondza',
       image: true,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(boxShadow: Sombra.suave),
-        child: ClipRRect(
-          // Os cantos do ícone adaptativo do Android: cerca de 22 %.
-          borderRadius: BorderRadius.circular(tamanho * 0.22),
-          child: Imagem(
-            'marca/icone_dondza.png',
-            largura: tamanho,
-            altura: tamanho,
-            reduzir: true,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A palavra «Dondza»: Nunito 800, apertada (-0,04 em).
-class PalavraDondza extends StatelessWidget {
-  const PalavraDondza({
-    super.key,
-    this.tamanho = 38,
-    this.cor = CorExtra.branco,
-  });
-
-  final double tamanho;
-  final Color cor;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Text(
-        'Dondza',
-        maxLines: 1,
-        // O logo não cresce com a letra do telemóvel: é um desenho.
-        textScaler: TextScaler.noScaling,
-        style: Letra.titulo.copyWith(
-          fontSize: tamanho,
-          height: 1,
-          letterSpacing: -0.04 * tamanho,
-          color: cor,
-        ),
+      child: ExcludeSemantics(
+        child: comIcone
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(altura * _cantos),
+                    child: Imagem(
+                      'marca/icone_dondza.png',
+                      largura: altura,
+                      altura: altura,
+                      reduzir: true,
+                    ),
+                  ),
+                  SizedBox(width: altura * _intervalo),
+                  nome,
+                ],
+              )
+            : nome,
       ),
     );
   }

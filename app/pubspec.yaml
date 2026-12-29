@@ -55,6 +55,9 @@ flutter:
     - assets/data/quiz/
     # Explicações e perguntas de aquecimento (Percebe e Experimenta).
     - assets/data/aprender/
+    # Os passos de cada disciplina (quadro, aquecimento e perguntas) e as
+    # regras de passar.
+    - assets/data/passos/
     # Volta ao mundo, mapa de Moçambique e cultura das bandeiras.
     - assets/data/mundo/
     # Frases prontas de «Desafia um amigo» (só estas: há menores na app).
@@ -76,17 +79,18 @@ flutter:
         - asset: assets/fonts/Nunito-ExtraBold.ttf
           weight: 800
 
-# O ícone da app, a partir de marca/ (preparado por marca/preparar_marca.ps1).
-# Para voltar a gerar (fora das dependências da app, que usa outro cli_util):
+# O ícone da app, a partir das imagens do design em marca/ (ver
+# marca/preparar_marca.ps1). Para voltar a gerar (fora das dependências da
+# app, que usa outro cli_util):
 #   dart pub global activate flutter_launcher_icons
 #   dart pub global run flutter_launcher_icons
 flutter_launcher_icons:
   android: ic_launcher
   ios: false
-  image_path: marca/icone.png
-  adaptive_icon_background: "#EA580C"
-  adaptive_icon_foreground: marca/icone_frente.png
-  adaptive_icon_monochrome: marca/icone_mono.png
-  # As imagens já trazem a margem do ícone adaptativo (108 dp, 72 visíveis).
+  image_path: marca/icone-512.png
+  adaptive_icon_background: marca/icone-fundo-432.png
+  adaptive_icon_foreground: marca/icone-frente-432.png
+  adaptive_icon_monochrome: marca/icone-uma-cor-432.png
+  # As imagens já trazem a margem do ícone adaptável (108 dp, 72 visíveis).
   adaptive_icon_foreground_inset: 0
   min_sdk_android: 21

@@ -119,7 +119,7 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
           ),
           const Spacer(),
         ],
-        rodape: Botao('Convidar', relevo: true, onTap: _convidar),
+        rodape: Botao('Convidar', onTap: _convidar),
       );
     }
 
@@ -165,7 +165,6 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
       ],
       rodape: Botao(
         'Enviar desafio',
-        relevo: true,
         onTap: _aEnviar ? null : () => _enviar(amigo, frase),
       ),
     );

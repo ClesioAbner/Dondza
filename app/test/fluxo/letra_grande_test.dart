@@ -13,7 +13,6 @@ void main() {
   setUpAll(loadAppFonts);
 
   const semConta = [
-    Rotas.splash,
     Rotas.capa,
     '/apresentacao/1',
     '/apresentacao/2',

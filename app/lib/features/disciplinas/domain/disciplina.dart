@@ -1,6 +1,6 @@
 import '../../../core/nivel_trilha.dart';
 
-/// Uma das 12 disciplinas (ecrãs Outras e D_xxx).
+/// Uma das 13 disciplinas (ecrãs Outras e D_xxx).
 class Disciplina {
   const Disciplina({
     required this.id,
@@ -39,6 +39,7 @@ class Disciplina {
     'ger': 'cultura_geral',
     'art': 'artistas_mocambique',
     'jog': 'jogos_tradicoes',
+    'bio': 'biologia',
   };
 
   /// `matematica` para `mat`.
@@ -52,10 +53,6 @@ class Disciplina {
 
   /// Cada ronda sorteia até 10 perguntas (regras do fluxo).
   static const perguntasPorRonda = 10;
-
-  /// Cada lição do Caminho tem até 5 perguntas do seu nível (Pergunta:
-  /// «3/5»).
-  static const perguntasPorLicao = 5;
 
   int get total => porNivel.values.fold(0, (soma, n) => soma + n);
 

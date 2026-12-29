@@ -7,10 +7,14 @@ import '../letra.dart';
 /// O aviso escuro de uma coisa feita («Treino guardado: +20 XP», JogarOk):
 /// 52 de altura, cantos de 16, o visto verde-claro e o texto branco ao
 /// centro. O leitor de ecrã lê-o logo (`role="status"`).
+///
+/// Sem [visto], é o aviso de uma coisa que ainda não se pode fazer
+/// («Ainda não. Passa primeiro o passo 3.», no caminho).
 class AvisoFeito extends StatelessWidget {
-  const AvisoFeito(this.texto, {super.key});
+  const AvisoFeito(this.texto, {super.key, this.visto = true});
 
   final String texto;
+  final bool visto;
 
   @override
   Widget build(BuildContext context) {
@@ -19,22 +23,24 @@ class AvisoFeito extends StatelessWidget {
       container: true,
       child: Container(
         // Altura mínima: com a letra grande do sistema o texto cresce.
-        constraints: const BoxConstraints(minHeight: 52),
+        constraints: BoxConstraints(minHeight: visto ? 52 : 42),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
           color: Cor.texto,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(visto ? 16 : 12),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icone(
-              Icones.certo,
-              cor: CorExtra.certoNoite,
-              tamanho: 20,
-              espessura: 3,
-            ),
-            const SizedBox(width: 10),
+            if (visto) ...const [
+              Icone(
+                Icones.certo,
+                cor: CorExtra.certoNoite,
+                tamanho: 20,
+                espessura: 3,
+              ),
+              SizedBox(width: 10),
+            ],
             Flexible(
               child: Text(
                 texto,

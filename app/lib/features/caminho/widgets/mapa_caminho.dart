@@ -6,37 +6,51 @@ import '../domain/caminho.dart';
 import 'geometria_caminho.dart';
 import 'no_caminho.dart';
 
-/// O mapa de um nível do Caminho (T1–T3): a estrada branca com o
-/// tracejado, a linha verde do que já se andou, os 6 nós e a mascote.
+/// O mapa de um nível do caminho (`2-caminho`): a estrada branca com o
+/// tracejado, a linha verde até ao passo em curso, os 5 passos com o nome
+/// do lado de dentro da curva, a estrela e o Dondo do lado de fora.
 ///
-/// Com [vemDe], a mascote anda pela estrada desse nó até ao [mascote]
-/// (T1: «A caminhar…») e no fim chama [onChegou]. Sem movimento (definição
-/// do sistema), chega logo.
+/// Com [vemDe], o Dondo anda pela estrada desse passo até ao [dondo] em
+/// 1,2 s (`3-a-andar`) e no fim chama [onChegou]. Sem animações, chega
+/// logo.
 class MapaCaminho extends StatefulWidget {
   const MapaCaminho({
     super.key,
-    required this.nos,
+    required this.passos,
+    required this.assuntos,
+    required this.estrelaFeita,
     required this.linhaAte,
     required this.onNo,
-    this.mascote,
+    this.dondo,
     this.vemDe,
     this.onChegou,
+    this.marcado,
   });
 
-  /// O estado de cada nó, do 1 ao ★.
-  final List<EstadoNo> nos;
+  /// O estado dos passos 1 a 5.
+  final List<EstadoNo> passos;
 
-  /// Até que nó vai a linha verde (0: nenhuma).
+  /// O nome de cada passo (vazio se ainda não está escrito).
+  final List<String> assuntos;
+
+  /// O nível está feito: a estrela acende.
+  final bool estrelaFeita;
+
+  /// Até que nó vai a linha verde (0: nenhuma; 5: a estrela).
   final int linhaAte;
 
-  /// Onde está a mascote; `null` sem mascote (níveis que não são o actual).
-  final int? mascote;
+  /// Onde está o Dondo (0–5); `null` sem Dondo (outro nível).
+  final int? dondo;
 
-  /// De onde a mascote vem a andar.
+  /// De onde o Dondo vem a andar.
   final int? vemDe;
   final VoidCallback? onChegou;
 
-  /// Tocar num nó que se pode jogar.
+  /// O passo fechado em que se tocou (com o anel).
+  final int? marcado;
+
+  /// Tocar num nó (0–4 os passos, 5 a estrela), aberto ou fechado: o ecrã
+  /// decide o que fazer.
   final ValueChanged<int> onNo;
 
   @override
@@ -78,14 +92,26 @@ class _EstadoMapa extends State<MapaCaminho>
     super.dispose();
   }
 
-  /// A distância já andada: com a mascote a andar, vai com ela.
+  double get _t => Curves.easeInOut.transform(_andar.value);
+
+  /// A distância já andada: com o Dondo a andar, a linha vai com ele.
   double _distancia() {
     final destino = GeometriaCaminho.distanciaAte(widget.linhaAte);
     final vemDe = widget.vemDe;
     if (vemDe == null) return destino;
     final inicio = GeometriaCaminho.distanciaAte(vemDe);
-    return inicio +
-        (destino - inicio) * Curves.easeInOut.transform(_andar.value);
+    return inicio + (destino - inicio) * _t;
+  }
+
+  /// O centro do Dondo: ao lado do passo, ou na estrada a passar de um lado
+  /// para o outro enquanto anda.
+  Offset _centroDondo(int no, double distancia) {
+    final vemDe = widget.vemDe;
+    if (!_aAndar || vemDe == null) return GeometriaCaminho.dondo(no);
+    Offset lado(int i) =>
+        GeometriaCaminho.dondo(i) - GeometriaCaminho.centro(i);
+    return GeometriaCaminho.pontoEm(distancia) +
+        Offset.lerp(lado(vemDe), lado(no), _t)!;
   }
 
   @override
@@ -94,7 +120,7 @@ class _EstadoMapa extends State<MapaCaminho>
       animation: _andar,
       builder: (context, _) {
         final distancia = _distancia();
-        final mascote = widget.mascote;
+        final dondo = widget.dondo;
         return SizedBox(
           width: GeometriaCaminho.largura,
           height: GeometriaCaminho.altura,
@@ -102,12 +128,18 @@ class _EstadoMapa extends State<MapaCaminho>
             clipBehavior: Clip.none,
             children: [
               Positioned.fill(child: CustomPaint(painter: _Estrada(distancia))),
-              for (final (i, estado) in widget.nos.indexed) _no(i, estado),
-              if (mascote != null)
-                _Mascote(
-                  pe: _aAndar
-                      ? GeometriaCaminho.pontoEm(distancia)
-                      : GeometriaCaminho.centro(mascote),
+              for (final (i, estado) in widget.passos.indexed) ...[
+                _nome(i, estado),
+                _no(i, estado),
+              ],
+              _no(
+                GeometriaCaminho.estrela,
+                widget.estrelaFeita ? EstadoNo.feito : EstadoNo.bloqueado,
+              ),
+              if (dondo != null)
+                _Dondo(
+                  centro: _centroDondo(dondo, distancia),
+                  pose: _pose(dondo),
                   aAndar: _aAndar,
                 ),
             ],
@@ -117,43 +149,84 @@ class _EstadoMapa extends State<MapaCaminho>
     );
   }
 
+  /// Acena no passo 1, festeja na estrela e explica nos outros.
+  PoseDondo _pose(int no) => switch (no) {
+    _ when _aAndar => PoseDondo.boa,
+    0 => PoseDondo.ola,
+    GeometriaCaminho.estrela => PoseDondo.festa,
+    _ => PoseDondo.boa,
+  };
+
+  Widget _nome(int i, EstadoNo estado) {
+    final assunto = widget.assuntos.elementAtOrNull(i) ?? '';
+    final esquerda = GeometriaCaminho.aEsquerda(i);
+    return Positioned.fromRect(
+      rect: GeometriaCaminho.nome(i),
+      // O nome já vai no rótulo da bolinha.
+      child: ExcludeSemantics(
+        child: Align(
+          alignment: esquerda ? Alignment.centerLeft : Alignment.centerRight,
+          child: Text(
+            assunto,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: esquerda ? TextAlign.left : TextAlign.right,
+            style: Letra.corpo.copyWith(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w600,
+              color: estado == EstadoNo.bloqueado
+                  ? Cor.textoApagado
+                  : Cor.texto,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _no(int i, EstadoNo estado) {
-    // Enquanto a mascote anda, o nó de chegada ainda não acende.
-    final visto = _aAndar && i == widget.mascote ? EstadoNo.bloqueado : estado;
-    final podeJogar = !_aAndar && estado != EstadoNo.bloqueado;
+    // Enquanto o Dondo anda, o passo de chegada ainda não acende.
+    final visto = _aAndar && i == widget.dondo ? EstadoNo.bloqueado : estado;
+    final estrela = i == GeometriaCaminho.estrela;
     return Positioned.fromRect(
       rect: GeometriaCaminho.no(i),
       child: NoCaminho(
-        no: i,
+        numero: estrela ? null : i + 1,
         estado: visto,
-        onTap: podeJogar ? () => widget.onNo(i) : null,
+        assunto: estrela ? '' : widget.assuntos.elementAtOrNull(i) ?? '',
+        marcada: widget.marcado == i,
+        onTap: _aAndar ? null : () => widget.onNo(i),
       ),
     );
   }
 }
 
-/// A mascote em cima da estrada: flutua parada (`.float`) e dá passos a
-/// andar (`.walk`).
-class _Mascote extends StatelessWidget {
-  const _Mascote({required this.pe, required this.aAndar});
+/// O Dondo ao lado do passo: flutua parado e dá passos a andar.
+class _Dondo extends StatelessWidget {
+  const _Dondo({
+    required this.centro,
+    required this.pose,
+    required this.aAndar,
+  });
 
-  final Offset pe;
+  final Offset centro;
+  final PoseDondo pose;
   final bool aAndar;
 
-  /// `.walk`: a meio do passo sobe 10 e inclina 4°.
+  /// A meio de cada passo sobe 10 e inclina 4°.
   static const _subidaPasso = 10.0;
   static const _inclinacaoPasso = -4 * 3.14159265 / 180;
 
   @override
   Widget build(BuildContext context) {
-    Widget mascote = const Imagem(
-      'masc_boa.png',
-      largura: GeometriaCaminho.tamanhoMascote,
-      altura: GeometriaCaminho.tamanhoMascote,
+    Widget dondo = Imagem(
+      pose.imagem,
+      largura: GeometriaCaminho.tamanhoDondo,
+      altura: GeometriaCaminho.tamanhoDondo,
     );
     if (!context.semMovimento) {
-      mascote = aAndar
-          ? mascote
+      dondo = aAndar
+          ? dondo
                 .animate(
                   key: const ValueKey('passo'),
                   onPlay: (c) => c.repeat(reverse: true),
@@ -169,11 +242,11 @@ class _Mascote extends StatelessWidget {
                     ),
                   ),
                 )
-          : mascote.flutuar(context);
+          : dondo.flutuar(context);
     }
     return Positioned.fromRect(
-      rect: GeometriaCaminho.mascoteEm(pe),
-      child: IgnorePointer(child: mascote),
+      rect: GeometriaCaminho.dondoEm(centro),
+      child: IgnorePointer(child: ExcludeSemantics(child: dondo)),
     );
   }
 }
@@ -186,7 +259,7 @@ class _Estrada extends CustomPainter {
   /// Até onde vai a linha verde.
   final double andado;
 
-  /// `stroke-dasharray="2 12"`: um traço de 2 a cada 14.
+  /// Um traço de 2 a cada 14.
   static const _traco = 2.0;
   static const _passoTraco = 14.0;
 
@@ -221,7 +294,7 @@ class _Estrada extends CustomPainter {
         GeometriaCaminho.ate(andado),
         Paint.from(redondo)
           ..color = Cor.verde
-          ..strokeWidth = 8,
+          ..strokeWidth = 10,
       );
     }
   }

@@ -56,16 +56,14 @@ class _Conteudo extends StatelessWidget {
   static const _atrasoCartao = Duration(milliseconds: 80);
   static const _atrasoBaixo = Duration(milliseconds: 160);
 
-  /// Tocar num caderno abre sempre a explicação do tema (Percebe).
+  /// Tocar numa disciplina abre sempre o caminho dela.
   static void _abrir(BuildContext context, Caderno caderno) =>
-      context.go(Rotas.percebe(caderno.id));
+      context.push(Rotas.caminho(caderno.id));
 
-  /// «Continuar» volta ao que está em curso no Caminho; num tema novo,
-  /// «Começar» abre a explicação.
+  /// «Continuar» (ou «Começar») salta o caminho e vai directo ao passo em
+  /// curso: primeiro o quadro (Percebe). Voltar leva de novo ao Início.
   static void _continuar(BuildContext context, Caderno caderno) =>
-      caderno.comecado
-      ? context.push(Rotas.caminho(caderno.id))
-      : _abrir(context, caderno);
+      context.push(Rotas.percebe(caderno.id));
 
   @override
   Widget build(BuildContext context) {

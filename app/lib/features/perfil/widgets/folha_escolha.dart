@@ -75,11 +75,7 @@ class _EstadoEscolha extends State<_Escolha> {
           ),
         ],
         const SizedBox(height: 16),
-        Botao(
-          'Guardar',
-          relevo: true,
-          onTap: () => Navigator.of(context).pop(_escolhida),
-        ),
+        Botao('Guardar', onTap: () => Navigator.of(context).pop(_escolhida)),
       ],
     );
   }

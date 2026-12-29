@@ -67,11 +67,7 @@ class _EstadoEmail extends ConsumerState<EcraEmail> {
           onEnviar: _enviar,
         ).entrar(context, atraso: const Duration(milliseconds: 150)),
       ],
-      rodape: Botao(
-        'Mandar código',
-        relevo: true,
-        onTap: _podeEnviar ? _enviar : null,
-      ),
+      rodape: Botao('Mandar código', onTap: _podeEnviar ? _enviar : null),
     );
   }
 }

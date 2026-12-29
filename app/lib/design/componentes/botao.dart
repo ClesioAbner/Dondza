@@ -4,55 +4,47 @@ import '../cores.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
+import '../movimento.dart';
 import 'tocavel.dart';
 
-/// Botão do design novo. Todos têm cantos de 18 e ocupam a largura toda,
-/// menos o [Botao.claro]. Desligado (`onTap: null`) fica a 45 %.
+/// Botão do design (`INTERFACE.md`, secção 2). Todos são lisos (sem sombra
+/// nem rebordo em baixo), têm cantos de 18 e ocupam a largura toda, menos o
+/// [Botao.claro]. Ao tocar, escurecem 8 % e encolhem (ver [Tocavel]).
+/// Desligado (`onTap: null`), o principal fica cinzento-verde e os outros
+/// a 45 %.
 ///
-/// - [Botao.new]: verde, o principal. Com [relevo], a base verde-escura
-///   dos ecrãs de registo (`box-shadow: 0 4px 0 #1F4632`).
+/// - [Botao.new]: verde, o principal: um por ecrã, em baixo.
 /// - [Botao.claro]: branco e à medida do texto, dentro de um cartão verde.
 /// - [Botao.branco]: branco a toda a largura, sobre foto (Capa) ou num
-///   cartão verde («Jogar agora», com um [simbolo] e [relevo]).
+///   cartão verde («Jogar agora», com um [simbolo]).
 /// - [Botao.suave]: verde muito claro com texto escuro («Cancelar» da
 ///   procura).
 /// - [Botao.contorno]: branco com contorno, para Google e Facebook.
-/// - [Botao.contornoClaro]: transparente com contorno branco, sobre foto.
+/// - [Botao.textoClaro]: só o texto branco, 48 de altura, sobre foto (Capa:
+///   «Já tenho conta»).
 /// - [Botao.texto]: só o texto verde-escuro, 48 de altura, o segundo botão
 ///   de um ecrã (Resultado: «Voltar ao início»).
-/// - [Botao.perigo]: vermelho, para apagar a conta (ApagarConta).
+/// - [Botao.perigo]: vermelho, só para apagar a conta (ApagarConta).
 /// - [Botao.textoPerigo]: só o texto vermelho a 14 (Definições: «Apagar
 ///   conta»).
 /// - [Botao.linha]: sem fundo, contorno de 1,5, 48 de altura e cantos de 16
 ///   (Perfil: «Editar perfil»).
 class Botao extends StatelessWidget {
-  const Botao(
-    this.texto, {
-    super.key,
-    required this.onTap,
-    this.icone,
-    this.relevo = false,
-  }) : _estilo = _Estilo.principal,
-       simbolo = null;
+  const Botao(this.texto, {super.key, required this.onTap, this.icone})
+    : _estilo = _Estilo.principal,
+      simbolo = null;
 
   const Botao.claro(this.texto, {super.key, required this.onTap, this.icone})
     : _estilo = _Estilo.claro,
-      relevo = false,
       simbolo = null;
 
-  const Botao.branco(
-    this.texto, {
-    super.key,
-    required this.onTap,
-    this.simbolo,
-    this.relevo = false,
-  }) : _estilo = _Estilo.branco,
-       icone = null;
+  const Botao.branco(this.texto, {super.key, required this.onTap, this.simbolo})
+    : _estilo = _Estilo.branco,
+      icone = null;
 
   const Botao.suave(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.suave,
       icone = null,
-      relevo = false,
       simbolo = null;
 
   const Botao.contorno(
@@ -61,37 +53,31 @@ class Botao extends StatelessWidget {
     required this.onTap,
     this.simbolo,
   }) : _estilo = _Estilo.contorno,
-       icone = null,
-       relevo = false;
+       icone = null;
 
-  const Botao.contornoClaro(this.texto, {super.key, required this.onTap})
-    : _estilo = _Estilo.contornoClaro,
+  const Botao.textoClaro(this.texto, {super.key, required this.onTap})
+    : _estilo = _Estilo.textoClaro,
       icone = null,
-      relevo = false,
       simbolo = null;
 
   const Botao.texto(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.texto,
       icone = null,
-      relevo = false,
       simbolo = null;
 
   const Botao.perigo(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.perigo,
       icone = null,
-      relevo = false,
       simbolo = null;
 
   const Botao.textoPerigo(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.textoPerigo,
       icone = null,
-      relevo = false,
       simbolo = null;
 
   const Botao.linha(this.texto, {super.key, required this.onTap})
     : _estilo = _Estilo.linha,
       icone = null,
-      relevo = false,
       simbolo = null;
 
   final String texto;
@@ -105,9 +91,6 @@ class Botao extends StatelessWidget {
   /// Um símbolo a cores antes do texto (o «G» do Google).
   final Widget? simbolo;
 
-  /// A base verde-escura do botão principal.
-  final bool relevo;
-
   final _Estilo _estilo;
 
   /// `opacity: 0.45` dos HTML.
@@ -115,22 +98,39 @@ class Botao extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cores = _estilo.cores;
+    return Tocavel(
+      onTap: onTap,
+      child: Builder(builder: _desenhar),
+    );
+  }
+
+  /// Desenha o botão dentro do [Tocavel], para saber se está premido.
+  Widget _desenhar(BuildContext context) {
+    final desligado = onTap == null;
+    final premido = Tocavel.premido(context);
+    final apagado = desligado && _estilo == _Estilo.principal;
+    final cores = apagado ? _Estilo.coresApagado : _estilo.cores;
     final claro = _estilo == _Estilo.claro;
     final peso = _estilo.peso;
     final estilo = Letra.botao.copyWith(
       fontSize: _estilo.tamanhoLetra,
       fontWeight: peso,
-      color: cores.texto,
+      color: premido && cores.fundo == null
+          ? _escurecer(cores.texto)
+          : cores.texto,
     );
 
-    final botao = Container(
+    final fundo = cores.fundo;
+    final botao = AnimatedContainer(
+      duration: context.semMovimento
+          ? Duration.zero
+          : (premido ? Movimento.premir : Movimento.soltar),
       height: _estilo.altura,
       width: claro ? null : double.infinity,
       padding: claro ? const EdgeInsets.symmetric(horizontal: 22) : null,
       alignment: claro ? null : Alignment.center,
       decoration: BoxDecoration(
-        color: cores.fundo,
+        color: premido && fundo != null ? _escurecer(fundo) : fundo,
         borderRadius: BorderRadius.circular(_estilo.raio),
         border: cores.contorno == null
             ? null
@@ -138,19 +138,16 @@ class Botao extends StatelessWidget {
                 color: cores.contorno!,
                 width: _estilo.larguraContorno,
               ),
-        boxShadow: relevo ? Sombra.relevo : null,
       ),
       child: _conteudo(estilo, cores.texto),
     );
 
-    return Tocavel(
-      onTap: onTap,
-      child: Opacity(
-        opacity: onTap == null ? _opacidadeDesligado : 1,
-        child: botao,
-      ),
-    );
+    if (!desligado || apagado) return botao;
+    return Opacity(opacity: _opacidadeDesligado, child: botao);
   }
+
+  static Color _escurecer(Color cor) =>
+      Color.lerp(cor, const Color(0xFF000000), Movimento.escurecerPremido)!;
 
   Widget _conteudo(TextStyle estilo, Color cor) {
     final icone = this.icone;
@@ -183,7 +180,7 @@ enum _Estilo {
   claro(Altura.toque, FontWeight.w800),
   branco(Altura.botao, FontWeight.w700),
   contorno(Altura.botao, FontWeight.w700),
-  contornoClaro(52, FontWeight.w600),
+  textoClaro(Altura.toque, FontWeight.w700),
   suave(Altura.botao, FontWeight.w800),
   texto(Altura.toque, FontWeight.w700),
   perigo(Altura.botao, FontWeight.w700),
@@ -195,8 +192,8 @@ enum _Estilo {
   final double altura;
   final FontWeight peso;
 
-  /// `inset 0 0 0 1.5px` (contorno) e `inset 0 0 0 2px` (contorno claro).
-  double get larguraContorno => this == contornoClaro ? 2 : 1.5;
+  /// `inset 0 0 0 1.5px` dos botões com contorno.
+  double get larguraContorno => 1.5;
 
   /// 15 nos botões dentro de cartões e no «Editar perfil», 14 no «Apagar
   /// conta» das Definições, 16 nos outros.
@@ -212,6 +209,13 @@ enum _Estilo {
     _ => Raio.botao,
   };
 
+  /// O principal desligado: falta escolher ou preencher.
+  static const coresApagado = (
+    fundo: Cor.apagado,
+    texto: Cor.textoApagado,
+    contorno: null,
+  );
+
   ({Color? fundo, Color texto, Color? contorno}) get cores => switch (this) {
     principal => (fundo: Cor.verde, texto: CorExtra.branco, contorno: null),
     claro ||
@@ -222,11 +226,7 @@ enum _Estilo {
       contorno: CorExtra.contorno,
     ),
     suave => (fundo: CorExtra.botaoSuave, texto: Cor.texto, contorno: null),
-    contornoClaro => (
-      fundo: null,
-      texto: CorExtra.branco,
-      contorno: CorExtra.brancoContorno,
-    ),
+    textoClaro => (fundo: null, texto: CorExtra.branco, contorno: null),
     texto => (fundo: null, texto: Cor.verdeEscuro, contorno: null),
     perigo => (fundo: CorExtra.perigo, texto: CorExtra.branco, contorno: null),
     textoPerigo => (fundo: null, texto: CorExtra.perigo, contorno: null),

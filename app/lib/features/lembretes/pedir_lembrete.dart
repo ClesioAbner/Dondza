@@ -83,7 +83,6 @@ class _ConteudoLembrete extends StatelessWidget {
         ),
         Botao(
           'Ativar lembrete',
-          relevo: true,
           onTap: () => Navigator.of(context).pop(EscolhaLembrete.activar),
         ),
         const SizedBox(height: 6),

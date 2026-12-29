@@ -35,8 +35,27 @@ abstract final class Cor {
   /// Erros e apagar a conta.
   static const erro = Color(0xFFBA1A1A);
 
-  /// A base sólida dos botões verdes (`0 4px 0`).
+  /// A base sólida dos botões verdes (`0 4px 0`). Os botões da versão 1 são
+  /// lisos: fica só nos desenhos que a usam como sombra (mapa, Início).
   static const sombraBotao = Color(0xFF1F4632);
+
+  // Da versão 1 do design (`INTERFACE.md`, secção 2).
+
+  /// Fundo das escolhas fortes (avatar sem fotografia, aba activa).
+  static const mentaForte = Color(0xFFD3E8D8);
+
+  /// Botão apagado (falta escolher ou preencher): o fundo e o texto.
+  static const apagado = Color(0xFFDDE4DC);
+  static const textoApagado = Color(0xFF4D574F);
+
+  /// O botão que apaga («Apagar a minha conta») e a resposta errada.
+  static const perigo = Color(0xFFB42318);
+
+  /// O contorno dos blocos brancos (`ListaDondza`, `Respostas`).
+  static const contornoBloco = Color(0xFFE4EAE4);
+
+  /// O separador fino entre as linhas de um bloco.
+  static const separador = Color(0xFFE8EDE8);
 }
 
 /// Cores dos HTML que ainda não estão em `tokens.json`.
@@ -56,10 +75,6 @@ abstract final class CorExtra {
   /// Fundo e texto da sequência de dias (Home).
   static const laranjaFundo = Color(0xFFFFF1E6);
   static const laranjaTexto = Color(0xFF9A3412);
-
-  /// O laranja da Splash: mais claro ao meio, como uma luz por trás do
-  /// Dondo, e o [Cor.laranja] nas bordas (o mesmo do splash do sistema).
-  static const splashLaranja = [Color(0xFFF37A2E), Cor.laranja];
 
   /// Véu escuro sobre as fotos (cartão «Desafia a tua turma»): `#0B1A12` a
   /// 88 %, 50 % e 0 %.
@@ -103,13 +118,13 @@ abstract final class CorExtra {
   /// Sombra das bandeiras empilhadas do D_geo (`0 4px 10px #0002`).
   static const sombraBandeira = Color(0x22000000);
 
-  /// Esqueleto a carregar (`.sk`: SkCaminho): o cinzento e o brilho.
-  static const esqueleto = Color(0xFFE3EAE2);
+  /// Esqueleto a carregar (`INTERFACE.md`, secção 5): o cinzento e o brilho.
+  static const esqueleto = Color(0xFFE3EAE4);
   static const brilhoEsqueleto = Color(0xFFF3F7F1);
 
   /// Nó do Caminho por desbloquear (T1): o fundo e o número.
-  static const noBloqueado = Color(0xFFDDE4DC);
-  static const textoNoBloqueado = Color(0xFF4D574F);
+  static const noBloqueado = Cor.apagado;
+  static const textoNoBloqueado = Cor.textoApagado;
 
   /// A base mais escura de cada nó (`border-bottom:5px solid #00000026`).
   static const baseNo = Color(0x26000000);
@@ -179,6 +194,9 @@ abstract final class CorExtra {
   /// As marcas da fita do Boletim.
   static const pinta = Color(0xFFA7CAB2);
 
+  /// A folha clara da planta (Experimenta de Biologia).
+  static const folhaClara = Color(0xFF7DB693);
+
   /// O número de quem perdeu a última batalha (Jogar, `6-jogar`).
   static const placarApagado = Color(0xFFB8C8BC);
 
@@ -186,7 +204,7 @@ abstract final class CorExtra {
   static const certoNoite = Color(0xFF8FE0A8);
 
   /// Apagar a conta: o botão e o texto vermelhos (ApagarConta, Definições).
-  static const perigo = Cor.erro;
+  static const perigo = Cor.perigo;
 
   /// O fundo do × de «Bloquear jogador» (Jogador).
   static const perigoFundo = Color(0xFFFDECEA);

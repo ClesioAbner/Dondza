@@ -4,16 +4,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
+import '../../core/fases.dart';
 import '../../design/design.dart';
+import '../caminho/data/repositorio_passos.dart';
 import '../mundo/widgets/cartao_volta.dart';
 import 'controlador_cadernos.dart';
 import 'data/repositorio_quiz.dart';
 import 'domain/caderno.dart';
-import 'widgets/pilha_cadernos.dart';
 
-/// Disciplinas (design → 2-disciplinas): «Os teus cadernos»,
-/// o cartão «Volta ao mundo» com o Dondo sentado em cima, e os 12 cadernos
-/// numa pilha.
+/// Disciplinas (`2-disciplinas`): o título fixo em cima e a lista das 13,
+/// primeiro as já começadas (as mais usadas antes). Tocar numa abre sempre
+/// o caminho dela.
 class EcraDisciplinas extends ConsumerWidget {
   const EcraDisciplinas({super.key});
 
@@ -23,105 +24,146 @@ class EcraDisciplinas extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Cor.fundo,
       body: SafeArea(
-        child: switch (cadernos) {
-          AsyncValue(:final value?) => _Conteudo(value),
-          AsyncError() => Column(
-            children: [
-              _topo(context),
-              Expanded(
-                child: ErroCarregar(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+              child: Topo(
+                titulo: 'Disciplinas',
+                grande: true,
+                onVoltar: () => context.voltarOuIr(Rotas.inicio),
+              ),
+            ),
+            Expanded(
+              child: switch (cadernos) {
+                AsyncValue(:final value?) => _Lista(ordenar(value)),
+                AsyncError() => ErroCarregar(
                   onTentar: () => ref.invalidate(disciplinasProvider),
                 ),
-              ),
-            ],
-          ),
-          _ => const ACarregar(),
-        },
+                _ => const _Esqueleto(),
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
+
+  /// Primeiro as começadas, da mais usada para a menos; depois as outras,
+  /// pela ordem do catálogo.
+  static List<Caderno> ordenar(List<Caderno> cadernos) {
+    final comecados = [
+      for (final c in cadernos)
+        if (c.comecado) c,
+    ];
+    // `sort` não garante a ordem dos empates: desempata pelo catálogo.
+    comecados.sort((a, b) {
+      final porUso = b.usos.compareTo(a.usos);
+      return porUso != 0
+          ? porUso
+          : cadernos.indexOf(a).compareTo(cadernos.indexOf(b));
+    });
+    return [
+      ...comecados,
+      for (final c in cadernos)
+        if (!c.comecado) c,
+    ];
+  }
 }
 
-Widget _topo(BuildContext context) => Padding(
-  padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
-  child: Topo(onVoltar: () => context.voltarOuIr(Rotas.inicio)),
-);
-
-class _Conteudo extends StatelessWidget {
-  const _Conteudo(this.cadernos);
+class _Lista extends ConsumerWidget {
+  const _Lista(this.cadernos);
 
   final List<Caderno> cadernos;
 
-  /// O Dondo: 158 de lado, 20 da direita, sentado 5 dentro do cartão da
-  /// Volta ao mundo.
-  static const _dondo = 158.0;
-  static const _direitaDondo = 20.0;
-  static const _sentado = 5.0;
-
-  /// O cartão sai 4 da margem dos cadernos, de cada lado.
-  static const _margemCartao = Margem.abas - 4;
-
-  static const _titulo = TextStyle(
-    fontFamily: Letra.familia,
-    fontSize: 36,
-    fontWeight: FontWeight.w800,
-    height: 1.05,
-    letterSpacing: -1.2,
-    color: Cor.texto,
-  );
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final regras = ref.watch(regrasPassosProvider).value;
     return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _topo(context),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.only(left: Margem.abas + 1),
-            child: Semantics(
-              header: true,
-              label: 'Os teus cadernos',
-              child: const ExcludeSemantics(
-                child: Text('Os teus\ncadernos', style: _titulo),
-              ),
-            ),
-          ).entrar(context),
-          const SizedBox(height: 24),
-          // O Dondo vai preso ao cartão: fica sentado nele mesmo quando o
-          // título cresce com a letra grande.
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: _margemCartao),
-                child: CartaoVolta(),
-              ),
-              Positioned(
-                top: _sentado - _dondo,
-                right: _direitaDondo,
-                child: IgnorePointer(
-                  child: const Imagem(
-                    'dondo3d/dondo3d_pensa.png',
-                    largura: _dondo,
-                    altura: _dondo,
-                    reduzir: true,
-                  ).entrar(context),
+          // A Volta ao mundo volta na fase 2.
+          if (fase2) ...const [CartaoVolta(), SizedBox(height: 14)],
+          ListaDondza(
+            linhas: [
+              for (final caderno in cadernos)
+                LinhaLista(
+                  titulo: caderno.nome,
+                  icone: Imagem(
+                    caderno.disciplina.capa,
+                    largura: ListaDondza.tamanhoIcone,
+                    altura: ListaDondza.tamanhoIcone,
+                  ),
+                  direita: _direita(
+                    caderno,
+                    maisEmBreve: () {
+                      final conteudo = ref
+                          .watch(conteudoProvider(caderno.id))
+                          .value;
+                      return regras != null &&
+                          conteudo != null &&
+                          !conteudo.escrito(caderno.caminho.nivel, regras);
+                    },
+                  ),
+                  onTap: () => context.push(Rotas.caminho(caderno.id)),
                 ),
-              ),
             ],
           ),
-          const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
-            child: PilhaCadernos(
-              cadernos: cadernos,
-              onAbrir: (caderno) => context.go(Rotas.percebe(caderno.id)),
-            ),
-          ),
         ],
+      ),
+    );
+  }
+
+  /// «Feita», «Mais em breve» (acabou o que está escrito) ou o passo em
+  /// curso («3 de 5»). Nada se ainda não começou.
+  static String? _direita(
+    Caderno caderno, {
+    required bool Function() maisEmBreve,
+  }) {
+    if (caderno.caminho.terminado) return 'Feita';
+    if (!caderno.comecado) return null;
+    if (caderno.caminho.comecado && maisEmBreve()) return 'Mais em breve';
+    return caderno.textoLicao;
+  }
+}
+
+/// A lista a carregar: o bloco com as linhas em cinzento.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto();
+
+  static const _linhas = 8;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'A carregar',
+      container: true,
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 0),
+        child: Column(
+          children: [
+            for (var i = 0; i < _linhas; i++)
+              const SizedBox(
+                height: Altura.linha,
+                child: Row(
+                  children: [
+                    SizedBox(width: 14),
+                    Esqueleto(
+                      largura: ListaDondza.tamanhoIcone,
+                      altura: ListaDondza.tamanhoIcone,
+                      raio: 10,
+                    ),
+                    SizedBox(width: 14),
+                    Esqueleto(largura: 150, altura: 16, raio: 8),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

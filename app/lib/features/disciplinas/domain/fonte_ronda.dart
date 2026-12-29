@@ -68,23 +68,30 @@ final class FonteGeo extends FonteRonda {
   int get hashCode => Object.hash(FonteGeo, modo);
 }
 
-/// Uma lição (ou o exame) do Caminho: as perguntas de um nível de uma
-/// disciplina.
+/// A Marra de um passo do caminho: as perguntas desse passo (secção 17).
 final class FonteLicao extends FonteRonda {
-  const FonteLicao({required this.disciplina, required this.nivel});
+  const FonteLicao({
+    required this.disciplina,
+    required this.nivel,
+    required this.passo,
+  });
 
   @override
   final String disciplina;
   final NivelTrilha nivel;
 
+  /// De 1 a 5.
+  final int passo;
+
   @override
   bool operator ==(Object other) =>
       other is FonteLicao &&
       other.disciplina == disciplina &&
-      other.nivel == nivel;
+      other.nivel == nivel &&
+      other.passo == passo;
 
   @override
-  int get hashCode => Object.hash(FonteLicao, disciplina, nivel);
+  int get hashCode => Object.hash(FonteLicao, disciplina, nivel, passo);
 }
 
 /// Um treino (Praticar) ou as perguntas de uma batalha: até [quantidade]

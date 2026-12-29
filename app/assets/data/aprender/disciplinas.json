@@ -93,6 +93,30 @@
     }
   },
   {
+    "id": "biologia",
+    "nome": "Biologia",
+    "imagem": "disc_biologia.png",
+    "visual": "planta",
+    "pergunta": {
+      "texto": "Que gás sai das folhas durante o dia? {r}",
+      "opcoes": [
+        "Azoto",
+        "Oxigénio",
+        "Hidrogénio",
+        "Hélio"
+      ],
+      "certa": 1,
+      "explicacao": "É o gás que nós respiramos."
+    },
+    "explicacao_inicial": {
+      "assunto": "A fotossíntese",
+      "quadro": "quadro_biologia.png",
+      "descricao_do_quadro": "Uma folha recebe luz, água e dióxido de carbono do ar, e produz oxigénio e açúcar, que é o alimento da planta.",
+      "dondo": "boa",
+      "fala": "A folha faz o alimento da planta com luz, água e ar. E ainda solta oxigénio!"
+    }
+  },
+  {
     "id": "fisica",
     "nome": "Física",
     "imagem": "disc_fisica.png",

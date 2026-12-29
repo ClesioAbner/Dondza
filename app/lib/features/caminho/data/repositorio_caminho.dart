@@ -19,14 +19,16 @@ abstract interface class RepositorioCaminho {
 class RepositorioCaminhoLocal implements RepositorioCaminho {
   RepositorioCaminhoLocal(this._prefs);
 
-  /// Mudar a versão se o formato mudar.
-  static const chave = 'dondza.caminho.v1';
+  /// Mudar a versão se o formato mudar. A [chaveAntiga] (só o nível e o
+  /// nó em curso) ainda se lê, para ninguém perder o caminho.
+  static const chave = 'dondza.caminho.v2';
+  static const chaveAntiga = 'dondza.caminho.v1';
 
   final SharedPreferencesWithCache _prefs;
 
   @override
   Map<String, ProgressoCaminho> ler() {
-    final texto = _prefs.getString(chave);
+    final texto = _prefs.getString(chave) ?? _prefs.getString(chaveAntiga);
     if (texto == null) return const {};
     try {
       final json = jsonDecode(texto) as Map<String, Object?>;

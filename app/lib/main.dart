@@ -30,6 +30,7 @@ Future<void> main() async {
     cacheOptions: const SharedPreferencesWithCacheOptions(
       allowList: {
         RepositorioCaminhoLocal.chave,
+        RepositorioCaminhoLocal.chaveAntiga,
         RepositorioRegistoLocal.chave,
         RepositorioLembretesLocal.chave,
         RepositorioEstudoLocal.chave,

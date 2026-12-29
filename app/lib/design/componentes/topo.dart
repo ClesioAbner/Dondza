@@ -9,6 +9,9 @@ import 'tocavel.dart';
 /// Topo dos ecrãs sem abas: 52 de altura, a seta «Voltar» de 48 (10 dp
 /// para fora da margem, como o `margin-left: -10px` dos HTML) e o título
 /// opcional ao centro.
+///
+/// Com [grande] (Disciplinas, o caminho), o título fica à esquerda, logo a
+/// seguir à seta, em 24/800, numa linha de 60.
 class Topo extends StatelessWidget {
   const Topo({
     super.key,
@@ -17,6 +20,7 @@ class Topo extends StatelessWidget {
     this.icone = Icones.voltar,
     this.rotulo = 'Voltar',
     this.direita,
+    this.grande = false,
   });
 
   final VoidCallback onVoltar;
@@ -31,18 +35,38 @@ class Topo extends StatelessWidget {
   /// Um botão à direita (ex.: «Saltar»).
   final Widget? direita;
 
+  /// O título grande à esquerda.
+  final bool grande;
+
   /// O que o botão sai da margem para a esquerda.
   static const recuo = 10.0;
+
+  /// Onde começa o título grande: logo depois da seta.
+  static const _inicioTituloGrande = Altura.toque - recuo - 2;
 
   @override
   Widget build(BuildContext context) {
     final titulo = this.titulo;
     return SizedBox(
-      height: Altura.topo,
+      height: grande ? Altura.topoGrande : Altura.topo,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          if (titulo != null)
+          if (titulo != null && grande)
+            Positioned(
+              left: _inicioTituloGrande,
+              right: direita == null ? 0 : Altura.toque,
+              child: Semantics(
+                header: true,
+                child: Text(
+                  titulo,
+                  style: Letra.titulo,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            )
+          else if (titulo != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Altura.toque),
               child: Semantics(

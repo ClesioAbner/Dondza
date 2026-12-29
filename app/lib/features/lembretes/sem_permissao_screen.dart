@@ -36,7 +36,6 @@ class EcraSemPermissao extends ConsumerWidget {
         children: [
           Botao(
             'Abrir definições',
-            relevo: true,
             onTap: () =>
                 semFalhar(ref.read(servicoLembretesProvider).abrirDefinicoes),
           ),

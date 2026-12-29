@@ -116,7 +116,6 @@ class _Lugar extends StatelessWidget {
                   ),
                   child: Botao(
                     'Responder a ${lugar.perguntas.length} perguntas',
-                    relevo: true,
                     onTap: () => context.push(Rotas.perguntasLugar(lugar.id)),
                   ),
                 ),

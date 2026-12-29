@@ -1,0 +1,53 @@
+{
+ "nota": "Disciplinas conforme as matrizes dos exames finais de 2026 do INECE. Confirmar todos os anos. As perguntas são nossas: não copiar provas.",
+ "perguntas": 20,
+ "minutos": 60,
+ "nota_para_passar": 10,
+ "exames": [
+  {
+   "classe": 9,
+   "disciplinas": [
+    "Português",
+    "Matemática",
+    "Biologia",
+    "Física",
+    "Química",
+    "Inglês",
+    "História",
+    "Geografia"
+   ]
+  },
+  {
+   "classe": 12,
+   "disciplinas": [
+    "Português",
+    "Matemática",
+    "Biologia",
+    "Física",
+    "Química",
+    "Inglês",
+    "Francês",
+    "História",
+    "Geografia",
+    "Introdução à Filosofia",
+    "Desenho e Geometria Descritiva"
+   ]
+  }
+ ],
+ "modelo_da_pergunta": {
+  "id": "",
+  "classe": 9,
+  "disciplina": "",
+  "tema": "",
+  "pergunta": "",
+  "opcoes": [
+   "",
+   "",
+   "",
+   ""
+  ],
+  "certa": 0,
+  "explicacao": "",
+  "revisto": false
+ }
+}

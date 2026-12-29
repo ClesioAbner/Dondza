@@ -134,20 +134,17 @@ class Carimbado extends StatelessWidget {
     if (!_ganhou) {
       return Botao(
         'Ver o lugar outra vez',
-        relevo: true,
         onTap: () => context.go(Rotas.lugar(lugar.id)),
       );
     }
     if (seguinte == null) {
       return Botao(
         'Ver o passaporte',
-        relevo: true,
         onTap: () => context.go(Rotas.passaporte),
       );
     }
     return Botao(
       'Continuar',
-      relevo: true,
       onTap: () => context.go(Rotas.lugar(seguinte.id)),
     );
   }

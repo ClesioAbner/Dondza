@@ -333,24 +333,21 @@ void main() {
   });
 
   group('a sala da turma', () {
-    testWidgets('«Criar sala» abre logo uma sala nova', (tester) async {
+    testWidgets('«Criar uma sala» abre logo uma sala nova', (tester) async {
       await abrir(tester, Rotas.jogar, extra: comSalas(salasTeste()));
-      await tocar(tester, 'Sala da turma');
-      expect(find.text('Entrar com código'), findsOneWidget);
-      await tocar(tester, 'Criar sala');
+      await tocar(tester, 'Criar uma sala');
       await esperar(tester);
       expect(find.byType(EcraSala), findsOneWidget);
     });
 
-    testWidgets('«Entrar com código» → sala aberta → o jogo', (tester) async {
+    testWidgets('«Entrar numa sala» → sala aberta → o jogo', (tester) async {
       await abrir(
         tester,
         Rotas.jogar,
         extra: comSalas(salasTeste(abertas: true)),
       );
-      await tocar(tester, 'Sala da turma');
-      await tocar(tester, 'Entrar com código');
-      expect(find.text('Entrar numa sala'), findsOneWidget);
+      await tocar(tester, 'Entrar numa sala');
+      expect(find.byType(EditableText), findsOneWidget);
       await tester.enterText(find.byType(EditableText), codigoPng);
       // O botão só se activa no frame seguinte.
       await tester.pump();

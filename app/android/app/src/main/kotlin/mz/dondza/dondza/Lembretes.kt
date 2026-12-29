@@ -58,7 +58,7 @@ object Lembretes {
             PendingIntent.FLAG_IMMUTABLE,
         )
         val notificacao = construtor
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_notificacao)
             .setContentTitle("DONDZA")
             .setContentText("Está na hora da lição de hoje.")
             .setContentIntent(abrir)

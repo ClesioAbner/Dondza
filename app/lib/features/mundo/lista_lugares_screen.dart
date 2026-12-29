@@ -169,12 +169,10 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
           child: porFazer == null
               ? Botao(
                   'Ver o passaporte',
-                  relevo: true,
                   onTap: () => context.push(Rotas.passaporte),
                 )
               : Botao(
                   algumFeito ? 'Continuar' : 'Começar',
-                  relevo: true,
                   onTap: () => context.push(Rotas.lugar(porFazer.id)),
                 ),
         ),

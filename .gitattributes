@@ -3,5 +3,7 @@
 *.jpg binary
 *.ttf binary
 
-# Linguagens do GitHub: o pdfium_dart é uma cópia de um pacote de terceiros.
+# Linguagens do GitHub: o design (fluxo/) é referência, não código da app;
+# o pdfium_dart é uma cópia de um pacote de terceiros.
+fluxo/** linguist-vendored
 app/third_party/** linguist-vendored

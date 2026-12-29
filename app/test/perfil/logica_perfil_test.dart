@@ -53,6 +53,7 @@ void main() {
         const FonteLicao(
           disciplina: 'mat',
           nivel: NivelTrilha.iniciante,
+          passo: 1,
         ).disciplina,
         'mat',
       );

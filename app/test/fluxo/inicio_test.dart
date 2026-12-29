@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
+import '../support/dados_caminho.dart';
 import '../support/sessao.dart';
 
 /// O Início da actualização do fluxo (design → 1-inicio).
@@ -45,13 +46,15 @@ void main() {
 
       final usado = Caderno(
         disciplina: catalogo.first,
-        caminho: const ProgressoCaminho(passo: 2),
+        caminho: const ProgressoCaminho(
+          passados: {'iniciante-1', 'iniciante-2'},
+        ),
       );
       expect(usado.textoLicao, '3 de 5');
       expect(usado.textoNivel, 'Iniciante, 3 de 5');
       expect(usado.feitas, 2);
 
-      const medio = ProgressoCaminho(nivel: NivelTrilha.medio);
+      final medio = progressoAte(NivelTrilha.medio, 0);
       expect(
         Caderno(disciplina: catalogo.first, caminho: medio).textoNivel,
         'Médio, 1 de 5',
@@ -63,15 +66,19 @@ void main() {
       );
     });
 
-    test('o exame e o caminho acabado contam como 5 de 5', () {
-      for (final passo in [RegrasCaminho.exame, RegrasCaminho.nos]) {
-        final caderno = Caderno(
-          disciplina: catalogo.first,
-          caminho: ProgressoCaminho(passo: passo),
-        );
-        expect(caderno.textoLicao, '5 de 5');
-        expect(caderno.feitas, 5);
-      }
+    test('o passo 5 e o caminho acabado contam como 5 de 5', () {
+      final quinto = Caderno(
+        disciplina: catalogo.first,
+        caminho: progressoAte(NivelTrilha.iniciante, 4),
+      );
+      expect(quinto.textoLicao, '5 de 5');
+      expect(quinto.feitas, 4);
+      final acabado = Caderno(
+        disciplina: catalogo.first,
+        caminho: progressoAte(NivelTrilha.dificil, 5),
+      );
+      expect(acabado.textoLicao, '5 de 5');
+      expect(acabado.feitas, RegrasCaminho.passosPorNivel);
     });
   });
 
@@ -187,7 +194,7 @@ void main() {
           ),
           repositorioCaminhoProvider.overrideWithValue(
             RepositorioCaminhoMemoria(const {
-              'por': ProgressoCaminho(passo: 2),
+              'por': ProgressoCaminho(passados: {'iniciante-1', 'iniciante-2'}),
             }),
           ),
         ],
@@ -272,12 +279,15 @@ void main() {
       expect(menu.atual, Aba.inicio);
     });
 
-    testWidgets('«Ver todas» abre os cadernos e a seta volta', (tester) async {
+    testWidgets('«Ver todas» abre as Disciplinas e a seta volta', (
+      tester,
+    ) async {
       await abrir(tester);
       await tester.tap(find.text('Ver todas'));
       await settleImages(tester);
-      expect(find.bySemanticsLabel('Os teus cadernos'), findsOneWidget);
+      expect(find.text('Disciplinas'), findsOneWidget);
       expect(find.text('Jogos e tradições'), findsOneWidget);
+      expect(find.text('Biologia'), findsOneWidget);
       expect(find.byType(MenuDondza), findsNothing);
 
       await tester.tap(find.bySemanticsLabel('Voltar'));
@@ -293,7 +303,7 @@ void main() {
           ...sessao(),
           repositorioCaminhoProvider.overrideWithValue(
             RepositorioCaminhoMemoria(const {
-              'fis': ProgressoCaminho(passo: 2),
+              'fis': ProgressoCaminho(passados: {'iniciante-1', 'iniciante-2'}),
             }),
           ),
         ],

@@ -30,6 +30,12 @@ abstract final class Raio {
   static const cartaoGrande = 28.0;
   static const folha = 28.0;
   static const pilula = 99.0;
+
+  /// `ListaDondza` e `Respostas`: um só bloco branco.
+  static const lista = 22.0;
+
+  /// `CartaoFoco` (Jogar) e o cartão do código da sala.
+  static const foco = 26.0;
 }
 
 /// Alturas fixas.
@@ -45,6 +51,12 @@ abstract final class Altura {
 
   /// O menu de baixo, sem a área segura do sistema.
   static const menu = 70.0;
+
+  /// As linhas da `ListaDondza` (Disciplinas, Jogar, sala) e das `Respostas`.
+  static const linha = 60.0;
+
+  /// O título grande dos ecrãs com seta (Disciplinas, caminho).
+  static const topoGrande = 60.0;
 }
 
 /// A aba do separador activo do menu, que sobe como a de um caderno.

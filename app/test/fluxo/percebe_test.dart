@@ -18,7 +18,7 @@ import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
 /// Percebe (design → 3-explicacao): o quadro de giz, o
-/// Dondo e o balão, para as 12 disciplinas.
+/// Dondo e o balão, para as 13 disciplinas.
 void main() {
   setUpAll(loadAppFonts);
 
@@ -43,8 +43,8 @@ void main() {
   }
 
   group('os dados', () {
-    test('as 12 disciplinas têm aula e uma disciplina da app', () {
-      expect(aulas, hasLength(12));
+    test('as 13 disciplinas têm aula e uma disciplina da app', () {
+      expect(aulas, hasLength(13));
       for (final aula in aulas) {
         expect(idCurto[aula.idFluxo], isNotNull, reason: aula.idFluxo);
         expect(aula.aquecimentos, isNotEmpty, reason: aula.idFluxo);
@@ -133,10 +133,13 @@ void main() {
       await abrir(tester, Rotas.percebe('his'));
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures();
-      // Volta a abrir com movimento: o quadro começa a escrever-se.
+      // Volta e abre outra vez pelo caminho, com movimento: o quadro
+      // começa a escrever-se.
       await tester.tap(find.bySemanticsLabel('Voltar'));
       await settleImages(tester);
       await tester.tap(find.text('História de Moçambique').last);
+      await settleImages(tester);
+      await tester.tap(find.text('Começar o passo 1'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(ShaderMask), findsOneWidget);

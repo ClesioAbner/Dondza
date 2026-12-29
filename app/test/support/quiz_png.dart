@@ -91,10 +91,10 @@ class RepositorioQuizPng implements RepositorioQuiz {
     );
   }
 
-  /// A lição do PNG da Pergunta: a pergunta «3/5» é a do ecrã; as outras
-  /// têm as mesmas opções.
+  /// A Marra do PNG da Pergunta: 10 perguntas; a 3.ª é a do ecrã e as
+  /// outras têm as mesmas opções.
   static final _licao = [
-    for (var i = 1; i <= 5; i++)
+    for (var i = 1; i <= 10; i++)
       PerguntaQuiz(
         id: 'mat-png-$i',
         enunciado: i == 3

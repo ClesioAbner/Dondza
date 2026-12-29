@@ -116,11 +116,7 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
                 const SizedBox(height: 12),
               ],
               if (partida.respondida)
-                Botao(
-                  'Continuar',
-                  relevo: true,
-                  onTap: () => _continuar(partida),
-                )
+                Botao('Continuar', onTap: () => _continuar(partida))
               else
                 Botao(
                   'Verificar',

@@ -206,11 +206,10 @@ class _EstadoPergunta extends ConsumerState<_Pergunta> {
               children: [
                 PainelResposta(ronda: ronda),
                 if (ronda.verificada)
-                  Botao('Continuar', relevo: true, onTap: controlador.seguinte)
+                  Botao('Continuar', onTap: controlador.seguinte)
                 else
                   Botao(
                     'Verificar',
-                    relevo: true,
                     onTap: ronda.escolhida == null
                         ? null
                         : () => verificarComAviso(context, controlador),

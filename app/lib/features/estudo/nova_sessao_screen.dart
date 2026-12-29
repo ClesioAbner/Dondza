@@ -121,7 +121,6 @@ class _EstadoNovaSessao extends ConsumerState<EcraNovaSessao> {
       ],
       rodape: Botao(
         RegrasEstudo.botaoCriar(quantidade ?? RegrasEstudo.quantidadeInicial),
-        relevo: true,
         onTap: lido == null || quantidade == null
             ? null
             : () => _criar(

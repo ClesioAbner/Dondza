@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
 import 'data/repositorio_aulas.dart';
@@ -19,8 +20,8 @@ class EcraPercebe extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final aula = ref.watch(aulaProvider(id));
-    // Voltar em Percebe leva sempre às Disciplinas.
-    void voltar() => context.go(Rotas.disciplinas);
+    // Voltar em Percebe leva ao caminho; se veio do Início, ao Início.
+    void voltar() => context.voltarOuIr(Rotas.caminho(id));
     return Scaffold(
       backgroundColor: Cor.fundo,
       body: SafeArea(
@@ -28,7 +29,7 @@ class EcraPercebe extends ConsumerWidget {
           AsyncValue(:final value?) => _Conteudo(
             aula: value,
             onVoltar: voltar,
-            onPercebi: () => context.go(Rotas.experimenta(id)),
+            onPercebi: () => context.push(Rotas.experimenta(id)),
           ),
           AsyncValue(isLoading: true) => const ACarregar(),
           _ => Column(
@@ -133,11 +134,7 @@ class _Conteudo extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
-          child: Botao(
-            'Percebi, quero experimentar',
-            relevo: true,
-            onTap: onPercebi,
-          ),
+          child: Botao('Percebi, quero experimentar', onTap: onPercebi),
         ),
       ],
     );

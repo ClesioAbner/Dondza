@@ -20,7 +20,6 @@ import '../features/disciplinas/domain/fonte_ronda.dart';
 import '../features/disciplinas/geografia_screen.dart';
 import '../features/disciplinas/quiz_screen.dart';
 import '../features/entrada/capa_screen.dart';
-import '../features/entrada/splash_screen.dart';
 import '../features/estudo/estudar_screen.dart';
 import '../features/inicio/home_screen.dart';
 import '../features/jogar/amigo_screen.dart';
@@ -54,11 +53,11 @@ import 'navegacao_mundo.dart';
 import 'paginas.dart';
 import 'rotas.dart';
 
-/// Navegação da app. Arranca no Splash; os testes podem abrir noutro
-/// ecrã com [inicio]. [entrou] diz se há sessão: sem ela só se
+/// Navegação da app. Arranca na raiz, que segue para o Início ou para a
+/// Capa; os testes podem abrir noutro ecrã com [inicio]. [entrou] diz se há sessão: sem ela só se
 /// abre a capa e o caminho para entrar ([GuardaConta]).
 GoRouter criarNavegacao({
-  String inicio = Rotas.splash,
+  String inicio = Rotas.raiz,
   required bool Function() entrou,
 }) {
   // Navegador de raiz: os ecrãs de ecrã inteiro abrem por cima das abas.
@@ -70,7 +69,7 @@ GoRouter criarNavegacao({
     redirect: (_, state) =>
         GuardaConta.destino(entrou: entrou(), caminho: state.uri.path),
     routes: [
-      ..._entrada(),
+      ..._entrada(entrou),
       ..._registo(),
       ..._legal(),
       ..._perfil(),
@@ -86,9 +85,12 @@ GoRouter criarNavegacao({
   );
 }
 
-/// Fluxo 1, entrada: Splash → Capa.
-List<RouteBase> _entrada() => [
-  _fade(Rotas.splash, const EcraSplash()),
+/// Fluxo 1, entrada: a raiz segue para o Início ou para a Capa.
+List<RouteBase> _entrada(bool Function() entrou) => [
+  GoRoute(
+    path: Rotas.raiz,
+    redirect: (_, _) => entrou() ? Rotas.inicio : Rotas.capa,
+  ),
   _fade(Rotas.capa, const EcraCapa()),
 ];
 
@@ -164,7 +166,10 @@ GoRoute _caminho() => GoRoute(
 (NivelTrilha, int)? _licao(GoRouterState state) {
   final nivel = NivelTrilha.values.asNameMap()[state.pathParameters['nivel']];
   final no = int.tryParse(state.pathParameters['no'] ?? '');
-  if (nivel == null || no == null || no < 0 || no >= RegrasCaminho.nos) {
+  if (nivel == null ||
+      no == null ||
+      no < 0 ||
+      no >= RegrasCaminho.passosPorNivel) {
     return null;
   }
   return (nivel, no);

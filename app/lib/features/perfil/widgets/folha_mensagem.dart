@@ -98,7 +98,6 @@ class _EstadoMensagem extends ConsumerState<_Mensagem> {
           const SizedBox(height: 16),
           Botao(
             _aEnviar ? 'A enviar…' : 'Enviar',
-            relevo: true,
             onTap: _escrito && !_aEnviar ? _enviar : null,
           ),
           const SizedBox(height: 8),

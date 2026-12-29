@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Splash antes do Android 12: o laranja da Dondza com o Dondo a acenar
-     ao centro, como o primeiro ecrã do Flutter. A partir do Android 12 usa-se
-     values-v31/styles.xml. -->
+<!-- Arranque antes do Android 12: só o laranja da Dondza, sem ícone. A
+     entrada animada do Flutter começa no mesmo laranja, por isso não há salto.
+     A partir do Android 12 usa-se values-v31/styles.xml. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/dz_accent" />
-    <item
-        android:width="288dp"
-        android:height="288dp"
-        android:drawable="@drawable/splash_dondo"
-        android:gravity="center" />
 </layer-list>

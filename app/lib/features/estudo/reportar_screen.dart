@@ -86,11 +86,7 @@ class _EstadoReportar extends ConsumerState<EcraReportar> {
                 children: [
                   const _Obrigado(),
                   const SizedBox(height: 20),
-                  Botao(
-                    'Próxima pergunta',
-                    relevo: true,
-                    onTap: () => context.pop(true),
-                  ),
+                  Botao('Próxima pergunta', onTap: () => context.pop(true)),
                 ],
               )
             : null,

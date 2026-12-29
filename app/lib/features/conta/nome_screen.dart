@@ -49,11 +49,7 @@ class _EstadoNome extends ConsumerState<EcraNome> {
           onEnviar: _continuar,
         ).entrar(context, atraso: const Duration(milliseconds: 150)),
       ],
-      rodape: Botao(
-        'Continuar',
-        relevo: true,
-        onTap: _pronto ? _continuar : null,
-      ),
+      rodape: Botao('Continuar', onTap: _pronto ? _continuar : null),
     );
   }
 }

@@ -153,18 +153,15 @@ class _EstadoPassaporte extends ConsumerState<EcraPassaporte> {
           child: _mundo
               ? Botao(
                   'Ganhar outro carimbo',
-                  relevo: true,
                   onTap: () => context.push(Rotas.bandeiras),
                 )
               : seguinte == null
               ? Botao(
                   'Voltar à Volta ao mundo',
-                  relevo: true,
                   onTap: () => context.voltarOuIr(Rotas.mundo),
                 )
               : Botao(
                   'Continuar',
-                  relevo: true,
                   onTap: () => context.push(Rotas.lugar(seguinte.id)),
                 ),
         ),

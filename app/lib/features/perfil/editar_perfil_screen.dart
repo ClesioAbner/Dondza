@@ -179,11 +179,7 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
         const SizedBox(height: 16),
         const Spacer(),
       ],
-      rodape: Botao(
-        'Guardar alterações',
-        relevo: true,
-        onTap: pronto ? _guardar : null,
-      ),
+      rodape: Botao('Guardar alterações', onTap: pronto ? _guardar : null),
     );
   }
 }

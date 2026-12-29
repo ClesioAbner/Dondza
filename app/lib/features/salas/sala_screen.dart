@@ -253,11 +253,7 @@ class _Botoes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final principal = sala.souAnfitriao
-        ? Botao(
-            'Começar',
-            relevo: true,
-            onTap: sala.podeComecar ? onComecar : null,
-          )
+        ? Botao('Começar', onTap: sala.podeComecar ? onComecar : null)
         : Botao('À espera de $anfitriao', onTap: null);
     if (sala.cheia) return principal;
     return Row(

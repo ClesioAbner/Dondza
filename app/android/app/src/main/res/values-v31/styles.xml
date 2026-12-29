@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Android 12+: o sistema desenha o splash. O laranja da Dondza e o Dondo
-         a acenar (288 dp, dentro do círculo de 192), depois o splash do
-         Flutter, também laranja. -->
+    <!-- Android 12+: o sistema desenha o arranque. Só o laranja da Dondza,
+         com um ícone transparente; depois a entrada animada do Flutter, que
+         começa no mesmo laranja. -->
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@color/dz_accent</item>
         <item name="android:windowSplashScreenBackground">@color/dz_accent</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_dondo</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/icone_transparente</item>
     </style>
 
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">

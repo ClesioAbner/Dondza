@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cores da Dondza usadas fora do Flutter: o splash do sistema e o fundo do
-     ícone adaptativo (gerado por flutter_launcher_icons, ver pubspec.yaml). -->
+<!-- Cores da Dondza usadas fora do Flutter: o arranque do sistema. O fundo
+     do ícone adaptável é uma imagem (drawable/ic_launcher_background). -->
 <resources>
     <color name="dz_accent">#EA580C</color>
-    <color name="ic_launcher_background">#EA580C</color>
 </resources>

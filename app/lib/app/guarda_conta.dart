@@ -6,7 +6,7 @@ abstract final class GuardaConta {
   /// O que se pode abrir sem sessão: a entrada, entrar, o Nome (é aí que a
   /// conta é criada), os Termos, a Política e o aviso de conta apagada.
   static const semConta = {
-    Rotas.splash,
+    Rotas.raiz,
     Rotas.capa,
     Rotas.email,
     Rotas.codigo,

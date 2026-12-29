@@ -24,7 +24,7 @@ class EcraContaApagada extends StatelessWidget {
         ),
         Spacer(),
       ],
-      rodape: Botao('Fechar', relevo: true, onTap: fechar),
+      rodape: Botao('Fechar', onTap: fechar),
     );
   }
 }

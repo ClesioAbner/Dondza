@@ -50,13 +50,11 @@ class EcraFimEstudo extends ConsumerWidget {
           if (resultado.temErros)
             Botao(
               'Rever erros',
-              relevo: true,
               onTap: () => context.go(Rotas.estudoDoc(documento, erros: true)),
             )
           else
             Botao(
               'Estudar outra vez',
-              relevo: true,
               onTap: () => context.go(Rotas.estudoDoc(documento)),
             ),
           const SizedBox(height: 8),

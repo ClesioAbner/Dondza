@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Enquanto a app arranca: o laranja com o Dondo (drawable/launch_background),
-         até ao primeiro ecrã do Flutter, que é laranja também. A Dondza só tem
+    <!-- Enquanto a app arranca: só o laranja (drawable/launch_background), até
+         à entrada animada do Flutter, que é laranja também. A Dondza só tem
          tema claro, por isso não há values-night. -->
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@drawable/launch_background</item>

@@ -23,9 +23,9 @@ void main() {
       geografia: _json(BancoQuiz.ficheiroGeografia),
     );
 
-    test('as 12 disciplinas do fluxo, pela ordem do Outras', () {
+    test('as 13 disciplinas, pela ordem do catálogo', () {
       expect(banco.disciplinas.map((d) => d.disciplina.id), [
-        'mat', 'por', 'ing', 'fis', 'qui', 'inf', //
+        'mat', 'por', 'ing', 'fis', 'bio', 'qui', 'inf', //
         'geo', 'his', 'hmu', 'ger', 'art', 'jog',
       ]);
     });

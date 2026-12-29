@@ -1,39 +1,35 @@
-/// O Caminho de uma disciplina (T1–T3): 3 níveis, cada um com 5 lições e
-/// o exame do nível (o ★). Fazer o nó em curso avança um passo; fazer o
-/// exame passa ao nível seguinte (Subiu).
+/// O caminho de uma disciplina (`2-caminho`): 3 níveis com 5 passos cada.
+/// Os passos fazem-se por ordem; o seguinte só abre com 7 certas em 10 no
+/// anterior ([RegrasPassos]). A estrela é o fim do nível. Repetir um passo
+/// nunca fecha nada.
 library;
 
 import '../../../core/nivel_trilha.dart';
+import 'passo.dart';
 
 abstract final class RegrasCaminho {
-  /// Os nós 1 a 5 de cada nível.
-  static const licoesPorNivel = 5;
+  /// Os passos 1 a 5 de cada nível.
+  static const passosPorNivel = 5;
 
-  /// O ★ vem depois das lições.
-  static const exame = licoesPorNivel;
-
-  /// Lições e exame: os 6 nós do mapa.
-  static const nos = licoesPorNivel + 1;
-
-  /// Resultado: «4/5 certas» dá «+40 XP».
+  /// Resultado: «4/5 certas» dá «+40 XP» (fase 2: o XP está escondido).
   static const xpPorCerta = 10;
 }
 
-/// Como se desenha um nó do mapa.
+/// Como se desenha um passo no caminho.
 enum EstadoNo {
-  /// Verde com o ✓.
+  /// Verde com o visto.
   feito,
 
-  /// Laranja, a pulsar, com a mascote em cima.
+  /// Laranja com o número, e o Dondo ao lado. Só há um.
   atual,
 
-  /// Cinzento: ainda não se chega lá.
+  /// Cinzento-verde com o número.
   bloqueado,
 }
 
-/// Como se desenha um nível nas abas do topo.
+/// Como se desenha um nível nos separadores do topo.
 enum EstadoNivel {
-  /// Com o ✓ verde.
+  /// Com o visto verde.
   concluido,
 
   /// O nível em curso.
@@ -43,7 +39,7 @@ enum EstadoNivel {
   bloqueado,
 }
 
-/// Os números de um nível, para o Subiu («5/5 lições», «200 XP», «80 %»).
+/// Os números de um nível, para o Subiu («5/5», «200 XP», «80 %»).
 class ResumoNivel {
   const ResumoNivel({
     this.licoes = 0,
@@ -59,6 +55,7 @@ class ResumoNivel {
     respondidas: json['respondidas'] as int? ?? 0,
   );
 
+  /// Passos passados.
   final int licoes;
   final int xp;
   final int certas;
@@ -69,7 +66,7 @@ class ResumoNivel {
       respondidas == 0 ? 0 : (certas * 100 / respondidas).round();
 
   ResumoNivel mais(ResultadoLicao resultado) => ResumoNivel(
-    licoes: resultado.exame ? licoes : licoes + 1,
+    licoes: licoes + 1,
     xp: xp + resultado.xp,
     certas: certas + resultado.certas,
     respondidas: respondidas + resultado.total,
@@ -83,7 +80,7 @@ class ResumoNivel {
   };
 }
 
-/// Como correu uma lição (Resultado: «4/5 certas», «+40 XP», «1:52»).
+/// Como correu uma Marra («7/10 certas», «1:52»).
 class ResultadoLicao {
   const ResultadoLicao({
     required this.no,
@@ -92,13 +89,16 @@ class ResultadoLicao {
     required this.tempo,
   });
 
-  /// O nó jogado: 0–4 as lições, [RegrasCaminho.exame] o exame.
+  /// O passo jogado: 0–4 (o passo 1 é o 0).
   final int no;
+
+  /// Certas na primeira resposta a cada pergunta.
   final int certas;
   final int total;
   final Duration tempo;
 
-  bool get exame => no == RegrasCaminho.exame;
+  /// O passo de 1 a 5.
+  int get numero => no + 1;
   int get xp => certas * RegrasCaminho.xpPorCerta;
 
   /// «1:52».
@@ -108,91 +108,151 @@ class ResultadoLicao {
   }
 }
 
-/// Até onde o aluno chegou no Caminho de uma disciplina.
+/// Até onde o aluno chegou no caminho de uma disciplina: os passos já
+/// passados e o melhor resultado de cada um.
+///
+/// Quem decide o que está aberto será o servidor, a partir dos resultados;
+/// a app guarda esta cópia para funcionar sem internet.
 class ProgressoCaminho {
   const ProgressoCaminho({
-    this.nivel = NivelTrilha.iniciante,
-    this.passo = 0,
+    this.passados = const {},
+    this.melhores = const {},
     this.resumos = const {},
   });
 
   factory ProgressoCaminho.fromJson(Map<String, Object?> json) {
-    final resumos = json['resumos'] as Map<String, Object?>? ?? const {};
+    final resumos = {
+      for (final MapEntry(:key, :value)
+          in (json['resumos'] as Map<String, Object?>? ?? const {}).entries)
+        NivelTrilha.values.byName(key): ResumoNivel.fromJson(
+          value! as Map<String, Object?>,
+        ),
+    };
+    // O formato antigo guardava só o nível e o nó em curso.
+    if (json.containsKey('nivel')) {
+      return ProgressoCaminho(
+        passados: _passadosAntigos(
+          NivelTrilha.values.byName(json['nivel']! as String),
+          json['passo'] as int? ?? 0,
+        ),
+        resumos: resumos,
+      );
+    }
     return ProgressoCaminho(
-      nivel: NivelTrilha.values.byName(json['nivel']! as String),
-      passo: (json['passo']! as int).clamp(0, RegrasCaminho.nos),
-      resumos: {
-        for (final MapEntry(:key, :value) in resumos.entries)
-          NivelTrilha.values.byName(key): ResumoNivel.fromJson(
-            value! as Map<String, Object?>,
-          ),
+      passados: {...(json['passados'] as List? ?? const []).cast<String>()},
+      melhores: {
+        for (final MapEntry(:key, :value)
+            in (json['melhores'] as Map<String, Object?>? ?? const {}).entries)
+          key: value! as int,
       },
+      resumos: resumos,
     );
   }
 
-  /// O nível em curso.
-  final NivelTrilha nivel;
+  /// Os passos passados no formato antigo: os níveis antes do [nivel] e os
+  /// [passo] primeiros dele (6 era o fim do caminho).
+  static Set<String> _passadosAntigos(NivelTrilha nivel, int passo) => {
+    for (final n in NivelTrilha.values)
+      for (var numero = 1; numero <= RegrasCaminho.passosPorNivel; numero++)
+        if (n.index < nivel.index ||
+            passo > RegrasCaminho.passosPorNivel ||
+            (n == nivel && numero <= passo))
+          chave(n, numero),
+  };
 
-  /// O nó em curso no [nivel]: 0–4 as lições, 5 o exame. Depois do exame
-  /// do Difícil fica em [RegrasCaminho.nos]: o caminho está acabado.
-  final int passo;
+  /// `iniciante-3`.
+  static String chave(NivelTrilha nivel, int numero) => '${nivel.name}-$numero';
+
+  /// As chaves ([chave]) dos passos passados.
+  final Set<String> passados;
+
+  /// O melhor número de certas de cada passo jogado.
+  final Map<String, int> melhores;
 
   final Map<NivelTrilha, ResumoNivel> resumos;
 
-  bool get terminado => passo >= RegrasCaminho.nos;
+  bool passou(NivelTrilha nivel, int numero) =>
+      passados.contains(chave(nivel, numero));
+
+  int? melhor(NivelTrilha nivel, int numero) => melhores[chave(nivel, numero)];
+
+  /// Quantos passos de [nivel] já passaram (são sempre os primeiros).
+  int passadosNo(NivelTrilha nivel) => [
+    for (var n = 1; n <= RegrasCaminho.passosPorNivel; n++)
+      if (passou(nivel, n)) n,
+  ].length;
+
+  /// Todos os passos passados, somados em todos os níveis.
+  int get total => passados.length;
+
+  /// Os 3 níveis passados.
+  bool get terminado => NivelTrilha.values.every(_nivelFeito);
+
+  bool _nivelFeito(NivelTrilha nivel) =>
+      passadosNo(nivel) >= RegrasCaminho.passosPorNivel;
+
+  /// O nível em curso: o primeiro que ainda tem passos por passar.
+  NivelTrilha get nivel => NivelTrilha.values.firstWhere(
+    (n) => !_nivelFeito(n),
+    orElse: () => NivelTrilha.dificil,
+  );
+
+  /// O passo em curso no [nivel], de 0 a 4 (o passo 1 é o 0). Com o
+  /// caminho acabado, 5.
+  int get passo => terminado ? RegrasCaminho.passosPorNivel : passadosNo(nivel);
+
+  /// Já passou algum passo.
+  bool get comecado => passados.isNotEmpty;
 
   ResumoNivel resumo(NivelTrilha nivel) =>
       resumos[nivel] ?? const ResumoNivel();
 
   EstadoNivel estadoDoNivel(NivelTrilha nivel) {
-    if (nivel.index < this.nivel.index || terminado) {
-      return EstadoNivel.concluido;
-    }
+    if (_nivelFeito(nivel)) return EstadoNivel.concluido;
     return nivel == this.nivel ? EstadoNivel.atual : EstadoNivel.bloqueado;
   }
 
-  EstadoNo estadoDoNo(NivelTrilha nivel, int no) {
-    return switch (estadoDoNivel(nivel)) {
-      EstadoNivel.concluido => EstadoNo.feito,
-      EstadoNivel.bloqueado => EstadoNo.bloqueado,
-      EstadoNivel.atual =>
-        no < passo
-            ? EstadoNo.feito
-            : no == passo
-            ? EstadoNo.atual
-            : EstadoNo.bloqueado,
-    };
+  /// O estado do passo [numero] (1–5) de [nivel].
+  EstadoNo estadoDoPasso(NivelTrilha nivel, int numero) {
+    if (passou(nivel, numero)) return EstadoNo.feito;
+    if (nivel == this.nivel && numero == passo + 1) return EstadoNo.atual;
+    return EstadoNo.bloqueado;
   }
 
-  /// Se o nó se pode jogar: o em curso ou um já feito (para rever).
-  bool podeJogar(NivelTrilha nivel, int no) =>
-      estadoDoNo(nivel, no) != EstadoNo.bloqueado;
+  /// O passo em curso ou um já passado (para repetir). Um passo fechado
+  /// nunca abre: nem por link, nem pelo botão voltar.
+  bool podeJogar(NivelTrilha nivel, int numero) =>
+      estadoDoPasso(nivel, numero) != EstadoNo.bloqueado;
 
-  /// Conta uma lição acabada. Só o nó em curso faz avançar; rever um nó já
-  /// feito não muda o caminho.
-  ProgressoCaminho concluir(NivelTrilha nivel, ResultadoLicao resultado) {
-    if (terminado || nivel != this.nivel || resultado.no != passo) {
-      return this;
-    }
-    final novosResumos = {...resumos, nivel: resumo(nivel).mais(resultado)};
-    if (!resultado.exame) {
-      return ProgressoCaminho(
-        nivel: nivel,
-        passo: passo + 1,
-        resumos: novosResumos,
-      );
-    }
-    final seguinte = nivel.seguinte;
+  /// Conta uma Marra. Guarda o melhor resultado e, com as certas que
+  /// [regras] pedem, passa o passo. Num passo fechado não muda nada;
+  /// repetir um passo já passado nunca o fecha.
+  ProgressoCaminho registar(
+    NivelTrilha nivel,
+    ResultadoLicao resultado,
+    RegrasPassos regras,
+  ) {
+    final numero = resultado.numero;
+    if (!podeJogar(nivel, numero)) return this;
+    final k = chave(nivel, numero);
+    final antes = melhores[k];
+    final novos = antes != null && antes >= resultado.certas
+        ? melhores
+        : {...melhores, k: resultado.certas};
+    final passaAgora =
+        !passou(nivel, numero) && regras.passou(resultado.certas);
     return ProgressoCaminho(
-      nivel: seguinte ?? nivel,
-      passo: seguinte == null ? RegrasCaminho.nos : 0,
-      resumos: novosResumos,
+      passados: passaAgora ? {...passados, k} : passados,
+      melhores: novos,
+      resumos: passaAgora
+          ? {...resumos, nivel: resumo(nivel).mais(resultado)}
+          : resumos,
     );
   }
 
   Map<String, Object?> toJson() => {
-    'nivel': nivel.name,
-    'passo': passo,
+    'passados': [...passados]..sort(),
+    'melhores': melhores,
     'resumos': {
       for (final MapEntry(:key, :value) in resumos.entries)
         key.name: value.toJson(),
@@ -200,7 +260,7 @@ class ProgressoCaminho {
   };
 }
 
-/// O fim de uma lição, para o Resultado e o Subiu.
+/// O fim de uma Marra, para o Resultado e o Subiu.
 class FimLicao {
   const FimLicao({
     required this.disciplina,
@@ -209,6 +269,7 @@ class FimLicao {
     required this.resultado,
     required this.avancou,
     required this.resumo,
+    this.acabouNivel = false,
   });
 
   /// O id da disciplina (`mat`).
@@ -217,16 +278,19 @@ class FimLicao {
   /// «Matemática».
   final String nomeDisciplina;
 
-  /// O nível da lição.
+  /// O nível do passo.
   final NivelTrilha nivel;
   final ResultadoLicao resultado;
 
-  /// Se era o nó em curso (andou um passo no caminho) ou só uma revisão.
+  /// Se passou agora um passo novo (o Dondo anda no caminho).
   final bool avancou;
 
-  /// Os números do [nivel] já com esta lição.
+  /// Os números do [nivel] já com esta Marra.
   final ResumoNivel resumo;
 
-  /// Acabou o exame do nível: mostra-se o Subiu.
-  bool get subiu => avancou && resultado.exame;
+  /// Passou o 5.º passo do nível.
+  final bool acabouNivel;
+
+  /// Acabou o nível: mostra-se o Subiu.
+  bool get subiu => avancou && acabouNivel;
 }

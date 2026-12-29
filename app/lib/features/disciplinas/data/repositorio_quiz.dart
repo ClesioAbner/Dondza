@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/nivel_trilha.dart';
+import '../../caminho/data/repositorio_passos.dart';
+import '../../caminho/domain/passo.dart';
 import '../../mundo/data/repositorio_mundo.dart';
 import '../../mundo/domain/lugar.dart';
 import '../domain/disciplina.dart';
@@ -31,9 +33,14 @@ abstract interface class RepositorioQuiz {
 
 /// O banco local, com a chave das respostas guardada só aqui.
 class RepositorioQuizLocal implements RepositorioQuiz {
-  RepositorioQuizLocal({AssetBundle? bundle, Random? sorte, this._lugares})
-    : _bundle = bundle ?? rootBundle,
-      _sorte = sorte ?? Random();
+  RepositorioQuizLocal({
+    AssetBundle? bundle,
+    Random? sorte,
+    this._lugares,
+    RepositorioPassos? passos,
+  }) : _bundle = bundle ?? rootBundle,
+       _sorte = sorte ?? Random(),
+       _passos = passos ?? RepositorioPassosLocal(bundle: bundle);
 
   final AssetBundle _bundle;
   final Random _sorte;
@@ -41,6 +48,9 @@ class RepositorioQuizLocal implements RepositorioQuiz {
   /// Os lugares da Volta ao mundo: as perguntas misturadas levam a
   /// fotografia de um de Moçambique. Sem eles, vão só com as do banco.
   final Future<List<Lugar>> Function()? _lugares;
+
+  /// Os passos do caminho, com as perguntas de cada Marra.
+  final RepositorioPassos _passos;
 
   /// Índice da opção certa de cada pergunta sorteada.
   final _chave = <String, int>{};
@@ -85,16 +95,14 @@ class RepositorioQuizLocal implements RepositorioQuiz {
 
   @override
   Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte) async {
+    if (fonte is FonteLicao) return _rondaPasso(fonte);
     final banco = await _banco;
     _chave.clear();
     _explicacoes.clear();
     return switch (fonte) {
       FonteDisciplina(:final id) => _rondaDisciplina(banco.disciplina(id)),
       FonteGeo(:final modo) => _rondaGeo(banco, modo),
-      FonteLicao(:final disciplina, :final nivel) => _rondaLicao(
-        banco.disciplina(disciplina),
-        nivel,
-      ),
+      FonteLicao() => throw StateError('A Marra vem de _rondaPasso.'),
       FonteTreino(:final disciplina, :final quantidade) => _rondaDisciplina(
         banco.disciplina(disciplina),
         quantidade: quantidade,
@@ -198,24 +206,33 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     return deCa.isEmpty ? null : deCa[_sorte.nextInt(deCa.length)];
   }
 
-  /// As perguntas de uma lição: até [Disciplina.perguntasPorLicao] do
-  /// [nivel], baralhadas.
-  List<PerguntaQuiz> _rondaLicao(
-    DisciplinaBanco disciplina,
-    NivelTrilha nivel,
-  ) {
-    final doNivel = [...disciplina.perguntas.where((p) => p.nivel == nivel)]
-      ..shuffle(_sorte);
+  /// A Marra de um passo: as perguntas dele que se podem mostrar, por
+  /// [escolherMarra]. Sem o passo escrito, nenhuma.
+  Future<List<PerguntaQuiz>> _rondaPasso(FonteLicao fonte) async {
+    final idFluxo = Disciplina.idsFluxo[fonte.disciplina] ?? fonte.disciplina;
+    final regras = await _passos.regras();
+    final conteudo = await _passos.disciplina(idFluxo);
+    _chave.clear();
+    _explicacoes.clear();
+    final passo = conteudo.passo(fonte.nivel, fonte.passo);
+    if (passo == null) return const [];
     return [
-      for (final p in doNivel.take(Disciplina.perguntasPorLicao))
+      for (final p in escolherMarra(
+        passo.visiveis(regras),
+        regras.perguntasPorPasso,
+        _sorte,
+      ))
         _pergunta(
           id: p.id,
-          enunciado: p.enunciado,
-          certa: p.certa,
-          erradas: p.erradas,
-          nivel: p.nivel,
+          enunciado: p.pergunta,
+          certa: p.opcoes[p.certa],
+          erradas: [
+            for (final (i, opcao) in p.opcoes.indexed)
+              if (i != p.certa) opcao,
+          ],
+          nivel: passo.nivel,
           revisto: p.revisto,
-          explicacao: p.explicacao,
+          explicacao: p.explicacao.isEmpty ? null : p.explicacao,
         ),
     ];
   }
@@ -359,10 +376,11 @@ class RepositorioQuizLocal implements RepositorioQuiz {
 final repositorioQuizProvider = Provider<RepositorioQuiz>(
   (ref) => RepositorioQuizLocal(
     lugares: ref.watch(repositorioMundoProvider).lugares,
+    passos: ref.watch(repositorioPassosProvider),
   ),
 );
 
-/// As 12 disciplinas (Outras).
+/// As 13 disciplinas.
 final disciplinasProvider = FutureProvider<List<Disciplina>>(
   (ref) => ref.watch(repositorioQuizProvider).disciplinas(),
 );

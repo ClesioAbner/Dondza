@@ -8,13 +8,12 @@ import '../../app/rotas.dart';
 import '../../design/design.dart';
 import '../salas/widgets/folha_codigo.dart';
 import 'aviso_jogar.dart';
-import 'domain/duelo.dart';
 import 'widgets/folha_treino.dart';
 
-/// A aba Jogar (`6-jogar/1-jogar`): a «Batalha rápida» com um só botão,
-/// «Jogar agora», que encontra alguém sem ter de escolher. Por baixo, os
-/// outros modos em cadernos: com um amigo, a sala da turma, sozinho e o
-/// Duelo de bandeiras.
+/// A aba Jogar (`6-jogar/1-jogar`): a «Batalha rápida» num [CartaoFoco]
+/// com um só botão, «Jogar agora», que encontra alguém sem ter de escolher.
+/// Por baixo, as outras formas de jogar numa [ListaDondza]: com um amigo,
+/// criar ou entrar numa sala, sozinho e as bandeiras.
 class EcraJogar extends ConsumerStatefulWidget {
   const EcraJogar({super.key});
 
@@ -49,90 +48,20 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
     });
   }
 
-  /// «Sala da turma»: criar uma sala ou entrar com o código.
-  Future<void> _sala() async {
-    final escolha = await abrirFolha<_Sala>(
-      context,
-      titulo: 'Sala da turma',
-      conteudo: (context) => Padding(
-        padding: const EdgeInsets.only(top: 18),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Botao(
-              'Criar sala',
-              relevo: true,
-              onTap: () => Navigator.of(context).pop(_Sala.criar),
-            ),
-            const SizedBox(height: 10),
-            Botao.contorno(
-              'Entrar com código',
-              onTap: () => Navigator.of(context).pop(_Sala.entrar),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (!mounted || escolha == null) return;
-    switch (escolha) {
-      case _Sala.criar:
-        await context.push<void>(Rotas.criarSala);
-      case _Sala.entrar:
-        final sala = await abrirFolhaCodigo(context);
-        if (sala != null && mounted) {
-          await context.push<void>(Rotas.sala(sala.codigo));
-        }
+  /// «Entrar numa sala»: o código e, se a sala existe, a sala.
+  Future<void> _entrarNumaSala() async {
+    final sala = await abrirFolhaCodigo(context);
+    if (sala != null && mounted) {
+      await context.push<void>(Rotas.sala(sala.codigo));
     }
   }
 
   /// As Dúvidas ainda não têm desenho no fluxo novo.
   void _duvidas() => avisarFalha(context, 'As Dúvidas chegam em breve.');
 
-  /// «5, 10 ou 20».
-  static String get _quantidades {
-    final todas = [for (final n in quantidadesTreino) '$n'];
-    final ultima = todas.removeLast();
-    return '${todas.join(', ')} ou $ultima';
-  }
-
   @override
   Widget build(BuildContext context) {
     final aviso = ref.watch(avisoJogarProvider);
-    final modos = [
-      (
-        nome: 'Com um amigo',
-        imagem: 'modo_amigo.png',
-        estado: 'Escolher',
-        destaque: true,
-        bandeira: false,
-        onTap: () => context.push(Rotas.amigo),
-      ),
-      (
-        nome: 'Sala da turma',
-        imagem: 'modo_sala.svg',
-        estado: 'Criar ou entrar',
-        destaque: false,
-        bandeira: false,
-        onTap: _sala,
-      ),
-      (
-        nome: 'Sozinho',
-        imagem: 'modo_sozinho.svg',
-        estado: _quantidades,
-        destaque: false,
-        bandeira: false,
-        onTap: _sozinho,
-      ),
-      (
-        nome: 'Duelo de bandeiras',
-        imagem: 'fl_mz.svg',
-        estado: '4 amigos',
-        destaque: false,
-        bandeira: true,
-        onTap: () => context.push(Rotas.bandeiras),
-      ),
-    ];
     return SafeArea(
       bottom: false,
       child: Stack(
@@ -144,47 +73,53 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
               children: [
                 Row(
                   children: [
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          'Jogar',
-                          style: Letra.tituloAba.copyWith(
-                            fontSize: 32,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: -1.2,
-                          ),
-                        ),
-                      ),
-                    ),
+                    const Expanded(child: TituloAba('Jogar')),
                     _Ligacao('Tirar dúvidas', onTap: _duvidas),
                   ],
                 ),
-                const SizedBox(height: 46),
-                _BatalhaRapida(onJogar: () => context.push(Rotas.procurar()))
-                    .entrar(context),
-                const SizedBox(height: 30),
+                const SizedBox(height: 18),
+                CartaoFoco(
+                  titulo: 'Batalha rápida',
+                  texto: '10 perguntas contra alguém do teu nível.',
+                  botao: 'Jogar agora',
+                  onTap: () => context.push(Rotas.procurar()),
+                ).entrar(context),
+                const SizedBox(height: 26),
                 Semantics(
                   header: true,
                   child: Text(
-                    'Ou joga de outra forma',
-                    style: Letra.titulo.copyWith(fontSize: 22),
+                    'Outras formas de jogar',
+                    style: Letra.titulo.copyWith(fontSize: 19),
                   ),
                 ),
-                const SizedBox(height: 12),
-                for (final (i, modo) in modos.indexed) ...[
-                  if (i > 0) const SizedBox(height: CartaoCaderno.intervalo),
-                  CartaoCaderno(
-                    nome: modo.nome,
-                    imagem: modo.imagem,
-                    estado: modo.estado,
-                    destaque: modo.destaque,
-                    bandeira: modo.bandeira,
-                    tamanho: TamanhoCaderno.jogar,
-                    desvio: CartaoCaderno.desvioDe(i),
-                    onTap: modo.onTap,
-                  ).entrar(context, atraso: Duration(milliseconds: 40 * i)),
-                ],
+                const SizedBox(height: 10),
+                ListaDondza(
+                  alturaLinha: 62,
+                  linhas: [
+                    _modo(
+                      'Com um amigo',
+                      'modo_amigo.png',
+                      () => context.push(Rotas.amigo),
+                    ),
+                    _modo(
+                      'Criar uma sala',
+                      'modo_sala.svg',
+                      () => context.push(Rotas.criarSala),
+                    ),
+                    _modo(
+                      'Entrar numa sala',
+                      'modo_entrar.svg',
+                      _entrarNumaSala,
+                    ),
+                    _modo('Sozinho', 'modo_sozinho.svg', _sozinho),
+                    _modo(
+                      'Bandeiras',
+                      'fl_mz.svg',
+                      () => context.push(Rotas.bandeiras),
+                      bandeira: true,
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -200,126 +135,29 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
       ),
     );
   }
-}
 
-enum _Sala { criar, entrar }
-
-/// O cartão verde «Batalha rápida», com o Dondo a festejar a sair por cima
-/// e o botão branco «Jogar agora».
-class _BatalhaRapida extends StatelessWidget {
-  const _BatalhaRapida({required this.onJogar});
-
-  final VoidCallback onJogar;
-
-  static const _dondo = 230.0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(
-          padding: const EdgeInsets.fromLTRB(24, 30, 20, 20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Raio.cartaoGrande),
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Cor.verde, Cor.verdeEscuro],
-            ),
-            boxShadow: Sombra.suave,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              FractionallySizedBox(
-                alignment: Alignment.centerLeft,
-                widthFactor: 0.58,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        'Batalha rápida',
-                        style: Letra.tituloAba.copyWith(
-                          fontSize: 40,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: -1.8,
-                          height: 1,
-                          color: CorExtra.branco,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      '${RegrasDuelo.perguntas} perguntas contra alguém do '
-                      'teu nível.',
-                      style: Letra.corpo.copyWith(
-                        fontSize: 18,
-                        color: CorExtra.textoSobreVerde,
-                      ),
-                    ),
-                  ],
-                ),
+  /// Uma linha da lista, com a imagem do modo (a bandeira mais baixa, com
+  /// os cantos redondos).
+  static LinhaLista _modo(
+    String nome,
+    String imagem,
+    VoidCallback onTap, {
+    bool bandeira = false,
+  }) {
+    const lado = ListaDondza.tamanhoIcone;
+    return LinhaLista(
+      titulo: nome,
+      icone: bandeira
+          ? Center(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: Imagem(imagem, largura: lado, altura: lado * 2 / 3),
               ),
-              const SizedBox(height: 30),
-              Botao.branco(
-                'Jogar agora',
-                relevo: true,
-                simbolo: const _Triangulo(),
-                onTap: onJogar,
-              ),
-            ],
-          ),
-        ),
-        const Positioned(
-          right: -6,
-          top: -40,
-          child: ExcludeSemantics(
-            child: DondoReaccao(
-              EstadoDondo.explica,
-              pose: PoseDondo.festa,
-              tamanho: _dondo,
-            ),
-          ),
-        ),
-      ],
+            )
+          : Imagem(imagem, largura: lado, altura: lado),
+      onTap: onTap,
     );
   }
-}
-
-/// O triângulo laranja de «Jogar agora».
-class _Triangulo extends StatelessWidget {
-  const _Triangulo();
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox(
-      width: 16,
-      height: 18,
-      child: CustomPaint(painter: _PintorTriangulo()),
-    );
-  }
-}
-
-class _PintorTriangulo extends CustomPainter {
-  const _PintorTriangulo();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, 0)
-        ..lineTo(size.width, size.height / 2)
-        ..lineTo(0, size.height)
-        ..close(),
-      Paint()..color = Cor.laranja,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_PintorTriangulo antigo) => false;
 }
 
 /// Uma ligação verde no topo («Tirar dúvidas»), com 48 de alvo.

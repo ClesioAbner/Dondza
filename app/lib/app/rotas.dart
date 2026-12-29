@@ -5,7 +5,9 @@ import '../features/disciplinas/domain/disciplina.dart';
 /// design (o mesmo nome dos goldens em `test/golden/goldens/`).
 abstract final class Rotas {
   // Entrada (fluxo 1): Splash → Capa (com a folha «Cria a tua conta»)
-  static const splash = '/'; // Splash
+  // O arranque: vai logo para o Início (com sessão) ou para a Capa. A
+  // entrada animada fica por cima ([EntradaDondza]).
+  static const raiz = '/';
   static const capa = '/capa'; // Capa
 
   // Entrar e registo (fluxo 1): Email → Codigo → (conta nova) Nome

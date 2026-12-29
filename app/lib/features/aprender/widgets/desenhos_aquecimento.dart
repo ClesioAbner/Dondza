@@ -366,3 +366,80 @@ class CapaLivro extends StatelessWidget {
     );
   }
 }
+
+/// A planta no vaso, com o gás a sair das folhas (Biologia).
+class Planta extends StatelessWidget {
+  const Planta({super.key});
+
+  static const tamanho = Size(180, 190);
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.fromSize(
+      size: tamanho,
+      child: CustomPaint(painter: _PintorPlanta()),
+    );
+  }
+}
+
+class _PintorPlanta extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final traco = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    // O caule.
+    canvas.drawLine(
+      const Offset(64, 44),
+      const Offset(64, 126),
+      Paint.from(traco)
+        ..color = Cor.verdeEscuro
+        ..strokeWidth = 6,
+    );
+    // A folha escura, à esquerda, e a clara, à direita.
+    canvas.drawPath(
+      Path()
+        ..moveTo(63, 88)
+        ..cubicTo(20, 88, 2, 60, 2, 25)
+        ..cubicTo(40, 22, 63, 50, 63, 88),
+      Paint()..color = Cor.verde,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(65, 62)
+        ..cubicTo(68, 20, 100, 1, 130, 1)
+        ..cubicTo(130, 40, 105, 62, 65, 62),
+      Paint()..color = CorExtra.folhaClara,
+    );
+    // O gás que sai das folhas.
+    final gas = Paint.from(traco)
+      ..color = CorExtra.marcaRegua
+      ..strokeWidth = 4;
+    canvas
+      ..drawPath(
+        Path()
+          ..moveTo(137, 58)
+          ..quadraticBezierTo(158, 54, 169, 44),
+        gas,
+      )
+      ..drawLine(const Offset(131, 81), const Offset(172, 81), gas);
+    // O vaso: o rebordo e o corpo.
+    canvas
+      ..drawRect(
+        const Rect.fromLTRB(10, 125, 118, 143),
+        Paint()..color = CorExtra.ladoLaranja,
+      )
+      ..drawPath(
+        Path()
+          ..moveTo(19, 143)
+          ..lineTo(109, 143)
+          ..lineTo(98, 187)
+          ..lineTo(28, 187)
+          ..close(),
+        Paint()..color = Cor.laranja,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_PintorPlanta antigo) => false;
+}

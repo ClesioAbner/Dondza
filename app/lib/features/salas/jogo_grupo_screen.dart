@@ -279,11 +279,10 @@ class _RodapeJogo extends StatelessWidget {
             certa: resposta?.certa ?? false,
           ),
         if (partida.respondida)
-          Botao('Continuar', relevo: true, onTap: onContinuar)
+          Botao('Continuar', onTap: onContinuar)
         else
           Botao(
             'Verificar',
-            relevo: true,
             onTap: partida.escolhida == null ? null : onVerificar,
           ),
       ],
@@ -314,11 +313,10 @@ class _RodapeCultura extends StatelessWidget {
           certa: cultura.certa,
         ),
         if (cultura.respondida)
-          Botao('Continuar', relevo: true, onTap: onContinuar)
+          Botao('Continuar', onTap: onContinuar)
         else
           Botao(
             'Verificar',
-            relevo: true,
             onTap: cultura.escolhida == null ? null : onVerificar,
           ),
       ],

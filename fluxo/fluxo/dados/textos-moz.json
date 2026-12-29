@@ -1,0 +1,63 @@
+{
+ "nota": "Frases por rever pelo Clésio. Uma por ecrã, ao acaso, sem repetir a anterior. Acrescentar aqui, sem mudar código.",
+ "entrada": [
+  "Hoyo-hoyo!"
+ ],
+ "tudo_certo": [
+  "Maningue nice!",
+  "Hoje ninguém te apanha.",
+  "Estás maningue forte."
+ ],
+ "passou": [
+  "Estamos juntos.",
+  "Nice. Mais um.",
+  "Assim mesmo."
+ ],
+ "ainda_nao": [
+  "Txova, estás quase.",
+  "Falta pouco. Vamos outra vez.",
+  "Calma, isto entra."
+ ],
+ "ganhou": [
+  "Maningue nice!",
+  "Hoje mandaste tu.",
+  "Grande jogo."
+ ],
+ "perdeu": [
+  "Amanhã é teu.",
+  "Foi por pouco. Pede desforra."
+ ],
+ "empate": [
+  "Estão iguais. Alguém tem de ceder."
+ ],
+ "convite": [
+  "Edjo, marra lá comigo."
+ ],
+ "lembrete": [
+  "Edjo, 10 perguntas e já está.",
+  "O teu passo está à espera.",
+  "Os teus bradas já marraram hoje?"
+ ],
+ "voltou": [
+  "Há quanto tempo! Continuamos onde paraste."
+ ],
+ "dicas": [
+  "Bacela: mais uma dica."
+ ],
+ "obrigado": [
+  "Khanimambo!"
+ ],
+ "saudacao_por_provincia": {
+  "nota": "Aparece no mapa do Progresso ao chegar. Só entram palavras confirmadas por quem fala a língua. Sem palavra: mostra só o nome da cidade.",
+  "Maputo": "Hoyo-hoyo",
+  "Gaza": "Hoyo-hoyo",
+  "Nampula": "Salama",
+  "Inhambane": null,
+  "Sofala": null,
+  "Manica": null,
+  "Tete": null,
+  "Zambézia": null,
+  "Cabo Delgado": null,
+  "Niassa": null
+ }
+}

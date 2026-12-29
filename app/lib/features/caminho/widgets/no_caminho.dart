@@ -5,48 +5,64 @@ import '../../../design/design.dart';
 import '../domain/caminho.dart';
 import 'geometria_caminho.dart';
 
-/// Um nó do mapa do Caminho: uma lição (1–5) ou o exame (★).
+/// Uma bolinha do caminho: um passo (1–5) ou a estrela do fim do nível.
 ///
-/// - Feito: verde com o ✓.
-/// - Em curso: laranja, com o anel a alargar (`.halo`).
-/// - Bloqueado: cinzento.
+/// - Feito: verde com o visto.
+/// - Em curso: laranja com o número, com o anel a alargar.
+/// - Fechado: cinzento-verde com o número.
 ///
-/// Todos têm a base mais escura dos HTML (`border-bottom:5px`).
+/// Todas têm a borda de 5 mais escura em baixo. Com [marcada] (tocou-se
+/// num passo fechado), um anel escuro à volta.
 class NoCaminho extends StatelessWidget {
   const NoCaminho({
     super.key,
-    required this.no,
+    required this.numero,
     required this.estado,
     required this.onTap,
+    this.assunto = '',
+    this.marcada = false,
   });
 
-  /// 0–4 as lições, [RegrasCaminho.exame] o exame.
-  final int no;
+  /// De 1 a 5; `null` é a estrela.
+  final int? numero;
   final EstadoNo estado;
 
-  /// `null` nos bloqueados.
+  /// O nome do passo («He works»), para o leitor de ecrã.
+  final String assunto;
+
+  /// `null` enquanto o Dondo anda.
   final VoidCallback? onTap;
+  final bool marcada;
 
-  bool get _exame => no == RegrasCaminho.exame;
-
-  /// O `aria-label` dos HTML, com o estado por palavras (não só a cor).
+  /// O número, o nome e o estado por palavras (não só a cor).
   String get rotulo {
-    final nome = _exame ? 'Exame do nível' : 'Lição ${no + 1}';
+    final numero = this.numero;
+    if (numero == null) {
+      return estado == EstadoNo.bloqueado
+          ? 'Fim do nível, fechado'
+          : 'Fim do nível, feito';
+    }
+    final nome = assunto.isEmpty ? 'Passo $numero' : 'Passo $numero, $assunto';
     return switch (estado) {
-      EstadoNo.feito => '$nome, feita',
-      EstadoNo.atual => '$nome, a seguir',
-      EstadoNo.bloqueado => '$nome, bloqueada',
+      EstadoNo.feito => '$nome, feito',
+      EstadoNo.atual => '$nome, actual',
+      EstadoNo.bloqueado => '$nome, fechado',
     };
   }
 
+  /// O anel de quem tocou num fechado: 3 de largura, a 4 da bolinha.
+  static const _folgaAnel = 4.0;
+  static const _larguraAnel = 3.0;
+
   @override
   Widget build(BuildContext context) {
+    // A estrela do fim acende quando o nível fica feito.
     final (fundo, frente) = switch (estado) {
-      EstadoNo.feito => (Cor.verde, CorExtra.branco),
-      EstadoNo.atual => (Cor.laranja, CorExtra.branco),
+      EstadoNo.feito when numero != null => (Cor.verde, CorExtra.branco),
       EstadoNo.bloqueado => (CorExtra.noBloqueado, CorExtra.textoNoBloqueado),
+      _ => (Cor.laranja, CorExtra.branco),
     };
-    final no = Tocavel(
+    final bola = Tocavel(
       onTap: onTap,
       rotulo: rotulo,
       child: CustomPaint(
@@ -57,27 +73,50 @@ class NoCaminho extends StatelessWidget {
         ),
       ),
     );
-    if (estado != EstadoNo.atual || context.semMovimento) return no;
-    return Stack(clipBehavior: Clip.none, children: [const _Halo(), no]);
+    final halo = estado == EstadoNo.atual && !context.semMovimento;
+    if (!halo && !marcada) return bola;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        if (halo) const _Halo(),
+        if (marcada)
+          Positioned.fill(
+            left: -_folgaAnel - _larguraAnel,
+            top: -_folgaAnel - _larguraAnel,
+            right: -_folgaAnel - _larguraAnel,
+            bottom: -_folgaAnel - _larguraAnel,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Cor.texto, width: _larguraAnel),
+                ),
+              ),
+            ),
+          ),
+        bola,
+      ],
+    );
   }
 
-  /// O que vai dentro, um pouco acima do centro por causa da base.
+  /// O que vai dentro, um pouco acima do centro por causa da borda.
   Widget _simbolo(Color cor) {
+    final numero = this.numero;
     final simbolo = switch (estado) {
+      _ when numero == null => Icone(
+        Icones.estrela,
+        cor: cor,
+        tamanho: 22,
+        cheio: true,
+      ),
       EstadoNo.feito => Icone(
         Icones.certo,
         cor: cor,
         tamanho: 20,
         espessura: 3,
       ),
-      _ when _exame => Icone(
-        Icones.estrela,
-        cor: cor,
-        tamanho: 22,
-        cheio: true,
-      ),
       _ => Text(
-        '${no + 1}',
+        '$numero',
         style: Letra.destaque.copyWith(
           fontSize: 22,
           fontWeight: FontWeight.w800,
@@ -92,34 +131,33 @@ class NoCaminho extends StatelessWidget {
   }
 }
 
-/// O círculo com a meia-lua escura em baixo.
+/// O círculo com a borda escura em baixo.
 class _Bola extends CustomPainter {
   const _Bola(this.cor);
 
   final Color cor;
 
-  /// A largura da base escura.
+  /// A largura da borda escura.
   static const base = 5.0;
 
   @override
   void paint(Canvas canvas, Size size) {
     final circulo = Offset.zero & size;
     canvas.drawOval(circulo, Paint()..color = cor);
-    // O `border-bottom` num círculo: o que fica entre o círculo e a elipse
-    // de dentro, 5 mais baixa.
-    final meiaLua = Path.combine(
+    // O que fica entre o círculo e a elipse de dentro, 5 mais baixa.
+    final borda = Path.combine(
       PathOperation.difference,
       Path()..addOval(circulo),
       Path()..addOval(Rect.fromLTWH(0, 0, size.width, size.height - base)),
     );
-    canvas.drawPath(meiaLua, Paint()..color = CorExtra.baseNo);
+    canvas.drawPath(borda, Paint()..color = CorExtra.baseNo);
   }
 
   @override
   bool shouldRepaint(_Bola antigo) => antigo.cor != cor;
 }
 
-/// `.halo`: um anel laranja que alarga 18 e desaparece, sem parar.
+/// Um anel laranja que alarga 18 e desaparece, sem parar.
 class _Halo extends StatelessWidget {
   const _Halo();
 

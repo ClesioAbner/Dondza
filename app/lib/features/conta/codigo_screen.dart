@@ -135,11 +135,7 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
           _Reenviar(segundos: _segundos, onPedir: _pedirOutro),
         const SizedBox(height: 20),
       ],
-      rodape: Botao(
-        'Confirmar',
-        relevo: true,
-        onTap: _aConfirmar ? null : _confirmar,
-      ),
+      rodape: Botao('Confirmar', onTap: _aConfirmar ? null : _confirmar),
     );
   }
 }

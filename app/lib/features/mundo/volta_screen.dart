@@ -196,13 +196,11 @@ class _CartaoEtapa extends StatelessWidget {
           if (seguinte == null)
             Botao(
               'Ver o passaporte',
-              relevo: true,
               onTap: () => context.push(Rotas.passaporte),
             )
           else
             Botao(
               'Continuar',
-              relevo: true,
               onTap: () => context.push(Rotas.lugar(seguinte.id)),
             ),
         ],

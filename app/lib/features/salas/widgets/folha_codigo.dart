@@ -85,11 +85,7 @@ class _EstadoEntrar extends ConsumerState<_EntrarComCodigo> {
             ),
           ],
           const SizedBox(height: 16),
-          Botao(
-            'Entrar',
-            relevo: true,
-            onTap: _completo && !_aEntrar ? _entrar : null,
-          ),
+          Botao('Entrar', onTap: _completo && !_aEntrar ? _entrar : null),
         ],
       ),
     );

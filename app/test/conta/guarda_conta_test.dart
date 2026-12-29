@@ -15,7 +15,7 @@ void main() {
 
   test('sem sessão, a entrada e o registo abrem', () {
     for (final path in [
-      Rotas.splash,
+      Rotas.raiz,
       Rotas.capa,
       Rotas.email,
       Rotas.codigo,
@@ -32,6 +32,6 @@ void main() {
     expect(go(Rotas.perfil, signedIn: true), isNull);
     // O Nome cria a conta: já com sessão, não salta antes de ir ao Início.
     expect(go(Rotas.nome, signedIn: true), isNull);
-    expect(go(Rotas.splash, signedIn: true), isNull);
+    expect(go(Rotas.raiz, signedIn: true), isNull);
   });
 }

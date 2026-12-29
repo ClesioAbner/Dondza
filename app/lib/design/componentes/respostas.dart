@@ -1,0 +1,167 @@
+import 'package:flutter/widgets.dart';
+
+import '../cores.dart';
+import '../icones.dart';
+import '../letra.dart';
+import '../medidas.dart';
+import 'opcao_resposta.dart';
+import 'tocavel.dart';
+
+/// As respostas de uma pergunta, as mesmas no quiz, na batalha e na sessão
+/// de estudo: um bloco branco com cantos de 22 e linhas de 60, com A, B, C
+/// e D a verde.
+///
+/// - Escolhida: fundo tinta.
+/// - Certa: verde, com o visto.
+/// - Errada: vermelha, com a cruz.
+/// - Depois de corrigir, as outras ficam a 45 %.
+///
+/// O estado também vai por palavras para o leitor de ecrã, e pelo visto e
+/// pela cruz: nunca só pela cor. Uma resposta longa cresce até 3 linhas.
+class Respostas extends StatelessWidget {
+  const Respostas({
+    super.key,
+    required this.opcoes,
+    required this.estados,
+    required this.onEscolher,
+  });
+
+  final List<String> opcoes;
+
+  /// O estado de cada opção, pela mesma ordem.
+  final List<EstadoOpcao> estados;
+
+  /// `null` depois de corrigir: já não se escolhe.
+  final ValueChanged<int>? onEscolher;
+
+  static const _letras = 'ABCDEFGH';
+  static const _folga = 6.0;
+
+  /// Já há certa ou errada: as outras apagam-se.
+  bool get _corrigida =>
+      estados.any((e) => e == EstadoOpcao.certa || e == EstadoOpcao.errada);
+
+  @override
+  Widget build(BuildContext context) {
+    assert(opcoes.length == estados.length, 'Um estado por opção.');
+    final onEscolher = this.onEscolher;
+    return Container(
+      padding: const EdgeInsets.all(_folga),
+      decoration: BoxDecoration(
+        color: CorExtra.branco,
+        borderRadius: BorderRadius.circular(Raio.lista),
+        border: Border.all(color: Cor.contornoBloco),
+      ),
+      child: Column(
+        children: [
+          for (final (i, opcao) in opcoes.indexed) ...[
+            if (i > 0)
+              const SizedBox(
+                height: 1,
+                width: double.infinity,
+                child: ColoredBox(color: Cor.separador),
+              ),
+            _Resposta(
+              letra: _letras[i],
+              texto: opcao,
+              estado: estados[i],
+              apagada: _corrigida && estados[i] == EstadoOpcao.normal,
+              onTap: onEscolher == null ? null : () => onEscolher(i),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Resposta extends StatelessWidget {
+  const _Resposta({
+    required this.letra,
+    required this.texto,
+    required this.estado,
+    required this.apagada,
+    required this.onTap,
+  });
+
+  final String letra;
+  final String texto;
+  final EstadoOpcao estado;
+  final bool apagada;
+  final VoidCallback? onTap;
+
+  static const _raio = 16.0;
+  static const _larguraLetra = 36.0;
+
+  String get _rotulo {
+    final base = '$letra, $texto';
+    return switch (estado) {
+      EstadoOpcao.normal => base,
+      EstadoOpcao.escolhida => '$base, escolhida',
+      EstadoOpcao.certa => '$base, certa',
+      EstadoOpcao.errada => '$base, errada',
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fundo = switch (estado) {
+      EstadoOpcao.normal => null,
+      EstadoOpcao.escolhida => Cor.texto,
+      EstadoOpcao.certa => Cor.verde,
+      EstadoOpcao.errada => Cor.perigo,
+    };
+    final cheia = fundo != null;
+    final corLetra = cheia ? CorExtra.branco : Cor.verde;
+    final corTexto = cheia ? CorExtra.branco : Cor.texto;
+    final marca = switch (estado) {
+      EstadoOpcao.certa => Icones.certo,
+      EstadoOpcao.errada => Icones.fechar,
+      _ => null,
+    };
+    final linha = Container(
+      constraints: const BoxConstraints(minHeight: Altura.linha - 2),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: fundo,
+        borderRadius: BorderRadius.circular(_raio),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: _larguraLetra,
+            child: Text(
+              letra,
+              style: Letra.botao.copyWith(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: corLetra,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              texto,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: Letra.botao.copyWith(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: corTexto,
+              ),
+            ),
+          ),
+          if (marca != null) ...[
+            const SizedBox(width: 8),
+            Icone(marca, cor: CorExtra.branco, tamanho: 22, espessura: 3),
+          ],
+        ],
+      ),
+    );
+    return Tocavel(
+      onTap: onTap,
+      rotulo: _rotulo,
+      child: Opacity(opacity: apagada ? 0.45 : 1, child: linha),
+    );
+  }
+}

@@ -13,18 +13,29 @@ void main() {
     ),
   );
 
-  testWidgets('o ícone diz «Dondza» ao leitor de ecrã', (tester) async {
+  testWidgets('o logo diz «Dondza» ao leitor de ecrã', (tester) async {
     final semantica = tester.ensureSemantics();
-    await mostrar(tester, const IconeDondza());
+    await mostrar(tester, const LogoDondza());
     expect(find.bySemanticsLabel('Dondza'), findsOneWidget);
-    expect(tester.getSize(find.byType(IconeDondza)), const Size(46, 46));
     semantica.dispose();
   });
 
-  testWidgets('a palavra não cresce com a letra do telemóvel', (tester) async {
-    await mostrar(tester, const PalavraDondza(tamanho: 40));
-    final texto = tester.widget<Text>(find.text('Dondza'));
-    expect(texto.textScaler, TextScaler.noScaling);
-    expect(tester.getSize(find.text('Dondza')).height, 40);
+  testWidgets('o nome tem 0,6 do ícone e fica a 0,26 dele', (tester) async {
+    await mostrar(tester, const LogoDondza(altura: 50));
+    final tamanho = tester.getSize(find.byType(LogoDondza));
+    // Ícone 50 + intervalo 13 + nome de 30 de altura (largura pela caixa
+    // do SVG), mesmo com a letra do telemóvel a 200 %.
+    expect(tamanho.height, 50);
+    expect(tamanho.width, closeTo(50 + 13 + 30 * 3226.4 / 695, 0.01));
+  });
+
+  testWidgets('sem ícone, o nome tem a altura toda', (tester) async {
+    await mostrar(
+      tester,
+      const LogoDondza(altura: 40, comIcone: false, cor: CorLogo.branco),
+    );
+    final tamanho = tester.getSize(find.byType(LogoDondza));
+    expect(tamanho.height, 40);
+    expect(tamanho.width, closeTo(40 * 3226.4 / 695, 0.01));
   });
 }

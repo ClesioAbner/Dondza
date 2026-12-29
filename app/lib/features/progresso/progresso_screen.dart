@@ -331,7 +331,6 @@ class _Comecar extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 12, Margem.ecra, 16),
           child: Botao(
             'Partir',
-            relevo: true,
             onTap: () => context.go(Rotas.percebe(ResumoInicio.primeira)),
           ),
         ),
@@ -389,7 +388,6 @@ class _BoletimEDondo extends ConsumerWidget {
                     const SizedBox(height: 12),
                     Botao(
                       'Marrar $nome',
-                      relevo: true,
                       onTap: () => context.go(Rotas.percebe(fraca.disciplina)),
                     ),
                   ],

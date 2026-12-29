@@ -90,7 +90,7 @@ class FimRonda extends StatelessWidget {
                   ),
                 ),
               ),
-              Botao('Jogar outra vez', relevo: true, onTap: onJogarOutraVez),
+              Botao('Jogar outra vez', onTap: onJogarOutraVez),
               const SizedBox(height: 8),
               Botao.texto('Voltar', onTap: onVoltar),
             ],

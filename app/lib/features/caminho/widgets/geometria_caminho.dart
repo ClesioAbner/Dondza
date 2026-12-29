@@ -2,30 +2,36 @@ import 'dart:ui';
 
 import '../domain/caminho.dart';
 
-/// As medidas do mapa do Caminho (T1–T3), no tamanho do design.
-///
-/// No HTML, a estrada é um SVG de 393 × 600 a 72 do fundo da área do mapa,
-/// e os nós estão por cima, centrados nos pontos onde as curvas se juntam.
-/// Aqui tudo fica numa caixa de [largura] × [altura] (a área do mapa no
-/// ecrã de 852), que encolhe quando o ecrã é mais pequeno.
+/// As medidas do mapa do caminho (`2-caminho`), no tamanho do design: uma
+/// zona de [largura] × [altura] logo abaixo dos separadores, que encolhe
+/// junta nos ecrãs estreitos (`PROMPT.md`, secção 2.1).
 abstract final class GeometriaCaminho {
   static const largura = 393.0;
+  static const altura = 600.0;
 
-  /// 852 menos a barra de estado (40), a pega (20), o topo (52) e as abas
-  /// (56).
-  static const altura = 684.0;
+  /// O meio da zona: os passos à esquerda dele têm o nome à direita e o
+  /// Dondo à esquerda (fora da curva), e ao contrário.
+  static const _meio = largura / 2;
 
-  /// Onde começa o SVG da estrada, de cima: `bottom:72px`, 600 de altura.
-  static const _topoEstrada = altura - 72 - 600;
+  /// O índice da estrela (o fim do nível), depois dos 5 passos.
+  static const estrela = RegrasCaminho.passosPorNivel;
 
   /// O diâmetro de cada nó.
   static const diametroNo = 68.0;
 
-  /// A mascote tem 80 × 80 e os pés 14 acima do centro do nó.
-  static const tamanhoMascote = 80.0;
-  static const _pesAcima = 14.0;
+  /// O Dondo ao lado do passo em curso: 88 × 88, 75 para fora do centro
+  /// do passo e 12 acima.
+  static const tamanhoDondo = 88.0;
+  static const _dondoAoLado = 75.0;
+  static const _dondoAcima = 12.0;
 
-  /// Os centros dos nós (lições 1–5 e o ★), em coordenadas do SVG.
+  /// O nome do passo: até 150 de largura, a 12 da bolinha.
+  static const larguraNome = 150.0;
+  static const _nomeAfastado = 12.0;
+  static const _alturaNome = 60.0;
+
+  /// Os centros dos nós (passos 1–5 e a estrela), em coordenadas do SVG
+  /// (`PROMPT.md`, secção 2.1).
   static const _pontos = [
     Offset(100, 520),
     Offset(250, 435),
@@ -44,10 +50,11 @@ abstract final class GeometriaCaminho {
     (Offset(150, 115), Offset(245, 130)),
   ];
 
-  static Offset _naCaixa(Offset ponto) => ponto.translate(0, _topoEstrada);
+  /// O centro do nó [no] (0–5).
+  static Offset centro(int no) => _pontos[no];
 
-  /// O centro do nó [no] (0–5), na caixa.
-  static Offset centro(int no) => _naCaixa(_pontos[no]);
+  /// Se o nó [no] está à esquerda do meio.
+  static bool aEsquerda(int no) => centro(no).dx < _meio;
 
   /// A estrada inteira, do nó 1 ao ★.
   static final Path estrada = _estrada();
@@ -56,8 +63,8 @@ abstract final class GeometriaCaminho {
     final inicio = centro(0);
     final caminho = Path()..moveTo(inicio.dx, inicio.dy);
     for (final (i, (c1, c2)) in _controlos.indexed) {
-      final a = _naCaixa(c1);
-      final b = _naCaixa(c2);
+      final a = c1;
+      final b = c2;
       final fim = centro(i + 1);
       caminho.cubicTo(a.dx, a.dy, b.dx, b.dy, fim.dx, fim.dy);
     }
@@ -77,8 +84,8 @@ abstract final class GeometriaCaminho {
     for (var i = 0; i < _controlos.length; i++) {
       final a = centro(i);
       final (c1, c2) = _controlos[i];
-      final p1 = _naCaixa(c1);
-      final p2 = _naCaixa(c2);
+      final p1 = c1;
+      final p2 = c2;
       final b = centro(i + 1);
       final curva = Path()
         ..moveTo(a.dx, a.dy)
@@ -89,8 +96,7 @@ abstract final class GeometriaCaminho {
   }
 
   /// A distância ao longo da estrada até ao nó [no].
-  static double distanciaAte(int no) =>
-      _ateAoNo[no.clamp(0, RegrasCaminho.nos - 1)];
+  static double distanciaAte(int no) => _ateAoNo[no.clamp(0, estrela)];
 
   /// O ponto da estrada a [distancia] do início.
   static Offset pontoEm(double distancia) =>
@@ -101,13 +107,37 @@ abstract final class GeometriaCaminho {
   static Path ate(double distancia) =>
       _medida.extractPath(0, distancia.clamp(0, comprimento));
 
-  /// Onde a mascote se desenha quando está no ponto [pe] da estrada.
-  static Rect mascoteEm(Offset pe) => Rect.fromLTWH(
-    pe.dx - tamanhoMascote / 2,
-    pe.dy - _pesAcima - tamanhoMascote,
-    tamanhoMascote,
-    tamanhoMascote,
+  /// O centro do Dondo quando está no nó [no]: do lado de fora da curva,
+  /// sem sair da zona.
+  static Offset dondo(int no) {
+    final c = centro(no);
+    final x = c.dx + (aEsquerda(no) ? -_dondoAoLado : _dondoAoLado);
+    const metade = tamanhoDondo / 2;
+    return Offset(x.clamp(metade, largura - metade), c.dy - _dondoAcima);
+  }
+
+  /// O quadrado do Dondo com o centro em [centro].
+  static Rect dondoEm(Offset centro) => Rect.fromCenter(
+    center: centro,
+    width: tamanhoDondo,
+    height: tamanhoDondo,
   );
+
+  /// Onde fica o nome do passo [no]: do lado de dentro da curva, centrado na
+  /// altura da bolinha.
+  static Rect nome(int no) {
+    final c = centro(no);
+    const afastado = diametroNo / 2 + _nomeAfastado;
+    final esquerda = aEsquerda(no)
+        ? c.dx + afastado
+        : c.dx - afastado - larguraNome;
+    return Rect.fromLTWH(
+      esquerda,
+      c.dy - _alturaNome / 2,
+      larguraNome,
+      _alturaNome,
+    );
+  }
 
   /// O quadrado do nó [no].
   static Rect no(int no) =>

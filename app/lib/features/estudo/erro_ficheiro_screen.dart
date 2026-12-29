@@ -37,7 +37,6 @@ class EcraErroFicheiro extends ConsumerWidget {
         children: [
           Botao(
             'Escolher outro ficheiro',
-            relevo: true,
             onTap: () =>
                 enviarDocumento(context, ref, abrir: AbrirSessao.substituir),
           ),

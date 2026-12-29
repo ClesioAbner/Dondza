@@ -100,11 +100,7 @@ class _EstadoLista extends ConsumerState<_Lista> {
               style: Letra.corpo.copyWith(fontSize: 14, height: 1.55),
             ),
           ),
-          Botao(
-            'Apagar',
-            relevo: true,
-            onTap: () => Navigator.of(context).pop(true),
-          ),
+          Botao('Apagar', onTap: () => Navigator.of(context).pop(true)),
           const SizedBox(height: 4),
           Botao.texto('Cancelar', onTap: () => Navigator.of(context).pop()),
         ],

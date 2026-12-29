@@ -15,6 +15,18 @@ import 'package:flutter_riverpod/misc.dart';
 
 import 'sessao.dart';
 
+/// Um caminho com os níveis antes de [nivel] feitos e os [passados]
+/// primeiros passos de [nivel].
+ProgressoCaminho progressoAte(NivelTrilha nivel, int passados) =>
+    ProgressoCaminho(
+      passados: {
+        for (final n in NivelTrilha.values)
+          for (var p = 1; p <= RegrasCaminho.passosPorNivel; p++)
+            if (n.index < nivel.index || (n == nivel && p <= passados))
+              ProgressoCaminho.chave(n, p),
+      },
+    );
+
 /// O Caminho de Matemática em [progresso].
 List<Override> caminhoMat(ProgressoCaminho progresso) => [
   repositorioCaminhoProvider.overrideWithValue(
@@ -51,18 +63,19 @@ const fimResultado = FimLicao(
   resumo: ResumoNivel(licoes: 2, xp: 80, certas: 8, respondidas: 10),
 );
 
-/// O Subiu do PNG: «5/5 lições», «200 XP», «80%».
+/// O Subiu do PNG: «5/5 lições», «200 XP», «80%»: passou o passo 5.
 const fimExame = FimLicao(
   disciplina: 'mat',
   nomeDisciplina: 'Matemática',
   nivel: NivelTrilha.iniciante,
   resultado: ResultadoLicao(
-    no: RegrasCaminho.exame,
-    certas: 4,
-    total: 5,
+    no: 4,
+    certas: 8,
+    total: 10,
     tempo: Duration(minutes: 2),
   ),
   avancou: true,
+  acabouNivel: true,
   resumo: ResumoNivel(licoes: 5, xp: 200, certas: 24, respondidas: 30),
 );
 

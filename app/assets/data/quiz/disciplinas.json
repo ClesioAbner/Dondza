@@ -788,6 +788,13 @@
       ]
     },
     {
+      "id": "bio",
+      "nome": "Biologia",
+      "imagem": "disciplinas/disc_biologia.png",
+      "temas": "Plantas, corpo humano, seres vivos",
+      "perguntas": []
+    },
+    {
       "id": "qui",
       "nome": "Química",
       "imagem": "ic_quimica.svg",

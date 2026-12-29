@@ -34,11 +34,7 @@ class EcraRelatorio extends ConsumerWidget {
         ],
         _ => [const Expanded(child: ACarregar())],
       },
-      rodape: Botao(
-        'Ver a semana',
-        relevo: true,
-        onTap: () => context.go(Rotas.progresso),
-      ),
+      rodape: Botao('Ver a semana', onTap: () => context.go(Rotas.progresso)),
     );
   }
 

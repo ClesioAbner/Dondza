@@ -125,7 +125,7 @@ void main() {
     final bundle = _BundleQueFalhaUmaVez();
     final repositorio = RepositorioQuizLocal(bundle: bundle);
     await expectLater(repositorio.disciplinas(), throwsA(isA<FlutterError>()));
-    expect(await repositorio.disciplinas(), hasLength(12));
+    expect(await repositorio.disciplinas(), hasLength(13));
     expect(
       await repositorio.novaRonda(const FonteDisciplina('his')),
       hasLength(10),

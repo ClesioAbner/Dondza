@@ -1,4 +1,3 @@
-import '../../../core/nivel_trilha.dart';
 import '../../caminho/domain/caminho.dart';
 import 'disciplina.dart';
 
@@ -20,18 +19,17 @@ class Caderno {
   String get id => disciplina.id;
   String get nome => disciplina.nome;
 
-  /// Já respondeu a perguntas desta disciplina, ou já avançou no Caminho.
-  bool get comecado =>
-      usos > 0 || caminho.passo > 0 || caminho.nivel != NivelTrilha.iniciante;
+  /// Já respondeu a perguntas desta disciplina, ou já passou um passo.
+  bool get comecado => usos > 0 || caminho.comecado;
 
-  /// A lição em curso no nível, de 1 a 5 (o exame e o fim contam como 5).
-  int get licao => (caminho.passo + 1).clamp(1, RegrasCaminho.licoesPorNivel);
+  /// O passo em curso no nível, de 1 a 5 (o fim conta como 5).
+  int get licao => (caminho.passo + 1).clamp(1, RegrasCaminho.passosPorNivel);
 
-  /// As lições do nível já feitas (os traços cheios do cartão).
-  int get feitas => caminho.passo.clamp(0, RegrasCaminho.licoesPorNivel);
+  /// Os passos do nível já passados (os traços cheios do cartão).
+  int get feitas => caminho.passo.clamp(0, RegrasCaminho.passosPorNivel);
 
   /// «3 de 5».
-  String get textoLicao => '$licao de ${RegrasCaminho.licoesPorNivel}';
+  String get textoLicao => '$licao de ${RegrasCaminho.passosPorNivel}';
 
   /// «Iniciante, 3 de 5», ou «Por começar».
   String get textoNivel =>

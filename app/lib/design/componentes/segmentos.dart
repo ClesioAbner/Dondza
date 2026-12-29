@@ -139,10 +139,11 @@ class _Aba extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (icone != null && !escolhida) ...[
+            // Escolhido, o ícone vai na cor do texto (o visto do nível feito).
+            if (icone != null) ...[
               Icone(
                 icone,
-                cor: opcao.corIcone,
+                cor: escolhida ? corTexto : opcao.corIcone,
                 tamanho: 14,
                 espessura: opcao.espessuraIcone,
               ),

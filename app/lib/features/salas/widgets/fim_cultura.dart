@@ -148,7 +148,6 @@ class FimDaCultura extends StatelessWidget {
                 ),
                 child: Botao(
                   ultima ? 'Continuar' : 'Próxima bandeira',
-                  relevo: true,
                   onTap: onSeguinte,
                 ),
               ),

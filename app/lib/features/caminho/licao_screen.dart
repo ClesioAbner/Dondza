@@ -16,9 +16,9 @@ import '../disciplinas/widgets/painel_resposta.dart';
 import 'controlador_caminho.dart';
 import 'domain/caminho.dart';
 
-/// Pergunta: uma lição do Caminho, com as perguntas do nível, em ecrã
+/// A Marra de um passo do caminho: as 10 perguntas do passo, em ecrã
 /// inteiro e fundo branco. Escolher → Verificar → certa ou errada →
-/// Continuar. Depois da última, a lição conta no Caminho e abre o
+/// Continuar. Depois da última, a Marra conta no caminho e abre o
 /// Resultado.
 class EcraLicao extends ConsumerStatefulWidget {
   const EcraLicao({
@@ -31,7 +31,7 @@ class EcraLicao extends ConsumerStatefulWidget {
   final String disciplina;
   final NivelTrilha nivel;
 
-  /// 0–4 as lições, [RegrasCaminho.exame] o exame.
+  /// O passo, de 0 a 4 (o passo 1 é o 0).
   final int no;
 
   @override
@@ -45,8 +45,26 @@ class _EstadoLicao extends ConsumerState<EcraLicao> {
   /// A lição já está a ser contada: outro toque não conta outra vez.
   var _aAcabar = false;
 
-  FonteLicao get _fonte =>
-      FonteLicao(disciplina: widget.disciplina, nivel: widget.nivel);
+  /// Um passo fechado não se abre: nem por link, nem pelo botão voltar.
+  late final bool _aberto = ref
+      .read(caminhoProvider(widget.disciplina))
+      .podeJogar(widget.nivel, widget.no + 1);
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_aberto) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.go(Rotas.caminho(widget.disciplina));
+      });
+    }
+  }
+
+  FonteLicao get _fonte => FonteLicao(
+    disciplina: widget.disciplina,
+    nivel: widget.nivel,
+    passo: widget.no + 1,
+  );
 
   void _sair() => context.voltarOuIr(Rotas.caminho(widget.disciplina));
 
@@ -79,6 +97,7 @@ class _EstadoLicao extends ConsumerState<EcraLicao> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_aberto) return const Scaffold(body: ACarregar());
     final ronda = ref.watch(controladorRondaProvider(_fonte));
     return Scaffold(
       backgroundColor: CorExtra.branco,

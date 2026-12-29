@@ -75,12 +75,11 @@ void main() {
     await esperar(tester);
   }
 
-  testWidgets('Jogar → Sala da turma → Criar sala → Sala → Pódio → de novo', (
+  testWidgets('Jogar → Criar uma sala → Sala → Pódio → de novo', (
     tester,
   ) async {
     await abrir(tester, Rotas.jogar, extra: comSalas(salasTeste()));
-    await tocar(tester, 'Sala da turma');
-    await tocar(tester, 'Criar sala');
+    await tocar(tester, 'Criar uma sala');
     await esperar(tester);
     // A sala abre logo, com o código a giz e o jogo por omissão.
     expect(find.byType(EcraSala), findsOneWidget);
@@ -151,8 +150,7 @@ void main() {
       RepositorioSalas salas,
     ) async {
       await abrir(tester, Rotas.jogar, extra: comSalas(salas));
-      await tocar(tester, 'Sala da turma');
-      await tocar(tester, 'Entrar com código');
+      await tocar(tester, 'Entrar numa sala');
     }
 
     testWidgets('um código sem sala diz o erro', (tester) async {
@@ -188,7 +186,8 @@ void main() {
       // Sem os 6 algarismos, «Entrar» não faz nada.
       await tester.enterText(find.byType(EditableText), '4829');
       await tocar(tester, 'Entrar');
-      expect(find.text('Entrar numa sala'), findsOneWidget);
+      // A folha do código continua aberta.
+      expect(find.byType(EditableText), findsOneWidget);
 
       await tester.enterText(find.byType(EditableText), codigoPng);
       // O botão só se activa no frame seguinte.
@@ -465,7 +464,7 @@ void main() {
           repositorioDuelosProvider.overrideWithValue(duelosTeste()),
         ],
       );
-      await tocar(tester, 'Duelo de bandeiras');
+      await tocar(tester, 'Bandeiras');
       await settleImages(tester);
       expect(find.byType(EcraJogoGrupo), findsOneWidget);
       expect(find.text('1/8'), findsOneWidget);
@@ -510,7 +509,7 @@ void main() {
       }
       await tocar(tester, 'Voltar a Jogar');
       expect(find.byType(EcraJogar), findsOneWidget);
-      expect(find.text('Duelo de bandeiras'), findsOneWidget);
+      expect(find.text('Bandeiras'), findsOneWidget);
     });
   });
 
@@ -563,9 +562,8 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await abrir(tester, Rotas.jogar, extra: comSalas(salasTeste()));
-    await tocar(tester, 'Sala da turma');
-    await tocar(tester, 'Entrar com código');
-    expect(find.text('Entrar numa sala'), findsOneWidget);
+    await tocar(tester, 'Entrar numa sala');
+    expect(find.byType(EditableText), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
