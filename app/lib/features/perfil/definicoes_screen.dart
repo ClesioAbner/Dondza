@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
-import '../../core/account/email.dart';
-import '../../core/account/perfil.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/conta/email.dart';
+import '../../core/conta/perfil.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
 import '../lembretes/pedir_lembrete.dart';
@@ -64,13 +64,13 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
 
   @override
   Widget build(BuildContext context) {
-    final perfil = ref.watch(contaProvider).profile;
+    final perfil = ref.watch(contaProvider).perfil;
     if (perfil == null) return const SizedBox.shrink();
     final permitido = ref.watch(permissaoNotificacoesProvider).value ?? true;
 
     return EcraPasso(
       titulo: 'Definições',
-      onVoltar: () => context.popOrGo(Rotas.perfil),
+      onVoltar: () => context.voltarOuIr(Rotas.perfil),
       filhos: [
         const SizedBox(height: 8),
         GrupoLinhas(
@@ -79,16 +79,16 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
             LinhaGrupo(
               icone: Icones.alvo,
               titulo: 'Meta diária',
-              valor: '${perfil.dailyQuestions} perguntas',
+              valor: '${perfil.metaDiaria} perguntas',
               onTap: () => _mudarMeta(perfil),
             ),
             LinhaGrupo(
               icone: Icones.sino,
               titulo: 'Lembrete',
-              subtitulo: 'Todos os dias às ${textoHora(perfil.reminderHour)}',
+              subtitulo: 'Todos os dias às ${textoHora(perfil.horaLembrete)}',
               onTap: () => _mudarHora(perfil),
               fim: Interruptor(
-                ligado: permitido && perfil.reminder,
+                ligado: permitido && perfil.lembrete,
                 rotulo: 'Lembrete',
                 onChanged: (ligar) => _lembrete(perfil, ligar),
               ),
@@ -196,7 +196,7 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
   Future<void> _sair(Perfil perfil) async {
     final sair = await abrirFolhaSair(context, perfil.entrada);
     if (sair != true || !mounted) return;
-    ref.read(contaProvider.notifier).signOut();
+    ref.read(contaProvider.notifier).sair();
     context.go(Rotas.capa);
   }
 
@@ -221,18 +221,18 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
   }
 
   void _mudarPerfil(Perfil Function(Perfil) mudanca) =>
-      ref.read(contaProvider.notifier).update(mudanca);
+      ref.read(contaProvider.notifier).actualizar(mudanca);
 
   Future<void> _mudarMeta(Perfil perfil) async {
     final meta = await abrirFolhaEscolha(
       context,
       titulo: 'Meta diária',
       opcoes: EcraDefinicoes.metas,
-      atual: perfil.dailyQuestions,
+      atual: perfil.metaDiaria,
       texto: (n) => '$n',
     );
     if (meta == null) return;
-    _mudarPerfil((p) => p.copyWith(dailyQuestions: meta));
+    _mudarPerfil((p) => p.copyWith(metaDiaria: meta));
   }
 
   /// Tocar na linha do Lembrete: muda a hora; com o lembrete ligado, passa
@@ -242,12 +242,12 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
       context,
       titulo: 'Hora do lembrete',
       opcoes: EcraDefinicoes.horas,
-      atual: perfil.reminderHour,
+      atual: perfil.horaLembrete,
       texto: textoHora,
     );
     if (hora == null) return;
-    _mudarPerfil((p) => p.copyWith(reminderHour: hora));
-    if (perfil.reminder) {
+    _mudarPerfil((p) => p.copyWith(horaLembrete: hora));
+    if (perfil.lembrete) {
       await semFalhar(() => ref.read(servicoLembretesProvider).agendar(hora));
     }
   }
@@ -258,12 +258,12 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
     final servico = ref.read(servicoLembretesProvider);
     if (!ligar) {
       await semFalhar(servico.cancelar);
-      _mudarPerfil((p) => p.copyWith(reminder: false));
+      _mudarPerfil((p) => p.copyWith(lembrete: false));
       return;
     }
     if (!await _comLicenca()) return;
-    await semFalhar(() => servico.agendar(perfil.reminderHour));
-    _mudarPerfil((p) => p.copyWith(reminder: true));
+    await semFalhar(() => servico.agendar(perfil.horaLembrete));
+    _mudarPerfil((p) => p.copyWith(lembrete: true));
   }
 
   /// O interruptor dos Desafios dos amigos: ligar também pede a licença.
@@ -285,9 +285,9 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
       return false;
     }
     // Com a licença nova, o lembrete que já estava ligado passa a avisar.
-    final perfil = ref.read(contaProvider).profile;
-    if (perfil != null && perfil.reminder) {
-      await semFalhar(() => servico.agendar(perfil.reminderHour));
+    final perfil = ref.read(contaProvider).perfil;
+    if (perfil != null && perfil.lembrete) {
+      await semFalhar(() => servico.agendar(perfil.horaLembrete));
     }
     return true;
   }

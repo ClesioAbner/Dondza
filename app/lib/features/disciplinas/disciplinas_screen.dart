@@ -11,7 +11,7 @@ import 'data/repositorio_quiz.dart';
 import 'domain/caderno.dart';
 import 'widgets/pilha_cadernos.dart';
 
-/// Disciplinas (`actualizacao-fluxo → 2-disciplinas`): «Os teus cadernos»,
+/// Disciplinas (design → 2-disciplinas): «Os teus cadernos»,
 /// o cartão «Volta ao mundo» com o Dondo sentado em cima, e os 12 cadernos
 /// numa pilha.
 class EcraDisciplinas extends ConsumerWidget {
@@ -44,7 +44,7 @@ class EcraDisciplinas extends ConsumerWidget {
 
 Widget _topo(BuildContext context) => Padding(
   padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
-  child: Topo(onVoltar: () => context.popOrGo(Rotas.inicio)),
+  child: Topo(onVoltar: () => context.voltarOuIr(Rotas.inicio)),
 );
 
 class _Conteudo extends StatelessWidget {

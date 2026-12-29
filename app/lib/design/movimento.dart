@@ -28,10 +28,6 @@ abstract final class Movimento {
   static const escalaSurgir = 0.6;
   static const curvaRessalto = Cubic(0.2, 0.9, 0.3, 1.4);
 
-  /// `.zoom`: de 108 % a 100 % em 1,6 s.
-  static const zoom = Duration(milliseconds: 1600);
-  static const escalaZoom = 1.08;
-
   /// `.float`: sobe 8 dp e volta, em 3 s (1,5 s para cada lado).
   static const flutuar = Duration(milliseconds: 1500);
   static const subidaFlutuar = 8.0;
@@ -99,17 +95,6 @@ extension EfeitosMovimento on Widget {
           duration: Movimento.surgir,
           curve: Movimento.curvaRessalto,
         );
-  }
-
-  /// `.zoom`: uma foto que se afasta devagar de 108 % para 100 %.
-  Widget aproximar(BuildContext context) {
-    if (context.semMovimento) return this;
-    return animate().scaleXY(
-      begin: Movimento.escalaZoom,
-      end: 1,
-      duration: Movimento.zoom,
-      curve: Movimento.curva,
-    );
   }
 
   /// `.grow`: enche da esquerda para a direita.

@@ -21,7 +21,7 @@ import 'sessao.dart';
 List<DiaEstudo> seteDiasSeguidos() => [
   for (var i = 6; i >= 0; i--)
     DiaEstudo(
-      dia: DateTime(testNow.year, testNow.month, testNow.day - i),
+      dia: DateTime(agoraTeste.year, agoraTeste.month, agoraTeste.day - i),
       respostas: 10,
       certas: 7,
     ),

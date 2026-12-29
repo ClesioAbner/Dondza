@@ -35,5 +35,5 @@ class Caderno {
 
   /// «Iniciante, 3 de 5», ou «Por começar».
   String get textoNivel =>
-      comecado ? '${caminho.nivel.label}, $textoLicao' : 'Por começar';
+      comecado ? '${caminho.nivel.texto}, $textoLicao' : 'Por começar';
 }

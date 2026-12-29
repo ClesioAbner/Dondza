@@ -16,13 +16,13 @@ class ControladorRegisto extends Notifier<List<DiaEstudo>> {
 
   /// Conta uma resposta de hoje; com [disciplina], também no Relatório.
   Future<void> registar({required bool certa, String? disciplina}) async {
-    final hoje = dayOf(ref.read(relogioProvider)());
+    final hoje = diaDe(ref.read(relogioProvider)());
     final limite = DateTime(hoje.year, hoje.month, hoje.day - diasGuardados);
     final outros = [
       for (final dia in state)
-        if (dayOf(dia.dia) != hoje && dia.dia.isAfter(limite)) dia,
+        if (diaDe(dia.dia) != hoje && dia.dia.isAfter(limite)) dia,
     ];
-    final deHoje = state.where((d) => dayOf(d.dia) == hoje).firstOrNull;
+    final deHoje = state.where((d) => diaDe(d.dia) == hoje).firstOrNull;
     state = [
       ...outros,
       (deHoje ?? DiaEstudo(dia: hoje, respostas: 0, certas: 0)).mais(

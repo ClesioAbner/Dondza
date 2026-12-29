@@ -1,8 +1,8 @@
 // Capturas dos ecrãs do fluxo novo, para comparar com
-// `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png` (393 × 852, com 40 dp de
+// o PNG do design com o mesmo ID (393 × 852, com 40 dp de
 // barra de estado e 20 dp de barra de gestos).
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/perfil.dart';
+import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:flutter/rendering.dart';
@@ -84,7 +84,7 @@ void main() {
         await pumpDondza(
           tester,
           Rotas.splash,
-          overrides: sessao(profile: null),
+          overrides: sessao(perfil: null),
           bottomInset: _gestos,
         );
         // O Dondo carrega fora do relógio falso, que só anda 0,6 s: antes
@@ -180,7 +180,7 @@ void main() {
         tester,
         Rotas.perfil,
         'PerfilSemClasse',
-        perfil: const Perfil(name: 'Tomás Cossa', email: 'tomas@gmail.com'),
+        perfil: const Perfil(nome: 'Tomás Cossa', email: 'tomas@gmail.com'),
       ),
     );
   });

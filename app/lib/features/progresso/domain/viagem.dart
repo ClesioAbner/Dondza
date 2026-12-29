@@ -1,5 +1,5 @@
 /// A viagem do Progresso: de Maputo a Pemba, uma província por etapa de
-/// XP (`actualizacao-fluxo → 5-progresso`).
+/// XP (design → 5-progresso).
 library;
 
 /// As regras da viagem, num só sítio.

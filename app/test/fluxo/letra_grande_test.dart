@@ -64,7 +64,7 @@ void main() {
         tester,
         rota,
         overrides: [
-          ...(semConta.contains(rota) ? sessao(profile: null) : sessao()),
+          ...(semConta.contains(rota) ? sessao(perfil: null) : sessao()),
           ...quizPng(),
         ],
       );

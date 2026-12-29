@@ -48,7 +48,7 @@ class _EstadoLicao extends ConsumerState<EcraLicao> {
   FonteLicao get _fonte =>
       FonteLicao(disciplina: widget.disciplina, nivel: widget.nivel);
 
-  void _sair() => context.popOrGo(Rotas.caminho(widget.disciplina));
+  void _sair() => context.voltarOuIr(Rotas.caminho(widget.disciplina));
 
   /// «Continuar»: a pergunta seguinte, ou o fim da lição.
   Future<void> _continuar(Ronda ronda) async {

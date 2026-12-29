@@ -1,28 +1,28 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/estudo/a_criar_screen.dart';
 import '../features/estudo/erro_ficheiro_screen.dart';
 import '../features/estudo/estudo_screen.dart';
 import '../features/estudo/fim_estudo_screen.dart';
-import '../features/estudo/gerar_screen.dart';
-import '../features/estudo/opcoes_screen.dart';
+import '../features/estudo/nova_sessao_screen.dart';
 import '../features/estudo/reportar_screen.dart';
 import 'paginas.dart';
 import 'rotas.dart';
 
-/// Fluxo 5, estudar com documentos: Opcoes → Gerar → QuizDoc / Aberta →
+/// Fluxo 5, estudar com documentos: Nova sessão → A criar → QuizDoc / Aberta →
 /// FimEstudo, com Reportar e os erros do ficheiro. Em ecrã inteiro, sem a
 /// barra das abas.
 List<GoRoute> rotasEstudo() {
   GoRoute rota(String caminho, Widget Function(GoRouterState) ecra) => GoRoute(
     path: caminho,
-    pageBuilder: (_, state) => fadePage(state, ecra(state)),
+    pageBuilder: (_, state) => paginaSuave(state, ecra(state)),
   );
   String id(GoRouterState state) => state.pathParameters['id']!;
 
   return [
-    rota(Rotas.estudoOpcoes, (_) => const EcraOpcoes()),
-    rota(Rotas.estudoGerar, (_) => const EcraGerar()),
+    rota(Rotas.estudoSessao, (_) => const EcraNovaSessao()),
+    rota(Rotas.estudoCriar, (_) => const EcraACriar()),
     rota(
       Rotas.estudoErroSegmento,
       (state) => EcraErroFicheiro(scan: state.pathParameters['tipo'] == 'scan'),

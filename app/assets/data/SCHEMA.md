@@ -50,7 +50,7 @@ aos `assets` do `pubspec.yaml`.
 | `id` | Nome da pasta em `perguntas/`. Não muda depois de publicado. |
 | `sigla` | 3 letras usadas nos ids das perguntas (ex.: `fis`). |
 | `nome`, `descricao` | Texto do cartão no J02. |
-| `icone` | Ficheiro em `assets/img/` (vem de `dondza-design/assets/img/ic_*.png`). `null` se o design ainda não tem ícone: a app mostra o globo (`ic_cultura.png`). |
+| `icone` | Ficheiro em `assets/img/` (os `ic_*.png` do design). `null` se o design ainda não tem ícone: a app mostra o globo (`ic_cultura.png`). |
 | `sinonimos` | Ids de temas antigos que abrem esta disciplina (ex.: `cultura`, o tema geral das batalhas, abre `mocambique`). |
 | `niveis` | Para cada nível, as unidades por ordem: `id` e `nome`. |
 | `emBreve` | Nota por baixo da grelha do J02. |

@@ -28,12 +28,12 @@ class _EstadoLiga extends ConsumerState<EcraLiga> {
     final lugares = ref.watch(classificacaoProvider(_ambito));
     return EcraPasso(
       titulo: 'Liga',
-      onVoltar: () => context.popOrGo(Rotas.perfil),
+      onVoltar: () => context.voltarOuIr(Rotas.perfil),
       filhos: [
         const SizedBox(height: 8),
         Segmentos(
           escolhida: _ambito.index,
-          opcoes: [for (final a in Ambito.values) Segmento(a.label)],
+          opcoes: [for (final a in Ambito.values) Segmento(a.texto)],
           onEscolher: (i) => setState(() => _ambito = Ambito.values[i]),
         ),
         const SizedBox(height: 14),
@@ -51,7 +51,7 @@ class _EstadoLiga extends ConsumerState<EcraLiga> {
   }
 
   List<Widget> _lista(Liga liga, List<Lugar> lugares) {
-    final sobem = _ambito == Ambito.liga ? liga.promoted : 0;
+    final sobem = _ambito == Ambito.liga ? liga.sobem : 0;
     return [
       if (_ambito == Ambito.liga) ...[
         _CartaoLiga(liga).entrar(context),
@@ -70,14 +70,15 @@ class _EstadoLiga extends ConsumerState<EcraLiga> {
                 lugar: i + 1,
                 pessoa: lugar,
                 nome: switch (_ambito) {
-                  Ambito.escola when lugar.me => '${lugar.name} (a tua turma)',
-                  _ => lugar.label,
+                  Ambito.escola when lugar.souEu =>
+                    '${lugar.nome} (a tua turma)',
+                  _ => lugar.texto,
                 },
                 sobe: i < sobem,
                 foto: _ambito != Ambito.escola,
               ),
               if (i + 1 == sobem && i + 1 < lugares.length)
-                LinhaSobem(liga: liga.nextLeague),
+                LinhaSobem(liga: liga.ligaSeguinte),
             ],
           ],
         ),
@@ -107,9 +108,9 @@ class _CartaoLiga extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(liga.league, style: Letra.tituloCartao),
+                  Text(liga.nome, style: Letra.tituloCartao),
                   const SizedBox(height: 2),
-                  Text(liga.summary, style: Letra.apoio),
+                  Text(liga.resumo, style: Letra.apoio),
                 ],
               ),
             ),

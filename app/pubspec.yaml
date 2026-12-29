@@ -47,14 +47,13 @@ flutter:
     # O ícone da Dondza dentro da app (gerado por marca/preparar_marca.ps1).
     - assets/img/marca/
     - assets/licencas/
-    # Os .json um a um: SCHEMA.md e o banco antigo (assets/data/perguntas,
-    # a passar para o quiz) não vão dentro da app.
-    - assets/data/disciplinas.json
+    # Os .json um a um: SCHEMA.md e o banco antigo (assets/data/disciplinas.json
+    # e assets/data/perguntas, a passar para o quiz) não vão dentro da app.
     - assets/data/liga.json
     - assets/data/numeros_perfil.json
-    # Disciplinas e jogos do fluxo novo (dondza-fluxo/dados).
+    # Disciplinas, perguntas e jogos do caminho.
     - assets/data/quiz/
-    # Explicações e perguntas de aquecimento (actualizacao-fluxo/dados).
+    # Explicações e perguntas de aquecimento (Percebe e Experimenta).
     - assets/data/aprender/
     # Volta ao mundo, mapa de Moçambique e cultura das bandeiras.
     - assets/data/mundo/

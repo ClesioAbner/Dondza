@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/settings/definicoes.dart';
-import '../../core/settings/repositorio_definicoes.dart';
+import '../../core/definicoes/definicoes.dart';
+import '../../core/definicoes/repositorio_definicoes.dart';
 import '../../design/design.dart';
 
 /// Privacidade e dados (Definições):
@@ -21,18 +21,18 @@ class EcraPrivacidade extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final escolhas = ref.watch(definicoesProvider);
-    final mudar = ref.read(definicoesProvider.notifier).update;
+    final mudar = ref.read(definicoesProvider.notifier).actualizar;
     return EcraPasso(
       titulo: 'Privacidade e dados',
-      onVoltar: () => context.popOrGo(Rotas.definicoes),
+      onVoltar: () => context.voltarOuIr(Rotas.definicoes),
       filhos: [
         const SizedBox(height: 8),
         const TituloGrupo('Quem te pode desafiar'),
         Segmentos(
-          escolhida: escolhas.whoCanChallenge.index,
-          opcoes: [for (final q in QuemDesafia.values) Segmento(q.label)],
+          escolhida: escolhas.quemDesafia.index,
+          opcoes: [for (final q in QuemDesafia.values) Segmento(q.texto)],
           onEscolher: (i) =>
-              mudar((d) => d.copyWith(whoCanChallenge: QuemDesafia.values[i])),
+              mudar((d) => d.copyWith(quemDesafia: QuemDesafia.values[i])),
         ).entrar(context),
         const SizedBox(height: _entreGrupos),
         GrupoLinhas(
@@ -41,20 +41,20 @@ class EcraPrivacidade extends ConsumerWidget {
             _interruptor(
               icone: Icones.trofeu,
               titulo: 'Aparecer na liga',
-              ligado: escolhas.showInLeague,
-              onChanged: (v) => mudar((d) => d.copyWith(showInLeague: v)),
+              ligado: escolhas.mostrarNaLiga,
+              onChanged: (v) => mudar((d) => d.copyWith(mostrarNaLiga: v)),
             ),
             _interruptor(
               icone: Icones.pessoas,
               titulo: 'Perfil só para amigos',
-              ligado: escolhas.friendsOnlyProfile,
-              onChanged: (v) => mudar((d) => d.copyWith(friendsOnlyProfile: v)),
+              ligado: escolhas.perfilSoAmigos,
+              onChanged: (v) => mudar((d) => d.copyWith(perfilSoAmigos: v)),
             ),
             _interruptor(
               icone: Icones.perfil,
               titulo: 'Mostrar a classe',
-              ligado: escolhas.showGrade,
-              onChanged: (v) => mudar((d) => d.copyWith(showGrade: v)),
+              ligado: escolhas.mostrarClasse,
+              onChanged: (v) => mudar((d) => d.copyWith(mostrarClasse: v)),
             ),
           ],
         ).entrar(context, atraso: _atraso),

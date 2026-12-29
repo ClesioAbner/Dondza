@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../design/design.dart';
 
-/// Cartão com foto «Desafia a tua turma» (`actualizacao-fluxo → 1-inicio`).
+/// Cartão com foto «Desafia a tua turma» (design → 1-inicio).
 /// O cartão inteiro abre o criar sala; o botão branco «Criar sala» só o
 /// indica.
 class CartaoSala extends StatelessWidget {

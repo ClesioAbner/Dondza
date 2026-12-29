@@ -68,11 +68,8 @@ class DocumentoLido {
 
   int get totalPaginas => _totalPaginas ?? paginas.length;
 
-  /// «6 páginas (1,2 MB)» (Opcoes).
-  String get detalhe {
-    final paginas = totalPaginas == 1 ? '1 página' : '$totalPaginas páginas';
-    return '$paginas (${textoTamanho(tamanho)})';
-  }
+  /// «12 páginas» (Nova sessão).
+  String get detalhe => textoPaginas(totalPaginas);
 
   /// O texto para a IA, com «[página N]» antes de cada página, para as
   /// perguntas dizerem de onde vêm. Se passa de [limite], cada página
@@ -92,12 +89,9 @@ class DocumentoLido {
   }
 }
 
-/// «1,2 MB» ou «340 KB».
-String textoTamanho(int bytes) {
-  const mega = 1024 * 1024;
-  if (bytes < mega) return '${(bytes / 1024).ceil()} KB';
-  return '${(bytes / mega).toStringAsFixed(1).replaceAll('.', ',')} MB';
-}
+/// «1 página», «12 páginas».
+String textoPaginas(int paginas) =>
+    paginas == 1 ? '1 página' : '$paginas páginas';
 
 /// Porque é que um documento não se pode usar.
 sealed class ErroDocumento implements Exception {

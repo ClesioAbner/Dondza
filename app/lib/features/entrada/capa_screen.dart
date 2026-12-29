@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/account/repositorio_conta.dart';
+import '../../core/conta/repositorio_conta.dart';
 import '../../design/design.dart';
 import '../conta/acoes_conta.dart';
 import '../conta/widgets/folha_conta.dart';

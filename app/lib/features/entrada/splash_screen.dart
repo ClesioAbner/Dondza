@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
+import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
 
 /// Splash: o laranja da Dondza, «Dondza» em grande e o Dondo a acenar, a
@@ -42,7 +42,7 @@ class _EstadoSplash extends ConsumerState<EcraSplash> {
   void _seguir() {
     _timer?.cancel();
     if (!mounted) return;
-    final comSessao = ref.read(contaProvider).signedIn;
+    final comSessao = ref.read(contaProvider).entrou;
     context.go(comSessao ? Rotas.inicio : Rotas.capa);
   }
 

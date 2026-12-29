@@ -82,7 +82,7 @@ void main() {
       final resumo = ResumoProgresso.de(
         registoExemplo(),
         periodo: Periodo.semana,
-        hoje: testNow,
+        hoje: agoraTeste,
         meta: 10,
       );
       expect(
@@ -106,7 +106,7 @@ void main() {
       final resumo = ResumoProgresso.de(
         registoExemplo(),
         periodo: Periodo.mes,
-        hoje: testNow,
+        hoje: agoraTeste,
         meta: 10,
       );
       expect(
@@ -123,16 +123,16 @@ void main() {
       // Respostas há 29 dias: fora das 4 semanas, mas dentro dos 30.
       final dias = [
         DiaEstudo(
-          dia: testNow.subtract(const Duration(days: 29)),
+          dia: agoraTeste.subtract(const Duration(days: 29)),
           respostas: 6,
           certas: 4,
         ),
-        DiaEstudo(dia: testNow, respostas: 3, certas: 3),
+        DiaEstudo(dia: agoraTeste, respostas: 3, certas: 3),
       ];
       final resumo = ResumoProgresso.de(
         dias,
         periodo: Periodo.mes,
-        hoje: testNow,
+        hoje: agoraTeste,
         meta: 10,
       );
       expect(resumo.perguntas, 9);
@@ -143,7 +143,7 @@ void main() {
       final resumo = ResumoProgresso.de(
         const [],
         periodo: Periodo.semana,
-        hoje: testNow,
+        hoje: agoraTeste,
         meta: 10,
       );
       expect(resumo.perguntas, 0);

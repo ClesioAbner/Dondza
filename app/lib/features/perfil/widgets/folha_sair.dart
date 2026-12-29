@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/account/forma_entrada.dart';
+import '../../../core/conta/forma_entrada.dart';
 import '../../../design/design.dart';
 
 /// A confirmação de «Terminar sessão». Devolve `true` se a pessoa sair.

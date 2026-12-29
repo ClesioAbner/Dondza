@@ -32,7 +32,8 @@ class Segmento {
 }
 
 /// As abas brancas com a escolhida a verde: os níveis do Caminho (T1–T3)
-/// e os períodos do Progresso (Prog7, Prog30).
+/// e os períodos do Progresso (Prog7, Prog30). [Segmentos.claro]: o fundo
+/// menta com a escolhida branca («Como respondes», Nova sessão).
 class Segmentos extends StatelessWidget {
   const Segmentos({
     super.key,
@@ -40,7 +41,15 @@ class Segmentos extends StatelessWidget {
     required this.escolhida,
     required this.onEscolher,
     this.tamanhoLetra = 14,
-  });
+  }) : claro = false;
+
+  const Segmentos.claro({
+    super.key,
+    required this.opcoes,
+    required this.escolhida,
+    required this.onEscolher,
+    this.tamanhoLetra = 17,
+  }) : claro = true;
 
   final List<Segmento> opcoes;
   final int escolhida;
@@ -48,6 +57,9 @@ class Segmentos extends StatelessWidget {
 
   /// 13 nos níveis, 14 nos períodos.
   final double tamanhoLetra;
+
+  /// O fundo menta e a escolhida branca, com letra maior e mais alta.
+  final bool claro;
 
   /// O `padding:4px` e o `gap:4px` do contentor.
   static const _espaco = 4.0;
@@ -57,8 +69,8 @@ class Segmentos extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(_espaco),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
-        borderRadius: BorderRadius.circular(Raio.botao),
+        color: claro ? Cor.menta : CorExtra.branco,
+        borderRadius: BorderRadius.circular(claro ? Raio.cartao : Raio.botao),
       ),
       child: Row(
         children: [
@@ -69,6 +81,7 @@ class Segmentos extends StatelessWidget {
                 opcao: opcao,
                 escolhida: i == escolhida,
                 tamanhoLetra: tamanhoLetra,
+                claro: claro,
                 onTap: opcao.bloqueado ? null : () => onEscolher(i),
               ),
             ),
@@ -84,27 +97,44 @@ class _Aba extends StatelessWidget {
     required this.opcao,
     required this.escolhida,
     required this.tamanhoLetra,
+    required this.claro,
     required this.onTap,
   });
 
   final Segmento opcao;
   final bool escolhida;
   final double tamanhoLetra;
+  final bool claro;
   final VoidCallback? onTap;
+
+  /// A altura das abas claras (`.seg button` de 52).
+  static const _alturaClara = 52.0;
 
   @override
   Widget build(BuildContext context) {
     final icone = opcao.icone;
-    final corTexto = escolhida ? CorExtra.branco : Cor.textoSecundario;
+    final corTexto = !escolhida
+        ? Cor.textoSecundario
+        : claro
+        ? Cor.texto
+        : CorExtra.branco;
+    final fundo = !escolhida
+        ? null
+        : claro
+        ? CorExtra.branco
+        : Cor.verde;
     return Tocavel(
       onTap: onTap,
       escolhido: escolhida,
       rotulo: opcao.rotulo ?? opcao.texto,
       child: Container(
-        height: Altura.toque,
+        height: claro ? _alturaClara : Altura.toque,
         decoration: BoxDecoration(
-          color: escolhida ? Cor.verde : null,
-          borderRadius: BorderRadius.circular(Raio.botaoCartao),
+          color: fundo,
+          borderRadius: BorderRadius.circular(
+            claro ? Raio.botao : Raio.botaoCartao,
+          ),
+          boxShadow: claro && escolhida ? Sombra.suave : null,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -125,6 +155,7 @@ class _Aba extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: Letra.contador.copyWith(
                   fontSize: tamanhoLetra,
+                  fontWeight: claro ? FontWeight.w800 : null,
                   color: corTexto,
                 ),
               ),

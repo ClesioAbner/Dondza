@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/controlador_conta.dart';
-import 'package:dondza/core/account/forma_entrada.dart';
-import 'package:dondza/core/account/perfil.dart';
+import 'package:dondza/core/conta/controlador_conta.dart';
+import 'package:dondza/core/conta/forma_entrada.dart';
+import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/conta/apagar_conta.dart';
 import 'package:dondza/features/entrada/capa_screen.dart';
@@ -56,12 +56,15 @@ void main() {
     WidgetTester tester,
     String rota, {
     Perfil perfil = ayrton,
+
+    /// Com uma fotografia do disco no ecrã, não se espera pelas imagens.
+    bool esperarImagens = true,
   }) async {
     await pumpDondza(
       tester,
       rota,
       overrides: [
-        ...sessao(profile: perfil),
+        ...sessao(perfil: perfil),
         repositorioRegistoProvider.overrideWithValue(registo),
         seletorFotografiaProvider.overrideWithValue(fotografia),
         partilhaProvider.overrideWithValue(partilha),
@@ -80,14 +83,14 @@ void main() {
         }),
       ],
     );
-    await settleImages(tester);
+    if (esperarImagens) await settleImages(tester);
   }
 
   ProviderContainer contentor(WidgetTester tester) =>
       ProviderScope.containerOf(tester.element(find.byType(DondzaApp)));
 
   Perfil perfilAtual(WidgetTester tester) =>
-      contentor(tester).read(contaProvider).profile!;
+      contentor(tester).read(contaProvider).perfil!;
 
   Future<void> tocar(WidgetTester tester, Finder alvo) async {
     await tester.ensureVisible(alvo.last);
@@ -130,7 +133,7 @@ void main() {
       await abrir(
         tester,
         Rotas.perfil,
-        perfil: const Perfil(name: 'Tomás Cossa'),
+        perfil: const Perfil(nome: 'Tomás Cossa'),
       );
       expect(find.text('Qual é a tua classe?'), findsOneWidget);
 
@@ -139,7 +142,7 @@ void main() {
       await tocarTexto(tester, '11.ª');
       await tocarTexto(tester, 'Guardar');
 
-      expect(perfilAtual(tester).grade, '11.ª classe');
+      expect(perfilAtual(tester).classe, '11.ª classe');
       expect(find.byType(PedirClasse), findsNothing);
     });
 
@@ -178,7 +181,7 @@ void main() {
       await abrir(tester, Rotas.perfil, perfil: contaNova);
       expect(tester.takeException(), isNull);
       // O nome fica em duas linhas, no máximo.
-      final nome = tester.widget<Text>(find.text(contaNova.name));
+      final nome = tester.widget<Text>(find.text(contaNova.nome));
       expect(nome.maxLines, 2);
       // Sem classe, cidade nem escola, a linha por baixo do nome desaparece.
       expect(find.textContaining('classe,'), findsNothing);
@@ -224,9 +227,9 @@ void main() {
       expect(find.text('Ayrton Sitoe'), findsOneWidget);
       expect(find.text('12.ª classe, Maputo'), findsOneWidget);
       final perfil = perfilAtual(tester);
-      expect(perfil.school, isNull);
-      expect(perfil.grade, '12.ª classe');
-      expect(perfil.photoPath, foto);
+      expect(perfil.escola, isNull);
+      expect(perfil.classe, '12.ª classe');
+      expect(perfil.fotografia, foto);
     });
 
     testWidgets('sem nome não se pode guardar; voltar não muda nada', (
@@ -241,8 +244,47 @@ void main() {
       // Fechar a fotografia sem escolher não muda nada.
       await tocarTexto(tester, 'Mudar fotografia');
       await tocar(tester, find.bySemanticsLabel('Voltar'));
-      expect(perfilAtual(tester).name, 'Ayrton Macamo');
-      expect(perfilAtual(tester).photoPath, isNull);
+      expect(perfilAtual(tester).nome, 'Ayrton Macamo');
+      expect(perfilAtual(tester).fotografia, isNull);
+    });
+
+    testWidgets('a fotografia antiga só se apaga depois de guardar', (
+      tester,
+    ) async {
+      // Só interessa que ficheiros se apagam: não precisam de existir.
+      const antiga = '/dados/perfil-1.jpg';
+      const nova = '/dados/perfil-2.jpg';
+      fotografia.caminho = nova;
+      await abrir(
+        tester,
+        Rotas.editarPerfil,
+        perfil: ayrton.copyWith(fotografia: antiga),
+        esperarImagens: false,
+      );
+
+      // Escolher e sair sem guardar: a nova apaga-se, a antiga fica.
+      await tocarSemImagens(tester, 'Mudar fotografia');
+      await tester.tap(find.bySemanticsLabel('Voltar'));
+      await esperar(tester);
+      expect(fotografia.apagadas, [nova]);
+      expect(perfilAtual(tester).fotografia, antiga);
+    });
+
+    testWidgets('guardar com outra fotografia apaga a antiga', (tester) async {
+      // Só interessa que ficheiros se apagam: não precisam de existir.
+      const antiga = '/dados/perfil-1.jpg';
+      const nova = '/dados/perfil-2.jpg';
+      fotografia.caminho = nova;
+      await abrir(
+        tester,
+        Rotas.editarPerfil,
+        perfil: ayrton.copyWith(fotografia: antiga),
+        esperarImagens: false,
+      );
+      await tocarSemImagens(tester, 'Mudar fotografia');
+      await tocarSemImagens(tester, 'Guardar alterações');
+      expect(perfilAtual(tester).fotografia, nova);
+      expect(fotografia.apagadas, [antiga]);
     });
   });
 
@@ -254,14 +296,14 @@ void main() {
       await tocarTexto(tester, '20');
       await tocarTexto(tester, 'Guardar');
       expect(find.text('20 perguntas'), findsOneWidget);
-      expect(perfilAtual(tester).dailyQuestions, 20);
+      expect(perfilAtual(tester).metaDiaria, 20);
 
       // Tocar na linha do Lembrete muda a hora.
       await tocarTexto(tester, 'Lembrete');
       await tocarTexto(tester, '20:00');
       await tocarTexto(tester, 'Guardar');
       expect(find.text('Todos os dias às 20:00'), findsOneWidget);
-      expect(perfilAtual(tester).reminderHour, 20);
+      expect(perfilAtual(tester).horaLembrete, 20);
       // O lembrete estava ligado: passa a avisar às 20:00.
       expect(servico.horaAgendada, 20);
     });
@@ -277,12 +319,12 @@ void main() {
       final lembrete = interruptor('Lembrete');
 
       await tocar(tester, lembrete);
-      expect(perfilAtual(tester).reminder, isFalse);
+      expect(perfilAtual(tester).lembrete, isFalse);
       expect(servico.horaAgendada, isNull);
       expect(find.bySemanticsLabel('Lembrete, Desligado'), findsOne);
 
       await tocar(tester, lembrete);
-      expect(perfilAtual(tester).reminder, isTrue);
+      expect(perfilAtual(tester).lembrete, isTrue);
       expect(servico.horaAgendada, 18);
 
       // A licença foi tirada nas definições do Android e o aluno recusa-a.
@@ -292,7 +334,7 @@ void main() {
         ..deixa = false;
       await tocar(tester, lembrete);
       expect(find.byType(EcraSemPermissao), findsOneWidget);
-      expect(perfilAtual(tester).reminder, isFalse);
+      expect(perfilAtual(tester).lembrete, isFalse);
     });
 
     testWidgets('sem licença, os dois aparecem desligados; ligar pede-a', (
@@ -330,12 +372,12 @@ void main() {
       expect(find.textContaining('entra outra vez com Google'), findsOneWidget);
       await tocarTexto(tester, 'Cancelar');
       expect(find.text('Terminar sessão?'), findsNothing);
-      expect(contentor(tester).read(contaProvider).signedIn, isTrue);
+      expect(contentor(tester).read(contaProvider).entrou, isTrue);
 
       await tocarTexto(tester, 'Terminar sessão');
       await tocarTexto(tester, 'Terminar sessão');
       expect(find.byType(EcraCapa), findsOneWidget);
-      expect(contentor(tester).read(contaProvider).signedIn, isFalse);
+      expect(contentor(tester).read(contaProvider).entrou, isFalse);
     });
 
     testWidgets('«Entras com» mostra como entrou', (tester) async {
@@ -457,7 +499,7 @@ void main() {
       expect(find.text('Conta apagada'), findsOneWidget);
       expect(dadosApagados, isTrue);
       expect(servico.horaAgendada, isNull);
-      expect(contentor(tester).read(contaProvider).signedIn, isFalse);
+      expect(contentor(tester).read(contaProvider).entrou, isFalse);
       // O registo voltou a ler o que ficou guardado: nada.
       expect(contentor(tester).read(registoProvider), isEmpty);
 

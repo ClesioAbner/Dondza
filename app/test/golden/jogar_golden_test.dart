@@ -1,5 +1,5 @@
-// Capturas da aba Jogar e da Batalha rápida, para comparar com
-// `actualizacao-fluxo/actualizacao-fluxo/ecras/6-jogar/`.
+// Capturas da aba Jogar e da Batalha rápida, para comparar com os ecrãs
+// do design (secção 6-jogar).
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
 import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';

@@ -18,7 +18,7 @@ class EcraSubiu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final fim = fimDe(ref, disciplina);
     if (fim == null) return SemLicao(disciplina: disciplina);
-    final seguinte = fim.nivel.next;
+    final seguinte = fim.nivel.seguinte;
     final resumo = fim.resumo;
     return EcraPasso(
       onVoltar: () => context.go(Rotas.inicio),
@@ -29,9 +29,9 @@ class EcraSubiu extends ConsumerWidget {
           tamanho: 220,
           titulo: seguinte == null
               ? 'Caminho concluído!'
-              : 'Passaste para ${seguinte.label}!',
+              : 'Passaste para ${seguinte.texto}!',
           texto:
-              'Concluíste o nível ${fim.nivel.label} em ${fim.nomeDisciplina}.',
+              'Concluíste o nível ${fim.nivel.texto} em ${fim.nomeDisciplina}.',
           surgir: true,
           espaco: 20,
         ),
@@ -53,7 +53,7 @@ class EcraSubiu extends ConsumerWidget {
               onTap: () => context.go(Rotas.inicio),
             )
           : BotoesFim(
-              principal: 'Começar o nível ${seguinte.label}',
+              principal: 'Começar o nível ${seguinte.texto}',
               onPrincipal: () => context.go(Rotas.caminho(disciplina)),
             ),
     );

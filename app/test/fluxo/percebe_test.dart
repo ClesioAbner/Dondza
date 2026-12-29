@@ -17,7 +17,7 @@ import '../support/captura.dart';
 import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
-/// Percebe (`actualizacao-fluxo → 3-explicacao`): o quadro de giz, o
+/// Percebe (design → 3-explicacao): o quadro de giz, o
 /// Dondo e o balão, para as 12 disciplinas.
 void main() {
   setUpAll(loadAppFonts);

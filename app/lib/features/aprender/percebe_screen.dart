@@ -7,7 +7,7 @@ import '../../design/design.dart';
 import 'data/repositorio_aulas.dart';
 import 'domain/aula.dart';
 
-/// Percebe (`actualizacao-fluxo → 3-explicacao`): o tema explicado no
+/// Percebe (design → 3-explicacao): o tema explicado no
 /// quadro de giz, com o Dondo a comentar num balão. Segundo passo de
 /// Escolhe → Percebe → Experimenta → Pratica.
 class EcraPercebe extends ConsumerWidget {

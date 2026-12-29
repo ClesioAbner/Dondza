@@ -89,8 +89,9 @@ class SeletorFotografia(private val actividade: Activity) {
         val final = Bitmap.createScaledBitmap(quadrada, LADO, LADO, true)
 
         // Um nome novo de cada vez: a app não mostra uma cópia antiga em cache.
+        // A cópia antiga não se apaga aqui: a app apaga-a só depois de
+        // «Guardar» (se a pessoa sair sem guardar, o perfil ainda a usa).
         val pasta = actividade.filesDir
-        pasta.listFiles { f -> f.name.startsWith(PREFIXO) }?.forEach { it.delete() }
         val ficheiro = File(pasta, "$PREFIXO${System.currentTimeMillis()}.jpg")
         ficheiro.outputStream().use { final.compress(Bitmap.CompressFormat.JPEG, 88, it) }
         return ficheiro.absolutePath

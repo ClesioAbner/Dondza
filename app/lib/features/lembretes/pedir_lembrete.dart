@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
+import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
 import 'servico_lembretes.dart';
 
@@ -27,7 +27,7 @@ Future<void> perguntarLembrete(
     context.go(depois);
     return;
   }
-  final hora = ref.read(contaProvider).profile?.reminderHour ?? horaLembrete;
+  final hora = ref.read(contaProvider).perfil?.horaLembrete ?? horaLembrete;
   final escolha = await abrirFolha<EscolhaLembrete>(
     context,
     titulo: 'Queres um lembrete diário?',
@@ -50,7 +50,9 @@ Future<void> perguntarLembrete(
   await semFalhar(() => servico.agendar(hora));
   ref
       .read(contaProvider.notifier)
-      .update((perfil) => perfil.copyWith(reminder: true, reminderHour: hora));
+      .actualizar(
+        (perfil) => perfil.copyWith(lembrete: true, horaLembrete: hora),
+      );
   if (context.mounted) context.go(depois);
 }
 

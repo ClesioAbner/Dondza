@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/account/controlador_conta.dart';
-import '../../../core/account/objectivo.dart';
+import '../../../core/conta/classes.dart';
+import '../../../core/conta/controlador_conta.dart';
 import '../../../design/design.dart';
 import '../../conta/widgets/folha_classe.dart';
 
@@ -19,7 +19,7 @@ class PedirClasse extends ConsumerWidget {
     if (classe == null) return;
     ref
         .read(contaProvider.notifier)
-        .update((p) => p.copyWith(grade: Classes.porExtenso(classe)));
+        .actualizar((p) => p.copyWith(classe: Classes.porExtenso(classe)));
   }
 
   @override

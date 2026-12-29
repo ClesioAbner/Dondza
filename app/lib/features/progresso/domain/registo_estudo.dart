@@ -135,8 +135,8 @@ class ResumoProgresso {
     required DateTime hoje,
     required int meta,
   }) {
-    final dataHoje = dayOf(hoje);
-    final porDia = {for (final d in dias) dayOf(d.dia): d};
+    final dataHoje = diaDe(hoje);
+    final porDia = {for (final d in dias) diaDe(d.dia): d};
     DiaEstudo? em(int diasAtras) =>
         porDia[DateTime(
           dataHoje.year,
@@ -255,9 +255,9 @@ Map<String, int> usosPorDisciplina(List<DiaEstudo> dias) {
 int diasSeguidos(List<DiaEstudo> dias, {required DateTime hoje}) {
   final jogados = {
     for (final dia in dias)
-      if (dia.respostas > 0) dayOf(dia.dia),
+      if (dia.respostas > 0) diaDe(dia.dia),
   };
-  final dataHoje = dayOf(hoje);
+  final dataHoje = diaDe(hoje);
   DateTime antes(int n) =>
       DateTime(dataHoje.year, dataHoje.month, dataHoje.day - n);
   var n = jogados.contains(dataHoje) ? 0 : 1;

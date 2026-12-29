@@ -25,7 +25,7 @@ import '../support/captura.dart';
 import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
-/// Experimenta (`actualizacao-fluxo → 4-pergunta`): a pergunta de
+/// Experimenta (design → 4-pergunta): a pergunta de
 /// aquecimento das 12 disciplinas, certa e errada, e o percurso inteiro
 /// Escolhe → Percebe → Experimenta → Pratica.
 void main() {

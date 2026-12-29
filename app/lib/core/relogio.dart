@@ -5,11 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final relogioProvider = Provider<DateTime Function()>((_) => DateTime.now);
 
 /// Só a data (sem horas), para comparar dias.
-DateTime dayOf(DateTime time) => DateTime(time.year, time.month, time.day);
+DateTime diaDe(DateTime tempo) => DateTime(tempo.year, tempo.month, tempo.day);
 
-/// Dias de calendário de [from] até [to] (imune à mudança de hora).
-int daysBetween(DateTime from, DateTime to) {
-  final a = DateTime.utc(from.year, from.month, from.day);
-  final b = DateTime.utc(to.year, to.month, to.day);
+/// Dias de calendário de [de] até [ate] (imune à mudança de hora).
+int diasEntre(DateTime de, DateTime ate) {
+  final a = DateTime.utc(de.year, de.month, de.day);
+  final b = DateTime.utc(ate.year, ate.month, ate.day);
   return b.difference(a).inDays;
 }

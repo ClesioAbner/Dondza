@@ -1,5 +1,5 @@
 // Capturas do Perfil e da conta do fluxo novo, para comparar com
-// `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png`.
+// o PNG do design com o mesmo ID.
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
 import 'package:flutter_test/flutter_test.dart';

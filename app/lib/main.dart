@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
-import 'core/account/repositorio_conta.dart';
-import 'core/settings/repositorio_definicoes.dart';
+import 'core/conta/repositorio_conta.dart';
+import 'core/definicoes/repositorio_definicoes.dart';
 import 'features/caminho/data/repositorio_caminho.dart';
 import 'features/conta/apagar_conta.dart';
 import 'features/estudo/data/gerador_perguntas.dart';
@@ -34,10 +34,11 @@ Future<void> main() async {
         RepositorioLembretesLocal.chave,
         RepositorioEstudoLocal.chave,
         RepositorioEstudoLocal.chaveConsentimento,
+        RepositorioEstudoLocal.chavePedido,
         RepositorioMundoLocal.chave,
         RepositorioMundoLocal.chaveDicas,
-        RepositorioContaFalso.key,
-        RepositorioDefinicoesLocal.key,
+        RepositorioContaFalso.chave,
+        RepositorioDefinicoesLocal.chave,
       },
     ),
   );

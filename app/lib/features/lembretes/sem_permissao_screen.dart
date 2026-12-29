@@ -18,7 +18,7 @@ class EcraSemPermissao extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return EcraPasso(
       titulo: 'Lembretes',
-      onVoltar: () => context.popOrGo(depois),
+      onVoltar: () => context.voltarOuIr(depois),
       filhos: const [
         Spacer(),
         BlocoMascote(

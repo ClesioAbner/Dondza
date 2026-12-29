@@ -2,6 +2,8 @@
 /// capturas: os documentos e as perguntas dos PNG.
 library;
 
+import 'dart:async';
+
 import 'package:dondza/features/estudo/controlador_estudo.dart';
 import 'package:dondza/features/estudo/data/gerador_perguntas.dart';
 import 'package:dondza/features/estudo/data/leitor_documentos.dart';
@@ -65,9 +67,9 @@ class LeitorFixo implements LeitorDocumentos {
   }
 }
 
-/// «Biologia: Célula.pdf», «6 páginas (1,2 MB)» (Opcoes).
+/// «A célula.pdf», «12 páginas» (Nova sessão).
 final ficheiroCelula = FicheiroEscolhido(
-  nome: 'Biologia: Célula.pdf',
+  nome: 'A célula.pdf',
   tamanho: 1258291,
   bytes: Uint8List(8),
 );
@@ -76,8 +78,23 @@ final celulaLida = DocumentoLido(
   nome: ficheiroCelula.nome,
   tipo: TipoFicheiro.pdf,
   tamanho: ficheiroCelula.tamanho,
-  paginas: List.filled(6, 'A célula é a unidade básica da vida.'),
+  paginas: [
+    paginaOrganelos,
+    for (var i = 2; i <= 12; i++) 'A célula é a unidade básica da vida.',
+  ],
 );
+
+/// A primeira página dos apontamentos (A criar). Só para os testes: a
+/// célula das imagens de referência é um exemplo, não vai nos assets.
+const paginaOrganelos =
+    'Os organelos\n'
+    'A célula vegetal tem parede celular, um vacúolo grande e '
+    'cloroplastos.\n'
+    'A fotossíntese ocorre nos cloroplastos, que têm clorofila.\n'
+    'As mitocôndrias fazem a respiração celular e libertam energia.\n'
+    'O núcleo guarda o material genético.\n'
+    'A membrana plasmática controla o que entra e o que sai.\n'
+    'Os ribossomas produzem as proteínas.';
 
 /// A pergunta do QuizDoc.
 const fotossintese = PerguntaGerada(
@@ -110,22 +127,36 @@ PerguntaGerada aberta(int n) => PerguntaGerada(
   pagina: 2,
 );
 
-/// Os dois documentos de Estudar: «10 perguntas, 80% certas» e
-/// «8 abertas, por acabar».
+/// Os três documentos de Estudar, o mais recente primeiro (com o relógio
+/// dos testes, domingo 20): «Biologia, a célula» de ontem com 80 %,
+/// «História, apontamentos» de sexta com 60 % e «Física, movimento» de
+/// segunda, por começar.
 List<DocumentoGuardado> documentosEstudar() => [
   DocumentoGuardado(
     id: 'bio',
-    nome: 'Célula.pdf',
+    nome: 'a célula.pdf',
     disciplina: 'Biologia',
     perguntas: [for (var i = 1; i <= 10; i++) escolha(i)],
     respostas: {for (var i = 1; i <= 10; i++) 'bio-$i': i <= 8},
+    paginas: 12,
+    criado: DateTime(2026, 12, 19, 18),
   ),
   DocumentoGuardado(
     id: 'his',
-    nome: 'Apontamentos.docx',
+    nome: 'apontamentos.docx',
     disciplina: 'História',
-    perguntas: [for (var i = 1; i <= 8; i++) aberta(i)],
-    respostas: {'his-1': true, 'his-2': true},
+    perguntas: [for (var i = 1; i <= 5; i++) aberta(i)],
+    respostas: {for (var i = 1; i <= 5; i++) 'his-$i': i <= 3},
+    paginas: 8,
+    criado: DateTime(2026, 12, 18, 9),
+  ),
+  DocumentoGuardado(
+    id: 'fis',
+    nome: 'movimento.pdf',
+    disciplina: 'Física',
+    perguntas: [for (var i = 1; i <= 6; i++) escolha(i)],
+    paginas: 5,
+    criado: DateTime(2026, 12, 14, 20),
   ),
 ];
 
@@ -168,12 +199,14 @@ List<Override> comEstudo({
   SeletorFicheiros? seletor,
   LeitorDocumentos? leitor,
   bool consentiu = false,
+  PedidoPerguntas? ultimoPedido,
 }) {
   final repositorio = RepositorioEstudoLocal(
     gerador: gerador ?? GeradorFixo([fotossintese, membrana]),
     iniciais: iniciais,
   );
-  if (consentiu) repositorio.consentir();
+  if (consentiu) unawaited(repositorio.consentir());
+  if (ultimoPedido != null) unawaited(repositorio.lembrar(ultimoPedido));
   return [
     repositorioEstudoProvider.overrideWithValue(repositorio),
     seletorFicheirosProvider.overrideWithValue(

@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
-import '../../core/account/perfil.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/conta/perfil.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
 import '../jogar/domain/jogador.dart';
@@ -46,7 +46,7 @@ class _EstadoSala extends ConsumerState<EcraSala> {
 
   void _sair() {
     unawaited(_repositorio.sair(widget.codigo).catchError((Object _) {}));
-    context.popOrGo(Rotas.jogar);
+    context.voltarOuIr(Rotas.jogar);
   }
 
   /// Corre [accao] no servidor; se falhar, avisa.
@@ -142,7 +142,7 @@ class _EstadoSala extends ConsumerState<EcraSala> {
   }
 
   Widget _salaDeEspera(Sala sala) {
-    final perfil = ref.watch(contaProvider).profile;
+    final perfil = ref.watch(contaProvider).perfil;
     final largura = MediaQuery.sizeOf(context).width - 2 * Margem.ecra;
     return EcraPasso(
       onVoltar: _sair,
@@ -198,13 +198,13 @@ class _EstadoSala extends ConsumerState<EcraSala> {
 
   /// Tu apareces com o teu primeiro nome e a tua fotografia.
   static String _nome(Jogador jogador, Perfil? perfil) =>
-      jogador.souEu && perfil != null ? perfil.firstName : jogador.nome;
+      jogador.souEu && perfil != null ? perfil.primeiroNome : jogador.nome;
 
   static Ocupante _ocupante(Jogador jogador, Perfil? perfil) => Ocupante(
     id: jogador.souEu && perfil != null ? perfil.identificador : jogador.id,
     nome: _nome(jogador, perfil),
-    foto: jogador.souEu ? perfil?.photo : jogador.foto,
-    ficheiro: jogador.souEu ? perfil?.photoPath : null,
+    foto: jogador.souEu ? perfil?.foto : jogador.foto,
+    ficheiro: jogador.souEu ? perfil?.fotografia : null,
     souEu: jogador.souEu,
   );
 }

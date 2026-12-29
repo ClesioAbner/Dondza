@@ -15,7 +15,7 @@ import 'widgets/cartao_aquecimento.dart';
 import 'widgets/lacuna.dart';
 import 'widgets/miolo_aquecimento.dart';
 
-/// Experimenta (`actualizacao-fluxo → 4-pergunta`): uma pergunta de
+/// Experimenta (design → 4-pergunta): uma pergunta de
 /// aquecimento antes do quiz, com o desenho escolhido pelo `visual`.
 /// Terceiro passo de Escolhe → Percebe → Experimenta → Pratica.
 ///
@@ -162,8 +162,8 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
   /// «Iniciante, 3 de 5»; numa disciplina por começar, só «Iniciante».
   String _subtitulo(Caderno? caderno) => switch (caderno) {
     final caderno? when caderno.comecado => caderno.textoNivel,
-    final caderno? => caderno.caminho.nivel.label,
-    null => NivelTrilha.iniciante.label,
+    final caderno? => caderno.caminho.nivel.texto,
+    null => NivelTrilha.iniciante.texto,
   };
 
   /// O Dondo espera na pose da referência; festeja quando acerta, anima na

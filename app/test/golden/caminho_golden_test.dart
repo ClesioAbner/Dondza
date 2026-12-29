@@ -1,9 +1,9 @@
 // Capturas da etapa 4 (Caminho e progresso), para comparar com
-// `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png`.
+// o PNG do design com o mesmo ID.
 import 'dart:async';
 
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/design/movimento.dart';
 import 'package:dondza/features/caminho/caminho_screen.dart';
@@ -89,6 +89,17 @@ void main() {
       ),
     );
 
+    // SkHome: o Início à espera das disciplinas.
+    testWidgets(
+      'SkHome',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.inicio,
+        'SkHome',
+        extra: [repositorioQuizProvider.overrideWithValue(_QuizParado())],
+      ),
+    );
+
     testWidgets(
       'Resultado',
       (tester) => capturarFluxo(
@@ -106,7 +117,7 @@ void main() {
         tester,
         Rotas.resultadoLicao('mat'),
         'Permissoes',
-        perfil: RepositorioContaFalso.sample.copyWith(reminderHour: 18),
+        perfil: RepositorioContaFalso.exemplo.copyWith(horaLembrete: 18),
         extra: [...comFim(fimResultado), ...lembretes(ServicoLembretesFalso())],
         preparar: (tester) async {
           await tester.tap(find.text('Próximo passo'));

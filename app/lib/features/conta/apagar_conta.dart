@@ -4,9 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
-import '../../core/account/controlador_conta.dart';
-import '../../core/settings/repositorio_definicoes.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/definicoes/repositorio_definicoes.dart';
 import '../caminho/controlador_caminho.dart';
+import '../estudo/controlador_criacao.dart';
 import '../estudo/controlador_envio.dart';
 import '../estudo/data/repositorio_estudo.dart';
 import '../jogar/aviso_jogar.dart';
@@ -35,6 +36,7 @@ final List<ProviderOrFamily> _estadosGuardados = [
   repositorioEstudoProvider,
   documentosProvider,
   envioProvider,
+  controladorCriacaoProvider,
   numerosPerfilProvider,
   repositorioMensagensProvider,
   avisoJogarProvider,
@@ -53,7 +55,7 @@ extension ApagarConta on WidgetRef {
   /// apaga-se primeiro lá (perfil, progresso, pontos e documentos).
   Future<void> apagarConta() async {
     await semFalhar(read(servicoLembretesProvider).cancelar);
-    if (read(contaProvider).profile?.photoPath case final foto?) {
+    if (read(contaProvider).perfil?.fotografia case final foto?) {
       try {
         await File(foto).delete();
       } on FileSystemException catch (erro) {
@@ -62,6 +64,6 @@ extension ApagarConta on WidgetRef {
     }
     await read(apagarDadosProvider)();
     _estadosGuardados.forEach(invalidate);
-    read(contaProvider.notifier).signOut();
+    read(contaProvider.notifier).sair();
   }
 }

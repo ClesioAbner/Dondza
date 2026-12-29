@@ -4,7 +4,6 @@ import '../cores.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
-import 'imagem.dart';
 import 'tocavel.dart';
 
 /// Cartão branco de uma linha: título à esquerda e valor a verde à direita
@@ -100,78 +99,5 @@ class CartaoLinha extends StatelessWidget {
       rotulo: [titulo, ?valor].join(', '),
       child: cartao,
     );
-  }
-}
-
-/// Cartão de escolha com imagem, título e detalhe (Objectivo). A escolhida
-/// tem contorno verde e um visto, para não depender só da cor.
-class CartaoEscolha extends StatelessWidget {
-  const CartaoEscolha({
-    super.key,
-    required this.imagem,
-    required this.titulo,
-    required this.detalhe,
-    required this.escolhido,
-    required this.onTap,
-  });
-
-  /// O ficheiro em `assets/img/`.
-  final String imagem;
-  final String titulo;
-  final String detalhe;
-  final bool escolhido;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tocavel(
-      onTap: onTap,
-      escolhido: escolhido,
-      rotulo: '$titulo. $detalhe',
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 92),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: CorExtra.branco,
-          borderRadius: BorderRadius.circular(Raio.cartao),
-          boxShadow: escolhido ? null : Sombra.suave,
-        ),
-        // O contorno é `inset` nos HTML: desenha-se por cima, sem empurrar
-        // o conteúdo.
-        foregroundDecoration: escolhido
-            ? BoxDecoration(
-                borderRadius: BorderRadius.circular(Raio.cartao),
-                border: Border.all(color: Cor.verde, width: 2.5),
-              )
-            : null,
-        child: Row(
-          children: [
-            Imagem(imagem, largura: 56, altura: 56),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(titulo, style: Letra.botao),
-                  const SizedBox(height: 3),
-                  Text(detalhe, style: Letra.apoio),
-                ],
-              ),
-            ),
-            if (escolhido) const _Visto(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// O visto verde de traço 3.
-class _Visto extends StatelessWidget {
-  const _Visto();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Icone(Icones.certo, cor: Cor.verde, tamanho: 22, espessura: 3);
   }
 }

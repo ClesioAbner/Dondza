@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../core/account/perfil.dart';
+import '../../../core/conta/perfil.dart';
 import '../../../design/design.dart';
 
 /// O [Avatar] de quem tem sessão: a fotografia escolhida, a de exemplo ou o
@@ -30,8 +30,8 @@ class FotoPerfil extends StatelessWidget {
     return Avatar(
       id: perfil.identificador,
       tamanho: tamanho,
-      foto: perfil.photo,
-      ficheiro: perfil.photoPath,
+      foto: perfil.foto,
+      ficheiro: perfil.fotografia,
       anel: anel,
       corAnel: corAnel,
       redondo: redondo,

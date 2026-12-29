@@ -6,9 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/forma_entrada.dart';
-import '../../core/account/perfil.dart';
-import '../../core/account/repositorio_conta.dart';
+import '../../core/conta/forma_entrada.dart';
+import '../../core/conta/perfil.dart';
+import '../../core/conta/repositorio_conta.dart';
 import '../../design/design.dart';
 import 'acoes_conta.dart';
 import 'rascunho_conta.dart';
@@ -66,7 +66,7 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
 
   Future<void> _pedirOutro() async {
     try {
-      await ref.read(repositorioContaProvider).sendCode(_email);
+      await ref.read(repositorioContaProvider).enviarCodigo(_email);
     } on Object {
       if (mounted) avisarFalha(context, _falhaRede);
       return;
@@ -87,8 +87,8 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
     final bool certo;
     final Perfil? perfil;
     try {
-      certo = await repositorio.checkCode(_email, _codigo.text);
-      perfil = certo ? await repositorio.findByEmail(_email) : null;
+      certo = await repositorio.confirmarCodigo(_email, _codigo.text);
+      perfil = certo ? await repositorio.procurarPorEmail(_email) : null;
     } on Object {
       if (mounted) {
         setState(() => _aConfirmar = false);
@@ -113,7 +113,7 @@ class _EstadoCodigo extends ConsumerState<EcraCodigo> {
   Widget build(BuildContext context) {
     final email = ref.watch(rascunhoContaProvider).email ?? '';
     return EcraEntrada(
-      onVoltar: () => context.popOrGo(Rotas.email),
+      onVoltar: () => context.voltarOuIr(Rotas.email),
       titulo: 'Escreve o código',
       texto: 'Foi para $email.',
       filhos: [

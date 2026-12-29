@@ -45,7 +45,7 @@ class _EstadoCriarSala extends ConsumerState<EcraCriarSala> {
   Widget build(BuildContext context) {
     return EcraPasso(
       titulo: 'Sala da turma',
-      onVoltar: () => context.popOrGo(Rotas.jogar),
+      onVoltar: () => context.voltarOuIr(Rotas.jogar),
       filhos: [
         Expanded(
           child: _falhou ? ErroCarregar(onTentar: _criar) : const ACarregar(),

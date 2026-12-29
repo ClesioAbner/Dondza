@@ -19,13 +19,24 @@ abstract interface class RepositorioEstudo {
   bool get consentiu;
   Future<void> consentir();
 
+  /// O que se pediu da última vez (Nova sessão começa aí).
+  PedidoPerguntas? get ultimoPedido;
+  Future<void> lembrar(PedidoPerguntas pedido);
+
   /// Os documentos, o mais recente primeiro.
   Future<List<DocumentoEstudo>> documentos();
   Future<DocumentoEstudo?> documento(String id);
 
   /// Gera as perguntas de um documento lido e guarda-o. Sem perguntas
   /// possíveis, lança [SemPerguntas].
-  Future<DocumentoEstudo> criar(DocumentoLido lido, PedidoPerguntas pedido);
+  ///
+  /// O servidor diz em [aoAvancar] quantas páginas já leu e quantas
+  /// perguntas estão prontas. Quem não sabe (o local) não chama.
+  Future<DocumentoEstudo> criar(
+    DocumentoLido lido,
+    PedidoPerguntas pedido, {
+    void Function(ProgressoCriacao)? aoAvancar,
+  });
 
   /// Corrige uma escolha múltipla. Com [contar], fica no documento.
   Future<Correcao> verificar(
@@ -69,6 +80,8 @@ class DocumentoGuardado {
     required this.nome,
     required this.perguntas,
     this.disciplina,
+    this.paginas,
+    this.criado,
     Map<String, bool>? respostas,
     Map<String, MotivoReporte>? reportes,
   }) : respostas = respostas ?? {},
@@ -79,10 +92,13 @@ class DocumentoGuardado {
     final respostas = json['respostas'] as Map? ?? const {};
     final reportes = json['reportes'] as Map? ?? const {};
     final motivos = MotivoReporte.values.asNameMap();
+    final criado = json['criado'];
     return DocumentoGuardado(
       id: json['id']! as String,
       nome: json['nome']! as String,
       disciplina: json['disciplina'] as String?,
+      paginas: json['paginas'] as int?,
+      criado: criado is String ? DateTime.tryParse(criado) : null,
       perguntas: [
         for (final p in perguntas.whereType<Map<String, Object?>>())
           ?PerguntaGerada.deJson(p),
@@ -101,6 +117,10 @@ class DocumentoGuardado {
   final String id;
   final String nome;
   final String? disciplina;
+
+  /// As páginas do ficheiro e quando se enviou (Estudar).
+  final int? paginas;
+  final DateTime? criado;
   final List<PerguntaGerada> perguntas;
   final Map<String, bool> respostas;
   final Map<String, MotivoReporte> reportes;
@@ -131,12 +151,16 @@ class DocumentoGuardado {
     ],
     respostas: Map.unmodifiable(respostas),
     reportadas: Set.unmodifiable(reportes.keys),
+    paginas: paginas,
+    criado: criado,
   );
 
   Map<String, Object?> toJson() => {
     'id': id,
     'nome': nome,
     'disciplina': ?disciplina,
+    'paginas': ?paginas,
+    'criado': ?criado?.toIso8601String(),
     'perguntas': [for (final p in perguntas) p.toJson()],
     'respostas': respostas,
     'reportes': {
@@ -156,16 +180,30 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
   }) : _prefs = prefs,
        _agora = agora ?? DateTime.now,
        _documentos = [...iniciais, ..._lerDe(prefs)],
-       _consentiu = prefs?.getBool(chaveConsentimento) ?? false;
+       _consentiu = prefs?.getBool(chaveConsentimento) ?? false,
+       _ultimoPedido = _pedidoDe(prefs?.getString(chavePedido));
 
   static const chave = 'dondza.estudo.v1';
   static const chaveConsentimento = 'dondza.estudo-consentimento.v1';
+
+  /// A última escolha da Nova sessão: «10:escolhaMultipla».
+  static const chavePedido = 'dondza.estudo-pedido.v1';
 
   final GeradorPerguntas _gerador;
   final SharedPreferencesWithCache? _prefs;
   final DateTime Function() _agora;
   final List<DocumentoGuardado> _documentos;
   bool _consentiu;
+  PedidoPerguntas? _ultimoPedido;
+
+  static PedidoPerguntas? _pedidoDe(String? texto) {
+    final partes = texto?.split(':');
+    if (partes == null || partes.length != 2) return null;
+    final quantidade = int.tryParse(partes[0]);
+    final tipo = TipoPergunta.values.asNameMap()[partes[1]];
+    if (quantidade == null || quantidade < 1 || tipo == null) return null;
+    return PedidoPerguntas(tipo: tipo, quantidade: quantidade);
+  }
 
   static List<DocumentoGuardado> _lerDe(SharedPreferencesWithCache? prefs) {
     final texto = prefs?.getString(chave);
@@ -209,6 +247,18 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
   }
 
   @override
+  PedidoPerguntas? get ultimoPedido => _ultimoPedido;
+
+  @override
+  Future<void> lembrar(PedidoPerguntas pedido) async {
+    _ultimoPedido = pedido;
+    await _prefs?.setString(
+      chavePedido,
+      '${pedido.quantidade}:${pedido.tipo.name}',
+    );
+  }
+
+  @override
   Future<List<DocumentoEstudo>> documentos() async => [
     for (final d in _documentos) d.paraCliente(),
   ];
@@ -221,18 +271,32 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
     return null;
   }
 
+  /// Um id que ainda não existe: duas criações no mesmo instante não
+  /// partilham o id.
+  String _idNovo() {
+    final base = 'doc-${_agora().microsecondsSinceEpoch}';
+    var id = base;
+    for (var n = 2; _documentos.any((d) => d.id == id); n++) {
+      id = '$base-$n';
+    }
+    return id;
+  }
+
   @override
   Future<DocumentoEstudo> criar(
     DocumentoLido lido,
-    PedidoPerguntas pedido,
-  ) async {
+    PedidoPerguntas pedido, {
+    void Function(ProgressoCriacao)? aoAvancar,
+  }) async {
     final geradas = await _gerador.gerar(lido, pedido);
     if (geradas.perguntas.isEmpty) throw const SemPerguntas();
     final doc = DocumentoGuardado(
-      id: 'doc-${_agora().microsecondsSinceEpoch}',
+      id: _idNovo(),
       nome: lido.nome,
       disciplina: geradas.disciplina,
       perguntas: geradas.perguntas,
+      paginas: lido.totalPaginas,
+      criado: _agora(),
     );
     _documentos.insert(0, doc);
     await _guardar();

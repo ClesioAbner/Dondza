@@ -19,10 +19,10 @@ abstract final class GuardaConta {
   /// Ecrãs de entrar: quem já tem sessão salta-os e vai para o Início.
   static const soSemConta = {Rotas.capa, Rotas.email, Rotas.codigo};
 
-  /// Para onde mandar quem abre [path], ou `null` para deixar abrir.
-  static String? redirect({required bool signedIn, required String path}) {
-    if (!signedIn && !semConta.contains(path)) return Rotas.capa;
-    if (signedIn && soSemConta.contains(path)) return Rotas.inicio;
+  /// Para onde mandar quem abre [caminho], ou `null` para deixar abrir.
+  static String? destino({required bool entrou, required String caminho}) {
+    if (!entrou && !semConta.contains(caminho)) return Rotas.capa;
+    if (entrou && soSemConta.contains(caminho)) return Rotas.inicio;
     return null;
   }
 }

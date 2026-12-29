@@ -1,6 +1,6 @@
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/perfil.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
+import 'package:dondza/core/conta/perfil.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/design/design.dart';
 import 'package:dondza/features/aprender/percebe_screen.dart';
@@ -19,7 +19,7 @@ import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/sessao.dart';
 
-/// O Início da actualização do fluxo (`actualizacao-fluxo → 1-inicio`).
+/// O Início da actualização do fluxo (design → 1-inicio).
 void main() {
   Disciplina disciplina(String id, String nome) => Disciplina(
     id: id,
@@ -146,7 +146,7 @@ void main() {
     ) async {
       await abrir(tester);
       for (final texto in [
-        RepositorioContaFalso.sampleName,
+        RepositorioContaFalso.nomeExemplo,
         'Matemática',
         'Por começar',
         'Começar',
@@ -174,7 +174,7 @@ void main() {
     testWidgets('depois de jogar: a última no cartão, com o nível', (
       tester,
     ) async {
-      final hoje = DateTime(testNow.year, testNow.month, testNow.day);
+      final hoje = DateTime(agoraTeste.year, agoraTeste.month, agoraTeste.day);
       await abrir(
         tester,
         mais: [
@@ -203,7 +203,7 @@ void main() {
     testWidgets('uma disciplina de nome comprido vai em duas linhas', (
       tester,
     ) async {
-      final hoje = DateTime(testNow.year, testNow.month, testNow.day);
+      final hoje = DateTime(agoraTeste.year, agoraTeste.month, agoraTeste.day);
       await abrir(
         tester,
         mais: [
@@ -229,8 +229,8 @@ void main() {
       await abrir(
         tester,
         conta: sessao(
-          profile: RepositorioContaFalso.sample.copyWith(
-            name: 'Maria Esperança da Conceição Nhantumbo Macuácua',
+          perfil: RepositorioContaFalso.exemplo.copyWith(
+            nome: 'Maria Esperança da Conceição Nhantumbo Macuácua',
           ),
         ),
       );
@@ -243,8 +243,8 @@ void main() {
     testWidgets('sem fotografia mostra o bicho, sempre o mesmo', (
       tester,
     ) async {
-      const ayrton = Perfil(name: 'Ayrton Macamo', email: 'ayrton@gmail.com');
-      await abrir(tester, conta: sessao(profile: ayrton));
+      const ayrton = Perfil(nome: 'Ayrton Macamo', email: 'ayrton@gmail.com');
+      await abrir(tester, conta: sessao(perfil: ayrton));
       final bicho = Avatar.bichoDe(ayrton.identificador);
       expect(
         find.byWidgetPredicate((w) => w is Imagem && w.ficheiro == bicho),

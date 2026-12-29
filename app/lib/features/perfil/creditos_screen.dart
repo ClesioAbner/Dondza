@@ -17,7 +17,7 @@ class EcraCreditos extends ConsumerWidget {
     final creditos = ref.watch(creditosProvider);
     return EcraPasso(
       titulo: 'Créditos das fotografias',
-      onVoltar: () => context.popOrGo(Rotas.privacidade),
+      onVoltar: () => context.voltarOuIr(Rotas.privacidade),
       filhos: [
         switch (creditos) {
           AsyncData(:final value) => _Lista(value),

@@ -1,5 +1,5 @@
 {
-  "origem": "dondza-fluxo/assets/img: bandeiras fl_*.svg (flag-icons, MIT), mapas map_*.svg e monumentos mk_*.svg",
+  "origem": "imagens do design: bandeiras fl_*.svg (flag-icons, MIT), mapas map_*.svg e monumentos mk_*.svg",
   "paises": [
     { "codigo": "ao", "nome": "Angola" },
     { "codigo": "ar", "nome": "Argentina" },

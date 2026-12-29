@@ -1,0 +1,160 @@
+import 'package:flutter/foundation.dart';
+
+import 'forma_entrada.dart';
+
+/// O perfil de quem criou conta (Nome) ou entrou (Google, Facebook, email).
+///
+/// As chaves do JSON ficam como as primeiras versões as guardaram
+/// (`name`, `grade`, …), para não se perderem os perfis já guardados.
+@immutable
+class Perfil {
+  const Perfil({
+    required this.nome,
+    this.classe,
+    this.provincia,
+    this.foto,
+    this.email,
+    this.lembrete = true,
+    this.horaLembrete = 19,
+    this.escola,
+    this.cidade,
+    this.metaDiaria = 10,
+    this.fotografia,
+    this.entrada,
+    this.avisosDesafios = true,
+  });
+
+  factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
+    nome: json['name']! as String,
+    classe: json['grade'] as String?,
+    provincia: json['province'] as String?,
+    foto: json['photo'] as String?,
+    email: json['email'] as String?,
+    lembrete: json['reminder'] as bool? ?? true,
+    horaLembrete: json['reminderHour'] as int? ?? 19,
+    escola: json['school'] as String?,
+    cidade: json['city'] as String?,
+    metaDiaria: json['dailyQuestions'] as int? ?? 10,
+    fotografia: json['photoPath'] as String?,
+    entrada: FormaEntrada.deNome(json['entrada'] as String?),
+    avisosDesafios: json['avisosDesafios'] as bool? ?? true,
+  );
+
+  /// Nome completo (ex.: «Ana Macuácua»).
+  final String nome;
+
+  /// Ex.: «10.ª classe» (opcional).
+  final String? classe;
+
+  /// Ex.: «Maputo Cidade» (opcional).
+  final String? provincia;
+
+  /// Foto de exemplo em `assets/img/<foto>.jpg`; `null` mostra as iniciais.
+  final String? foto;
+
+  /// O email com que entrou (Google, Facebook ou o código por email).
+  final String? email;
+
+  /// Lembrete diário ligado (Definições) e a hora dele.
+  final bool lembrete;
+  final int horaLembrete;
+
+  /// Escola (opcional) e cidade, escritas no EditarPerfil.
+  final String? escola;
+  final String? cidade;
+
+  /// Meta diária em perguntas (10 numa conta nova).
+  final int metaDiaria;
+
+  /// A fotografia escolhida no EditarPerfil: o caminho da cópia guardada na
+  /// pasta da app. Tem prioridade sobre [foto].
+  final String? fotografia;
+
+  /// Como entrou nesta sessão (Google, Facebook ou email); `null` nos
+  /// perfis guardados antes de se saber.
+  final FormaEntrada? entrada;
+
+  /// Avisar quando um amigo o desafia (Definições → «Desafios dos amigos»).
+  final bool avisosDesafios;
+
+  /// Primeiro nome (ex.: «Ana»).
+  String get primeiroNome => nome.trim().split(RegExp(r'\s+')).first;
+
+  /// O que identifica a pessoa e escolhe o bicho do avatar. Até haver
+  /// servidor (que dará um id próprio), é o email com que entrou.
+  String get identificador => email ?? nome;
+
+  Perfil copyWith({
+    String? nome,
+    String? classe,
+    String? provincia,
+    String? foto,
+    String? email,
+    bool? lembrete,
+    int? horaLembrete,
+    String? escola,
+    String? cidade,
+    int? metaDiaria,
+    String? fotografia,
+    FormaEntrada? entrada,
+    bool? avisosDesafios,
+  }) {
+    return Perfil(
+      nome: nome ?? this.nome,
+      classe: classe ?? this.classe,
+      provincia: provincia ?? this.provincia,
+      foto: foto ?? this.foto,
+      email: email ?? this.email,
+      lembrete: lembrete ?? this.lembrete,
+      horaLembrete: horaLembrete ?? this.horaLembrete,
+      escola: escola ?? this.escola,
+      cidade: cidade ?? this.cidade,
+      metaDiaria: metaDiaria ?? this.metaDiaria,
+      fotografia: fotografia ?? this.fotografia,
+      entrada: entrada ?? this.entrada,
+      avisosDesafios: avisosDesafios ?? this.avisosDesafios,
+    );
+  }
+
+  /// O que se escreve no EditarPerfil substitui o que havia, também o que
+  /// ficou vazio (a escola apagada fica mesmo sem escola, o que
+  /// [copyWith] não consegue).
+  Perfil editado({
+    required String nome,
+    required String? escola,
+    required String? cidade,
+    required String? provincia,
+    required String? classe,
+    required String? fotografia,
+  }) => Perfil(
+    nome: nome,
+    classe: classe,
+    provincia: provincia,
+    foto: foto,
+    email: email,
+    lembrete: lembrete,
+    horaLembrete: horaLembrete,
+    escola: escola,
+    cidade: cidade,
+    metaDiaria: metaDiaria,
+    fotografia: fotografia,
+    entrada: entrada,
+    avisosDesafios: avisosDesafios,
+  );
+
+  Map<String, Object?> toJson() => {
+    'name': nome,
+    'grade': classe,
+    'province': provincia,
+    'photo': foto,
+    'email': email,
+    'reminder': lembrete,
+    'reminderHour': horaLembrete,
+    'school': escola,
+    'city': cidade,
+    'dailyQuestions': metaDiaria,
+    'photoPath': fotografia,
+    'entrada': entrada?.name,
+    'avisosDesafios': avisosDesafios,
+  };
+}

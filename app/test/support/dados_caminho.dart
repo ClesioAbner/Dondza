@@ -76,7 +76,7 @@ List<DiaEstudo> registoExemplo() {
     9, 10, 8, 10, 7, 6, 9, // S3
     10, 14, 8, 18, 12, 6, 16, // S4: a semana do Prog7
   ];
-  final hoje = DateTime(testNow.year, testNow.month, testNow.day);
+  final hoje = DateTime(agoraTeste.year, agoraTeste.month, agoraTeste.day);
   return [
     for (final (i, n) in respostas.indexed)
       DiaEstudo(

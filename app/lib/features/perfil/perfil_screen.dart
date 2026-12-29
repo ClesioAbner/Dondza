@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
-import '../../core/account/objectivo.dart';
-import '../../core/account/perfil.dart';
+import '../../core/conta/classes.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/conta/perfil.dart';
 import '../../design/design.dart';
 import 'data/repositorio_numeros.dart';
 import 'domain/numeros_perfil.dart';
@@ -24,7 +24,7 @@ class EcraPerfil extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final perfil = ref.watch(contaProvider).profile;
+    final perfil = ref.watch(contaProvider).perfil;
     // Sem sessão, o router já está a levar para a Capa.
     if (perfil == null) return const SizedBox.shrink();
     return switch (ref.watch(numerosPerfilProvider)) {
@@ -65,7 +65,7 @@ class _Conteudo extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Numeros(numeros).entrar(context, atraso: _atraso(0.1)),
-                    if (perfil.grade == null) ...[
+                    if (perfil.classe == null) ...[
                       const SizedBox(height: 14),
                       const PedirClasse().entrar(
                         context,
@@ -209,7 +209,7 @@ class _Topo extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          perfil.name,
+                          perfil.nome,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: branco.copyWith(
@@ -244,12 +244,12 @@ class _Topo extends StatelessWidget {
 
   /// «10.ª classe, Maputo» e, por baixo, «E. S. Josina Machel».
   static String _detalhe(Perfil perfil) {
-    final classe = perfil.grade;
+    final classe = perfil.classe;
     final primeira = [
       if (classe != null) Classes.comPonto(classe),
-      ?(perfil.city ?? perfil.province),
+      ?(perfil.cidade ?? perfil.provincia),
     ];
-    final escola = perfil.school;
+    final escola = perfil.escola;
     return [
       if (primeira.isNotEmpty) primeira.join(', '),
       if (escola != null) escolaCurta(escola),

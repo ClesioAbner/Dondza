@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../core/account/perfil.dart';
+import '../../../core/conta/perfil.dart';
 import '../../../design/design.dart';
 import '../../perfil/widgets/foto_perfil.dart';
 
@@ -41,7 +41,7 @@ class CabecalhoInicio extends StatelessWidget {
           child: Semantics(
             header: true,
             child: Text(
-              perfil.name,
+              perfil.nome,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: _nome,

@@ -48,7 +48,7 @@ class CorpoPergunta extends StatelessWidget {
         const SizedBox(height: 10),
         if (nivel != null)
           Text(
-            nivel.label.toUpperCase(),
+            nivel.texto.toUpperCase(),
             style: Letra.rotulo.copyWith(letterSpacing: 0.72),
           ),
         const SizedBox(height: 6),

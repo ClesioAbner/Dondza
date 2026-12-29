@@ -35,8 +35,8 @@ class LinhaLiga extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final xp = Numeros.milhares(pessoa.points);
-    final eu = pessoa.me;
+    final xp = Numeros.milhares(pessoa.pontos);
+    final eu = pessoa.souEu;
     final estilo = Letra.botao.copyWith(
       fontSize: 15,
       fontWeight: eu ? FontWeight.w800 : FontWeight.w600,
@@ -97,7 +97,7 @@ class _Foto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final foto = pessoa.photo;
+    final foto = pessoa.foto;
     return Container(
       width: tamanho,
       height: tamanho,
@@ -116,7 +116,7 @@ class _Foto extends StatelessWidget {
               reduzir: true,
             )
           : Text(
-              pessoa.name.characters.first.toUpperCase(),
+              pessoa.nome.characters.first.toUpperCase(),
               style: Letra.botao.copyWith(fontSize: 15, color: Cor.verdeEscuro),
             ),
     );

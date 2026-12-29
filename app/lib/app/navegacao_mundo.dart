@@ -15,16 +15,16 @@ import 'rotas.dart';
 /// passaporte.
 GoRoute rotaMundo() => GoRoute(
   path: Rotas.mundo,
-  pageBuilder: (_, state) => fadePage(state, const EcraVoltaAoMundo()),
+  pageBuilder: (_, state) => paginaSuave(state, const EcraVoltaAoMundo()),
   routes: [
     GoRoute(
       path: Rotas.lugarSegmento,
       pageBuilder: (_, state) =>
-          fadePage(state, EcraLugar(id: state.pathParameters['id']!)),
+          paginaSuave(state, EcraLugar(id: state.pathParameters['id']!)),
       routes: [
         GoRoute(
           path: Rotas.perguntasSegmento,
-          pageBuilder: (_, state) => fadePage(
+          pageBuilder: (_, state) => paginaSuave(
             state,
             EcraPerguntasLugar(id: state.pathParameters['id']!),
           ),
@@ -36,18 +36,18 @@ GoRoute rotaMundo() => GoRoute(
       redirect: (_, state) => Etapa.deId(state.pathParameters['etapa']) == null
           ? Rotas.mundo
           : null,
-      pageBuilder: (_, state) => fadePage(
+      pageBuilder: (_, state) => paginaSuave(
         state,
         EcraListaLugares(etapa: Etapa.deId(state.pathParameters['etapa'])!),
       ),
     ),
     GoRoute(
       path: Rotas.mapaSegmento,
-      pageBuilder: (_, state) => fadePage(state, const EcraMapa()),
+      pageBuilder: (_, state) => paginaSuave(state, const EcraMapa()),
     ),
     GoRoute(
       path: Rotas.passaporteSegmento,
-      pageBuilder: (_, state) => fadePage(state, const EcraPassaporte()),
+      pageBuilder: (_, state) => paginaSuave(state, const EcraPassaporte()),
     ),
   ],
 );

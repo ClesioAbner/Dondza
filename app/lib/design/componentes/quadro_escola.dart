@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../cores.dart';
 import '../movimento.dart';
 
-/// O quadro de giz da sala de aula (`actualizacao-fluxo → 3-explicacao`):
+/// O quadro de giz da sala de aula (design → 3-explicacao):
 /// moldura de madeira de 11, fundo verde escuro e, em baixo, a calha com
 /// dois paus de giz. A calha é 8 mais larga de cada lado que a moldura.
 ///

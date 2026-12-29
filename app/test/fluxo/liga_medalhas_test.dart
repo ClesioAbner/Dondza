@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/definicoes/definicoes.dart';
+import 'package:dondza/core/definicoes/repositorio_definicoes.dart';
 import 'package:dondza/core/numeros.dart';
-import 'package:dondza/core/settings/definicoes.dart';
-import 'package:dondza/core/settings/repositorio_definicoes.dart';
 import 'package:dondza/features/liga/data/repositorio_liga.dart';
 import 'package:dondza/features/liga/domain/classificacao.dart';
 import 'package:dondza/features/perfil/apagar_conta_screen.dart';
@@ -31,7 +31,7 @@ void main() {
       tester,
       rota,
       overrides: [
-        ...sessao(profile: ayrton),
+        ...sessao(perfil: ayrton),
         ...extra,
       ],
     );
@@ -74,16 +74,16 @@ void main() {
 
     test('a frase do cartão diz quando termina e quantos sobem', () {
       expect(
-        liga().summary,
+        liga().resumo,
         'Termina em 3 dias. Os 5 primeiros sobem para Diamante.',
       );
-      expect(liga(dias: 1).summary, startsWith('Termina amanhã.'));
-      expect(liga(dias: 0).summary, startsWith('Termina hoje.'));
+      expect(liga(dias: 1).resumo, startsWith('Termina amanhã.'));
+      expect(liga(dias: 0).resumo, startsWith('Termina hoje.'));
     });
 
     test('a classificação fica ordenada por pontos', () {
-      final lugares = liga().rankings[Ambito.liga]!;
-      expect([for (final p in lugares) p.points], [30, 20, 10]);
+      final lugares = liga().classificacoes[Ambito.liga]!;
+      expect([for (final p in lugares) p.pontos], [30, 20, 10]);
     });
   });
 
@@ -128,7 +128,7 @@ void main() {
       await abrir(tester, Rotas.liga, [
         ligaProvider.overrideWith((ref) async {
           if (falhar) throw Exception('Sem rede');
-          return ref.watch(repositorioLigaProvider).load();
+          return ref.watch(repositorioLigaProvider).ler();
         }),
       ]);
       expect(find.text('Tentar outra vez'), findsOneWidget);
@@ -165,13 +165,13 @@ void main() {
       await abrir(tester, Rotas.privacidade);
       await tocar(tester, find.text('Ninguém'));
       expect(
-        contentor(tester).read(definicoesProvider).whoCanChallenge,
+        contentor(tester).read(definicoesProvider).quemDesafia,
         QuemDesafia.ninguem,
       );
 
-      expect(contentor(tester).read(definicoesProvider).showGrade, isFalse);
+      expect(contentor(tester).read(definicoesProvider).mostrarClasse, isFalse);
       await tocar(tester, find.bySemanticsLabel(RegExp('^Mostrar a classe')));
-      expect(contentor(tester).read(definicoesProvider).showGrade, isTrue);
+      expect(contentor(tester).read(definicoesProvider).mostrarClasse, isTrue);
     });
 
     testWidgets('diz o que guarda e leva a apagar a conta', (tester) async {

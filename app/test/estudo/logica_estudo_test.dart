@@ -11,9 +11,11 @@ import 'package:dondza/features/estudo/data/repositorio_estudo.dart';
 import 'package:dondza/features/estudo/domain/documento.dart';
 import 'package:dondza/features/estudo/domain/estudo.dart';
 import 'package:dondza/features/estudo/domain/sessao_estudo.dart';
+import 'package:dondza/features/estudo/widgets/regua.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/dados_estudo.dart';
+import '../support/sessao.dart';
 
 void main() {
   group('DOCX', () {
@@ -263,10 +265,13 @@ void main() {
     test('cria um documento sem mostrar as respostas', () async {
       final repo = repositorio();
       final doc = await repo.criar(celulaLida, pedido);
-      expect(doc.nome, 'Biologia: Célula.pdf');
+      expect(doc.nome, 'A célula.pdf');
       expect(doc.perguntas.map((p) => p.id), ['${doc.id}-1', '${doc.id}-2']);
       expect(doc.perguntas.last.aberta, isTrue);
-      expect(doc.detalhe, '2 perguntas, por acabar');
+      expect(doc.respondidas, 0);
+      expect(doc.percentagem, isNull);
+      expect(doc.paginas, 12);
+      expect(doc.criado, DateTime(2026, 12, 25));
       expect((await repo.documentos()).single.id, doc.id);
     });
 
@@ -291,7 +296,7 @@ void main() {
       expect(correcao.respostaModelo, membrana.resposta);
       var atual = (await repo.documento(doc.id))!;
       expect(atual.terminado, isTrue);
-      expect(atual.detalhe, '2 perguntas, 100% certas');
+      expect(atual.percentagem, 100);
 
       atual = await repo.recomecar(doc.id);
       expect(atual.respondidas, 0);
@@ -324,7 +329,9 @@ void main() {
         jsonDecode(jsonEncode(original.toJson())) as Map<String, Object?>,
       );
       final cliente = lido.paraCliente();
-      expect(cliente.titulo, 'Biologia: Célula.pdf');
+      expect(cliente.titulo, 'Biologia, a célula');
+      expect(cliente.paginas, 12);
+      expect(cliente.criado, DateTime(2026, 12, 19, 18));
       expect(cliente.perguntas, hasLength(10));
       expect(cliente.reportadas, {'bio-3'});
       expect(cliente.respostas['bio-9'], isFalse);
@@ -333,10 +340,11 @@ void main() {
   });
 
   group('domínio', () {
-    test('tamanhos e páginas', () {
-      expect(textoTamanho(500), '1 KB');
-      expect(textoTamanho(1258291), '1,2 MB');
-      expect(celulaLida.detalhe, '6 páginas (1,2 MB)');
+    test('páginas e tipos de ficheiro', () {
+      expect(textoPaginas(1), '1 página');
+      expect(celulaLida.detalhe, '12 páginas');
+      expect(tituloDoFicheiro('A célula.pdf'), 'A célula');
+      expect(tituloDoFicheiro('.oculto'), '.oculto');
       expect(TipoFicheiro.deNome('a.PDF'), TipoFicheiro.pdf);
       expect(TipoFicheiro.deNome('a.doc'), isNull);
       expect(TipoFicheiro.deNome('sem-extensao'), isNull);
@@ -354,12 +362,64 @@ void main() {
       expect(texto, endsWith('fim'));
     });
 
-    test('o detalhe dos documentos de Estudar', () {
-      final [bio, his] = [for (final d in documentosEstudar()) d.paraCliente()];
-      expect(bio.detalhe, '10 perguntas, 80% certas');
-      expect(his.detalhe, '8 abertas, por acabar');
+    test('os documentos de Estudar: título, detalhe e anel', () {
+      final [bio, his, fis] = [
+        for (final d in documentosEstudar()) d.paraCliente(),
+      ];
+      expect(bio.titulo, 'Biologia, a célula');
+      expect(bio.detalheLista(agoraTeste), '12 páginas, ontem');
+      expect(his.detalheLista(agoraTeste), '8 páginas, sexta');
+      expect(fis.detalheLista(agoraTeste), '5 páginas, segunda');
+      expect(
+        [bio.percentagem, his.percentagem, fis.percentagem],
+        [80, 60, null],
+      );
       expect(bio.erradas.map((p) => p.id), ['bio-9', 'bio-10']);
-      expect(his.porResponder, hasLength(6));
+      expect(fis.respondidas, 0);
+
+      // Antes de se saberem as páginas e a data, o detalhe fica vazio.
+      const antigo = DocumentoEstudo(id: 'x', nome: 'x.pdf', perguntas: []);
+      expect(antigo.detalheLista(agoraTeste), '');
+      expect(antigo.titulo, 'x');
+    });
+
+    test('quando foi: hoje, ontem, a semana e depois a data', () {
+      DateTime dia(int d) => DateTime(2026, 12, d, 23);
+      expect(quandoFoi(dia(20), agoraTeste), 'hoje');
+      expect(quandoFoi(dia(19), agoraTeste), 'ontem');
+      expect(quandoFoi(dia(19), DateTime(2026, 12, 20, 0, 1)), 'ontem');
+      expect(quandoFoi(dia(14), agoraTeste), 'segunda');
+      expect(quandoFoi(dia(13), agoraTeste), '13 de dez.');
+      expect(quandoFoi(DateTime(2026, 5, 2), agoraTeste), '2 de maio');
+    });
+
+    test('Nova sessão: máximo, começo, tempo e botão', () {
+      expect(RegrasEstudo.maximoPara(1), 3);
+      expect(RegrasEstudo.maximoPara(0), 1);
+      expect(RegrasEstudo.maximoPara(12), 30);
+      expect(RegrasEstudo.maximoPara(400), 30);
+
+      expect(RegrasEstudo.quantidadeParaComecar(30), 10);
+      expect(RegrasEstudo.quantidadeParaComecar(3), 3);
+      expect(RegrasEstudo.quantidadeParaComecar(30, ultima: 16), 16);
+      expect(RegrasEstudo.quantidadeParaComecar(12, ultima: 30), 12);
+
+      expect(RegrasEstudo.tempoPara(1), 'cerca de 1 minuto');
+      expect(RegrasEstudo.tempoPara(10), 'cerca de 6 minutos');
+      expect(RegrasEstudo.tempoPara(15), 'cerca de 9 minutos');
+      expect(RegrasEstudo.tempoPara(30), 'cerca de 18 minutos');
+
+      expect(RegrasEstudo.botaoCriar(1), 'Criar 1 pergunta');
+      expect(RegrasEstudo.botaoCriar(10), 'Criar 10 perguntas');
+    });
+
+    test('os números da régua', () {
+      expect(Regua.numeros(1), [1]);
+      expect(Regua.numeros(3), [1, 2, 3]);
+      expect(Regua.numeros(5), [1, 2, 3, 4, 5]);
+      expect(Regua.numeros(12), [5, 12]);
+      expect(Regua.numeros(16), [5, 10, 16]);
+      expect(Regua.numeros(30), [5, 10, 15, 20, 25, 30]);
     });
 
     test('o tempo do FimEstudo', () {

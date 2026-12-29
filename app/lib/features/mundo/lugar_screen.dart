@@ -20,7 +20,7 @@ class EcraLugar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final volta = ref.watch(voltaProvider);
-    void voltar() => context.popOrGo(Rotas.mundo);
+    void voltar() => context.voltarOuIr(Rotas.mundo);
     return switch (volta) {
       AsyncValue(:final value?) => switch (value.lugar(id)) {
         final lugar? => _Lugar(lugar),
@@ -49,7 +49,7 @@ class _Simples extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
-              child: Topo(onVoltar: () => context.popOrGo(Rotas.mundo)),
+              child: Topo(onVoltar: () => context.voltarOuIr(Rotas.mundo)),
             ),
             Expanded(child: child),
           ],
@@ -173,7 +173,7 @@ class _Cabeca extends StatelessWidget {
               icone: Icones.voltar,
               rotulo: 'Voltar',
               cor: CorExtra.branco,
-              onTap: () => context.popOrGo(Rotas.mundo),
+              onTap: () => context.voltarOuIr(Rotas.mundo),
             ),
             const Spacer(),
             Padding(

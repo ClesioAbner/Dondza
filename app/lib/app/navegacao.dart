@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/nivel_trilha.dart';
+import '../features/abas/estrutura_abas.dart';
 import '../features/aprender/experimenta_screen.dart';
 import '../features/aprender/percebe_screen.dart';
 import '../features/caminho/caminho_screen.dart';
@@ -47,7 +48,6 @@ import '../features/salas/domain/jogo_grupo.dart';
 import '../features/salas/jogo_grupo_screen.dart';
 import '../features/salas/podio_screen.dart';
 import '../features/salas/sala_screen.dart';
-import '../features/shell/estrutura_abas.dart';
 import 'guarda_conta.dart';
 import 'navegacao_estudo.dart';
 import 'navegacao_mundo.dart';
@@ -55,25 +55,25 @@ import 'paginas.dart';
 import 'rotas.dart';
 
 /// Navegação da app. Arranca no Splash; os testes podem abrir noutro
-/// ecrã com [initialLocation]. [signedIn] diz se há sessão: sem ela só se
+/// ecrã com [inicio]. [entrou] diz se há sessão: sem ela só se
 /// abre a capa e o caminho para entrar ([GuardaConta]).
-GoRouter buildRouter({
-  String initialLocation = Rotas.splash,
-  required bool Function() signedIn,
+GoRouter criarNavegacao({
+  String inicio = Rotas.splash,
+  required bool Function() entrou,
 }) {
   // Navegador de raiz: os ecrãs de ecrã inteiro abrem por cima das abas.
   final rootKey = GlobalKey<NavigatorState>();
 
   return GoRouter(
     navigatorKey: rootKey,
-    initialLocation: initialLocation,
+    initialLocation: inicio,
     redirect: (_, state) =>
-        GuardaConta.redirect(signedIn: signedIn(), path: state.uri.path),
+        GuardaConta.destino(entrou: entrou(), caminho: state.uri.path),
     routes: [
       ..._entrada(),
       ..._registo(),
       ..._legal(),
-      ..._profile(),
+      ..._perfil(),
       ..._jogar(),
       _caminho(),
       _lembretes(),
@@ -113,7 +113,7 @@ List<RouteBase> _legal() => [
 /// Subiu. Em ecrã inteiro, sem a barra das abas.
 GoRoute _caminho() => GoRoute(
   path: Rotas.caminhoSegmento,
-  pageBuilder: (_, state) => fadePage(
+  pageBuilder: (_, state) => paginaSuave(
     state,
 
     EcraCaminho(
@@ -127,15 +127,17 @@ GoRoute _caminho() => GoRoute(
   routes: [
     GoRoute(
       path: Rotas.resultadoSegmento,
-      pageBuilder: (_, state) => fadePage(
+      pageBuilder: (_, state) => paginaSuave(
         state,
         EcraResultado(disciplina: state.pathParameters['id']!),
       ),
     ),
     GoRoute(
       path: Rotas.subiuSegmento,
-      pageBuilder: (_, state) =>
-          fadePage(state, EcraSubiu(disciplina: state.pathParameters['id']!)),
+      pageBuilder: (_, state) => paginaSuave(
+        state,
+        EcraSubiu(disciplina: state.pathParameters['id']!),
+      ),
     ),
     GoRoute(
       path: Rotas.licaoSegmento,
@@ -144,7 +146,7 @@ GoRoute _caminho() => GoRoute(
           : null,
       pageBuilder: (_, state) {
         final (nivel, no) = _licao(state)!;
-        return fadePage(
+        return paginaSuave(
           state,
 
           EcraLicao(
@@ -173,7 +175,7 @@ GoRoute _lembretes() => GoRoute(
   path: Rotas.lembretes,
   pageBuilder: (_, state) {
     final depois = state.uri.queryParameters['depois'];
-    return fadePage(
+    return paginaSuave(
       state,
 
       EcraSemPermissao(
@@ -189,18 +191,20 @@ GoRoute _lembretes() => GoRoute(
 /// (D_geo) com os seus 4 jogos. Em ecrã inteiro, sem a barra das abas.
 GoRoute _disciplinas() => GoRoute(
   path: Rotas.disciplinas,
-  pageBuilder: (_, state) => fadePage(state, const EcraDisciplinas()),
+  pageBuilder: (_, state) => paginaSuave(state, const EcraDisciplinas()),
   routes: [
     // Antes de `:id`, para «percebe» não ser lido como uma disciplina.
     GoRoute(
       path: Rotas.percebeSegmento,
       pageBuilder: (_, state) =>
-          fadePage(state, EcraPercebe(id: state.pathParameters['id']!)),
+          paginaSuave(state, EcraPercebe(id: state.pathParameters['id']!)),
       routes: [
         GoRoute(
           path: Rotas.experimentaSegmento,
-          pageBuilder: (_, state) =>
-              fadePage(state, EcraExperimenta(id: state.pathParameters['id']!)),
+          pageBuilder: (_, state) => paginaSuave(
+            state,
+            EcraExperimenta(id: state.pathParameters['id']!),
+          ),
         ),
       ],
     ),
@@ -208,7 +212,7 @@ GoRoute _disciplinas() => GoRoute(
       path: Rotas.disciplinaSegmento,
       pageBuilder: (_, state) {
         final id = state.pathParameters['id']!;
-        return fadePage(
+        return paginaSuave(
           state,
 
           id == Disciplina.geografia
@@ -221,7 +225,7 @@ GoRoute _disciplinas() => GoRoute(
           path: Rotas.jogoSegmento,
           pageBuilder: (_, state) {
             final id = state.pathParameters['id']!;
-            return fadePage(
+            return paginaSuave(
               state,
 
               EcraQuiz(
@@ -239,7 +243,7 @@ GoRoute _disciplinas() => GoRoute(
               : null,
           pageBuilder: (_, state) {
             final modo = ModoGeo.deCaminho(state.pathParameters['modo'])!;
-            return fadePage(
+            return paginaSuave(
               state,
 
               EcraQuiz(
@@ -256,7 +260,7 @@ GoRoute _disciplinas() => GoRoute(
 
 /// Os ecrãs do perfil, em ecrã inteiro por cima das abas. O Perfil é a raiz
 /// da aba.
-List<RouteBase> _profile() => [
+List<RouteBase> _perfil() => [
   _fade(Rotas.medalhas, const EcraMedalhas()),
   _fade(Rotas.editarPerfil, const EcraEditarPerfil()),
   _fade(Rotas.relatorio, const EcraRelatorio()),
@@ -278,7 +282,7 @@ List<RouteBase> _jogar() => [
       final disciplina = state.pathParameters['disciplina'] ?? 'mat';
       final quantidade =
           int.tryParse(state.pathParameters['quantidade'] ?? '') ?? 5;
-      return fadePage(
+      return paginaSuave(
         state,
 
         EcraQuiz(
@@ -293,7 +297,7 @@ List<RouteBase> _jogar() => [
   ),
   GoRoute(
     path: Rotas.procurarSegmento,
-    pageBuilder: (_, state) => fadePage(
+    pageBuilder: (_, state) => paginaSuave(
       state,
       EcraProcurar(
         // Uma procura nova (a desforra) começa do zero.
@@ -311,7 +315,7 @@ List<RouteBase> _jogar() => [
   GoRoute(
     path: Rotas.salaSegmento,
     pageBuilder: (_, state) =>
-        fadePage(state, EcraSala(codigo: state.pathParameters['codigo']!)),
+        paginaSuave(state, EcraSala(codigo: state.pathParameters['codigo']!)),
   ),
   _fade(Rotas.jogoGrupo, const EcraJogoGrupo()),
   _fade(Rotas.podio, const EcraPodio()),
@@ -345,7 +349,9 @@ StatefulShellBranch _abaJogar() =>
     StatefulShellBranch(routes: [_instant(Rotas.jogar, const EcraJogar())]);
 
 GoRoute _fade(String path, Widget screen) =>
-    GoRoute(path: path, pageBuilder: (_, state) => fadePage(state, screen));
+    GoRoute(path: path, pageBuilder: (_, state) => paginaSuave(state, screen));
 
-GoRoute _instant(String path, Widget screen) =>
-    GoRoute(path: path, pageBuilder: (_, state) => instantPage(state, screen));
+GoRoute _instant(String path, Widget screen) => GoRoute(
+  path: path,
+  pageBuilder: (_, state) => paginaSemTransicao(state, screen),
+);

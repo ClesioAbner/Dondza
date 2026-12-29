@@ -182,7 +182,7 @@ class ProgressoCaminho {
         resumos: novosResumos,
       );
     }
-    final seguinte = nivel.next;
+    final seguinte = nivel.seguinte;
     return ProgressoCaminho(
       nivel: seguinte ?? nivel,
       passo: seguinte == null ? RegrasCaminho.nos : 0,

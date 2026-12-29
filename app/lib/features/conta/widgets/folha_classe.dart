@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/account/objectivo.dart';
+import '../../../core/conta/classes.dart';
 import '../../../design/design.dart';
 
 /// Abre a folha «Em que classe estás?» (o ecrã Classe) e devolve a classe

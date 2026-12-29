@@ -194,7 +194,7 @@ void main() {
         tester,
         Rotas.perguntasLugar('ponte'),
         dicas: DicasDoDia(
-          dia: DicasDoDia.diaEmMaputo(testNow),
+          dia: DicasDoDia.diaEmMaputo(agoraTeste),
           pedidas: const {'a-1': 'x', 'b-1': 'y', 'c-1': 'z'},
         ),
       );

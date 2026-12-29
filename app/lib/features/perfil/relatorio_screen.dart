@@ -18,7 +18,7 @@ class EcraRelatorio extends ConsumerWidget {
     final relatorio = ref.watch(relatorioDiaProvider);
     return EcraPasso(
       titulo: 'Relatório do dia',
-      onVoltar: () => context.popOrGo(Rotas.perfil),
+      onVoltar: () => context.voltarOuIr(Rotas.perfil),
       filhos: switch (relatorio) {
         AsyncData(:final value) => [
           ..._conteudo(context, value),

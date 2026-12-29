@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
+import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
 import 'controlador_mundo.dart';
 import 'domain/lugar.dart';
@@ -73,7 +73,7 @@ class _EstadoPassaporte extends ConsumerState<EcraPassaporte> {
           BotaoIcone(
             icone: Icones.voltar,
             rotulo: 'Voltar',
-            onTap: () => context.popOrGo(Rotas.mundo),
+            onTap: () => context.voltarOuIr(Rotas.mundo),
           ),
           const SizedBox(width: 6),
           Flexible(
@@ -112,7 +112,7 @@ class _EstadoPassaporte extends ConsumerState<EcraPassaporte> {
   }
 
   Widget _conteudo(Passaporte passaporte, VoltaAoMundo volta) {
-    final perfil = ref.watch(contaProvider).profile;
+    final perfil = ref.watch(contaProvider).perfil;
     final seguinte = volta.aSeguir;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -160,7 +160,7 @@ class _EstadoPassaporte extends ConsumerState<EcraPassaporte> {
               ? Botao(
                   'Voltar à Volta ao mundo',
                   relevo: true,
-                  onTap: () => context.popOrGo(Rotas.mundo),
+                  onTap: () => context.voltarOuIr(Rotas.mundo),
                 )
               : Botao(
                   'Continuar',

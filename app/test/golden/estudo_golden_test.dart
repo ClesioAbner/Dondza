@@ -1,5 +1,5 @@
 // Capturas da etapa 5 (Estudar com documentos), para comparar com
-// `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png`.
+// o PNG do design com o mesmo ID.
 import 'dart:async';
 
 import 'package:dondza/app/rotas.dart';
@@ -45,7 +45,7 @@ void main() {
         'Consentimento',
         extra: comEstudo(iniciais: documentosEstudar()),
         preparar: (tester) async {
-          await tester.tap(find.text('Enviar documento'));
+          await tester.tap(find.text('Enviar PDF ou Word'));
           await esperar(tester);
         },
       ),
@@ -59,42 +59,49 @@ void main() {
         'Enviar',
         extra: comEstudo(iniciais: documentosEstudar(), consentiu: true),
         preparar: (tester) async {
-          await tester.tap(find.text('Enviar documento'));
+          await tester.tap(find.text('Enviar PDF ou Word'));
           await esperar(tester);
         },
       ),
     );
 
     testWidgets(
-      'Opcoes',
+      'NovaSessao',
       (tester) => capturarFluxo(
         tester,
         Rotas.estudar,
-        'Opcoes',
-        extra: comEstudo(iniciais: documentosEstudar(), consentiu: true),
+        'NovaSessao',
+        extra: comEstudo(
+          iniciais: documentosEstudar(),
+          consentiu: true,
+          ultimoPedido: const PedidoPerguntas(
+            tipo: TipoPergunta.misturadas,
+            quantidade: 10,
+          ),
+        ),
         preparar: (tester) async {
-          await tester.tap(find.text('Enviar documento'));
+          await tester.tap(find.text('Enviar PDF ou Word'));
           await esperar(tester);
-          await tester.tap(find.text('Escolher ficheiro'));
+          await tester.tap(find.text('Escolher no telemóvel'));
           await esperar(tester);
         },
       ),
     );
 
-    // Gerar: a IA ainda não respondeu.
+    // A criar: a IA ainda não respondeu (sem números do servidor).
     testWidgets(
-      'Gerar',
+      'ACriar',
       (tester) => capturarFluxo(
         tester,
         Rotas.estudar,
-        'Gerar',
+        'ACriar',
         extra: comEstudo(consentiu: true, gerador: _GeradorParado()),
         preparar: (tester) async {
-          await tester.tap(find.text('Enviar documento'));
+          await tester.tap(find.text('Enviar PDF ou Word'));
           await esperar(tester);
-          await tester.tap(find.text('Escolher ficheiro'));
+          await tester.tap(find.text('Escolher no telemóvel'));
           await esperar(tester);
-          await tester.tap(find.text('Gerar perguntas'));
+          await tester.tap(find.text('Criar 10 perguntas'));
           await esperar(tester);
         },
       ),

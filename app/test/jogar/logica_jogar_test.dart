@@ -24,22 +24,25 @@ void main() {
 
   group('diasSeguidos', () {
     DiaEstudo dia(int antes, {int respostas = 5}) => DiaEstudo(
-      dia: DateTime(testNow.year, testNow.month, testNow.day - antes),
+      dia: DateTime(agoraTeste.year, agoraTeste.month, agoraTeste.day - antes),
       respostas: respostas,
       certas: 0,
     );
 
     test('conta de hoje para trás até ao primeiro dia sem jogar', () {
-      expect(diasSeguidos([dia(0), dia(1), dia(2), dia(4)], hoje: testNow), 3);
+      expect(
+        diasSeguidos([dia(0), dia(1), dia(2), dia(4)], hoje: agoraTeste),
+        3,
+      );
     });
 
     test('hoje ainda sem jogar não corta a sequência de ontem', () {
-      expect(diasSeguidos([dia(1), dia(2)], hoje: testNow), 2);
+      expect(diasSeguidos([dia(1), dia(2)], hoje: agoraTeste), 2);
     });
 
     test('um dia sem respostas não conta', () {
-      expect(diasSeguidos([dia(0), dia(1, respostas: 0)], hoje: testNow), 1);
-      expect(diasSeguidos(const [], hoje: testNow), 0);
+      expect(diasSeguidos([dia(0), dia(1, respostas: 0)], hoje: agoraTeste), 1);
+      expect(diasSeguidos(const [], hoje: agoraTeste), 0);
     });
 
     test('atravessa a mudança de mês', () {
@@ -229,7 +232,7 @@ void main() {
     ProviderContainer container({double acerto = 0}) {
       final c = ProviderContainer(
         overrides: [
-          relogioProvider.overrideWithValue(() => testNow),
+          relogioProvider.overrideWithValue(() => agoraTeste),
           repositorioDuelosProvider.overrideWithValue(
             duelosTeste(acerto: acerto),
           ),

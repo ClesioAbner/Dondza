@@ -241,7 +241,7 @@ class _Topo extends StatelessWidget {
             icone: Icones.voltar,
             rotulo: 'Voltar',
             onTap: () =>
-                context.popOrGo(Rotas.listaMundo(Etapa.mocambique.name)),
+                context.voltarOuIr(Rotas.listaMundo(Etapa.mocambique.name)),
           ),
           const SizedBox(width: 6),
           Expanded(

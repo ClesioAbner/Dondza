@@ -25,7 +25,7 @@ enum Aba {
   final String? icone;
 }
 
-/// O menu de baixo (`actualizacao-fluxo → 7-menu`): o separador activo sobe
+/// O menu de baixo (design → 7-menu): o separador activo sobe
 /// como o de um caderno, com uma aba branca que desliza para ele. O ícone
 /// sobe 5 e o texto 3; o texto fica a negrito, para o activo não se
 /// distinguir só pela cor.

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../design/movimento.dart';
 
 /// Aparece em 0,3 s; com o movimento reduzido do sistema, logo.
-CustomTransitionPage<void> fadePage(GoRouterState state, Widget child) {
+CustomTransitionPage<void> paginaSuave(GoRouterState state, Widget child) {
   return CustomTransitionPage(
     key: state.pageKey,
     child: child,
@@ -24,17 +24,17 @@ CustomTransitionPage<void> fadePage(GoRouterState state, Widget child) {
 
 /// Sem transição: o ecrã seguinte anima-se a si próprio
 /// (as abas, a Pergunta do Caminho).
-NoTransitionPage<void> instantPage(GoRouterState state, Widget child) {
+NoTransitionPage<void> paginaSemTransicao(GoRouterState state, Widget child) {
   return NoTransitionPage(key: state.pageKey, child: child);
 }
 
-/// Volta atrás se houver para onde; senão vai para [fallback].
+/// Volta atrás se houver para onde; senão vai para [destino].
 extension VoltarOuIr on BuildContext {
-  void popOrGo(String fallback) {
+  void voltarOuIr(String destino) {
     if (canPop()) {
       pop();
     } else {
-      go(fallback);
+      go(destino);
     }
   }
 }

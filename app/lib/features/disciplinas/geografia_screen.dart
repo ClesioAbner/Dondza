@@ -21,7 +21,7 @@ class EcraGeografia extends ConsumerWidget {
     void jogar(ModoGeo modo) => context.push(Rotas.jogoGeo(modo.caminho));
 
     return EcraPasso(
-      onVoltar: () => context.popOrGo(Rotas.disciplinas),
+      onVoltar: () => context.voltarOuIr(Rotas.disciplinas),
       titulo: 'Geografia',
       margem: Margem.abas,
       filhos: switch (resumo) {

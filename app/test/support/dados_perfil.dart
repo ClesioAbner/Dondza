@@ -4,8 +4,8 @@ library;
 
 import 'dart:async';
 
-import 'package:dondza/core/account/forma_entrada.dart';
-import 'package:dondza/core/account/perfil.dart';
+import 'package:dondza/core/conta/forma_entrada.dart';
+import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/data/seletor_fotografia.dart';
 import 'package:dondza/features/perfil/domain/numeros_perfil.dart';
@@ -17,14 +17,14 @@ import 'sessao.dart';
 
 /// O aluno dos PNG do Perfil.
 const ayrton = Perfil(
-  name: 'Ayrton Macamo',
-  grade: '10.ª classe',
-  city: 'Maputo',
-  province: 'Maputo',
-  school: 'Escola Secundária Josina Machel',
-  photo: 's_aluno',
+  nome: 'Ayrton Macamo',
+  classe: '10.ª classe',
+  cidade: 'Maputo',
+  provincia: 'Maputo',
+  escola: 'Escola Secundária Josina Machel',
+  foto: 's_aluno',
   email: 'ayrton.macamo@gmail.com',
-  reminderHour: 18,
+  horaLembrete: 18,
   entrada: FormaEntrada.google,
 );
 
@@ -32,7 +32,7 @@ const ayrton = Perfil(
 /// (1 certa), com a meta de 10: «110%».
 List<DiaEstudo> diaRelatorio() => [
   DiaEstudo(
-    dia: DateTime(testNow.year, testNow.month, testNow.day),
+    dia: DateTime(agoraTeste.year, agoraTeste.month, agoraTeste.day),
     respostas: 11,
     certas: 8,
     disciplinas: const {
@@ -62,7 +62,7 @@ class NumerosFalham implements RepositorioNumeros {
 /// Uma conta nova com o nome mais comprido que se aceita, sem classe,
 /// escola, cidade nem fotografia.
 const contaNova = Perfil(
-  name: 'Ana Maria da Conceição Macuácua Nhantumbo',
+  nome: 'Ana Maria da Conceição Macuácua Nhantumbo',
   email: 'ana.nova@gmail.com',
   entrada: FormaEntrada.email,
 );

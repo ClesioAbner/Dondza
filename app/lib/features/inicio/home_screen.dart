@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
+import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
 import '../disciplinas/data/repositorio_quiz.dart';
 import '../disciplinas/domain/caderno.dart';
@@ -13,8 +13,9 @@ import 'domain/resumo_inicio.dart';
 import 'widgets/cabecalho_inicio.dart';
 import 'widgets/cartao_continuar.dart';
 import 'widgets/cartao_sala.dart';
+import 'widgets/esqueleto_inicio.dart';
 
-/// Início (`actualizacao-fluxo → 1-inicio`): a raiz da aba Início. O menu
+/// Início (design → 1-inicio): a raiz da aba Início. O menu
 /// de baixo vem das abas (`EstruturaAbas`); este ecrã desenha só o
 /// conteúdo, com scroll quando não cabe.
 class EcraInicio extends ConsumerWidget {
@@ -22,7 +23,7 @@ class EcraInicio extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final perfil = ref.watch(contaProvider.select((conta) => conta.profile));
+    final perfil = ref.watch(contaProvider.select((conta) => conta.perfil));
     if (perfil == null) return const SizedBox.shrink();
     final resumo = ref.watch(resumoInicioProvider);
     return SafeArea(
@@ -39,7 +40,7 @@ class EcraInicio extends ConsumerWidget {
         AsyncError() => ErroCarregar(
           onTentar: () => ref.invalidate(disciplinasProvider),
         ),
-        _ => const ACarregar(),
+        _ => const EsqueletoInicio(),
       },
     );
   }

@@ -10,7 +10,7 @@ import 'topo.dart';
 /// a pega cinzenta, o título de 20 e o × para fechar, sobre um véu escuro.
 Future<T?> abrirFolha<T>(
   BuildContext context, {
-  required String titulo,
+  String? titulo,
   required Widget Function(BuildContext) conteudo,
 }) {
   return abrirFolhaCom<T>(
@@ -42,9 +42,11 @@ Future<T?> abrirFolhaCom<T>(
 
 /// O conteúdo de uma folha de baixo, com o topo dos HTML.
 class Folha extends StatelessWidget {
-  const Folha({super.key, required this.titulo, required this.child});
+  const Folha({super.key, this.titulo, required this.child});
 
-  final String titulo;
+  /// Sem título, a folha só tem a pega: o conteúdo traz o seu título e o
+  /// seu «Cancelar» (Enviar).
+  final String? titulo;
   final Widget child;
 
   @override
@@ -70,31 +72,33 @@ class Folha extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              Row(
-                children: [
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        titulo,
-                        style: Letra.destaque.copyWith(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
+              if (titulo case final titulo?)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          titulo,
+                          style: Letra.destaque.copyWith(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Transform.translate(
-                    offset: const Offset(Topo.recuo, 0),
-                    child: BotaoIcone(
-                      icone: Icones.fechar,
-                      rotulo: 'Fechar',
-                      onTap: () => Navigator.of(context).pop(),
+                    Transform.translate(
+                      offset: const Offset(Topo.recuo, 0),
+                      child: BotaoIcone(
+                        icone: Icones.fechar,
+                        rotulo: 'Fechar',
+                        onTap: () => Navigator.of(context).pop(),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              child,
+                  ],
+                ),
+              // Com letra grande, o conteúdo desliza em vez de transbordar.
+              Flexible(child: SingleChildScrollView(child: child)),
             ],
           ),
         ),

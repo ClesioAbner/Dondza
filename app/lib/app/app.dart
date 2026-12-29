@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/account/controlador_conta.dart';
+import '../core/conta/controlador_conta.dart';
 import '../design/tema.dart';
 import 'navegacao.dart';
 import 'rotas.dart';
@@ -21,9 +21,9 @@ class DondzaApp extends ConsumerStatefulWidget {
 }
 
 class _EstadoApp extends ConsumerState<DondzaApp> {
-  late final GoRouter _router = buildRouter(
-    initialLocation: widget.initialLocation,
-    signedIn: () => ref.read(contaProvider).signedIn,
+  late final GoRouter _router = criarNavegacao(
+    inicio: widget.initialLocation,
+    entrou: () => ref.read(contaProvider).entrou,
   );
 
   @override

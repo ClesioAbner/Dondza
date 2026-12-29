@@ -10,17 +10,17 @@ enum NivelTrilha {
   /// Nível 3: nós em losango laranja e 2× XP.
   dificil('Difícil', 3);
 
-  const NivelTrilha(this.label, this.number);
+  const NivelTrilha(this.texto, this.numero);
 
   /// Nome mostrado (com acentos).
-  final String label;
+  final String texto;
 
   /// 1, 2 ou 3.
-  final int number;
+  final int numero;
 
   /// O nível seguinte, ou `null` no Difícil.
-  NivelTrilha? get next => number < 3 ? NivelTrilha.values[number] : null;
+  NivelTrilha? get seguinte => numero < 3 ? NivelTrilha.values[numero] : null;
 
   /// Multiplicador de XP (Difícil = 2×).
-  int get xpMultiplier => this == dificil ? 2 : 1;
+  int get multiplicadorXp => this == dificil ? 2 : 1;
 }

@@ -320,7 +320,7 @@ void main() {
     ProviderContainer container() {
       final c = ProviderContainer(
         overrides: [
-          relogioProvider.overrideWithValue(() => testNow),
+          relogioProvider.overrideWithValue(() => agoraTeste),
           ...comSalas(salasTeste(acerto: 1)),
           repositorioRegistoProvider.overrideWithValue(
             RepositorioRegistoMemoria(const []),

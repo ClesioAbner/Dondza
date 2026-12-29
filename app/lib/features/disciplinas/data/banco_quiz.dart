@@ -12,7 +12,7 @@ class BancoQuiz {
     required this.distractores,
   });
 
-  /// As 12 disciplinas, de `dondza-fluxo/dados/banco_perguntas.json`.
+  /// As 12 disciplinas, do banco de perguntas do design.
   static const ficheiroDisciplinas = 'assets/data/quiz/disciplinas.json';
 
   /// Os países, mapas e monumentos dos jogos de Geografia.

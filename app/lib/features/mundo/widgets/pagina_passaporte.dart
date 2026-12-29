@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../../../core/account/perfil.dart';
+import '../../../core/conta/perfil.dart';
 import '../../../design/design.dart';
 import '../../perfil/widgets/foto_perfil.dart';
 import '../domain/lugar.dart';
@@ -105,7 +105,7 @@ class _Titular extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  perfil.name,
+                  perfil.nome,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Letra.tituloAba.copyWith(fontSize: 22),

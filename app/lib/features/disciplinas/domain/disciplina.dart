@@ -25,7 +25,7 @@ class Disciplina {
   final Map<NivelTrilha, int> porNivel;
 
   /// O id de cada disciplina nos dados e nas imagens da actualização do
-  /// fluxo (`actualizacao-fluxo/dados/disciplinas.json`, `disc_matematica`).
+  /// fluxo (`assets/data/aprender`, `disc_matematica`).
   static const idsFluxo = {
     'mat': 'matematica',
     'por': 'portugues',
@@ -70,7 +70,7 @@ class Disciplina {
     ];
     final texto = '$total ${total == 1 ? 'pergunta' : 'perguntas'}';
     if (niveis.length < 2) return texto;
-    return '$texto, de ${niveis.first.label} a ${niveis.last.label}';
+    return '$texto, de ${niveis.first.texto} a ${niveis.last.texto}';
   }
 }
 

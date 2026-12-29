@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
+import '../../core/conta/controlador_conta.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
 import 'data/repositorio_amigos.dart';
@@ -27,7 +27,7 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
   var _frase = 0;
   var _aEnviar = false;
 
-  void _voltar() => context.popOrGo(Rotas.jogar);
+  void _voltar() => context.voltarOuIr(Rotas.jogar);
 
   Future<void> _convidar() async {
     try {
@@ -129,7 +129,7 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
     );
     final opcoes = textos.de(amigo.grupo);
     final frase = opcoes[_frase % opcoes.length];
-    final eu = ref.watch(contaProvider.select((c) => c.profile?.firstName));
+    final eu = ref.watch(contaProvider.select((c) => c.perfil?.primeiroNome));
     return EcraPasso(
       onVoltar: _voltar,
       filhos: [

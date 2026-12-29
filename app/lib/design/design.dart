@@ -1,4 +1,4 @@
-/// O design novo da Dondza (`dondza-fluxo`): cores, letra, medidas,
+/// O design da Dondza: cores, letra, medidas,
 /// movimento, ícones e componentes. Os ecrãs novos importam só isto.
 library;
 

@@ -21,7 +21,7 @@ void main() {
   }
 
   Future<void> abrirFolha(WidgetTester tester) async {
-    await pumpDondza(tester, Rotas.capa, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.capa, overrides: sessao(perfil: null));
     await settleImages(tester);
     await tocar(tester, 'Começar');
   }

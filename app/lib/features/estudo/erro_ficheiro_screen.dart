@@ -38,7 +38,8 @@ class EcraErroFicheiro extends ConsumerWidget {
           Botao(
             'Escolher outro ficheiro',
             relevo: true,
-            onTap: () => enviarDocumento(context, ref, substitui: true),
+            onTap: () =>
+                enviarDocumento(context, ref, abrir: AbrirSessao.substituir),
           ),
           const SizedBox(height: 8),
           Botao.texto('Cancelar', onTap: cancelar),

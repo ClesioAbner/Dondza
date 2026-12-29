@@ -1,8 +1,8 @@
 import '../core/nivel_trilha.dart';
 import '../features/disciplinas/domain/disciplina.dart';
 
-/// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã (os do
-/// `dondza-fluxo` e da `actualizacao-fluxo`, pelo nome).
+/// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã no
+/// design (o mesmo nome dos goldens em `test/golden/goldens/`).
 abstract final class Rotas {
   // Entrada (fluxo 1): Splash → Capa (com a folha «Cria a tua conta»)
   static const splash = '/'; // Splash
@@ -20,7 +20,7 @@ abstract final class Rotas {
   // Disciplinas (fluxo 3): Outras → D_xxx → Q_xxx; D_geo → Geo…
   static const disciplinas = '/disciplinas'; // Outras
 
-  // Escolhe → Percebe → Experimenta → Pratica (`actualizacao-fluxo`). O
+  // Escolhe → Percebe → Experimenta → Pratica (do design). O
   // Percebe fica logo a seguir às Disciplinas: voltar leva a elas.
   static const percebeSegmento = 'percebe/:id';
   static String percebe(String id) => '$disciplinas/percebe/$id'; // Percebe
@@ -78,8 +78,8 @@ abstract final class Rotas {
       Uri(path: lembretes, queryParameters: {'depois': depois}).toString();
 
   // Fluxo 5, estudar com documentos (ecrã inteiro, sem barra inferior)
-  static const estudoOpcoes = '/estudo/opcoes'; // Opcoes
-  static const estudoGerar = '/estudo/gerar'; // Gerar
+  static const estudoSessao = '/estudo/nova-sessao'; // Nova sessão
+  static const estudoCriar = '/estudo/a-criar'; // A criar
   static const estudoErroSegmento = '/estudo/erro/:tipo';
   static String estudoErro({required bool scan}) =>
       '/estudo/erro/${scan ? 'scan' : 'ficheiro'}'; // ErroScan, ErroFicheiro

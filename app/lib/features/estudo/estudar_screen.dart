@@ -6,16 +6,21 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
+import '../../core/relogio.dart';
 import '../../design/design.dart';
+import 'controlador_criacao.dart';
 import 'data/repositorio_estudo.dart';
 import 'domain/estudo.dart';
-import 'widgets/cartao_documento.dart';
+import 'widgets/apontamentos.dart';
+import 'widgets/cartao_enviar.dart';
+import 'widgets/esqueleto_documentos.dart';
 import 'widgets/folhas_estudo.dart';
+import 'widgets/linha_documento.dart';
 
-/// Estudar: os documentos enviados e «Enviar documento». Sem nenhum ainda,
-/// o EstudarVazio.
+/// Estudar: o cartão «Enviar PDF ou Word» e os documentos, o mais recente
+/// primeiro. Sem documentos, a lista desaparece.
 ///
-/// Um documento apaga-se arrastando o cartão para a esquerda (ou pela
+/// Um documento apaga-se arrastando a linha para a esquerda (ou pela
 /// acção do leitor de ecrã), com confirmação.
 class EcraEstudar extends ConsumerWidget {
   const EcraEstudar({super.key});
@@ -23,59 +28,50 @@ class EcraEstudar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final documentos = ref.watch(documentosProvider);
+    final criacao = ref.watch(controladorCriacaoProvider);
     return SafeArea(
       bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 12),
-        child: switch (documentos) {
-          AsyncData(:final value) when value.isEmpty => const _Vazio(),
-          AsyncData(:final value) => _Lista(documentos: value),
-          AsyncError() => _ComTitulo(
-            ErroCarregar(onTentar: () => ref.invalidate(documentosProvider)),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24),
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              'Estudar',
+              style: Letra.tituloAba.copyWith(
+                fontSize: 32,
+                fontWeight: FontWeight.w900,
+                letterSpacing: -1.2,
+              ),
+            ),
           ),
-          _ => const _ComTitulo(ACarregar()),
-        },
+          const SizedBox(height: 24),
+          CartaoEnviar(onTap: () => enviarDocumento(context, ref))
+              .entrar(context),
+          ...switch (documentos) {
+            AsyncData(:final value) => [
+              if (value.isNotEmpty || criacao is ACriar || criacao is Falhou)
+                _Lista(documentos: value, criacao: criacao),
+            ],
+            AsyncError() => [
+              const SizedBox(height: 32),
+              ErroCarregar(onTentar: () => ref.invalidate(documentosProvider)),
+            ],
+            _ => const [EsqueletoDocumentos()],
+          },
+        ],
       ),
     );
   }
 }
 
-/// O título e, por baixo, [conteudo] (a carregar, erro).
-class _ComTitulo extends StatelessWidget {
-  const _ComTitulo(this.conteudo);
-
-  final Widget conteudo;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const TituloAba('Estudar'),
-        Expanded(child: conteudo),
-      ],
-    );
-  }
-}
-
-/// O botão de baixo das duas versões.
-class _BotaoEnviar extends ConsumerWidget {
-  const _BotaoEnviar();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Botao(
-      'Enviar documento',
-      relevo: true,
-      onTap: () => enviarDocumento(context, ref),
-    );
-  }
-}
-
 class _Lista extends ConsumerStatefulWidget {
-  const _Lista({required this.documentos});
+  const _Lista({required this.documentos, required this.criacao});
 
   final List<DocumentoEstudo> documentos;
+
+  /// Uma sessão a ser criada (ou que falhou): fica no cimo da lista.
+  final Criacao? criacao;
 
   @override
   ConsumerState<_Lista> createState() => _EstadoLista();
@@ -85,7 +81,7 @@ class _EstadoLista extends ConsumerState<_Lista> {
   /// Os apagados saem logo da lista, antes de a lista nova chegar.
   final _apagados = <String>{};
 
-  /// Os cartões entram um a um (`--d: .1s`, `.16s`, …).
+  /// As linhas entram uma a uma (`--d: .1s`, `.16s`, …).
   static const _atraso = Duration(milliseconds: 100);
   static const _passo = Duration(milliseconds: 60);
 
@@ -133,57 +129,63 @@ class _EstadoLista extends ConsumerState<_Lista> {
 
   @override
   Widget build(BuildContext context) {
-    final documentos = [
-      for (final d in widget.documentos)
-        if (!_apagados.contains(d.id)) d,
+    final agora = ref.watch(relogioProvider)();
+    final criacao = widget.criacao;
+    final linhas = <Widget>[
+      if (criacao is ACriar || criacao is Falhou) _EmCriacao(criacao!),
+      for (final documento in widget.documentos)
+        if (!_apagados.contains(documento.id))
+          _Documento(
+            documento: documento,
+            agora: agora,
+            onApagar: () => _apagar(documento),
+            confirmar: _confirmar,
+          ),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const TituloAba('Estudar'),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        const SizedBox(height: 36),
+        Semantics(
+          header: true,
           child: Text(
-            'Transforma os teus apontamentos em perguntas.',
-            style: Letra.apoio.copyWith(fontSize: 14),
+            'Os teus documentos',
+            style: Letra.titulo.copyWith(fontSize: 22),
           ),
         ),
-        Expanded(
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              for (final (i, documento) in documentos.indexed)
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: _Documento(
-                    documento: documento,
-                    onApagar: () => _apagar(documento),
-                    confirmar: _confirmar,
-                  ).entrar(context, atraso: _atraso + _passo * i),
-                ),
-            ],
-          ),
-        ),
-        const _BotaoEnviar(),
+        const SizedBox(height: 16),
+        for (final (i, linha) in linhas.indexed) ...[
+          const Divider(height: 1, color: Cor.linha),
+          linha.entrar(context, atraso: _atraso + _passo * i),
+        ],
       ],
     );
   }
 }
 
-/// Um cartão de documento que se arrasta para apagar.
+/// A altura de cada linha da lista (`87px`).
+const _alturaLinha = 87.0;
+
+/// Uma linha de documento que se arrasta para apagar. À direita, o anel
+/// da última sessão; sem sessão acabada, «Começar» ou «Continuar».
 class _Documento extends StatelessWidget {
   const _Documento({
     required this.documento,
+    required this.agora,
     required this.onApagar,
     required this.confirmar,
   });
 
   final DocumentoEstudo documento;
+  final DateTime agora;
   final VoidCallback onApagar;
   final Future<bool> Function() confirmar;
 
   @override
   Widget build(BuildContext context) {
+    final detalhe = documento.detalheLista(agora);
+    final percentagem = documento.percentagem;
+    final acao = documento.respondidas == 0 ? 'Começar' : 'Continuar';
     return Semantics(
       customSemanticsActions: {
         const CustomSemanticsAction(label: 'Apagar documento'): () async {
@@ -198,56 +200,90 @@ class _Documento extends StatelessWidget {
         background: Container(
           alignment: Alignment.centerRight,
           padding: const EdgeInsets.only(right: 24),
-          decoration: BoxDecoration(
-            color: CorExtra.tijolo,
-            borderRadius: BorderRadius.circular(Raio.cartao),
-          ),
+          color: CorExtra.tijolo,
           child: Text(
             'Apagar',
             style: Letra.seccao.copyWith(color: CorExtra.branco),
           ),
         ),
-        child: CartaoDocumento(
-          titulo: documento.titulo,
-          detalhe: documento.detalhe,
+        child: Tocavel(
           onTap: () => unawaited(context.push(Rotas.estudoDoc(documento.id))),
+          rotulo: [
+            documento.titulo,
+            detalhe,
+            if (percentagem != null) '$percentagem% certas' else acao,
+          ].join('. '),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: _alturaLinha),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: LinhaDocumento(
+                titulo: documento.titulo,
+                detalhe: detalhe,
+                direita: percentagem != null
+                    ? AnelPercentagem(percentagem)
+                    : _Acao(acao),
+              ),
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-/// EstudarVazio: ainda sem documentos.
-class _Vazio extends StatelessWidget {
-  const _Vazio();
+/// A sessão que ainda se está a criar (ou que falhou): abre A criar.
+class _EmCriacao extends StatelessWidget {
+  const _EmCriacao(this.criacao);
+
+  final Criacao criacao;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const TituloAba('Estudar'),
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, limites) => SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: limites.maxHeight),
-                child: const Center(
-                  child: BlocoMascote(
-                    imagem: 'masc_le.png',
-                    tamanho: 190,
-                    titulo: 'Ainda sem documentos',
-                    texto:
-                        'Envia um PDF ou DOCX e recebe perguntas sobre a '
-                        'matéria.',
+    final falhou = criacao is Falhou;
+    final detalhe = falhou ? 'Não foi possível criar' : 'A criar as perguntas…';
+    final titulo = tituloDoFicheiro(criacao.lido.nome);
+    return Tocavel(
+      onTap: () => unawaited(context.push(Rotas.estudoCriar)),
+      rotulo: '$titulo. $detalhe',
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: _alturaLinha),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: LinhaDocumento(
+            titulo: titulo,
+            detalhe: detalhe,
+            direita: falhou
+                ? const _Acao('Ver')
+                : const SizedBox.square(
+                    dimension: 24,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                      color: Cor.verde,
+                    ),
                   ),
-                ),
-              ),
-            ),
           ),
         ),
-        const _BotaoEnviar(),
-      ],
+      ),
+    );
+  }
+}
+
+/// «Começar», «Continuar»: texto verde à direita.
+class _Acao extends StatelessWidget {
+  const _Acao(this.texto);
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      texto,
+      style: Letra.botao.copyWith(
+        fontSize: 17,
+        fontWeight: FontWeight.w800,
+        color: Cor.verdeEscuro,
+      ),
     );
   }
 }

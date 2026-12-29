@@ -1,5 +1,5 @@
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/design/movimento.dart';
 import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
@@ -39,7 +39,7 @@ void main() {
       rota,
       overrides: [
         ...sessao(
-          profile: RepositorioContaFalso.sample.copyWith(reminderHour: 18),
+          perfil: RepositorioContaFalso.exemplo.copyWith(horaLembrete: 18),
         ),
         ...quizPng(),
         repositorioCaminhoProvider.overrideWithValue(caminhos),
@@ -70,7 +70,7 @@ void main() {
     // Já respondeu a Matemática: o cartão do Início diz «Continuar».
     registo = RepositorioRegistoMemoria([
       DiaEstudo(
-        dia: testNow,
+        dia: agoraTeste,
         respostas: 0,
         certas: 0,
       ).mais(certa: true, disciplina: 'mat'),

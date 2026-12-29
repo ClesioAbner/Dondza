@@ -1,9 +1,9 @@
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/controlador_conta.dart';
-import 'package:dondza/core/account/forma_entrada.dart';
-import 'package:dondza/core/account/perfil.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
+import 'package:dondza/core/conta/controlador_conta.dart';
+import 'package:dondza/core/conta/forma_entrada.dart';
+import 'package:dondza/core/conta/perfil.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/features/conta/email_screen.dart';
 import 'package:dondza/features/conta/nome_screen.dart';
 import 'package:dondza/features/conta/rascunho_conta.dart';
@@ -50,7 +50,7 @@ void main() {
   testWidgets('sem sessão: splash → capa → folha «Cria a tua conta»', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.splash, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.splash, overrides: sessao(perfil: null));
     await tester.pump(EcraSplash.espera);
     await settleImages(tester);
     expect(find.byType(EcraCapa), findsOneWidget);
@@ -66,7 +66,7 @@ void main() {
   });
 
   testWidgets('«Já tenho conta» abre a folha de entrar', (tester) async {
-    await pumpDondza(tester, Rotas.capa, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.capa, overrides: sessao(perfil: null));
     await settleImages(tester);
     await tocar(tester, 'Já tenho conta');
     expect(find.text('Entra na tua conta'), findsOneWidget);
@@ -78,14 +78,14 @@ void main() {
   });
 
   testWidgets('fechar a folha deixa a pessoa na Capa', (tester) async {
-    await pumpDondza(tester, Rotas.capa, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.capa, overrides: sessao(perfil: null));
     await settleImages(tester);
     await tocar(tester, 'Começar');
     await tester.tap(find.bySemanticsLabel('Fechar').last);
     await settleImages(tester);
     expect(find.text('Cria a tua conta'), findsNothing);
     expect(find.byType(EcraCapa), findsOneWidget);
-    expect(contentor(tester).read(contaProvider).signedIn, isFalse);
+    expect(contentor(tester).read(contaProvider).entrou, isFalse);
   });
 
   testWidgets('com sessão: o splash salta a capa e abre o Início', (
@@ -99,27 +99,27 @@ void main() {
   });
 
   testWidgets('email com conta: o código entra logo no Início', (tester) async {
-    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(perfil: null));
     await settleImages(tester);
     await confirmarEmail(tester, ' Ana.Macuacua@gmail.com');
-    expect(contentor(tester).read(contaProvider).signedIn, isTrue);
+    expect(contentor(tester).read(contaProvider).entrou, isTrue);
     // As Definições mostram «Entras com Email».
     expect(
-      contentor(tester).read(contaProvider).profile!.entrada,
+      contentor(tester).read(contaProvider).perfil!.entrada,
       FormaEntrada.email,
     );
     expect(find.byType(EcraInicio), findsOneWidget);
   });
 
   testWidgets('Google com conta entra logo no Início', (tester) async {
-    await pumpDondza(tester, Rotas.capa, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.capa, overrides: sessao(perfil: null));
     await settleImages(tester);
     await tocar(tester, 'Começar');
     await tocar(tester, 'Continuar com Google');
-    expect(contentor(tester).read(contaProvider).signedIn, isTrue);
+    expect(contentor(tester).read(contaProvider).entrou, isTrue);
     // As Definições mostram «Entras com Google».
     expect(
-      contentor(tester).read(contaProvider).profile!.entrada,
+      contentor(tester).read(contaProvider).perfil!.entrada,
       FormaEntrada.google,
     );
     expect(find.byType(EcraInicio), findsOneWidget);
@@ -137,17 +137,17 @@ void main() {
     await tocar(tester, 'Começar');
     await tocar(tester, 'Continuar com Facebook');
     expect(find.byType(EcraNome), findsOneWidget);
-    expect(find.text(RepositorioContaFalso.sampleName), findsOneWidget);
+    expect(find.text(RepositorioContaFalso.nomeExemplo), findsOneWidget);
 
     await tocar(tester, 'Continuar');
     expect(find.byType(EcraInicio), findsOneWidget);
     expect(
-      contentor(tester).read(contaProvider).profile!.name,
-      RepositorioContaFalso.sampleName,
+      contentor(tester).read(contaProvider).perfil!.nome,
+      RepositorioContaFalso.nomeExemplo,
     );
     // As Definições mostram «Entras com Facebook».
     expect(
-      contentor(tester).read(contaProvider).profile!.entrada,
+      contentor(tester).read(contaProvider).perfil!.entrada,
       FormaEntrada.facebook,
     );
   });
@@ -155,7 +155,7 @@ void main() {
   testWidgets('email novo: o nome cria a conta e abre o Início', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(perfil: null));
     await settleImages(tester);
     await confirmarEmail(tester, 'tomas.cossa@gmail.com');
     expect(find.byType(EcraNome), findsOneWidget);
@@ -164,22 +164,22 @@ void main() {
     // Sem nome não se continua.
     await tocar(tester, 'Continuar');
     expect(find.byType(EcraNome), findsOneWidget);
-    expect(contentor(tester).read(contaProvider).signedIn, isFalse);
+    expect(contentor(tester).read(contaProvider).entrou, isFalse);
 
     await escrever(tester, '  Tomás Cossa ');
     await tester.pump();
     await tocar(tester, 'Continuar');
     expect(find.byType(EcraInicio), findsOneWidget);
 
-    final perfil = contentor(tester).read(contaProvider).profile!;
-    expect(perfil.name, 'Tomás Cossa');
+    final perfil = contentor(tester).read(contaProvider).perfil!;
+    expect(perfil.nome, 'Tomás Cossa');
     expect(perfil.email, 'tomas.cossa@gmail.com');
     expect(perfil.entrada, FormaEntrada.email);
     // A classe, a escola e a cidade escolhem-se depois, no Perfil.
-    expect(perfil.grade, isNull);
-    expect(perfil.school, isNull);
-    expect(perfil.dailyQuestions, RascunhoConta.perguntasPorDia);
-    expect(perfil.reminderHour, RascunhoConta.horaLembrete);
+    expect(perfil.classe, isNull);
+    expect(perfil.escola, isNull);
+    expect(perfil.metaDiaria, RascunhoConta.perguntasPorDia);
+    expect(perfil.horaLembrete, RascunhoConta.horaLembrete);
     // O rascunho já não é preciso.
     expect(contentor(tester).read(rascunhoContaProvider).email, isNull);
   });
@@ -187,7 +187,7 @@ void main() {
   testWidgets('o nome não passa de ${RascunhoConta.maxNome} letras', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.nome, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.nome, overrides: sessao(perfil: null));
     await settleImages(tester);
     await escrever(tester, 'A' * (RascunhoConta.maxNome + 10));
     await tester.pump();
@@ -198,7 +198,7 @@ void main() {
   testWidgets('sem os 6 números, «Confirmar» avisa e não entra', (
     tester,
   ) async {
-    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(perfil: null));
     await settleImages(tester);
     await escrever(tester, 'tomas.cossa@gmail.com');
     await tester.pump();
@@ -213,8 +213,8 @@ void main() {
 
 /// Uma conta falsa onde ninguém entrou ainda com Google nem Facebook.
 class _ContaSemRedes extends RepositorioContaFalso {
-  _ContaSemRedes() : super.inMemory();
+  _ContaSemRedes() : super.emMemoria();
 
   @override
-  Future<Perfil?> findBySocial(RedeSocial provider) async => null;
+  Future<Perfil?> procurarPorRede(RedeSocial rede) async => null;
 }

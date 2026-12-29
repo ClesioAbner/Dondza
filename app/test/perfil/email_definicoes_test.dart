@@ -1,5 +1,5 @@
-import 'package:dondza/core/account/email.dart';
-import 'package:dondza/core/settings/definicoes.dart';
+import 'package:dondza/core/conta/email.dart';
+import 'package:dondza/core/definicoes/definicoes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -10,17 +10,17 @@ void main() {
 
   test('Definicoes: JSON de ida e volta, com os valores do design', () {
     const changed = Definicoes(
-      whoCanChallenge: QuemDesafia.ninguem,
-      showInLeague: false,
+      quemDesafia: QuemDesafia.ninguem,
+      mostrarNaLiga: false,
     );
     final back = Definicoes.fromJson(changed.toJson());
-    expect(back.whoCanChallenge, QuemDesafia.ninguem);
-    expect(back.showInLeague, isFalse);
-    expect(back.friendsOnlyProfile, isTrue);
+    expect(back.quemDesafia, QuemDesafia.ninguem);
+    expect(back.mostrarNaLiga, isFalse);
+    expect(back.perfilSoAmigos, isTrue);
 
     // Um ficheiro antigo sem chaves usa os valores por omissão.
     final empty = Definicoes.fromJson(const {});
-    expect(empty.whoCanChallenge, QuemDesafia.amigos);
-    expect(empty.showGrade, isFalse);
+    expect(empty.quemDesafia, QuemDesafia.amigos);
+    expect(empty.mostrarClasse, isFalse);
   });
 }

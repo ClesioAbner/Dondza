@@ -73,8 +73,8 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Topo(
-                titulo: '$nome, ${_visto.label}',
-                onVoltar: () => context.popOrGo(Rotas.inicio),
+                titulo: '$nome, ${_visto.texto}',
+                onVoltar: () => context.voltarOuIr(Rotas.inicio),
               ),
               Segmentos(
                 tamanhoLetra: 13,
@@ -135,18 +135,18 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
   Segmento _segmento(NivelTrilha nivel, EstadoNivel estado) {
     return switch (estado) {
       EstadoNivel.concluido => Segmento(
-        nivel.label,
+        nivel.texto,
         icone: Icones.certo,
         corIcone: Cor.verde,
         espessuraIcone: 3,
-        rotulo: '${nivel.label}, concluído',
+        rotulo: '${nivel.texto}, concluído',
       ),
-      EstadoNivel.atual => Segmento(nivel.label),
+      EstadoNivel.atual => Segmento(nivel.texto),
       EstadoNivel.bloqueado => Segmento(
-        nivel.label,
+        nivel.texto,
         icone: Icones.cadeado,
         bloqueado: true,
-        rotulo: '${nivel.label}, bloqueado',
+        rotulo: '${nivel.texto}, bloqueado',
       ),
     };
   }

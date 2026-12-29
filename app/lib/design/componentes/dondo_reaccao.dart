@@ -28,7 +28,7 @@ enum PoseDondo {
   );
 }
 
-/// Quando o Dondo reage, e como (`actualizacao-fluxo → 0-reaccoes-do-dondo`).
+/// Quando o Dondo reage, e como (design → 0-reaccoes-do-dondo).
 enum EstadoDondo {
   /// Entra na disciplina: acena duas vezes (roda ±4°).
   recebe(PoseDondo.ola, Duration(milliseconds: 1200)),

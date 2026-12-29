@@ -58,7 +58,7 @@ class _Jogo extends ConsumerWidget {
       }
     });
     final ronda = ref.watch(controladorRondaProvider(fonte));
-    void sair() => context.popOrGo(Rotas.lugar(lugar.id));
+    void sair() => context.voltarOuIr(Rotas.lugar(lugar.id));
 
     return switch (ronda) {
       AsyncData(:final value) when value.terminada => _Fim(

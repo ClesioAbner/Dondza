@@ -14,7 +14,7 @@ void main() {
   Brightness? icones() => SystemChrome.latestStyle?.statusBarIconBrightness;
 
   testWidgets('na Capa os ícones são claros', (tester) async {
-    await pumpDondza(tester, Rotas.capa, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.capa, overrides: sessao(perfil: null));
     await settleImages(tester);
     expect(icones(), Brightness.light);
   });

@@ -4,7 +4,7 @@ import 'package:dondza/design/design.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// O menu de baixo (`actualizacao-fluxo → 7-menu`).
+/// O menu de baixo (design → 7-menu).
 void main() {
   Future<List<Aba>> abrir(
     WidgetTester tester, {

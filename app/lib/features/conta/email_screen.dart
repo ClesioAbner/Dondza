@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/email.dart';
-import '../../core/account/repositorio_conta.dart';
+import '../../core/conta/email.dart';
+import '../../core/conta/repositorio_conta.dart';
 import '../../design/design.dart';
 import 'rascunho_conta.dart';
 import 'widgets/ecra_entrada.dart';
@@ -36,7 +36,7 @@ class _EstadoEmail extends ConsumerState<EcraEmail> {
     setState(() => _aEnviar = true);
     final email = Email.limpo(_email.text);
     try {
-      await ref.read(repositorioContaProvider).sendCode(email);
+      await ref.read(repositorioContaProvider).enviarCodigo(email);
     } on Object {
       // Sem rede ou o servidor falhou: o botão volta e a pessoa tenta outra vez.
       if (mounted) {
@@ -57,7 +57,7 @@ class _EstadoEmail extends ConsumerState<EcraEmail> {
   @override
   Widget build(BuildContext context) {
     return EcraEntrada(
-      onVoltar: () => context.popOrGo(Rotas.capa),
+      onVoltar: () => context.voltarOuIr(Rotas.capa),
       titulo: 'Qual é o teu email?',
       texto: 'Mandamos-te um código de 6 números.',
       filhos: [

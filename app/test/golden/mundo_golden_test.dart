@@ -1,5 +1,5 @@
-// Capturas da Volta ao mundo, para comparar com
-// `actualizacao-fluxo/ecras/9-volta-ao-mundo/*.jpg`.
+// Capturas da Volta ao mundo, para comparar com os ecrãs do design
+// (secção 9-volta-ao-mundo).
 import 'package:dondza/app/rotas.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';

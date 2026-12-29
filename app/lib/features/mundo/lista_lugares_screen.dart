@@ -86,7 +86,7 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
         BotaoIcone(
           icone: Icones.voltar,
           rotulo: 'Voltar',
-          onTap: () => context.popOrGo(Rotas.mundo),
+          onTap: () => context.voltarOuIr(Rotas.mundo),
         ),
         const SizedBox(width: 6),
         Expanded(

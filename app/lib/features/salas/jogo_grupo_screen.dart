@@ -132,7 +132,7 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
     pararRelogio();
     _cultura.fechar();
     _controlador.sair();
-    context.popOrGo(Rotas.jogar);
+    context.voltarOuIr(Rotas.jogar);
   }
 
   @override

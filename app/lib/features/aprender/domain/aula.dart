@@ -1,5 +1,5 @@
 /// O que se aprende antes de praticar numa disciplina
-/// (`actualizacao-fluxo → dados/disciplinas.json`): a explicação no quadro
+/// (`assets/data/aprender`): a explicação no quadro
 /// (Percebe) e a pergunta de aquecimento (Experimenta).
 library;
 

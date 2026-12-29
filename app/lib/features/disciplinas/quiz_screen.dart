@@ -25,7 +25,7 @@ class EcraQuiz extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ronda = ref.watch(controladorRondaProvider(fonte));
-    void sair() => context.popOrGo(voltarPara);
+    void sair() => context.voltarOuIr(voltarPara);
     return switch (ronda) {
       AsyncData(:final value) when value.terminada => FimRonda(
         ronda: value,

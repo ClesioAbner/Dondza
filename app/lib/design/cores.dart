@@ -1,4 +1,4 @@
-/// Cores do design novo (`dondza-fluxo/design/tokens.json → cor`).
+/// Cores da Dondza (os tokens `cor` do design).
 ///
 /// [Cor] tem só as 8 cores do ficheiro de tokens. As que os HTML usam e o
 /// ficheiro não tem estão em [CorExtra], cada uma com o sítio onde aparece,
@@ -18,7 +18,7 @@ abstract final class Cor {
   static const texto = Color(0xFF1F2A22);
   static const textoSecundario = Color(0xFF566058);
 
-  // Da actualização do fluxo (`actualizacao-fluxo/PROMPT.md → Base visual`).
+  // Da actualização do design de 2026-12-28 (a base visual).
 
   /// Fundo das opções e dos cartões claros.
   static const menta = Color(0xFFE7F0E9);
@@ -205,6 +205,15 @@ abstract final class CorExtra {
   /// O papel do passaporte (`9-passaporte`) e os arcos desenhados nele.
   static const papelPassaporte = Color(0xFFFAF6EC);
   static const arcoPassaporte = Color(0xFFE6DCC6);
+
+  /// O marcador laranja-claro dos apontamentos (Estudar, Enviar).
+  static const marcador = Color(0xFFF9C6A3);
+
+  /// As linhas cinzentas dos apontamentos desenhados.
+  static const linhaApontamentos = Color(0xFFD9E2DB);
+
+  /// As marcas pequenas da régua (Nova sessão).
+  static const marcaRegua = Color(0xFF9AAA9F);
 
   /// As tintas dos carimbos do passaporte, uma a seguir à outra.
   static const tintas = [Cor.laranja, Cor.verde, azulJogador, tijolo];

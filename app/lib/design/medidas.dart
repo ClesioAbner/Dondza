@@ -1,4 +1,4 @@
-/// Medidas do design novo, tiradas dos HTML de `dondza-fluxo/ecras/html`
+/// Medidas do design, tiradas dos protótipos HTML dos ecrãs
 /// (1 px = 1 dp).
 library;
 

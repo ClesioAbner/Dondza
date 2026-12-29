@@ -1,5 +1,5 @@
 /// O boletim do mês: uma nota de 0 a 20 por disciplina, a média e o
-/// carimbo (`actualizacao-fluxo → 5-progresso/3-ao-descer`).
+/// carimbo (design → 5-progresso/3-ao-descer).
 library;
 
 import '../../../core/relogio.dart';
@@ -88,7 +88,7 @@ class Boletim {
           ),
     ]..sort((a, b) => b.nota.compareTo(a.nota));
     if (notas.isEmpty) return null;
-    return Boletim(mes: dayOf(hoje).month, notas: notas);
+    return Boletim(mes: diaDe(hoje).month, notas: notas);
   }
 
   /// 1 a 12.

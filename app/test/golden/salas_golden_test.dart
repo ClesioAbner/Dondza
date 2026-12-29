@@ -1,5 +1,5 @@
 // Capturas das salas e do Duelo de bandeiras (etapa 6, parte B), para
-// comparar com `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png`.
+// comparar com o PNG do design com o mesmo ID.
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/salas/controlador_cultura.dart';

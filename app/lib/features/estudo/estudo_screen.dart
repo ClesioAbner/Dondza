@@ -39,7 +39,7 @@ class _EstadoEstudo extends ConsumerState<EcraEstudo> {
   ControladorEstudo get _controlador =>
       ref.read(controladorEstudoProvider(_pedido).notifier);
 
-  void _sair() => context.popOrGo(Rotas.estudar);
+  void _sair() => context.voltarOuIr(Rotas.estudar);
 
   Future<void> _verificar() async {
     try {

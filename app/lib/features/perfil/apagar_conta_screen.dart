@@ -31,7 +31,7 @@ class _EstadoApagarConta extends ConsumerState<EcraApagarConta> {
     }
   }
 
-  void _voltar() => context.popOrGo(Rotas.definicoes);
+  void _voltar() => context.voltarOuIr(Rotas.definicoes);
 
   @override
   Widget build(BuildContext context) {

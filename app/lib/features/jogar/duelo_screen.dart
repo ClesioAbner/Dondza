@@ -45,7 +45,7 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
   void _sair() {
     pararRelogio();
     _controlador.sair();
-    context.popOrGo(Rotas.jogar);
+    context.voltarOuIr(Rotas.jogar);
   }
 
   @override

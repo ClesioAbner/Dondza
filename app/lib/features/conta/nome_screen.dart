@@ -19,7 +19,7 @@ class EcraNome extends ConsumerStatefulWidget {
 
 class _EstadoNome extends ConsumerState<EcraNome> {
   late final _nome = TextEditingController(
-    text: ref.read(rascunhoContaProvider).name,
+    text: ref.read(rascunhoContaProvider).nome,
   );
 
   @override
@@ -38,7 +38,7 @@ class _EstadoNome extends ConsumerState<EcraNome> {
   @override
   Widget build(BuildContext context) {
     return EcraEntrada(
-      onVoltar: () => context.popOrGo(Rotas.capa),
+      onVoltar: () => context.voltarOuIr(Rotas.capa),
       titulo: 'Como te chamas?',
       texto: 'É o nome que os teus colegas vão ver.',
       filhos: [

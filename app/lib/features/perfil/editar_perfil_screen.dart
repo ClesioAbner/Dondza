@@ -1,11 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
-import '../../core/account/objectivo.dart';
-import '../../core/account/perfil.dart';
+import '../../core/conta/classes.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/conta/perfil.dart';
 import '../../design/design.dart';
 import '../conta/widgets/folha_classe.dart';
 import 'data/seletor_fotografia.dart';
@@ -24,20 +26,42 @@ class EcraEditarPerfil extends ConsumerStatefulWidget {
 class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
   /// O perfil quando o ecrã abriu (o router garante que há sessão).
   late final Perfil _inicio =
-      ref.read(contaProvider).profile ?? const Perfil(name: '');
-  late final _nome = TextEditingController(text: _inicio.name);
-  late final _escola = TextEditingController(text: _inicio.school);
+      ref.read(contaProvider).perfil ?? const Perfil(nome: '');
+  late final _nome = TextEditingController(text: _inicio.nome);
+  late final _escola = TextEditingController(text: _inicio.escola);
   late final _cidade = TextEditingController(
-    text: _inicio.city ?? _inicio.province,
+    text: _inicio.cidade ?? _inicio.provincia,
   );
-  late String _classe = Classes.curta(_inicio.grade);
-  late String? _fotografia = _inicio.photoPath;
+  late String _classe = Classes.curta(_inicio.classe);
+  late String? _fotografia = _inicio.fotografia;
+
+  /// Lido no início: no dispose já não se pode usar o ref.
+  late final SeletorFotografia _seletor;
+
+  /// Já se guardou: a fotografia escolhida ficou no perfil.
+  var _guardou = false;
 
   /// Os atrasos de entrada dos campos (`--d` dos HTML).
   static const _atrasos = [80, 140, 200, 260];
 
   @override
+  void initState() {
+    super.initState();
+    _seletor = ref.read(seletorFotografiaProvider);
+  }
+
+  /// Apaga a cópia escolhida aqui se ela não ficou no perfil.
+  void _apagarEscolhida() {
+    final escolhida = _fotografia;
+    if (escolhida != null && escolhida != _inicio.fotografia) {
+      unawaited(_seletor.apagar(escolhida));
+    }
+  }
+
+  @override
   void dispose() {
+    // Saiu sem guardar: a fotografia escolhida não serve para nada.
+    if (!_guardou) _apagarEscolhida();
     _nome.dispose();
     _escola.dispose();
     _cidade.dispose();
@@ -47,14 +71,17 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
   Future<void> _mudarFotografia() async {
     final String? caminho;
     try {
-      caminho = await ref.read(seletorFotografiaProvider).escolher();
+      caminho = await _seletor.escolher();
     } on Object {
       if (mounted) {
         avisarFalha(context, 'Não foi possível abrir as fotografias.');
       }
       return;
     }
-    if (caminho != null && mounted) setState(() => _fotografia = caminho);
+    if (caminho == null || !mounted) return;
+    // Escolheu outra antes de guardar: a anterior já não serve.
+    _apagarEscolhida();
+    setState(() => _fotografia = caminho);
   }
 
   Future<void> _escolherClasse() async {
@@ -68,19 +95,23 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
     final cidade = opcional(_cidade);
     ref
         .read(contaProvider.notifier)
-        .update(
-          // Pelo JSON, para a escola e a cidade apagadas ficarem mesmo vazias.
-          (perfil) => Perfil.fromJson({
-            ...perfil.toJson(),
-            'name': _nome.text.trim(),
-            'school': opcional(_escola),
-            'city': cidade,
-            'province': cidade,
-            'grade': Classes.porExtenso(_classe),
-            'photoPath': _fotografia,
-          }),
+        .actualizar(
+          (perfil) => perfil.editado(
+            nome: _nome.text.trim(),
+            escola: opcional(_escola),
+            cidade: cidade,
+            provincia: cidade,
+            classe: Classes.porExtenso(_classe),
+            fotografia: _fotografia,
+          ),
         );
-    context.popOrGo(Rotas.perfil);
+    _guardou = true;
+    // A fotografia antiga foi trocada: a cópia dela já não serve.
+    final antiga = _inicio.fotografia;
+    if (antiga != null && antiga != _fotografia) {
+      unawaited(_seletor.apagar(antiga));
+    }
+    context.voltarOuIr(Rotas.perfil);
   }
 
   Duration _atraso(int i) => Duration(milliseconds: _atrasos[i]);
@@ -92,12 +123,12 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
 
     return EcraPasso(
       titulo: 'Editar perfil',
-      onVoltar: () => context.popOrGo(Rotas.perfil),
+      onVoltar: () => context.voltarOuIr(Rotas.perfil),
       filhos: [
         Column(
           children: [
             FotoPerfil(
-              perfil: _inicio.copyWith(photoPath: _fotografia),
+              perfil: _inicio.copyWith(fotografia: _fotografia),
               tamanho: 96,
               anel: 4,
               corAnel: CorExtra.verdeClaro,

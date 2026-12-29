@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/account/controlador_conta.dart';
+import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
 import '../estudo/widgets/redirecionar.dart';
 import '../perfil/widgets/foto_perfil.dart';
@@ -110,7 +110,7 @@ class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
   Widget build(BuildContext context) {
     final encontro = ref.watch(encontroProvider);
     if (encontro == null) return const Redirecionar(Rotas.jogar);
-    final perfil = ref.watch(contaProvider.select((c) => c.profile));
+    final perfil = ref.watch(contaProvider.select((c) => c.perfil));
     final outro = encontro.adversario;
     return PopScope(
       canPop: false,
@@ -213,7 +213,7 @@ class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
                               '${encontro.vitorias} vitórias',
                           child: ExcludeSemantics(
                             child: PaginaJogador(
-                              nome: perfil?.firstName ?? 'Tu',
+                              nome: perfil?.primeiroNome ?? 'Tu',
                               nivel: encontro.nivel,
                               vitorias: encontro.vitorias,
                               cor: Cor.laranja,

@@ -22,6 +22,12 @@ abstract final class Icones {
   static const chama =
       'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z';
   static const mais = 'M12 5v14M5 12h14';
+
+  /// O − da Nova sessão.
+  static const menos = 'M5 12h14';
+
+  /// A seta para cima de «Enviar PDF ou Word» (Estudar).
+  static const subir = 'M12 19V5M6 11l6-6 6 6';
   static const outraVez =
       'M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3M5 3v5h5M19 21v-5h-5';
   static const fechar = 'M6 6l12 12M18 6L6 18';

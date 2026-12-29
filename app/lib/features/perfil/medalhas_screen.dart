@@ -16,7 +16,7 @@ class EcraMedalhas extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    void voltar() => context.popOrGo(Rotas.perfil);
+    void voltar() => context.voltarOuIr(Rotas.perfil);
     return switch (ref.watch(numerosPerfilProvider)) {
       AsyncData(:final value) => EcraPasso(
         titulo: 'Medalhas',

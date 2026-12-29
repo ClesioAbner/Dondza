@@ -72,8 +72,9 @@ class _EstadoProcurar extends ConsumerState<EcraProcurar>
 
   void _cancelar() {
     _procura = null;
-    ref.read(repositorioDuelosProvider).sair();
-    context.popOrGo(Rotas.jogar);
+    // Sai da fila sem esperar: se falhar, o servidor tira-nos por tempo.
+    ref.read(repositorioDuelosProvider).sair().ignore();
+    context.voltarOuIr(Rotas.jogar);
   }
 
   @override

@@ -1,7 +1,7 @@
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/account/controlador_conta.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
+import 'package:dondza/core/conta/controlador_conta.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/features/disciplinas/data/repositorio_quiz.dart';
 import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
 import 'package:flutter/services.dart';
@@ -30,7 +30,7 @@ void main() {
       ProviderScope.containerOf(tester.element(find.byType(DondzaApp)));
 
   testWidgets('voltar do Nome não cria conta', (tester) async {
-    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(perfil: null));
     await settleImages(tester);
     await tester.enterText(find.byType(EditableText).first, 'tomas@gmail.com');
     await tester.pump();
@@ -43,7 +43,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Voltar'));
     await settleImages(tester);
     expect(find.text('Como te chamas?'), findsNothing);
-    expect(contentor(tester).read(contaProvider).signedIn, isFalse);
+    expect(contentor(tester).read(contaProvider).entrou, isFalse);
   });
 
   testWidgets('sem rede, «Mandar código» avisa e volta a ficar activo', (
@@ -66,7 +66,7 @@ void main() {
   });
 
   testWidgets('o aviso de código errado sai ao escrever', (tester) async {
-    await pumpDondza(tester, Rotas.email, overrides: sessao(profile: null));
+    await pumpDondza(tester, Rotas.email, overrides: sessao(perfil: null));
     await settleImages(tester);
     await tester.enterText(find.byType(EditableText).first, 'tomas@gmail.com');
     await tester.pump();
@@ -134,10 +134,11 @@ void main() {
 }
 
 class _ContaSemRede extends RepositorioContaFalso {
-  _ContaSemRede() : super.inMemory();
+  _ContaSemRede() : super.emMemoria();
 
   @override
-  Future<void> sendCode(String email) async => throw Exception('Sem ligação');
+  Future<void> enviarCodigo(String email) async =>
+      throw Exception('Sem ligação');
 }
 
 /// Falha enquanto [falha] for `true`; depois lê os ficheiros a sério.

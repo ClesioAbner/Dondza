@@ -17,7 +17,7 @@ class EcraDocumentoLegal extends StatelessWidget {
     return EcraPasso(
       titulo: documento.titulo,
       // Sem sessão a Capa; com ela, o router leva ao Início.
-      onVoltar: () => context.popOrGo(Rotas.capa),
+      onVoltar: () => context.voltarOuIr(Rotas.capa),
       filhos: [
         const SizedBox(height: 4),
         Text(

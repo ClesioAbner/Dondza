@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/account/controlador_conta.dart';
+import '../../../core/conta/controlador_conta.dart';
 import '../domain/classificacao.dart';
 
 /// A liga da semana e as classificações.
 abstract interface class RepositorioLiga {
-  Future<Liga> load();
+  Future<Liga> ler();
 }
 
 /// Sem backend: lê `assets/data/liga.json`.
@@ -16,9 +16,9 @@ class RepositorioLigaFalso implements RepositorioLiga {
   const RepositorioLigaFalso();
 
   @override
-  Future<Liga> load() async {
-    final raw = await rootBundle.loadString('assets/data/liga.json');
-    return Liga.fromJson(jsonDecode(raw) as Map<String, Object?>);
+  Future<Liga> ler() async {
+    final texto = await rootBundle.loadString('assets/data/liga.json');
+    return Liga.fromJson(jsonDecode(texto) as Map<String, Object?>);
   }
 }
 
@@ -29,7 +29,7 @@ final repositorioLigaProvider = Provider<RepositorioLiga>(
 /// A liga carregada uma vez. Não repete sozinha: o erro mostra logo
 /// «Tentar outra vez».
 final ligaProvider = FutureProvider<Liga>(
-  (ref) => ref.watch(repositorioLigaProvider).load(),
+  (ref) => ref.watch(repositorioLigaProvider).ler(),
   retry: (_, _) => null,
 );
 
@@ -37,19 +37,19 @@ final ligaProvider = FutureProvider<Liga>(
 /// a linha é a turma: fica igual.
 final classificacaoProvider = Provider.family<List<Lugar>?, Ambito>((
   ref,
-  scope,
+  ambito,
 ) {
-  final league = ref.watch(ligaProvider).value;
-  if (league == null) return null;
-  final profile = ref.watch(contaProvider.select((a) => a.profile));
+  final liga = ref.watch(ligaProvider).value;
+  if (liga == null) return null;
+  final perfil = ref.watch(contaProvider.select((c) => c.perfil));
   return [
-    for (final place in league.rankings[scope]!)
-      if (place.me && scope != Ambito.escola)
-        place.copyWith(
-          name: profile?.firstName ?? place.name,
-          photo: profile?.photo,
+    for (final lugar in liga.classificacoes[ambito]!)
+      if (lugar.souEu && ambito != Ambito.escola)
+        lugar.copyWith(
+          nome: perfil?.primeiroNome ?? lugar.nome,
+          foto: perfil?.foto,
         )
       else
-        place,
+        lugar,
   ];
 });

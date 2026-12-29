@@ -70,7 +70,7 @@ class _Topo extends StatelessWidget {
           BotaoIcone(
             icone: Icones.voltar,
             rotulo: 'Voltar',
-            onTap: () => context.popOrGo(Rotas.disciplinas),
+            onTap: () => context.voltarOuIr(Rotas.disciplinas),
           ),
           const SizedBox(width: 6),
           Expanded(

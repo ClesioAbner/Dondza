@@ -19,7 +19,7 @@ class EcraDisciplina extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final disciplina = ref.watch(disciplinaProvider(id));
-    void voltar() => context.popOrGo(Rotas.disciplinas);
+    void voltar() => context.voltarOuIr(Rotas.disciplinas);
     return switch (disciplina) {
       AsyncData(value: final Disciplina valor) => EcraPasso(
         onVoltar: voltar,
@@ -73,7 +73,7 @@ class EcraDisciplina extends ConsumerWidget {
             Expanded(
               child: CartaoNumero(
                 valor: '${disciplina.porNivel[nivel] ?? 0}',
-                rotulo: nivel.label,
+                rotulo: nivel.texto,
               ).entrar(context, atraso: Duration(milliseconds: 100 + 60 * i)),
             ),
           ],

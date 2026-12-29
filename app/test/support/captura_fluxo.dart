@@ -1,10 +1,10 @@
 /// Capturas dos ecrãs do fluxo novo, para comparar com
-/// `dondza-fluxo/dondza-fluxo/ecras/png/<ID>.png` (393 × 852, com 40 dp de
+/// o PNG do design com o mesmo ID (393 × 852, com 40 dp de
 /// barra de estado e 20 dp de barra de gestos).
 library;
 
-import 'package:dondza/core/account/perfil.dart';
-import 'package:dondza/core/account/repositorio_conta.dart';
+import 'package:dondza/core/conta/perfil.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,7 +24,7 @@ Future<void> capturarFluxo(
   WidgetTester tester,
   String rota,
   String nome, {
-  Perfil? perfil = RepositorioContaFalso.sample,
+  Perfil? perfil = RepositorioContaFalso.exemplo,
   List<Override> extra = const [],
   Future<void> Function(WidgetTester tester)? preparar,
 }) async {
@@ -33,7 +33,7 @@ Future<void> capturarFluxo(
       tester,
       rota,
       overrides: [
-        ...sessao(profile: perfil),
+        ...sessao(perfil: perfil),
         ...extra,
       ],
       bottomInset: gestosFluxo,

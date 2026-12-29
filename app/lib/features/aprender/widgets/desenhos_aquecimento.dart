@@ -1,5 +1,5 @@
 /// Os desenhos de Experimenta que não são só texto. As medidas vêm das
-/// referências (`actualizacao-fluxo → 4-pergunta`), num cartão de 345 de
+/// referências (design → 4-pergunta), num cartão de 345 de
 /// largura; o [Encaixar] encolhe-os nos ecrãs pequenos.
 library;
 

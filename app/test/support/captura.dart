@@ -1,5 +1,4 @@
-/// Ajuda para gerar capturas dos ecrãs e compará-las com
-/// `dondza-design/screenshots/*.png`.
+/// Ajuda para gerar capturas dos ecrãs e compará-las com os PNG do design.
 ///
 /// Os ecrãs são desenhados a 393 × 852 dp (o tamanho do design) com 40 dp de
 /// barra de estado, a fonte Nunito real e as imagens já carregadas. O
@@ -25,7 +24,7 @@ Future<void> loadAppFonts() async {
 /// Prepara a superfície de teste com o tamanho do design (2× de densidade).
 ///
 /// [bottomInset] é a barra de gestos do sistema: os PNG do fluxo novo têm
-/// 20 dp em baixo; os de `dondza-design` não têm nenhuma.
+/// 20 dp em baixo; os do primeiro design não tinham nenhuma.
 void useDesignSurface(
   WidgetTester tester, {
   Size size = designSize,
