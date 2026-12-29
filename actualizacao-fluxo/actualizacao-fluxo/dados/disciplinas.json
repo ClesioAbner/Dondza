@@ -1,0 +1,311 @@
+[
+  {
+    "id": "portugues",
+    "nome": "Português",
+    "imagem": "disc_portugues.png",
+    "visual": "caderno_linhas",
+    "temas": [
+      {
+        "nome": "Gramática",
+        "texto": "{r} três dias que não estudo.",
+        "opcoes": [
+          "Há",
+          "À"
+        ],
+        "certa": 0,
+        "explicacao": "«Há» marca tempo que já passou."
+      },
+      {
+        "nome": "Vocabulário",
+        "texto": "«Escasso» é o contrário de {r}.",
+        "opcoes": [
+          "raro",
+          "abundante"
+        ],
+        "certa": 1,
+        "explicacao": "«Escasso» é pouco. «Abundante» é muito."
+      },
+      {
+        "nome": "Interpretação",
+        "texto": "«Dar o braço a torcer» é {r}.",
+        "opcoes": [
+          "ceder",
+          "lutar"
+        ],
+        "certa": 0,
+        "explicacao": "Quem dá o braço a torcer admite que cedeu."
+      }
+    ],
+    "explicacao_inicial": {
+      "assunto": "Há ou à?",
+      "quadro": "quadro_portugues.png",
+      "descricao_do_quadro": "«Há dois anos»: tempo que já passou. «Vou à escola»: a + a, um sítio para onde vais.",
+      "dondo": "boa",
+      "fala": "«Há» é do verbo haver. Se já passou, escreve com H!"
+    }
+  },
+  {
+    "id": "matematica",
+    "nome": "Matemática",
+    "imagem": "disc_matematica.png",
+    "visual": "papel_quadriculado",
+    "pergunta": {
+      "texto": "3² + 4² = {r}",
+      "opcoes": [
+        "12",
+        "49",
+        "25",
+        "14"
+      ],
+      "certa": 2,
+      "explicacao": "9 + 16 = 25"
+    },
+    "explicacao_inicial": {
+      "assunto": "Ao quadrado",
+      "quadro": "quadro_matematica.png",
+      "descricao_do_quadro": "Nove quadradinhos em três filas de três. 3² = 3 × 3 = 9.",
+      "dondo": "boa",
+      "fala": "É o número vezes ele próprio. Dá mesmo para desenhar um quadrado!"
+    }
+  },
+  {
+    "id": "ingles",
+    "nome": "Inglês",
+    "imagem": "disc_ingles.png",
+    "visual": "balao",
+    "pergunta": {
+      "texto": "I {r} a student.",
+      "opcoes": [
+        "is",
+        "be",
+        "am",
+        "are"
+      ],
+      "certa": 2,
+      "explicacao": "I am, you are, she is."
+    },
+    "explicacao_inicial": {
+      "assunto": "O verbo «to be»",
+      "quadro": "quadro_ingles.png",
+      "descricao_do_quadro": "I am, you are, he e she is, we are, they are.",
+      "dondo": "ola",
+      "fala": "«To be» é ser ou estar. Muda conforme a pessoa: I am, you are."
+    }
+  },
+  {
+    "id": "fisica",
+    "nome": "Física",
+    "imagem": "disc_fisica.png",
+    "visual": "forca_bloco",
+    "pergunta": {
+      "texto": "A força mede-se em",
+      "opcoes": [
+        "Newton",
+        "Watt",
+        "Pascal",
+        "Joule"
+      ],
+      "certa": 0,
+      "explicacao": "1 N acelera 1 kg a 1 m/s²."
+    },
+    "explicacao_inicial": {
+      "assunto": "O que é uma força?",
+      "quadro": "quadro_fisica.png",
+      "descricao_do_quadro": "Uma seta a empurrar um bloco e outra a puxá-lo.",
+      "dondo": "pensa",
+      "fala": "Empurrar ou puxar: isso é força. Mede-se numa unidade com o nome de Isaac Newton."
+    }
+  },
+  {
+    "id": "quimica",
+    "nome": "Química",
+    "imagem": "disc_quimica.png",
+    "visual": "tabela_periodica",
+    "pergunta": {
+      "texto": "79 {r} Ouro",
+      "opcoes": [
+        "Ag",
+        "Fe",
+        "Au",
+        "Ou"
+      ],
+      "certa": 2,
+      "explicacao": "Au vem do latim «aurum»."
+    },
+    "explicacao_inicial": {
+      "assunto": "Símbolos químicos",
+      "quadro": "quadro_quimica.png",
+      "descricao_do_quadro": "Fe, ferro, ferrum. Ag, prata, argentum. Pb, chumbo, plumbum.",
+      "dondo": "boa",
+      "fala": "Alguns símbolos não parecem o nome em português. Vêm do latim!"
+    }
+  },
+  {
+    "id": "informatica",
+    "nome": "Informática",
+    "imagem": "disc_informatica.png",
+    "visual": "ecra_escuro",
+    "pergunta": {
+      "texto": "1 byte = {r} bits",
+      "opcoes": [
+        "4",
+        "10",
+        "8",
+        "16"
+      ],
+      "certa": 2,
+      "explicacao": "Um byte são 8 bits."
+    },
+    "explicacao_inicial": {
+      "assunto": "Bits e bytes",
+      "quadro": "quadro_informatica.png",
+      "descricao_do_quadro": "Um bit só pode ser 0 ou 1. Um byte é um grupo de bits: 01000001 é a letra A.",
+      "dondo": "le",
+      "fala": "O computador só conhece 0 e 1. Junta-os em grupos para guardar uma letra. Conta-os!"
+    }
+  },
+  {
+    "id": "geografia",
+    "nome": "Geografia",
+    "imagem": "disc_geografia.png",
+    "visual": "bandeira",
+    "pergunta": {
+      "texto": "De que país é?",
+      "opcoes": [
+        "Quénia",
+        "Malawi",
+        "Gana",
+        "Angola"
+      ],
+      "certa": 0,
+      "explicacao": "O escudo é dos Masai."
+    },
+    "explicacao_inicial": {
+      "assunto": "Ler uma bandeira",
+      "quadro": "quadro_geografia.png",
+      "descricao_do_quadro": "Bandeira de Moçambique. Verde, a terra. Preto, o continente. Amarelo, os minerais. Vermelho, a luta. Branco, a paz.",
+      "dondo": "ola",
+      "fala": "Cada cor conta uma história. Os desenhos também: procura escudos, estrelas e armas."
+    }
+  },
+  {
+    "id": "historia_mocambique",
+    "nome": "História de Moçambique",
+    "imagem": "disc_historia_mocambique.png",
+    "visual": "linha_do_tempo",
+    "pergunta": {
+      "texto": "1962 Nasce a FRELIMO; 1974 Acordo de Lusaka; {r} Independência",
+      "opcoes": [
+        "1992",
+        "1986",
+        "1975",
+        "1964"
+      ],
+      "certa": 2,
+      "explicacao": "25 de Junho de 1975."
+    },
+    "explicacao_inicial": {
+      "assunto": "Até à Independência",
+      "quadro": "quadro_historia_mocambique.png",
+      "descricao_do_quadro": "1962, nasce a FRELIMO. 1964, começa a luta. 1974, Acordo de Lusaka. Depois, a Independência.",
+      "dondo": "le",
+      "fala": "Depois do Acordo de Lusaka, em Setembro, faltavam só uns meses."
+    }
+  },
+  {
+    "id": "historia_universal",
+    "nome": "História Universal",
+    "imagem": "disc_historia_universal.png",
+    "visual": "imagem",
+    "pergunta": {
+      "texto": "Que civilização as construiu?",
+      "opcoes": [
+        "Romana",
+        "Maia",
+        "Grega",
+        "Egípcia"
+      ],
+      "certa": 3,
+      "explicacao": "Foram túmulos de faraós."
+    },
+    "explicacao_inicial": {
+      "assunto": "O Antigo Egipto",
+      "quadro": "quadro_historia_universal.png",
+      "descricao_do_quadro": "Uma pirâmide junto ao rio Nilo, com o túmulo do faraó lá dentro.",
+      "dondo": "pensa",
+      "fala": "Os faraós reinavam junto ao rio Nilo. Mandavam erguer túmulos gigantes de pedra."
+    }
+  },
+  {
+    "id": "cultura_geral",
+    "nome": "Cultura geral",
+    "imagem": "disc_cultura_geral.png",
+    "visual": "calendario",
+    "pergunta": {
+      "texto": "Este ano tem {r} dias",
+      "opcoes": [
+        "365",
+        "364",
+        "366",
+        "360"
+      ],
+      "certa": 2,
+      "explicacao": "O ano bissexto tem mais um dia."
+    },
+    "explicacao_inicial": {
+      "assunto": "Os anos bissextos",
+      "quadro": "quadro_cultura_geral.png",
+      "descricao_do_quadro": "A Terra dá uma volta ao Sol em 365 dias e 6 horas. Quatro vezes 6 horas é um dia.",
+      "dondo": "boa",
+      "fala": "Todos os anos sobram 6 horas. Ao fim de quatro anos já são um dia inteiro!"
+    }
+  },
+  {
+    "id": "artistas_mocambique",
+    "nome": "Artistas de Moçambique",
+    "imagem": "disc_artistas_mocambique.png",
+    "visual": "capa_livro",
+    "pergunta": {
+      "texto": "Terra Sonâmbula, de {r}",
+      "opcoes": [
+        "Mia Couto",
+        "Paulina Chiziane",
+        "Ungulani",
+        "Craveirinha"
+      ],
+      "certa": 0,
+      "explicacao": "Mia Couto publicou-o em 1992."
+    },
+    "explicacao_inicial": {
+      "assunto": "Escritores de Moçambique",
+      "quadro": "quadro_artistas_mocambique.png",
+      "descricao_do_quadro": "Três livros: Mia Couto, da Beira; Paulina Chiziane, de Manjacaze; José Craveirinha, de Maputo. Os três ganharam o Prémio Camões.",
+      "dondo": "ola",
+      "fala": "Um destes três escreveu sobre um menino e um velho num autocarro queimado."
+    }
+  },
+  {
+    "id": "jogos_tradicoes",
+    "nome": "Jogos e tradições",
+    "imagem": "disc_jogos_tradicoes.png",
+    "visual": "imagem",
+    "pergunta": {
+      "texto": "Como se chama este jogo?",
+      "opcoes": [
+        "Ntxuva",
+        "Neca",
+        "Xadrez",
+        "Damas"
+      ],
+      "certa": 0,
+      "explicacao": "Movem-se pedrinhas de cova em cova."
+    },
+    "explicacao_inicial": {
+      "assunto": "Semear pedrinhas",
+      "quadro": "quadro_jogos_tradicoes.png",
+      "descricao_do_quadro": "Um tabuleiro com covas. Larga-se uma pedra em cada cova.",
+      "dondo": "festa",
+      "fala": "Pegas nas pedras de uma cova e vais largando uma em cada. Joga-se a dois."
+    }
+  }
+]

@@ -1,0 +1,112 @@
+{
+ "nota": "Por confirmar por falantes. Sem palavra ou sem áudio, a app mostra só o nome da língua.",
+ "linguas": [
+  {
+   "nome": "Ciyao",
+   "lon": 35.6,
+   "lat": -13.1,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Shimakonde",
+   "lon": 39.55,
+   "lat": -11.55,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Emakhuwa",
+   "lon": 39.2,
+   "lat": -14.9,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Cinyungwe",
+   "lon": 33.5,
+   "lat": -16.15,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Echuwabo",
+   "lon": 36.95,
+   "lat": -17.8,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Cisena",
+   "lon": 35.1,
+   "lat": -17.75,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Cindau",
+   "lon": 34.4,
+   "lat": -20.3,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Xitswa",
+   "lon": 35.3,
+   "lat": -22.6,
+   "obrigado": null,
+   "audio": null
+  },
+  {
+   "nome": "Xichangana",
+   "lon": 33.0,
+   "lat": -24.0,
+   "obrigado": "Khanimambo",
+   "audio": null
+  },
+  {
+   "nome": "Xirhonga",
+   "lon": 32.6,
+   "lat": -25.9,
+   "obrigado": null,
+   "audio": null
+  }
+ ],
+ "historia": [
+  {
+   "ano": 1895,
+   "lugar": "Chaimite",
+   "lon": 33.2,
+   "lat": -24.0,
+   "texto": "Ngungunhane é preso pelos portugueses."
+  },
+  {
+   "ano": 1898,
+   "lugar": "Ilha",
+   "lon": 40.73,
+   "lat": -15.03,
+   "texto": "A capital passa da Ilha para Lourenço Marques, hoje Maputo."
+  },
+  {
+   "ano": 1960,
+   "lugar": "Mueda",
+   "lon": 39.0,
+   "lat": -12.4,
+   "texto": "Massacre de Mueda, a 16 de Junho."
+  },
+  {
+   "ano": 1964,
+   "lugar": "Chai",
+   "lon": 39.9,
+   "lat": -11.85,
+   "texto": "Começa a Luta Armada de Libertação, a 25 de Setembro."
+  },
+  {
+   "ano": 1975,
+   "lugar": "Maputo",
+   "lon": 32.57,
+   "lat": -25.95,
+   "texto": "A Independência é proclamada na Machava, a 25 de Junho."
+  }
+ ]
+}
