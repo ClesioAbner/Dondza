@@ -14,7 +14,7 @@
           "opcoes": ["will stay", "would stay", "stayed", "stays"],
           "correta": 0,
           "explicacao": "No first conditional usa-se if + present simple e, na consequência, will + verbo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "«If I were you, I would study more» is a second conditional.",
           "correta": true,
           "explicacao": "O second conditional usa if + past simple e would + verbo, para situações imaginárias.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["melted", "melts", "has melt", "melting"],
           "correta": 1,
           "explicacao": "Para verdades gerais usa-se o zero conditional, com o present simple nas duas partes.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["will", "am", "would", "did"],
           "correta": 2,
           "explicacao": "No second conditional, a consequência faz-se com «would» e o verbo na forma base.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["will pass", "would have passed", "had passed", "passes"],
           "correta": 1,
           "explicacao": "O third conditional fala de um passado que não aconteceu: if + past perfect e would have + particípio.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["She is a teacher.", "She is a doctor.", "She is a nurse.", "She is a farmer."],
           "correta": 2,
           "explicacao": "O texto diz «as a nurse»: a Ana é enfermeira.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "«Paulo wakes up at 6 and has breakfast at 7.» Paulo has breakfast before he wakes up.",
           "correta": false,
           "explicacao": "Ele acorda às 6 e só toma o pequeno-almoço às 7, depois de acordar.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["8 hours", "9 hours", "5 hours", "13 hours"],
           "correta": 1,
           "explicacao": "Das 8 da manhã às 5 da tarde (17h) passam 9 horas.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["school", "lesson", "market", "chapa"],
           "correta": 3,
           "explicacao": "«So» liga a causa à consequência: perdeu o chapa e por isso chegou atrasado.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-dif-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["She bought a radio.", "She sold a radio.", "She lost money.", "She saved money."],
           "correta": 3,
           "explicacao": "«Then» indica a ordem: primeiro poupou durante meses e só depois comprou o rádio.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

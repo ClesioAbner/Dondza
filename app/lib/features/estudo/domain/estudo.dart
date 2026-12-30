@@ -40,13 +40,6 @@ abstract final class RegrasEstudo {
   /// As dicas de «Pedir dica» por dia (voltam à meia-noite de Maputo).
   static const dicasPorDia = 3;
 
-  /// O serviço de IA que faz as perguntas (`0-antes-de-enviar`), da
-  /// configuração: `--dart-define=DONDZA_IA_SERVICO=…`.
-  static const servicoIa = String.fromEnvironment(
-    'DONDZA_IA_SERVICO',
-    defaultValue: 'Groq',
-  );
-
   /// Uma figura só aparece com 600 píxeis de largura ou mais.
   static const larguraMinimaFigura = 600;
 

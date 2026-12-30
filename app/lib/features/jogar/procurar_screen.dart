@@ -10,7 +10,7 @@ import 'data/repositorio_duelos.dart';
 import 'domain/duelo.dart';
 
 /// À procura (`6-jogar/2-a-procura`): o Dondo a pensar no meio de círculos,
-/// com os bichos de quem também procura à volta, e uma barra de 10
+/// com os avatares de quem também procura à volta, e uma barra de 10
 /// segundos. Primeiro procura-se alguém do mesmo nível; a meio, qualquer
 /// um. Se ninguém aparecer, joga-se contra o Dondo (treino).
 ///
@@ -186,7 +186,7 @@ class _Procura extends StatelessWidget {
   }
 }
 
-/// Três círculos, o Dondo a pensar no meio e quatro bichos à volta, a
+/// Três círculos, o Dondo a pensar no meio e quatro avatares à volta, a
 /// flutuar devagar (parados com movimento reduzido).
 class _Radar extends StatefulWidget {
   const _Radar();
@@ -203,12 +203,17 @@ class _EstadoRadar extends State<_Radar> with SingleTickerProviderStateMixin {
 
   static const _lado = 340.0;
 
-  /// Os bichos à volta: qual, onde fica (a partir do centro) e o tamanho.
-  static const _bichos = [
-    ('bicho_leao.svg', Offset(-118, -112), 54.0),
-    ('bicho_elefante.svg', Offset(124, -106), 48.0),
-    ('bicho_coruja.svg', Offset(-140, 86), 46.0),
-    ('bicho_tartaruga.svg', Offset(138, 82), 50.0),
+  /// Os avatares à volta: qual, onde fica (a partir do centro) e o
+  /// tamanho.
+  static const _avatares = [
+    (
+      EscolhaAvatar(avatar: 'trancas', pele: 0, fundo: 1),
+      Offset(-118, -112),
+      54.0,
+    ),
+    (EscolhaAvatar(avatar: 'bone', pele: 2, fundo: 2), Offset(124, -106), 48.0),
+    (EscolhaAvatar(avatar: 'afro', pele: 3, fundo: 4), Offset(-140, 86), 46.0),
+    (EscolhaAvatar(avatar: 'lenco', pele: 1, fundo: 5), Offset(138, 82), 50.0),
   ];
 
   @override
@@ -247,7 +252,7 @@ class _EstadoRadar extends State<_Radar> with SingleTickerProviderStateMixin {
                 decoration: BoxDecoration(color: cor, shape: BoxShape.circle),
               ),
             const DondoReaccao(EstadoDondo.espera, tamanho: 220),
-            for (final (i, (bicho, sitio, tamanho)) in _bichos.indexed)
+            for (final (i, (escolha, sitio, tamanho)) in _avatares.indexed)
               AnimatedBuilder(
                 animation: _flutuar,
                 builder: (context, child) {
@@ -268,7 +273,7 @@ class _EstadoRadar extends State<_Radar> with SingleTickerProviderStateMixin {
                     boxShadow: Sombra.suave,
                   ),
                   child: ClipOval(
-                    child: Imagem('bichos/$bicho', ajuste: BoxFit.cover),
+                    child: DesenhoDoAvatar(escolha, tamanho: tamanho),
                   ),
                 ),
               ),

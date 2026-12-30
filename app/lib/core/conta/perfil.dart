@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
+import '../../design/avatares.dart';
 import 'forma_entrada.dart';
+import 'versao_termos.dart';
 
 /// O perfil de quem criou conta (Nome) ou entrou (Google, Facebook, email).
 ///
@@ -22,6 +24,9 @@ class Perfil {
     this.fotografia,
     this.entrada,
     this.avisosDesafios = true,
+    this.avatar,
+    this.termosVersao,
+    this.termosAceitesEm,
   });
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
@@ -38,6 +43,19 @@ class Perfil {
     fotografia: json['photoPath'] as String?,
     entrada: FormaEntrada.deNome(json['entrada'] as String?),
     avisosDesafios: json['avisosDesafios'] as bool? ?? true,
+    avatar: switch (json['avatar']) {
+      final String id => EscolhaAvatar(
+        avatar: id,
+        pele: json['pele'] as int? ?? EscolhaAvatar.peleOmissao,
+        fundo: json['fundo'] as int? ?? 0,
+      ),
+      _ => null,
+    },
+    termosVersao: json['termsVersion'] as int?,
+    termosAceitesEm: switch (json['termsAcceptedAt']) {
+      final String data => DateTime.tryParse(data),
+      _ => null,
+    },
   );
 
   /// Nome completo (ex.: «Ana Macuácua»).
@@ -77,10 +95,29 @@ class Perfil {
   /// Avisar quando um amigo o desafia (Definições → «Desafios dos amigos»).
   final bool avisosDesafios;
 
+  /// O avatar escolhido; `null` mostra a primeira letra do nome. Na conta
+  /// guardam-se só três valores: `avatar`, `pele` e `fundo`.
+  final EscolhaAvatar? avatar;
+
+  /// A versão dos Termos que aceitou ao criar a conta ou ao entrar, e quando
+  /// ([VersaoTermos]). `null` nos perfis guardados antes de se contar.
+  final int? termosVersao;
+  final DateTime? termosAceitesEm;
+
+  /// Os Termos mudaram desde que os aceitou: o Início avisa uma vez.
+  bool get termosMudaram => switch (termosVersao) {
+    final versao? => versao < VersaoTermos.actual,
+    null => false,
+  };
+
+  /// Já tem cara: um avatar, uma fotografia sua ou a foto de exemplo.
+  /// Sem nenhuma, mostra a letra (e Jogar pede um avatar uma vez).
+  bool get temCara => avatar != null || fotografia != null || foto != null;
+
   /// Primeiro nome (ex.: «Ana»).
   String get primeiroNome => nome.trim().split(RegExp(r'\s+')).first;
 
-  /// O que identifica a pessoa e escolhe o bicho do avatar. Até haver
+  /// O que identifica a pessoa e escolhe a cor da letra do avatar. Até haver
   /// servidor (que dará um id próprio), é o email com que entrou.
   String get identificador => email ?? nome;
 
@@ -98,6 +135,9 @@ class Perfil {
     String? fotografia,
     FormaEntrada? entrada,
     bool? avisosDesafios,
+    EscolhaAvatar? avatar,
+    int? termosVersao,
+    DateTime? termosAceitesEm,
   }) {
     return Perfil(
       nome: nome ?? this.nome,
@@ -113,8 +153,40 @@ class Perfil {
       fotografia: fotografia ?? this.fotografia,
       entrada: entrada ?? this.entrada,
       avisosDesafios: avisosDesafios ?? this.avisosDesafios,
+      avatar: avatar ?? this.avatar,
+      termosVersao: termosVersao ?? this.termosVersao,
+      termosAceitesEm: termosAceitesEm ?? this.termosAceitesEm,
     );
   }
+
+  /// Aceitou os Termos de agora (criou a conta, entrou ou viu o aviso).
+  Perfil aceitouTermos(DateTime quando) =>
+      copyWith(termosVersao: VersaoTermos.actual, termosAceitesEm: quando);
+
+  /// Escolheu um avatar: a fotografia sai (no servidor também).
+  Perfil comAvatar(EscolhaAvatar escolha) => _com(escolha, null);
+
+  /// Escolheu uma fotografia: o avatar fica guardado por baixo.
+  Perfil comFotografia(String caminho) => _com(avatar, caminho);
+
+  Perfil _com(EscolhaAvatar? avatar, String? fotografia) => Perfil(
+    nome: nome,
+    classe: classe,
+    provincia: provincia,
+    foto: fotografia == null ? null : foto,
+    email: email,
+    lembrete: lembrete,
+    horaLembrete: horaLembrete,
+    escola: escola,
+    cidade: cidade,
+    metaDiaria: metaDiaria,
+    fotografia: fotografia,
+    entrada: entrada,
+    avisosDesafios: avisosDesafios,
+    avatar: avatar,
+    termosVersao: termosVersao,
+    termosAceitesEm: termosAceitesEm,
+  );
 
   /// O que se escreve no EditarPerfil substitui o que havia, também o que
   /// ficou vazio (a escola apagada fica mesmo sem escola, o que
@@ -140,6 +212,9 @@ class Perfil {
     fotografia: fotografia,
     entrada: entrada,
     avisosDesafios: avisosDesafios,
+    avatar: avatar,
+    termosVersao: termosVersao,
+    termosAceitesEm: termosAceitesEm,
   );
 
   Map<String, Object?> toJson() => {
@@ -156,5 +231,10 @@ class Perfil {
     'photoPath': fotografia,
     'entrada': entrada?.name,
     'avisosDesafios': avisosDesafios,
+    'avatar': avatar?.avatar,
+    'pele': avatar?.pele,
+    'fundo': avatar?.fundo,
+    'termsVersion': termosVersao,
+    'termsAcceptedAt': termosAceitesEm?.toIso8601String(),
   };
 }

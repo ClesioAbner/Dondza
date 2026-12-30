@@ -1,11 +1,12 @@
-/// Os números do Perfil: dias seguidos, XP, lugar na liga e as medalhas.
-/// O XP e a liga são contados no servidor (regras do fluxo); por agora vêm
-/// dos dados de exemplo.
+/// Os números do Perfil: dias seguidos, batalhas ganhas, XP, lugar na liga
+/// e as medalhas. São contados no servidor (regras do fluxo); por agora vêm
+/// dos dados de exemplo. Os passos feitos vêm dos caminhos.
 library;
 
 class NumerosPerfil {
   const NumerosPerfil({
     required this.diasSeguidos,
+    this.batalhasGanhas = 0,
     required this.xp,
     required this.lugarLiga,
     required this.medalhas,
@@ -13,6 +14,7 @@ class NumerosPerfil {
 
   factory NumerosPerfil.fromJson(Map<String, Object?> json) => NumerosPerfil(
     diasSeguidos: json['diasSeguidos']! as int,
+    batalhasGanhas: json['batalhasGanhas'] as int? ?? 0,
     xp: json['xp']! as int,
     lugarLiga: json['lugarLiga']! as int,
     medalhas: [
@@ -21,7 +23,9 @@ class NumerosPerfil {
     ],
   );
 
+  /// Um dia conta com 10 perguntas respondidas ou com a meta diária.
   final int diasSeguidos;
+  final int batalhasGanhas;
   final int xp;
 
   /// 1 é o primeiro.
@@ -41,6 +45,10 @@ class NumerosPerfil {
 
   /// «dias seguidos» (ou «dia seguido»).
   String get rotuloDias => diasSeguidos == 1 ? 'dia seguido' : 'dias seguidos';
+
+  /// «batalhas ganhas» (ou «batalha ganha»).
+  String get rotuloBatalhas =>
+      batalhasGanhas == 1 ? 'batalha ganha' : 'batalhas ganhas';
 }
 
 /// Uma medalha: «Campeão», com o troféu e o que é preciso para a ganhar.

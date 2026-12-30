@@ -14,7 +14,7 @@
           "opcoes": ["7", "6", "5", "9"],
           "correta": 0,
           "explicacao": "Substitui-se x por 3: 2 × 3 + 1 = 7.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "O gráfico de f(x) = x² é uma parábola.",
           "correta": true,
           "explicacao": "O gráfico de uma função quadrática é sempre uma parábola.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["4", "−3", "3", "−4"],
           "correta": 1,
           "explicacao": "Em y = mx + b, o declive é m, o coeficiente de x: aqui, −3.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["4", "0", "−2", "−4"],
           "correta": 2,
           "explicacao": "x² − 4 = 0 dá x² = 4, logo x = 2 ou x = −2.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["160 MT", "210 MT", "200 MT", "180 MT"],
           "correta": 1,
           "explicacao": "O preço é p(x) = 20x + 50, e p(8) = 160 + 50 = 210 MT.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -70,7 +70,7 @@
           ],
           "correta": 0,
           "explicacao": "Por definição, o seno é a razão entre o cateto oposto ao ângulo e a hipotenusa.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l2-q2",
@@ -78,7 +78,7 @@
           "enunciado": "Num triângulo retângulo, a hipotenusa é o lado maior.",
           "correta": true,
           "explicacao": "A hipotenusa fica em frente ao ângulo reto, o maior do triângulo, por isso é o lado mais comprido.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l2-q3",
@@ -87,7 +87,7 @@
           "opcoes": ["√3/2", "√2/2", "1/2", "1"],
           "correta": 2,
           "explicacao": "É um valor notável: sen 30° = 1/2, igual a cos 60°.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l2-q4",
@@ -96,7 +96,7 @@
           "opcoes": ["oposto", "vertical", "maior", "adjacente"],
           "correta": 3,
           "explicacao": "tg α = cateto oposto / cateto adjacente, o mesmo que sen α / cos α.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-med-l2-q5",
@@ -105,7 +105,7 @@
           "opcoes": ["8,7 m", "5 m", "10 m", "2,5 m"],
           "correta": 1,
           "explicacao": "A altura é o cateto oposto ao ângulo de 30°: 10 × sen 30° = 10 × 1/2 = 5 m.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

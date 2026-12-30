@@ -1,14 +1,9 @@
 import 'dart:async';
 
-import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/definicoes/definicoes.dart';
-import 'package:dondza/core/definicoes/repositorio_definicoes.dart';
 import 'package:dondza/core/numeros.dart';
 import 'package:dondza/features/liga/data/repositorio_liga.dart';
 import 'package:dondza/features/liga/domain/classificacao.dart';
-import 'package:dondza/features/perfil/apagar_conta_screen.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -155,32 +150,7 @@ void main() {
     });
   });
 
-  group('Privacidade e dados', () {
-    ProviderContainer contentor(WidgetTester tester) =>
-        ProviderScope.containerOf(tester.element(find.byType(DondzaApp)));
-
-    testWidgets('quem desafia e os interruptores mudam as escolhas', (
-      tester,
-    ) async {
-      await abrir(tester, Rotas.privacidade);
-      await tocar(tester, find.text('Ninguém'));
-      expect(
-        contentor(tester).read(definicoesProvider).quemDesafia,
-        QuemDesafia.ninguem,
-      );
-
-      expect(contentor(tester).read(definicoesProvider).mostrarClasse, isFalse);
-      await tocar(tester, find.bySemanticsLabel(RegExp('^Mostrar a classe')));
-      expect(contentor(tester).read(definicoesProvider).mostrarClasse, isTrue);
-    });
-
-    testWidgets('diz o que guarda e leva a apagar a conta', (tester) async {
-      await abrir(tester, Rotas.privacidade);
-      expect(find.text('Os teus dados'), findsOneWidget);
-      await tocar(tester, find.text('Apagar conta'));
-      expect(find.byType(EcraApagarConta), findsOneWidget);
-    });
-
+  group('Definições', () {
     testWidgets('as Definições mostram o email escondido', (tester) async {
       await abrir(tester, Rotas.definicoes);
       expect(find.text('ay•••@gmail.com'), findsOneWidget);

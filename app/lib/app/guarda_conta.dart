@@ -4,7 +4,7 @@ import 'rotas.dart';
 /// entrada e o registo; com sessão, a capa e o login deixam de aparecer.
 abstract final class GuardaConta {
   /// O que se pode abrir sem sessão: a entrada, entrar, o Nome (é aí que a
-  /// conta é criada), os Termos, a Política e o aviso de conta apagada.
+  /// conta é criada) e os textos legais (todos os de [Rotas.pastaLegal]).
   static const semConta = {
     Rotas.raiz,
     Rotas.capa,
@@ -13,7 +13,6 @@ abstract final class GuardaConta {
     Rotas.nome,
     Rotas.termos,
     Rotas.politicaPrivacidade,
-    Rotas.contaApagada,
   };
 
   /// Ecrãs de entrar: quem já tem sessão salta-os e vai para o Início.
@@ -21,7 +20,9 @@ abstract final class GuardaConta {
 
   /// Para onde mandar quem abre [caminho], ou `null` para deixar abrir.
   static String? destino({required bool entrou, required String caminho}) {
-    if (!entrou && !semConta.contains(caminho)) return Rotas.capa;
+    final aberto =
+        semConta.contains(caminho) || caminho.startsWith(Rotas.pastaLegal);
+    if (!entrou && !aberto) return Rotas.capa;
     if (entrou && soSemConta.contains(caminho)) return Rotas.inicio;
     return null;
   }

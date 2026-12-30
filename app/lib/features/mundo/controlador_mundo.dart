@@ -68,6 +68,16 @@ final capaVistaProvider = NotifierProvider<ControladorCapa, bool>(
   ControladorCapa.new,
 );
 
+/// Quanto tempo a capa fica antes de seguir sozinha: 3 s na primeira vez
+/// (pedido do utilizador: não fica presa à espera de «Embarcar»), 900 ms
+/// depois. `null` não segue sozinha (os goldens).
+final tempoCapaProvider = Provider<Duration? Function(bool primeiraVez)>(
+  (_) =>
+      (primeiraVez) => primeiraVez
+      ? const Duration(seconds: 3)
+      : const Duration(milliseconds: 900),
+);
+
 /// As 3 dicas do dia. O dia é o de Maputo, pelo relógio da app: à
 /// meia-noite de Maputo voltam todas, mude-se ou não a hora do telemóvel.
 class ControladorDicas extends Notifier<DicasDoDia> {

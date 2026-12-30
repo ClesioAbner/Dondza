@@ -38,11 +38,12 @@ import '../features/jogar/procurar_screen.dart';
 import '../features/jogar/rever_batalha_screen.dart';
 import '../features/jogar/sozinho_screen.dart';
 import '../features/legal/documento_legal_screen.dart';
-import '../features/legal/textos_legais.dart';
+import '../features/legal/texto_legal.dart';
 import '../features/lembretes/sem_permissao_screen.dart';
 import '../features/liga/liga_screen.dart';
 import '../features/perfil/apagar_conta_screen.dart';
-import '../features/perfil/conta_apagada_screen.dart';
+import '../features/perfil/avatar_screen.dart';
+import '../features/perfil/bloqueadas_screen.dart';
 import '../features/perfil/creditos_screen.dart';
 import '../features/perfil/definicoes_screen.dart';
 import '../features/perfil/editar_perfil_screen.dart';
@@ -113,12 +114,15 @@ List<RouteBase> _registo() => [
   _fade(Rotas.nome, const EcraNome()),
 ];
 
-/// Os Termos e a Política de privacidade, com ou sem sessão.
+/// Os textos legais (Termos, Política, Regras…), com ou sem sessão. Um
+/// nome que não existe abre a Política, em vez de um ecrã partido.
 List<RouteBase> _legal() => [
-  _fade(Rotas.termos, const EcraDocumentoLegal(DocumentoLegal.termos)),
-  _fade(
-    Rotas.politicaPrivacidade,
-    const EcraDocumentoLegal(DocumentoLegal.privacidade),
+  GoRoute(
+    path: Rotas.legalSegmento,
+    pageBuilder: (context, state) => paginaSuave(
+      state,
+      EcraDocumentoLegal(TextoLegal.doNome(state.pathParameters['texto'])),
+    ),
   ),
 ];
 
@@ -296,12 +300,21 @@ GoRoute _disciplinas() => GoRoute(
 List<RouteBase> _perfil() => [
   _fade(Rotas.medalhas, const EcraMedalhas()),
   _fade(Rotas.editarPerfil, const EcraEditarPerfil()),
+  GoRoute(
+    path: Rotas.avatar,
+    pageBuilder: (_, state) => paginaSuave(
+      state,
+      EcraAvatar(
+        primeiraVez: state.uri.queryParameters[Rotas.primeiraVez] != null,
+      ),
+    ),
+  ),
   _fade(Rotas.relatorio, const EcraRelatorio()),
   _fade(Rotas.definicoes, const EcraDefinicoes()),
   _fade(Rotas.privacidade, const EcraPrivacidade()),
   _fade(Rotas.creditos, const EcraCreditos()),
+  _fade(Rotas.bloqueadas, const EcraBloqueadas()),
   _fade(Rotas.apagarConta, const EcraApagarConta()),
-  _fade(Rotas.contaApagada, const EcraContaApagada()),
 ];
 
 /// Fluxo 4, Jogar (etapa 6), em ecrã inteiro por cima das abas: o Sozinho; À procura → Encontrámos → Duelo → VitoriaB; o Duelo de bandeiras

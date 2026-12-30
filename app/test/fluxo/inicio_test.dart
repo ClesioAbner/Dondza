@@ -163,7 +163,7 @@ void main() {
         'Português',
         'Inglês',
         'Física',
-        'Criar sala',
+        'Desafia a\ntua turma',
       ]) {
         expect(find.text(texto), findsWidgets, reason: texto);
       }
@@ -202,7 +202,7 @@ void main() {
       );
       expect(find.text('Português'), findsOneWidget);
       expect(find.text('Iniciante, 3 de 5'), findsOneWidget);
-      expect(find.text('Continuar'), findsOneWidget);
+      expect(find.text('Continuar a marrar'), findsOneWidget);
       // Química foi jogada: na pilha diz a lição, não «Começar».
       expect(find.text('Química'), findsOneWidget);
       expect(find.text('1 de 5'), findsOneWidget);
@@ -248,16 +248,12 @@ void main() {
       expect(nome.overflow, TextOverflow.ellipsis);
     });
 
-    testWidgets('sem fotografia mostra o bicho, sempre o mesmo', (
+    testWidgets('sem fotografia nem avatar mostra a primeira letra', (
       tester,
     ) async {
       const ayrton = Perfil(nome: 'Ayrton Macamo', email: 'ayrton@gmail.com');
       await abrir(tester, conta: sessao(perfil: ayrton));
-      final bicho = Avatar.bichoDe(ayrton.identificador);
-      expect(
-        find.byWidgetPredicate((w) => w is Imagem && w.ficheiro == bicho),
-        findsWidgets,
-      );
+      expect(find.text('A'), findsWidgets);
       expect(find.text('Ayrton Macamo'), findsOneWidget);
     });
 

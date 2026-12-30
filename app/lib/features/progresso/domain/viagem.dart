@@ -1,11 +1,11 @@
-/// A viagem do Progresso: de Maputo a Pemba, uma província por etapa de
-/// XP (design → 5-progresso).
+/// A viagem do Progresso: de Maputo a Pemba, uma província por cada 3
+/// passos passados, somados em todas as disciplinas (design → 5-progresso).
 library;
 
 /// As regras da viagem, num só sítio.
 abstract final class RegrasViagem {
-  /// O XP que abre cada província. Ainda pode mudar: o resto vem daqui.
-  static const xpPorEtapa = 150;
+  /// Os passos que abrem cada província (`passos_para_chegar` do mapa).
+  static const passosPorEtapa = 3;
 }
 
 /// Uma paragem da viagem: a cidade e a sua província.
@@ -21,8 +21,9 @@ class Paragem {
   final String cidade;
   final String provincia;
 
-  /// O XP com que se chega aqui: Maputo logo, depois uma etapa por cidade.
-  int get xpParaChegar => (ordem - 1) * RegrasViagem.xpPorEtapa;
+  /// Os passos com que se chega aqui: Maputo logo, depois uma etapa por
+  /// cidade.
+  int get passosParaChegar => (ordem - 1) * RegrasViagem.passosPorEtapa;
 
   /// «a Beira», mas «Maputo»: a Beira é a única com artigo.
   bool get _comArtigo => cidade == 'Beira';
@@ -54,25 +55,27 @@ const rotaMocambique = [
   Paragem(ordem: 10, cidade: 'Pemba', provincia: 'Cabo Delgado'),
 ];
 
-/// Onde vai a viagem com [xp]. A paragem actual é a última a que o XP já
-/// chega; depois de Pemba e de mais uma etapa, a viagem fica completa.
+/// Onde vai a viagem com [passos] passados. A paragem actual é a última a
+/// que os passos já chegam; depois de Pemba e de mais uma etapa, a viagem
+/// fica completa. Repetir um passo já passado não conta outra vez: os
+/// passos vêm dos caminhos, onde cada um só passa uma vez.
 class Viagem {
-  Viagem({required int xp, this.rota = rotaMocambique})
+  Viagem({required int passos, this.rota = rotaMocambique})
     : assert(rota.isNotEmpty, 'A viagem precisa de paragens.'),
-      xp = xp < 0 ? 0 : xp;
+      passos = passos < 0 ? 0 : passos;
 
   /// Pela ordem: Maputo primeiro.
   final List<Paragem> rota;
-  final int xp;
+  final int passos;
 
-  /// Ainda sem XP: «Partir».
-  bool get porComecar => xp == 0;
+  /// Ainda sem passos: «Partir».
+  bool get porComecar => passos == 0;
 
   /// O índice da paragem actual em [rota].
   int get indiceActual {
     var indice = 0;
     for (final (i, paragem) in rota.indexed) {
-      if (paragem.xpParaChegar <= xp) indice = i;
+      if (paragem.passosParaChegar <= passos) indice = i;
     }
     return indice;
   }
@@ -83,30 +86,34 @@ class Viagem {
   Paragem? get seguinte =>
       indiceActual + 1 < rota.length ? rota[indiceActual + 1] : null;
 
-  /// O XP que fecha a etapa actual (em Pemba, o fim da viagem).
-  int get _xpDaMeta => actual.xpParaChegar + RegrasViagem.xpPorEtapa;
+  /// Os passos que fecham a etapa actual (em Pemba, o fim da viagem).
+  int get _meta => actual.passosParaChegar + RegrasViagem.passosPorEtapa;
 
   /// Pemba e mais uma etapa: todas as províncias conquistadas.
-  bool get completa => xp >= rota.last.xpParaChegar + RegrasViagem.xpPorEtapa;
+  bool get completa =>
+      passos >= rota.last.passosParaChegar + RegrasViagem.passosPorEtapa;
 
   /// Quanto falta para a cidade seguinte (ou para acabar a viagem).
-  int get faltam => completa ? 0 : _xpDaMeta - xp;
+  int get faltam => completa ? 0 : _meta - passos;
 
   /// De 0 a 1: a barra da etapa actual.
-  double get fraccao =>
-      completa ? 1 : (xp - actual.xpParaChegar) / RegrasViagem.xpPorEtapa;
+  double get fraccao => completa
+      ? 1
+      : (passos - actual.passosParaChegar) / RegrasViagem.passosPorEtapa;
 
   /// Conquistada: já passou por ela (ou acabou a viagem).
   bool conquistada(int indice) => completa || indice < indiceActual;
 
-  /// A frase da barra: «Faltam 80 XP para Chimoio».
+  /// A frase da barra: «Faltam 2 passos para Chimoio».
   String get textoFalta {
     if (completa) return 'Viagem completa!';
     final destino = seguinte?.paraCidade ?? 'para acabar a viagem';
-    return faltam == 1 ? 'Falta 1 XP $destino' : 'Faltam $faltam XP $destino';
+    return faltam == 1
+        ? 'Falta 1 passo $destino'
+        : 'Faltam $faltam passos $destino';
   }
 
-  /// Para o leitor de ecrã: «Estás na Beira, faltam 80 XP para Chimoio».
+  /// Para o leitor de ecrã: «Estás na Beira, faltam 2 passos para Chimoio».
   String get descricao {
     if (completa) {
       return 'Viagem completa: chegaste ${actual.aCidade}, '

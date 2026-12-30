@@ -63,6 +63,11 @@ abstract final class Icones {
       '3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z';
   static const trofeu =
       'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4';
+
+  /// Um ponto de interrogação num círculo (Ajuda no Perfil).
+  static const ajuda =
+      'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 '
+      '2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01';
   static const relatorio = 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6';
 
   /// Dois cursores (as Definições na lista do Perfil).

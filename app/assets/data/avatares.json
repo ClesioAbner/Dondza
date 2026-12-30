@@ -1,0 +1,95 @@
+{
+ "nota": "Os SVG em imagens-novas/avatares têm {PELE}, {SOMBRA} e {FUNDO}. Troca-os pelas cores antes de desenhar. Acrescentar avatares aqui, sem mudar código.",
+ "peles": [
+  {
+   "pele": "#5B3A29",
+   "sombra": "#472C1E"
+  },
+  {
+   "pele": "#7A4E35",
+   "sombra": "#613C27"
+  },
+  {
+   "pele": "#96643F",
+   "sombra": "#7B5031"
+  },
+  {
+   "pele": "#B98255",
+   "sombra": "#9A6A43"
+  },
+  {
+   "pele": "#E3B48D",
+   "sombra": "#C6946C"
+  }
+ ],
+ "fundos": [
+  "#D3E8D8",
+  "#FBDDCB",
+  "#F4E3B5",
+  "#DDE4DC",
+  "#A9CDB5",
+  "#F6B48A"
+ ],
+ "avatares": [
+  {
+   "id": "curto",
+   "descricao": "Cabelo curto",
+   "imagem": "curto.svg"
+  },
+  {
+   "id": "trancas",
+   "descricao": "Tranças",
+   "imagem": "trancas.svg"
+  },
+  {
+   "id": "afro",
+   "descricao": "Afro e óculos",
+   "imagem": "afro.svg"
+  },
+  {
+   "id": "puxo",
+   "descricao": "Puxo",
+   "imagem": "puxo.svg"
+  },
+  {
+   "id": "alto",
+   "descricao": "Corte alto",
+   "imagem": "alto.svg"
+  },
+  {
+   "id": "lenco",
+   "descricao": "Lenço",
+   "imagem": "lenco.svg"
+  },
+  {
+   "id": "rapado",
+   "descricao": "Cabelo rapado",
+   "imagem": "rapado.svg"
+  },
+  {
+   "id": "puxos",
+   "descricao": "Dois puxos",
+   "imagem": "puxos.svg"
+  },
+  {
+   "id": "rastas",
+   "descricao": "Rastas",
+   "imagem": "rastas.svg"
+  },
+  {
+   "id": "veu",
+   "descricao": "Véu",
+   "imagem": "veu.svg"
+  },
+  {
+   "id": "bone",
+   "descricao": "Boné",
+   "imagem": "bone.svg"
+  },
+  {
+   "id": "natural",
+   "descricao": "Natural e óculos",
+   "imagem": "natural.svg"
+  }
+ ]
+}

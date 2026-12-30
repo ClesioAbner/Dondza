@@ -18,7 +18,7 @@
      ],
      "certa": 2,
      "explicacao": "São as duas linhas finas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -31,7 +31,7 @@
      ],
      "certa": 2,
      "explicacao": "Fica do lado do mastro.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -44,7 +44,7 @@
      ],
      "certa": 0,
      "explicacao": "Fica no meio do triângulo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -57,7 +57,7 @@
      ],
      "certa": 0,
      "explicacao": "É a terra que dá de comer.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -70,7 +70,7 @@
      ],
      "certa": 2,
      "explicacao": "É a faixa do meio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -83,7 +83,7 @@
      ],
      "certa": 3,
      "explicacao": "São os minerais, debaixo da terra.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -96,7 +96,7 @@
      ],
      "certa": 1,
      "explicacao": "É a cor do triângulo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -109,7 +109,7 @@
      ],
      "certa": 3,
      "explicacao": "Está em cima da estrela.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -122,7 +122,7 @@
      ],
      "certa": 0,
      "explicacao": "Está cruzada com a arma.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -135,7 +135,7 @@
      ],
      "certa": 1,
      "explicacao": "Os Masai vivem no Quénia e na Tanzânia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -171,7 +171,7 @@
      ],
      "certa": 3,
      "explicacao": "No sudeste do continente.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -184,7 +184,7 @@
      ],
      "certa": 0,
      "explicacao": "África é o segundo maior.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -197,7 +197,7 @@
      ],
      "certa": 0,
      "explicacao": "Angola é que fica no Atlântico.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -210,7 +210,7 @@
      ],
      "certa": 2,
      "explicacao": "Cobre quase um terço da Terra.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -223,7 +223,7 @@
      ],
      "certa": 1,
      "explicacao": "Na América do Sul.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -236,7 +236,7 @@
      ],
      "certa": 3,
      "explicacao": "O oceano Índico tem o nome dela.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -249,7 +249,7 @@
      ],
      "certa": 2,
      "explicacao": "Fica no Pólo Sul.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -262,7 +262,7 @@
      ],
      "certa": 1,
      "explicacao": "Moçambique fica a sul dela.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -275,7 +275,7 @@
      ],
      "certa": 3,
      "explicacao": "É o continente com mais países.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -288,7 +288,7 @@
      ],
      "certa": 0,
      "explicacao": "É o maior deserto quente do mundo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -352,7 +352,7 @@
      ],
      "certa": 1,
      "explicacao": "Fica no extremo sul.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -365,7 +365,7 @@
      ],
      "certa": 2,
      "explicacao": "Tem uma das maiores baías do mundo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -378,7 +378,7 @@
      ],
      "certa": 0,
      "explicacao": "Foi a primeira capital.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -391,7 +391,7 @@
      ],
      "certa": 0,
      "explicacao": "Fica junto ao rio Limpopo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -404,7 +404,7 @@
      ],
      "certa": 1,
      "explicacao": "É uma das cidades mais altas do país.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -417,7 +417,7 @@
      ],
      "certa": 3,
      "explicacao": "Conhecida pelas bicicletas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -430,7 +430,7 @@
      ],
      "certa": 2,
      "explicacao": "No rio Zambeze.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -443,7 +443,7 @@
      ],
      "certa": 3,
      "explicacao": "No centro do país.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -456,7 +456,7 @@
      ],
      "certa": 0,
      "explicacao": "A cidade de Manica não é a capital.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -469,7 +469,7 @@
      ],
      "certa": 1,
      "explicacao": "O Niassa também tem.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -532,7 +532,7 @@
      ],
      "certa": 3,
      "explicacao": "O rio Rovuma faz a fronteira.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -545,7 +545,7 @@
      ],
      "certa": 1,
      "explicacao": "Chega ao mar no centro do país.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -558,7 +558,7 @@
      ],
      "certa": 3,
      "explicacao": "O Idai atingiu a Beira em 2019.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -571,7 +571,7 @@
      ],
      "certa": 0,
      "explicacao": "Fica no extremo norte.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -584,7 +584,7 @@
      ],
      "certa": 2,
      "explicacao": "Chega ao mar ali perto.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -597,7 +597,7 @@
      ],
      "certa": 3,
      "explicacao": "No Malawi chamam-lhe lago Malawi.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -610,7 +610,7 @@
      ],
      "certa": 2,
      "explicacao": "Angola fica na costa do Atlântico.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -623,7 +623,7 @@
      ],
      "certa": 0,
      "explicacao": "A nascente é onde começa.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -636,7 +636,7 @@
      ],
      "certa": 3,
      "explicacao": "Fica em Manica e tem 2436 m.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -649,7 +649,7 @@
      ],
      "certa": 1,
      "explicacao": "É a estação quente e chuvosa.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -711,7 +711,7 @@
      ],
      "certa": 0,
      "explicacao": "É onde se começa a contar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -724,7 +724,7 @@
      ],
      "certa": 1,
      "explicacao": "Está todo a sul do equador.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -737,7 +737,7 @@
      ],
      "certa": 3,
      "explicacao": "Confirma sempre na rosa-dos-ventos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -750,7 +750,7 @@
      ],
      "certa": 1,
      "explicacao": "Na costa de Moçambique, nasce no mar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -763,7 +763,7 @@
      ],
      "certa": 0,
      "explicacao": "A agulha é um íman.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -776,7 +776,7 @@
      ],
      "certa": 3,
      "explicacao": "Passa perto de Londres.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -789,7 +789,7 @@
      ],
      "certa": 2,
      "explicacao": "Por isso a longitude é Este.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -802,7 +802,7 @@
      ],
      "certa": 2,
      "explicacao": "É o máximo para sul.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -815,7 +815,7 @@
      ],
      "certa": 0,
      "explicacao": "Passa por Gaza e Inhambane.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -828,7 +828,7 @@
      ],
      "certa": 2,
      "explicacao": "100 000 cm são 1000 m.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],

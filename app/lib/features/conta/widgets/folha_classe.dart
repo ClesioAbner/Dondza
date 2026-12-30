@@ -3,11 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/conta/classes.dart';
 import '../../../design/design.dart';
 
-/// Abre a folha «Em que classe estás?» (o ecrã Classe) e devolve a classe
-/// guardada, ou `null` se fechou sem guardar.
+/// Abre a folha «Em que classe estás?» e devolve o que escolheu: uma das
+/// [Classes.todas] ou [Classes.naoDizer]; `null` se fechou sem guardar.
 Future<String?> abrirFolhaClasse(
   BuildContext context, {
-  required String atual,
+  required String? atual,
 }) {
   return abrirFolha<String>(
     context,
@@ -19,14 +19,14 @@ Future<String?> abrirFolhaClasse(
 class _EscolhaClasse extends StatefulWidget {
   const _EscolhaClasse({required this.atual});
 
-  final String atual;
+  final String? atual;
 
   @override
   State<_EscolhaClasse> createState() => _EstadoEscolhaClasse();
 }
 
 class _EstadoEscolhaClasse extends State<_EscolhaClasse> {
-  late String _escolhida = widget.atual;
+  late String _escolhida = widget.atual ?? Classes.naoDizer;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +35,7 @@ class _EstadoEscolhaClasse extends State<_EscolhaClasse> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 8),
-        for (final classe in Classes.todas)
+        for (final classe in [...Classes.todas, Classes.naoDizer])
           _Linha(
             classe: classe,
             escolhida: classe == _escolhida,
@@ -66,7 +66,7 @@ class _Linha extends StatelessWidget {
     return Tocavel(
       onTap: onTap,
       escolhido: escolhida,
-      rotulo: '$classe classe',
+      rotulo: classe,
       child: Container(
         height: escolhida ? 48 : 36,
         alignment: Alignment.center,

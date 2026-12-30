@@ -14,7 +14,7 @@
           "opcoes": ["Tete", "Niassa", "Gaza", "Inhambane"],
           "correta": 0,
           "explicacao": "Moatize, em Tete, tem uma das maiores reservas de carvão de Moçambique.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "A maior parte da população de Moçambique vive em zonas rurais.",
           "correta": true,
           "explicacao": "A maioria das pessoas vive no campo e tira o sustento da agricultura familiar, na machamba.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["diamantes", "rubis", "esmeraldas", "safiras"],
           "correta": 1,
           "explicacao": "Montepuez tem algumas das maiores jazidas de rubis do mundo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["Limpopo", "Zambeze", "Rovuma", "Save"],
           "correta": 2,
           "explicacao": "A bacia do Rovuma, no extremo norte, tem grandes reservas de gás natural no mar.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["gás natural", "carvão", "água potável", "energia elétrica"],
           "correta": 3,
           "explicacao": "Cahora Bassa é uma central hidroelétrica e vende eletricidade, por exemplo, à África do Sul.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["na época fresca e seca", "na época quente e chuvosa", "só em julho", "em agosto e setembro"],
           "correta": 1,
           "explicacao": "Os ciclones formam-se sobre o Índico quente, sobretudo entre novembro e abril.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "As queimadas descontroladas empobrecem o solo e destroem florestas.",
           "correta": true,
           "explicacao": "O fogo mata a vegetação e os seres vivos do solo, que fica mais exposto à erosão.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["Kenneth", "Eline", "Idai", "Favio"],
           "correta": 2,
           "explicacao": "O ciclone Idai chegou à Beira em março de 2019 e causou enormes estragos e cheias.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["reflorestação", "desflorestação", "irrigação", "sementeira"],
           "correta": 1,
           "explicacao": "A desflorestação é a perda de floresta; voltar a plantar árvores é a reflorestação.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-dif-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["Eline", "Dineo", "Favio", "Kenneth"],
           "correta": 3,
           "explicacao": "O Kenneth chegou a Cabo Delgado em abril de 2019, cerca de seis semanas depois do Idai.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

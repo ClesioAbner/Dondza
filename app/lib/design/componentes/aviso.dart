@@ -6,8 +6,13 @@ import '../medidas.dart';
 
 /// Uma mensagem curta em baixo do ecrã (uma falha, uma novidade), com as
 /// cores do design: fundo verde-noite e texto branco.
-void avisarFalha(BuildContext context, String texto) {
-  ScaffoldMessenger.of(context)
+void avisarFalha(BuildContext context, String texto) =>
+    avisarEm(ScaffoldMessenger.of(context), texto);
+
+/// Como [avisarFalha], quando o ecrã que avisa já saiu (apagar a conta e
+/// voltar à Capa): quem chama guarda as [mensagens] antes.
+void avisarEm(ScaffoldMessengerState mensagens, String texto) {
+  mensagens
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(

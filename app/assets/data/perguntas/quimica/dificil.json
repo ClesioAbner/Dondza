@@ -14,7 +14,7 @@
           "opcoes": ["grama", "mole", "litro", "quilograma"],
           "correta": 1,
           "explicacao": "A quantidade de matéria mede-se em moles (mol).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "Uma mole de qualquer substância tem cerca de 6,02 × 10²³ partículas.",
           "correta": true,
           "explicacao": "É a constante de Avogadro, igual para todas as substâncias.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["17 g/mol", "34 g/mol", "18 g/mol", "16 g/mol"],
           "correta": 2,
           "explicacao": "H₂O tem 2 H e 1 O: 2 × 1 + 16 = 18 g/mol.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["44", "2", "0,5", "1"],
           "correta": 3,
           "explicacao": "n = m / M = 44 g ÷ 44 g/mol = 1 mol.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["4 mol", "2 mol", "8 mol", "1 mol"],
           "correta": 0,
           "explicacao": "A proporção entre H₂ e H₂O é de 2 para 2, ou seja, 1 para 1: 4 mol de H₂ dão 4 mol de água.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["ácida", "neutra", "básica", "salgada"],
           "correta": 1,
           "explicacao": "A 25 °C, pH 7 é neutro; abaixo de 7 é ácido e acima é básico.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "O sumo de limão é ácido.",
           "correta": true,
           "explicacao": "O limão contém ácido cítrico, por isso o seu pH é menor do que 7.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["azul", "verde", "vermelho", "amarelo"],
           "correta": 2,
           "explicacao": "Os ácidos fazem o tornesol azul ficar vermelho.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["oxigénio", "água", "hidrogénio", "carbono"],
           "correta": 1,
           "explicacao": "É a reação de neutralização: ácido + base → sal + água.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-dif-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["ácido clorídrico", "ácido sulfúrico", "cloreto de sódio", "hidróxido de sódio"],
           "correta": 3,
           "explicacao": "O hidróxido de sódio (NaOH) liberta iões OH⁻ na água, por isso é uma base.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

@@ -357,7 +357,13 @@ class _AmigosQueFalham implements RepositorioAmigos {
   Future<void> tirar(String pessoa) async {}
 
   @override
-  Future<void> bloquear(String pessoa) async {}
+  Future<void> bloquear(Jogador pessoa) async {}
+
+  @override
+  Future<List<Jogador>> bloqueadas() async => const [];
+
+  @override
+  Future<void> desbloquear(String pessoa) async {}
 
   @override
   Future<void> denunciar(String pessoa) async {}

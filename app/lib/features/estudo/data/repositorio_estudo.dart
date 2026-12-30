@@ -19,6 +19,10 @@ abstract interface class RepositorioEstudo {
   bool get consentiu;
   Future<void> consentir();
 
+  /// «Ler documentos com IA» desligado: apaga a autorização e impede
+  /// novos envios. Os documentos que já lá estão continuam.
+  Future<void> retirarConsentimento();
+
   /// O que se pediu da última vez (Nova sessão começa aí).
   PedidoPerguntas? get ultimoPedido;
   Future<void> lembrar(PedidoPerguntas pedido);
@@ -272,6 +276,12 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
   Future<void> consentir() async {
     _consentiu = true;
     await _prefs?.setBool(chaveConsentimento, true);
+  }
+
+  @override
+  Future<void> retirarConsentimento() async {
+    _consentiu = false;
+    await _prefs?.remove(chaveConsentimento);
   }
 
   @override

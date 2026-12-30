@@ -34,7 +34,13 @@ abstract interface class RepositorioAmigos {
 
   /// «Bloquear»: essa pessoa deixa de te encontrar, desafiar e entrar nas
   /// tuas salas.
-  Future<void> bloquear(String pessoa);
+  Future<void> bloquear(Jogador pessoa);
+
+  /// As pessoas bloqueadas (Privacidade e termos), a última primeiro.
+  Future<List<Jogador>> bloqueadas();
+
+  /// «Desbloquear»: volta a poder encontrar-te. Não volta aos amigos.
+  Future<void> desbloquear(String pessoa);
 
   /// «Denunciar nome ou fotografia»: o caso vai para o painel do admin.
   Future<void> denunciar(String pessoa);
@@ -45,9 +51,11 @@ class RepositorioAmigosFalso implements RepositorioAmigos {
   RepositorioAmigosFalso({
     List<Amigo>? amigos,
     List<Desafio> recebidos = const [],
+    List<Jogador> bloqueadas = const [],
     DateTime Function()? relogio,
   }) : _amigos = [...(amigos ?? exemplo)],
        _recebidos = [...recebidos],
+       _bloqueadas = [...bloqueadas],
        _relogio = relogio ?? DateTime.now;
 
   final List<Amigo> _amigos;
@@ -57,7 +65,7 @@ class RepositorioAmigosFalso implements RepositorioAmigos {
   /// O que se mandou e fez (para os testes).
   final enviados = <({String amigo, String frase})>[];
   final recusados = <String>[];
-  final bloqueados = <String>[];
+  final List<Jogador> _bloqueadas;
   final denunciados = <String>[];
 
   var _contador = 0;
@@ -108,12 +116,25 @@ class RepositorioAmigosFalso implements RepositorioAmigos {
   Future<void> tirar(String pessoa) async =>
       _amigos.removeWhere((a) => a.jogador.id == pessoa);
 
+  /// Os ids das pessoas bloqueadas, pela ordem (para os testes).
+  List<String> get bloqueados => [for (final p in _bloqueadas) p.id];
+
   @override
-  Future<void> bloquear(String pessoa) async {
-    bloqueados.add(pessoa);
-    await tirar(pessoa);
-    _recebidos.removeWhere((d) => d.amigo.id == pessoa);
+  Future<void> bloquear(Jogador pessoa) async {
+    _bloqueadas
+      ..removeWhere((p) => p.id == pessoa.id)
+      ..add(pessoa);
+    await tirar(pessoa.id);
+    _recebidos.removeWhere((d) => d.amigo.id == pessoa.id);
   }
+
+  @override
+  Future<List<Jogador>> bloqueadas() async =>
+      List.unmodifiable(_bloqueadas.reversed);
+
+  @override
+  Future<void> desbloquear(String pessoa) async =>
+      _bloqueadas.removeWhere((p) => p.id == pessoa);
 
   @override
   Future<void> denunciar(String pessoa) async => denunciados.add(pessoa);
@@ -160,6 +181,12 @@ final escondidasProvider = NotifierProvider<ControladorEscondidas, Set<String>>(
 final amigosProvider = FutureProvider.autoDispose<List<Amigo>>(
   (ref) async =>
       Amigo.ordenar(await ref.watch(repositorioAmigosProvider).amigos()),
+  retry: (_, _) => null,
+);
+
+/// As pessoas bloqueadas (Privacidade e termos).
+final bloqueadasProvider = FutureProvider.autoDispose<List<Jogador>>(
+  (ref) => ref.watch(repositorioAmigosProvider).bloqueadas(),
   retry: (_, _) => null,
 );
 

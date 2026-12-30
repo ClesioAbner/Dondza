@@ -14,7 +14,7 @@
           "opcoes": ["Joana", "praia", "corre", "na"],
           "correta": 2,
           "explicacao": "«Corre» indica a ação feita pela Joana, por isso é o verbo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "«Rapidamente» é um advérbio.",
           "correta": true,
           "explicacao": "Indica o modo como algo acontece; as palavras em -mente com este sentido são advérbios de modo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["casa", "bonito", "correr", "ontem"],
           "correta": 1,
           "explicacao": "«Bonito» caracteriza um nome, que é o papel do adjetivo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["nome", "verbo", "adjetivo", "advérbio"],
           "correta": 0,
           "explicacao": "«Manga» designa um fruto, uma coisa, por isso é um nome (substantivo).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["artigo", "preposição", "advérbio", "pronome"],
           "correta": 3,
           "explicacao": "«Nos» está no lugar das pessoas que foram vistas: é um pronome pessoal.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["cansaço", "cançaço", "cansasso", "cançasso"],
           "correta": 0,
           "explicacao": "Vem de «cansar», com s, e o som de s antes de -o escreve-se com ç: cansaço.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "A palavra «café» leva acento agudo.",
           "correta": true,
           "explicacao": "É uma palavra aguda terminada em -e aberto, por isso leva acento agudo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["janela", "papel", "lâmpada", "caju"],
           "correta": 2,
           "explicacao": "Em lâm-pa-da, a sílaba tónica é a antepenúltima, e todas as esdrúxulas levam acento.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["pãos", "pães", "pões", "pãoes"],
           "correta": 1,
           "explicacao": "«Pão» é um dos nomes em -ão que fazem o plural em -ães, como «cão» e «cães».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-ini-l2-q5",
@@ -105,7 +105,7 @@
           ],
           "correta": 1,
           "explicacao": "«Há» é do verbo haver e indica tempo passado; «a» e «à» não são verbos.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

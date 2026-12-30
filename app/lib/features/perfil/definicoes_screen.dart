@@ -119,7 +119,7 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
             ),
             LinhaGrupo(
               icone: Icones.cadeado,
-              titulo: 'Privacidade e dados',
+              titulo: 'Privacidade e termos',
               onTap: () => context.push(Rotas.privacidade),
             ),
           ],
@@ -159,16 +159,6 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
                 ref.read(partilhaProvider).abrirLoja,
                 falha: 'Não foi possível abrir a Play Store.',
               ),
-            ),
-            LinhaGrupo(
-              icone: Icones.relatorio,
-              titulo: 'Termos',
-              onTap: () => context.push(Rotas.termos),
-            ),
-            LinhaGrupo(
-              icone: Icones.cadeado,
-              titulo: 'Política de privacidade',
-              onTap: () => context.push(Rotas.politicaPrivacidade),
             ),
           ],
         ).entrar(context, atraso: _atraso * 3),

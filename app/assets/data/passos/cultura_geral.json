@@ -18,7 +18,7 @@
      ],
      "certa": 1,
      "explicacao": "Pode passar dos 25 metros.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -31,7 +31,7 @@
      ],
      "certa": 2,
      "explicacao": "Vive também em Moçambique.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -44,7 +44,7 @@
      ],
      "certa": 2,
      "explicacao": "Passa dos 100 km/h.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -57,7 +57,7 @@
      ],
      "certa": 3,
      "explicacao": "Pode passar dos 5 metros.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -70,7 +70,7 @@
      ],
      "certa": 0,
      "explicacao": "Fica na Tanzânia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -83,7 +83,7 @@
      ],
      "certa": 0,
      "explicacao": "Não voa, mas corre muito.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -96,7 +96,7 @@
      ],
      "certa": 1,
      "explicacao": "Vai da Europa ao fim da Ásia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -109,7 +109,7 @@
      ],
      "certa": 1,
      "explicacao": "Fica em frente à costa de Moçambique.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -122,7 +122,7 @@
      ],
      "certa": 3,
      "explicacao": "Fica dentro da cidade de Roma.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -135,7 +135,7 @@
      ],
      "certa": 2,
      "explicacao": "Tem perto de 11 mil metros.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -194,7 +194,7 @@
      ],
      "certa": 3,
      "explicacao": "Plutão deixou de contar em 2006.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -207,7 +207,7 @@
      ],
      "certa": 2,
      "explicacao": "A cor vem do ferro no solo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -220,7 +220,7 @@
      ],
      "certa": 1,
      "explicacao": "São feitos de gelo e rocha.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -233,7 +233,7 @@
      ],
      "certa": 3,
      "explicacao": "É a estrela mais perto de nós.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -246,7 +246,7 @@
      ],
      "certa": 0,
      "explicacao": "Cabiam lá mais de mil Terras.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -259,7 +259,7 @@
      ],
      "certa": 0,
      "explicacao": "É também o mais pequeno.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -272,7 +272,7 @@
      ],
      "certa": 1,
      "explicacao": "Dá a volta à Terra.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -285,7 +285,7 @@
      ],
      "certa": 3,
      "explicacao": "Uma volta demora 24 horas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -298,7 +298,7 @@
      ],
      "certa": 2,
      "explicacao": "São cerca de 27 dias.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -311,7 +311,7 @@
      ],
      "certa": 0,
      "explicacao": "Foi em Julho de 1969.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -367,7 +367,7 @@
      ],
      "certa": 3,
      "explicacao": "O bissexto tem mais um.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -380,7 +380,7 @@
      ],
      "certa": 2,
      "explicacao": "Tem o dia 29 de Fevereiro.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -393,7 +393,7 @@
      ],
      "certa": 3,
      "explicacao": "Passa de 28 para 29 dias.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -406,7 +406,7 @@
      ],
      "certa": 2,
      "explicacao": "Rodar uma vez sobre si demora um dia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -419,7 +419,7 @@
      ],
      "certa": 0,
      "explicacao": "Sobram 6 horas por ano. Em 4 anos, é um dia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -432,7 +432,7 @@
      ],
      "certa": 1,
      "explicacao": "2024 + 4 = 2028.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -445,7 +445,7 @@
      ],
      "certa": 1,
      "explicacao": "2024 divide-se por 4.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -458,7 +458,7 @@
      ],
      "certa": 3,
      "explicacao": "52 × 7 = 364.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -471,7 +471,7 @@
      ],
      "certa": 0,
      "explicacao": "A Terra demora 365 dias e quase 6 horas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -484,7 +484,7 @@
      ],
      "certa": 3,
      "explicacao": "Janeiro, Março, Maio, Julho, Agosto, Outubro e Dezembro.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -520,7 +520,7 @@
      ],
      "certa": 1,
      "explicacao": "Nasceu em 1945.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -533,7 +533,7 @@
      ],
      "certa": 3,
      "explicacao": "Sucedeu à OUA em 2002.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -546,7 +546,7 @@
      ],
      "certa": 3,
      "explicacao": "Ajuda crianças no mundo inteiro.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -559,7 +559,7 @@
      ],
      "certa": 2,
      "explicacao": "Organiza o Campeonato do Mundo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -572,7 +572,7 @@
      ],
      "certa": 2,
      "explicacao": "Fica nos Estados Unidos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -585,7 +585,7 @@
      ],
      "certa": 1,
      "explicacao": "Moçambique é um dos fundadores.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -598,7 +598,7 @@
      ],
      "certa": 2,
      "explicacao": "Lá o português não é língua oficial.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -611,7 +611,7 @@
      ],
      "certa": 0,
      "explicacao": "É a Organização Mundial da Saúde.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -624,7 +624,7 @@
      ],
      "certa": 0,
      "explicacao": "Fica na Etiópia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -637,7 +637,7 @@
      ],
      "certa": 3,
      "explicacao": "É o valor do que um país produz num ano.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -699,7 +699,7 @@
      ],
      "certa": 0,
      "explicacao": "Outros trabalhavam na mesma ideia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -712,7 +712,7 @@
      ],
      "certa": 0,
      "explicacao": "No Egipto usava-se o papiro.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -725,7 +725,7 @@
      ],
      "certa": 1,
      "explicacao": "A unidade de força tem o nome dele.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -738,7 +738,7 @@
      ],
      "certa": 1,
      "explicacao": "Foi por volta de 1450.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -751,7 +751,7 @@
      ],
      "certa": 2,
      "explicacao": "Foi em 1928.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -764,7 +764,7 @@
      ],
      "certa": 3,
      "explicacao": "Foi em 1903, nos Estados Unidos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -777,7 +777,7 @@
      ],
      "certa": 2,
      "explicacao": "Foi em Paris, em 1895.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -790,7 +790,7 @@
      ],
      "certa": 1,
      "explicacao": "Foi em 1796.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -803,7 +803,7 @@
      ],
      "certa": 1,
      "explicacao": "Um em Física e outro em Química.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -816,7 +816,7 @@
      ],
      "certa": 3,
      "explicacao": "Trabalhava no CERN, na Suíça.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],

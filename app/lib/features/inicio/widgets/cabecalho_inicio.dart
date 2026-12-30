@@ -16,14 +16,15 @@ class CabecalhoInicio extends StatelessWidget {
   final Perfil perfil;
   final VoidCallback onPerfil;
 
-  static const _foto = 50.0;
+  /// Avatar de 44 e nome em 21/800, sem bandeira (pedido do utilizador).
+  static const _foto = 44.0;
 
   static const _nome = TextStyle(
     fontFamily: Letra.familia,
-    fontSize: 26,
+    fontSize: 21,
     fontWeight: FontWeight.w800,
     height: Letra.alturaNormal,
-    letterSpacing: -0.9,
+    letterSpacing: -0.6,
     color: Cor.texto,
   );
 
@@ -36,7 +37,7 @@ class CabecalhoInicio extends StatelessWidget {
           rotulo: 'O teu perfil',
           child: FotoPerfil(perfil: perfil, tamanho: _foto),
         ),
-        const SizedBox(width: 14),
+        const SizedBox(width: 12),
         Expanded(
           child: Semantics(
             header: true,

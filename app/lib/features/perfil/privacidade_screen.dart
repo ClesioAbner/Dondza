@@ -4,152 +4,156 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/definicoes/definicoes.dart';
-import '../../core/definicoes/repositorio_definicoes.dart';
+import '../../core/apoio.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/partilha.dart';
+import '../../core/versao_app.dart';
 import '../../design/design.dart';
+import '../estudo/data/repositorio_estudo.dart';
+import '../legal/texto_legal.dart';
 
-/// Privacidade e dados (Definições):
-/// quem pode desafiar, o que os outros vêem, a nota do Dondo sobre as
-/// batalhas e o que a app guarda. O fluxo não a desenha: segue os grupos
-/// das Definições.
-class EcraPrivacidade extends ConsumerWidget {
+/// Privacidade e termos (`7-privacidade-e-termos`), aberta nas Definições.
+/// Três grupos de linhas finas, sem cartões: o que se lê, os dados da
+/// pessoa e os créditos. Em baixo, a versão verdadeira da app.
+class EcraPrivacidade extends ConsumerStatefulWidget {
   const EcraPrivacidade({super.key});
 
-  static const _entreGrupos = 18.0;
-  static const _atraso = Duration(milliseconds: 60);
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final escolhas = ref.watch(definicoesProvider);
-    final mudar = ref.read(definicoesProvider.notifier).actualizar;
-    return EcraPasso(
-      titulo: 'Privacidade e dados',
-      onVoltar: () => context.voltarOuIr(Rotas.definicoes),
-      filhos: [
-        const SizedBox(height: 8),
-        const TituloGrupo('Quem te pode desafiar'),
-        Segmentos(
-          escolhida: escolhas.quemDesafia.index,
-          opcoes: [for (final q in QuemDesafia.values) Segmento(q.texto)],
-          onEscolher: (i) =>
-              mudar((d) => d.copyWith(quemDesafia: QuemDesafia.values[i])),
-        ).entrar(context),
-        const SizedBox(height: _entreGrupos),
-        GrupoLinhas(
-          titulo: 'O que os outros vêem',
-          linhas: [
-            _interruptor(
-              icone: Icones.trofeu,
-              titulo: 'Aparecer na liga',
-              ligado: escolhas.mostrarNaLiga,
-              onChanged: (v) => mudar((d) => d.copyWith(mostrarNaLiga: v)),
-            ),
-            _interruptor(
-              icone: Icones.pessoas,
-              titulo: 'Perfil só para amigos',
-              ligado: escolhas.perfilSoAmigos,
-              onChanged: (v) => mudar((d) => d.copyWith(perfilSoAmigos: v)),
-            ),
-            _interruptor(
-              icone: Icones.perfil,
-              titulo: 'Mostrar a classe',
-              ligado: escolhas.mostrarClasse,
-              onChanged: (v) => mudar((d) => d.copyWith(mostrarClasse: v)),
-            ),
-          ],
-        ).entrar(context, atraso: _atraso),
-        const SizedBox(height: _entreGrupos),
-        const _NotaDondo().entrar(context, atraso: _atraso * 2),
-        const SizedBox(height: _entreGrupos),
-        const TituloGrupo('Os teus dados'),
-        const _Dados().entrar(context, atraso: _atraso * 3),
-        const SizedBox(height: _entreGrupos),
-        GrupoLinhas(
-          titulo: 'Fotografias',
-          linhas: [
-            LinhaGrupo(
-              icone: Icones.globo,
-              titulo: 'Créditos das fotografias',
-              onTap: () => context.push(Rotas.creditos),
-            ),
-          ],
-        ).entrar(context, atraso: _atraso * 4),
-        const SizedBox(height: 8),
-        const Spacer(),
-        Botao.textoPerigo(
-          'Apagar conta',
-          onTap: () => context.push(Rotas.apagarConta),
-        ),
-      ],
-    );
-  }
-
-  LinhaGrupo _interruptor({
-    required String icone,
-    required String titulo,
-    required bool ligado,
-    required ValueChanged<bool> onChanged,
-  }) {
-    return LinhaGrupo(
-      icone: icone,
-      titulo: titulo,
-      fim: Interruptor(ligado: ligado, rotulo: titulo, onChanged: onChanged),
-    );
-  }
-}
-
-/// O Dondo e a regra das batalhas: só reações prontas, sem conversas.
-class _NotaDondo extends StatelessWidget {
-  const _NotaDondo();
-
-  @override
-  Widget build(BuildContext context) {
-    return Cartao(
-      sombra: Sombra.suave,
-      padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
-      child: Row(
-        children: [
-          const Imagem('masc_boa.png', largura: 56, altura: 56),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              'No Dondza não há conversas livres. Nas batalhas só há '
-              'reações prontas, para jogarmos em segurança.',
-              style: Letra.corpo.copyWith(fontSize: 14, height: 1.45),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// O que a app guarda e para quê, em frases curtas.
-class _Dados extends StatelessWidget {
-  const _Dados();
-
-  static const _frases = [
-    'Guardamos o teu nome, email, classe e escola, e as tuas respostas, '
-        'para contar o progresso e a liga.',
-    'Os documentos que envias servem só para gerar perguntas. Podes '
-        'apagá-los quando quiseres.',
-    'Não pedimos acesso aos contactos nem aos ficheiros do telemóvel.',
-    'Ao apagar a conta, apagamos também os teus dados.',
+  /// Os textos de «Para ler» (os créditos ficam em «Sobre»).
+  static const paraLer = [
+    TextoLegal.privacidade,
+    TextoLegal.termos,
+    TextoLegal.regras,
+    TextoLegal.encarregados,
   ];
 
   @override
+  ConsumerState<EcraPrivacidade> createState() => _EstadoPrivacidade();
+}
+
+class _EstadoPrivacidade extends ConsumerState<EcraPrivacidade> {
+  static const _entreGrupos = 36.0;
+
+  /// «Ler documentos com IA»: a autorização guardada no repositório.
+  late bool _ia = ref.read(repositorioEstudoProvider).consentiu;
+
+  /// Desligar apaga a autorização já; ligar mostra primeiro
+  /// `0-antes-de-enviar`, e só liga se a pessoa concordar.
+  Future<void> _mudarIa(bool ligar) async {
+    final repositorio = ref.read(repositorioEstudoProvider);
+    if (!ligar) {
+      setState(() => _ia = false);
+      await repositorio.retirarConsentimento();
+      return;
+    }
+    final aceitou = await context.push<bool>(Rotas.estudoAntesDeEnviar);
+    if (aceitou != true || !mounted) return;
+    await repositorio.consentir();
+    if (mounted) setState(() => _ia = true);
+  }
+
+  /// Sem servidor que mande o ficheiro, abre um e-mail para o apoio já
+  /// escrito.
+  Future<void> _pedirCopia() async {
+    final email = ref.read(contaProvider).perfil?.email;
+    try {
+      await ref
+          .read(partilhaProvider)
+          .escreverEmail(
+            para: Apoio.email,
+            assunto: PedidosDados.assuntoCopia,
+            texto: PedidosDados.textoCopia(email),
+          );
+    } on Object {
+      if (mounted) avisarFalha(context, 'Não foi possível abrir o e-mail.');
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Cartao(
-      sombra: Sombra.suave,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (i, frase) in _frases.indexed) ...[
-            if (i > 0) const SizedBox(height: 8),
-            Text(frase, style: Letra.corpo.copyWith(fontSize: 14, height: 1.5)),
+    final versao = ref.watch(versaoAppProvider).value;
+    return Scaffold(
+      backgroundColor: Cor.fundo,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TopoTitulo(
+              'Privacidade e termos',
+              onVoltar: () => context.voltarOuIr(Rotas.definicoes),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  Margem.abas,
+                  20,
+                  Margem.abas,
+                  24,
+                ),
+                children: [
+                  ListaFina(
+                    titulo: 'Para ler',
+                    linhas: [
+                      for (final texto in EcraPrivacidade.paraLer)
+                        LinhaFina(
+                          texto.titulo,
+                          onTap: () => context.push(Rotas.legal(texto)),
+                        ),
+                    ],
+                  ).entrar(context),
+                  const SizedBox(height: _entreGrupos),
+                  ListaFina(
+                    titulo: 'Os teus dados',
+                    linhas: [
+                      LinhaFina(
+                        'Ler documentos com IA',
+                        subtitulo: 'Podes desligar quando quiseres',
+                        fim: Interruptor(
+                          ligado: _ia,
+                          rotulo: 'Ler documentos com IA',
+                          onChanged: _mudarIa,
+                        ),
+                      ),
+                      LinhaFina(
+                        'Pessoas bloqueadas',
+                        onTap: () => context.push(Rotas.bloqueadas),
+                      ),
+                      LinhaFina(
+                        'Pedir uma cópia dos meus dados',
+                        onTap: _pedirCopia,
+                      ),
+                      LinhaFina(
+                        'Apagar a conta',
+                        onTap: () => context.push(Rotas.apagarConta),
+                      ),
+                    ],
+                  ).entrar(context, atraso: const Duration(milliseconds: 60)),
+                  const SizedBox(height: _entreGrupos),
+                  ListaFina(
+                    titulo: 'Sobre',
+                    linhas: [
+                      LinhaFina(
+                        TextoLegal.creditos.titulo,
+                        onTap: () =>
+                            context.push(Rotas.legal(TextoLegal.creditos)),
+                      ),
+                    ],
+                  ).entrar(context, atraso: const Duration(milliseconds: 120)),
+                  if (versao != null) ...[
+                    const SizedBox(height: 28),
+                    Text(
+                      'Dondza, versão $versao',
+                      textAlign: TextAlign.center,
+                      style: Letra.apoio.copyWith(
+                        fontSize: 15,
+                        color: Cor.textoSecundario,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
-        ],
+        ),
       ),
     );
   }

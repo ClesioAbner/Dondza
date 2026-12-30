@@ -14,7 +14,7 @@
           "opcoes": ["futuro", "presente", "pretérito perfeito", "pretérito imperfeito"],
           "correta": 0,
           "explicacao": "«Viajarei» é o futuro do indicativo de «viajar»: a ação ainda vai acontecer.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "Em «Faz os trabalhos de casa!», o verbo está no modo imperativo.",
           "correta": true,
           "explicacao": "O imperativo serve para dar ordens, pedidos ou conselhos, como nesta frase.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["eu fazia", "eu farei", "eu fiz", "eu fizera"],
           "correta": 2,
           "explicacao": "O pretérito perfeito indica uma ação acabada no passado: eu fiz.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["chegas", "chegarás", "chegaste", "chegues"],
           "correta": 3,
           "explicacao": "Depois de «espero que» usa-se o conjuntivo: que tu chegues.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["indicativo", "conjuntivo", "imperativo", "infinitivo"],
           "correta": 1,
           "explicacao": "«Tivesse» é o pretérito imperfeito do conjuntivo, usado em condições hipotéticas.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["metáfora", "comparação", "hipérbole", "ironia"],
           "correta": 0,
           "explicacao": "Diz que os olhos «são» estrelas, sem usar «como»: é uma metáfora.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "«Chorei rios de lágrimas» é um exemplo de hipérbole.",
           "correta": true,
           "explicacao": "Exagera de propósito a quantidade de lágrimas, e é isso que faz a hipérbole.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["metáfora", "comparação", "personificação", "eufemismo"],
           "correta": 1,
           "explicacao": "Aproxima duas realidades com a palavra «como»: é uma comparação.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["comparação", "hipérbole", "personificação", "antítese"],
           "correta": 2,
           "explicacao": "Dá-se ao vento uma ação humana, cantar, o que é uma personificação.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-med-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["ironia", "hipérbole", "antítese", "eufemismo"],
           "correta": 3,
           "explicacao": "Suaviza uma ideia dura, a morte, com uma expressão mais leve: é um eufemismo.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

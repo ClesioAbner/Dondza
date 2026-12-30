@@ -4,21 +4,26 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
+import '../../core/apoio.dart';
 import '../../core/conta/classes.dart';
 import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/perfil.dart';
+import '../../core/partilha.dart';
+import '../../core/relogio.dart';
 import '../../design/design.dart';
+import '../progresso/controlador_registo.dart';
+import '../progresso/domain/boletim.dart';
+import '../progresso/passos_feitos.dart';
 import 'data/repositorio_numeros.dart';
 import 'domain/numeros_perfil.dart';
 import 'widgets/foto_perfil.dart';
-import 'widgets/grelha_medalhas.dart';
-import 'widgets/pedir_classe.dart';
+import 'widgets/notas_do_mes.dart';
 
-/// Perfil: a raiz da aba Perfil. O topo verde com «Editar», a fotografia,
-/// o nome e a escola; o cartão dos números a meio do verde; o pedido da
-/// classe, se ainda não a escolheu; as medalhas; e
-/// as ligações para a Liga, o Relatório do dia e as Definições. Enquanto os
-/// números chegam, os blocos cinzentos.
+/// Perfil (`1-perfil`): a raiz da aba Perfil. O topo verde com «Editar»,
+/// o avatar (tocar nele muda-o), o nome, a classe, a cidade e a escola; o
+/// cartão dos números a sobrepor o verde (dias seguidos, passos feitos e
+/// batalhas ganhas); as notas do mês; e o Relatório do dia, as Definições
+/// e a Ajuda. Enquanto os números chegam, os blocos cinzentos.
 class EcraPerfil extends ConsumerWidget {
   const EcraPerfil({super.key});
 
@@ -39,17 +44,22 @@ class EcraPerfil extends ConsumerWidget {
   }
 }
 
-class _Conteudo extends StatelessWidget {
+class _Conteudo extends ConsumerWidget {
   const _Conteudo({required this.perfil, required this.numeros});
 
   final Perfil perfil;
   final NumerosPerfil numeros;
 
-  /// O cartão dos números sobe 40 para dentro do topo verde.
-  static const _sobreposicao = 40.0;
+  /// O cartão dos números sobe 38 para dentro do topo verde.
+  static const _sobreposicao = 38.0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final passos = ref.watch(passosFeitosProvider);
+    final boletim = Boletim.de(
+      ref.watch(registoProvider),
+      hoje: ref.watch(relogioProvider)(),
+    );
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: SingleChildScrollView(
@@ -64,32 +74,30 @@ class _Conteudo extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _Numeros(numeros).entrar(context, atraso: _atraso(0.1)),
-                    if (perfil.classe == null) ...[
-                      const SizedBox(height: 14),
-                      const PedirClasse().entrar(
-                        context,
-                        atraso: _atraso(0.13),
+                    CartaoNumeros([
+                      ('${numeros.diasSeguidos}', numeros.rotuloDias),
+                      (
+                        '$passos',
+                        passos == 1 ? 'passo feito' : 'passos feitos',
                       ),
+                      ('${numeros.batalhasGanhas}', numeros.rotuloBatalhas),
+                    ]).entrar(context, atraso: _atraso(0.1)),
+                    // Com menos de duas disciplinas com nota, desaparece.
+                    if (boletim != null && boletim.notas.length >= 2) ...[
+                      const SizedBox(height: 18),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          'Notas do mês',
+                          style: Letra.titulo.copyWith(fontSize: 20),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      NotasDoMes(boletim)
+                          .entrar(context, atraso: _atraso(0.16)),
                     ],
                     const SizedBox(height: 18),
-                    CabecalhoSeccao(
-                      'Medalhas',
-                      acao: 'Ver todas',
-                      rotuloAcao: 'Ver todas as medalhas',
-                      tamanho: 20,
-                      onAcao: () => context.push(Rotas.medalhas),
-                    ),
-                    const SizedBox(height: 4),
-                    _Medalhas(numeros).entrar(context, atraso: _atraso(0.16)),
-                    const SizedBox(height: 18),
                     GrupoLigacoes([
-                      Ligacao(
-                        icone: Icones.trofeu,
-                        titulo: 'Liga',
-                        detalhe: 'Vê quem está à tua frente',
-                        onTap: () => context.push(Rotas.liga),
-                      ),
                       Ligacao(
                         icone: Icones.relatorio,
                         titulo: 'Relatório do dia',
@@ -99,8 +107,20 @@ class _Conteudo extends StatelessWidget {
                       Ligacao(
                         icone: Icones.ajustes,
                         titulo: 'Definições',
+                        // O grupo «Tema» fica escondido até haver modo escuro.
                         detalhe: 'Lembretes e conta',
                         onTap: () => context.push(Rotas.definicoes),
+                      ),
+                      Ligacao(
+                        icone: Icones.ajuda,
+                        titulo: 'Ajuda',
+                        detalhe: 'Fala connosco',
+                        onTap: () => ref
+                            .read(partilhaProvider)
+                            .escreverEmail(
+                              para: Apoio.email,
+                              assunto: Apoio.assuntoAjuda,
+                            ),
                       ),
                     ]).entrar(context, atraso: _atraso(0.2)),
                   ],
@@ -128,7 +148,7 @@ class _Topo extends StatelessWidget {
   /// O espaço por baixo da fotografia, onde entra o cartão dos números.
   final double fundo;
 
-  static const _foto = 92.0;
+  static const _foto = 88.0;
 
   @override
   Widget build(BuildContext context) {
@@ -197,11 +217,16 @@ class _Topo extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: Row(
                 children: [
-                  FotoPerfil(
-                    perfil: perfil,
-                    tamanho: _foto,
-                    anel: 3,
-                    corAnel: CorExtra.branco,
+                  // Tocar no próprio avatar abre o ecrã de o escolher.
+                  Tocavel(
+                    onTap: () => context.push(Rotas.avatar),
+                    rotulo: 'Mudar o avatar',
+                    child: FotoPerfil(
+                      perfil: perfil,
+                      tamanho: _foto,
+                      anel: 3,
+                      corAnel: CorExtra.branco,
+                    ),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -213,7 +238,7 @@ class _Topo extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: branco.copyWith(
-                            fontSize: 26,
+                            fontSize: 25,
                             letterSpacing: -0.9,
                           ),
                         ),
@@ -263,80 +288,6 @@ String escolaCurta(String escola) => escola
     .replaceFirst(RegExp(r'^Escola Secundária\s+'), 'E. S. ')
     .replaceFirst(RegExp(r'^Escola Primária\s+'), 'E. P. ')
     .replaceFirst(RegExp(r'^Escola Básica\s+'), 'E. B. ');
-
-/// Dias seguidos, XP e o lugar na liga.
-class _Numeros extends StatelessWidget {
-  const _Numeros(this.numeros);
-
-  final NumerosPerfil numeros;
-
-  @override
-  Widget build(BuildContext context) => CartaoNumeros([
-    ('${numeros.diasSeguidos}', numeros.rotuloDias),
-    ('${numeros.xp}', 'XP'),
-    (numeros.textoLugar, 'na liga'),
-  ]);
-}
-
-/// As 4 últimas medalhas ganhas, num cartão branco. Sem nenhuma, as 4
-/// primeiras a cinzento, «por ganhar» (o estado não fica só na cor).
-class _Medalhas extends StatelessWidget {
-  const _Medalhas(this.numeros);
-
-  final NumerosPerfil numeros;
-
-  static const _mostradas = 4;
-  static const _imagem = 60.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final ganhas = numeros.ganhas;
-    final nenhuma = ganhas.isEmpty;
-    final mostradas = (nenhuma ? numeros.medalhas : ganhas).take(_mostradas);
-    return Cartao(
-      sombra: Sombra.suave,
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final (i, medalha) in mostradas.indexed) ...[
-            if (i > 0) const SizedBox(width: 8),
-            Expanded(
-              child: Semantics(
-                label: nenhuma ? '${medalha.nome}, por ganhar' : null,
-                excludeSemantics: nenhuma,
-                child: Column(
-                  children: [
-                    if (nenhuma)
-                      ColorFiltered(
-                        colorFilter: semCorMedalha,
-                        child: Imagem(
-                          medalha.imagem,
-                          largura: _imagem,
-                          altura: _imagem,
-                        ),
-                      )
-                    else
-                      Imagem(medalha.imagem, largura: _imagem, altura: _imagem),
-                    const SizedBox(height: 8),
-                    Text(
-                      medalha.nome,
-                      textAlign: TextAlign.center,
-                      style: Letra.botao.copyWith(
-                        fontSize: 15,
-                        color: nenhuma ? Cor.textoSecundario : Cor.texto,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
 
 /// SkPerfil: os blocos do Perfil enquanto os números chegam.
 class _Esqueleto extends StatelessWidget {

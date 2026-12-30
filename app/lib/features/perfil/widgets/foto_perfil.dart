@@ -3,8 +3,8 @@ import 'package:flutter/widgets.dart';
 import '../../../core/conta/perfil.dart';
 import '../../../design/design.dart';
 
-/// O [Avatar] de quem tem sessão: a fotografia escolhida, a de exemplo ou o
-/// bicho dela.
+/// O [Avatar] de quem tem sessão: a fotografia escolhida, a de exemplo, o
+/// avatar desenhado ou a primeira letra do nome.
 class FotoPerfil extends StatelessWidget {
   const FotoPerfil({
     super.key,
@@ -29,6 +29,8 @@ class FotoPerfil extends StatelessWidget {
   Widget build(BuildContext context) {
     return Avatar(
       id: perfil.identificador,
+      nome: perfil.nome,
+      escolha: perfil.avatar,
       tamanho: tamanho,
       foto: perfil.foto,
       ficheiro: perfil.fotografia,

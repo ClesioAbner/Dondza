@@ -31,7 +31,7 @@ Future<AccaoPessoa?> opcoesDaPessoa(
         await repositorio.tirar(pessoa.id);
         texto = 'Tiraste $nome dos amigos.';
       case AccaoPessoa.bloquear:
-        await repositorio.bloquear(pessoa.id);
+        await repositorio.bloquear(pessoa);
         texto = 'Bloqueaste $nome.';
       case AccaoPessoa.denunciar:
         ref.read(escondidasProvider.notifier).esconder(pessoa.id);

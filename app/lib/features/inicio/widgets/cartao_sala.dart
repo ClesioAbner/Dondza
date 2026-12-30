@@ -2,18 +2,17 @@ import 'package:flutter/widgets.dart';
 
 import '../../../design/design.dart';
 
-/// Cartão com foto «Desafia a tua turma» (design → 1-inicio).
-/// O cartão inteiro abre o criar sala; o botão branco «Criar sala» só o
-/// indica.
+/// «Desafia a tua turma» (design → 1-inicio): a fotografia de 132, a toda
+/// a largura, com o título em baixo. Toda a área abre o criar sala.
 class CartaoSala extends StatelessWidget {
   const CartaoSala({super.key, required this.onTap});
 
   final VoidCallback onTap;
 
-  static const _altura = 168.0;
+  static const _altura = 132.0;
 
   /// Os alunos ficam à direita, longe do título.
-  static const _enquadramento = Alignment(0.3, 0);
+  static const _enquadramento = Alignment(0.3, -0.2);
 
   static const _titulo = TextStyle(
     fontFamily: Letra.familia,
@@ -42,7 +41,7 @@ class CartaoSala extends StatelessWidget {
                 alignment: _enquadramento,
                 cacheWidth: 1080,
               ),
-              // Véu escuro da esquerda, para o texto se ler.
+              // Véu escuro da esquerda, para o título se ler.
               const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -53,39 +52,13 @@ class CartaoSala extends StatelessWidget {
               ),
               const Positioned(
                 left: 20,
-                top: 16,
+                bottom: 14,
                 child: ExcludeSemantics(
                   child: Text('Desafia a\ntua turma', style: _titulo),
                 ),
               ),
-              const Positioned(left: 20, bottom: 15, child: _CriarSala()),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// O botão branco com letra verde: 48 de altura, cantos de 16.
-class _CriarSala extends StatelessWidget {
-  const _CriarSala();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 48,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: CorExtra.branco,
-        borderRadius: BorderRadius.circular(Raio.campo),
-      ),
-      child: Text(
-        'Criar sala',
-        style: Letra.opcao.copyWith(
-          fontWeight: FontWeight.w800,
-          color: Cor.verde,
         ),
       ),
     );

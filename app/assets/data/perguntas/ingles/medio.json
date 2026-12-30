@@ -14,7 +14,7 @@
           "opcoes": ["goed", "gone", "went", "going"],
           "correta": 2,
           "explicacao": "«Go» é irregular: o past simple é «went»; «gone» é o particípio passado.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "«I was reading when you called» uses the past continuous.",
           "correta": true,
           "explicacao": "«Was reading» é o past continuous: uma ação em curso interrompida por outra.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["wrote", "writes", "has write", "writing"],
           "correta": 0,
           "explicacao": "«Yesterday» marca um tempo já acabado, por isso usa-se o past simple: wrote.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["was", "were", "are", "did"],
           "correta": 1,
           "explicacao": "Com «they», o past continuous faz-se com «were» e o verbo em -ing.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["Did you saw the match?", "Do you saw the match?", "Did you seen the match?", "Did you see the match?"],
           "correta": 3,
           "explicacao": "Depois de «did», o verbo fica na forma base: Did you see…?",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["at", "on", "to", "of"],
           "correta": 1,
           "explicacao": "«On» indica algo pousado em cima de uma superfície.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "We say «in Monday».",
           "correta": false,
           "explicacao": "Com os dias da semana usa-se «on»: on Monday.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["on", "at", "in", "by"],
           "correta": 2,
           "explicacao": "Com anos, meses e estações do ano usa-se «in»: in 2008.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["at", "in", "on", "for"],
           "correta": 0,
           "explicacao": "Com horas exatas usa-se «at»: at 7 o'clock.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-med-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["on", "at", "by", "in"],
           "correta": 3,
           "explicacao": "Para um lugar dentro de uma região usa-se «in»: in the south of Mozambique.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

@@ -14,7 +14,7 @@
           "opcoes": ["ouro", "petróleo", "café", "algodão"],
           "correta": 0,
           "explicacao": "O Mwenemutapa controlava minas de ouro, trocado por tecidos e missangas com mercadores árabes e, mais tarde, portugueses.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "O Estado dos Mwenemutapa foi formado por povos de língua shona.",
           "correta": true,
           "explicacao": "Era um Estado shona, que se estendia pelo atual Zimbabwe e pelo centro de Moçambique.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["Gungunhana", "Mutota", "Soshangane", "Mawewe"],
           "correta": 1,
           "explicacao": "A tradição oral aponta Nyatsimba Mutota como fundador, no século XV.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["exército", "rio", "rei", "porto"],
           "correta": 2,
           "explicacao": "Mwenemutapa era o título do soberano, e por isso deu nome ao próprio Estado.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["Pemba", "Lichinga", "Maputo", "Sofala"],
           "correta": 3,
           "explicacao": "Sofala, a sul da atual Beira, era o grande porto do ouro, ligado aos mercadores suaílis e árabes.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["Cabo Delgado", "Nampula", "Zambézia", "Inhambane"],
           "correta": 1,
           "explicacao": "A Ilha de Moçambique fica junto à costa da província de Nampula.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "A Ilha de Moçambique foi capital de Moçambique até ao fim do século XIX.",
           "correta": true,
           "explicacao": "Foi capital até 1898, quando a capital passou para Lourenço Marques, a atual Maputo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["Bartolomeu Dias", "Pedro Álvares Cabral", "Vasco da Gama", "Fernão de Magalhães"],
           "correta": 2,
           "explicacao": "Vasco da Gama passou pela ilha em 1498, na viagem que abriu o caminho marítimo para a Índia.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["SADC", "União Africana", "OMS", "UNESCO"],
           "correta": 3,
           "explicacao": "A UNESCO classificou a ilha pela sua história e pela sua arquitetura únicas.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-ini-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["Fortaleza de São Sebastião", "Fortaleza de Jesus", "Fortaleza de São Caetano", "Fortaleza da Mina"],
           "correta": 0,
           "explicacao": "A Fortaleza de São Sebastião foi construída pelos portugueses no século XVI e domina o norte da ilha.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

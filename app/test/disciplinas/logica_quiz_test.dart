@@ -30,7 +30,7 @@ void main() {
       ]);
     });
 
-    test('ids únicos e estáveis, 4 opções diferentes, por rever', () {
+    test('ids únicos e estáveis, 4 opções diferentes, revistas', () {
       final ids = <String>{};
       for (final d in banco.disciplinas) {
         for (final (i, p) in d.perguntas.indexed) {
@@ -38,7 +38,7 @@ void main() {
           expect(p.id, id);
           expect(ids.add(p.id), isTrue, reason: p.id);
           expect({p.certa, ...p.erradas}, hasLength(4), reason: p.id);
-          expect(p.revisto, isFalse, reason: p.id);
+          expect(p.revisto, isTrue, reason: p.id);
         }
       }
     });

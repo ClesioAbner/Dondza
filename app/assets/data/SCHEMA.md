@@ -69,13 +69,13 @@ aos `assets` do `pubspec.yaml`.
       "perguntas": [
         { "id": "fis-med-l1-q1", "tipo": "multipla", "enunciado": "…",
           "opcoes": ["…", "…", "…", "…"], "correta": 1,
-          "explicacao": "…", "revisto": false },
+          "explicacao": "…", "revisto": true },
         { "id": "fis-med-l1-q2", "tipo": "vf", "enunciado": "…",
-          "correta": true, "explicacao": "…", "revisto": false },
+          "correta": true, "explicacao": "…", "revisto": true },
         { "id": "fis-med-l1-q3", "tipo": "completar",
           "enunciado": "A força mede-se em ___.",
           "opcoes": ["newtons", "joules", "watts", "pascais"], "correta": 0,
-          "explicacao": "…", "revisto": false }
+          "explicacao": "…", "revisto": true }
       ]
     }
   ]

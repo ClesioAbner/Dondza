@@ -1,7 +1,11 @@
 // Capturas do Perfil e da conta do fluxo novo, para comparar com
 // o PNG do design com o mesmo ID.
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/conta/versao_termos.dart';
+import 'package:dondza/features/jogar/data/repositorio_amigos.dart';
+import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
+import 'package:flutter/widgets.dart' show Offset, Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
@@ -35,15 +39,33 @@ void main() {
       ),
     );
 
+    // 1-perfil: com 10 passos e as notas do mês, como no desenho.
+    testWidgets(
+      'Perfil',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.perfil,
+        'Perfil',
+        perfil: ayrton,
+        extra: [
+          ...comPerfil(registo: registoBoletim()),
+          ...lembretes(ServicoLembretesFalso()),
+          ...comPassos(10),
+        ],
+      ),
+    );
+
     for (final (rota, nome) in [
-      (Rotas.perfil, 'Perfil'),
       (Rotas.editarPerfil, 'EditarPerfil'),
       (Rotas.definicoes, 'Definicoes'),
       (Rotas.relatorio, 'Relatorio'),
-      (Rotas.apagarConta, 'ApagarConta'),
+      // 6-escolher-avatar e 7-privacidade-e-termos.
+      (Rotas.avatar, 'Avatar'),
+      (Rotas.privacidade, 'Privacidade'),
+      // 7-politica: o mesmo ecrã de livro para os cinco textos.
+      (Rotas.politicaPrivacidade, 'Politica'),
       // Sem desenho no fluxo: seguem os cartões e os grupos do Perfil.
       (Rotas.medalhas, 'Medalhas'),
-      (Rotas.privacidade, 'Privacidade'),
       (Rotas.creditos, 'Creditos'),
       (Rotas.liga, 'Liga'),
     ]) {
@@ -53,6 +75,59 @@ void main() {
             capturarFluxo(tester, rota, nome, perfil: ayrton, extra: extra),
       );
     }
+
+    // 7-apagar-conta: com passos, para a tabela ter as quatro linhas.
+    testWidgets(
+      'ApagarConta',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.apagarConta,
+        'ApagarConta',
+        perfil: ayrton,
+        extra: [...extra, ...comPassos(10)],
+      ),
+    );
+
+    // 7-politica-a-ler: ao descer, o título passa para o topo.
+    testWidgets(
+      'PoliticaALer',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.politicaPrivacidade,
+        'PoliticaALer',
+        perfil: ayrton,
+        extra: extra,
+        preparar: (tester) async {
+          await tester.drag(
+            find.byType(Scrollable).first,
+            const Offset(0, -700),
+          );
+          await esperar(tester);
+        },
+      ),
+    );
+
+    // Sem desenho no fluxo: as linhas finas da Privacidade.
+    testWidgets(
+      'Bloqueadas',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.bloqueadas,
+        'Bloqueadas',
+        perfil: ayrton,
+        extra: [
+          ...extra,
+          repositorioAmigosProvider.overrideWithValue(
+            RepositorioAmigosFalso(
+              bloqueadas: const [
+                Jogador(id: 'ce', nome: 'Célia', iniciais: 'CE'),
+                Jogador(id: 'ne', nome: 'Nelson', iniciais: 'NE'),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
 
     testWidgets(
       'Liga_Escola',
@@ -92,19 +167,21 @@ void main() {
         perfil: ayrton,
         extra: extra,
         preparar: (tester) async {
-          await tester.tap(find.text('Classe'));
+          await tester.tap(find.text('10.ª classe'));
           await esperar(tester);
         },
       ),
     );
 
+    // Sem desenho no fluxo (secção 8.2): os Termos mudaram desde que a
+    // pessoa os aceitou, e o Início avisa uma vez.
     testWidgets(
-      'ContaApagada',
+      'InicioTermos',
       (tester) => capturarFluxo(
         tester,
-        Rotas.contaApagada,
-        'ContaApagada',
-        perfil: null,
+        Rotas.inicio,
+        'InicioTermos',
+        perfil: ayrton.copyWith(termosVersao: VersaoTermos.actual - 1),
         extra: extra,
       ),
     );

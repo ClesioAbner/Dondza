@@ -2,6 +2,7 @@
 /// movimento, ícones e componentes. Os ecrãs novos importam só isto.
 library;
 
+export 'avatares.dart';
 export 'componentes/anel_tempo.dart';
 export 'componentes/avatar.dart';
 export 'componentes/aviso.dart';
@@ -17,7 +18,6 @@ export 'componentes/cabecalho_seccao.dart';
 export 'componentes/campo_resposta.dart';
 export 'componentes/campos.dart';
 export 'componentes/cartao.dart';
-export 'componentes/cartao_caderno.dart';
 export 'componentes/cartao_duelo.dart';
 export 'componentes/cartao_foco.dart';
 export 'componentes/cartao_linha.dart';
@@ -38,6 +38,7 @@ export 'componentes/interruptor.dart';
 export 'componentes/linha_com_icone.dart';
 export 'componentes/lista_dondza.dart';
 export 'componentes/lista_escolha.dart';
+export 'componentes/lista_fina.dart';
 export 'componentes/lista_que_esbate.dart';
 export 'componentes/logo.dart';
 export 'componentes/menu_dondza.dart';

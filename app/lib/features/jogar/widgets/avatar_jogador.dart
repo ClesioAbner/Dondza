@@ -8,7 +8,7 @@ import '../data/repositorio_amigos.dart';
 import '../domain/jogador.dart';
 
 /// O [Avatar] de quem joga: tu (o teu perfil), o Dondo (a cara dele, sobre
-/// menta) ou outra pessoa (a fotografia dela ou o bicho). A fotografia
+/// menta) ou outra pessoa (a fotografia dela ou a primeira letra). A fotografia
 /// de quem denunciaste fica logo escondida.
 class AvatarJogador extends ConsumerWidget {
   const AvatarJogador(this.jogador, {super.key, required this.tamanho});
@@ -45,6 +45,7 @@ class AvatarJogador extends ConsumerWidget {
     );
     return Avatar(
       id: jogador.id,
+      nome: jogador.nome,
       tamanho: tamanho,
       foto: escondida ? null : jogador.foto,
       descricao: jogador.nome,

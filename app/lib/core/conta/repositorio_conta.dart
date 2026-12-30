@@ -37,6 +37,10 @@ abstract interface class RepositorioConta {
 
   /// O perfil já criado com esta conta social (entrar), se existir.
   Future<Perfil?> procurarPorRede(RedeSocial rede);
+
+  /// Apaga a conta no servidor (perfil, progresso, pontos, documentos).
+  /// Sem rede, lança: a app não apaga nem finge que apagou.
+  Future<void> apagar();
 }
 
 /// Sem servidor: qualquer código de 6 números serve; o email e as redes
@@ -117,6 +121,10 @@ class RepositorioContaFalso implements RepositorioConta {
   /// A conta de exemplo existe com as duas redes.
   @override
   Future<Perfil?> procurarPorRede(RedeSocial rede) async => exemplo;
+
+  /// Sem servidor, não há nada para apagar lá.
+  @override
+  Future<void> apagar() async {}
 }
 
 /// Tem de ser substituído no arranque (ver `main.dart`).

@@ -11,7 +11,7 @@ enum QuemDesafia {
   final String texto;
 }
 
-/// As escolhas da Privacidade. As chaves do JSON ficam como as primeiras
+/// As escolhas da Privacidade (e o que já se pediu uma vez). As chaves do JSON ficam como as primeiras
 /// versões as guardaram.
 /// Ficam no telemóvel; com servidor, é ele que
 /// as aplica (quem te pode desafiar, quem te vê na liga).
@@ -22,6 +22,7 @@ class Definicoes {
     this.mostrarNaLiga = true,
     this.perfilSoAmigos = true,
     this.mostrarClasse = false,
+    this.avatarPedido = false,
   });
 
   factory Definicoes.fromJson(Map<String, Object?> json) {
@@ -35,6 +36,7 @@ class Definicoes {
       mostrarNaLiga: sim('showInLeague', base.mostrarNaLiga),
       perfilSoAmigos: sim('friendsOnlyProfile', base.perfilSoAmigos),
       mostrarClasse: sim('showGrade', base.mostrarClasse),
+      avatarPedido: sim('avatarAsked', base.avatarPedido),
     );
   }
 
@@ -49,17 +51,23 @@ class Definicoes {
   /// A classe aparece no perfil.
   final bool mostrarClasse;
 
+  /// O ecrã do avatar já abriu sozinho, na primeira vez em Jogar: não abre
+  /// outra vez.
+  final bool avatarPedido;
+
   Definicoes copyWith({
     QuemDesafia? quemDesafia,
     bool? mostrarNaLiga,
     bool? perfilSoAmigos,
     bool? mostrarClasse,
+    bool? avatarPedido,
   }) {
     return Definicoes(
       quemDesafia: quemDesafia ?? this.quemDesafia,
       mostrarNaLiga: mostrarNaLiga ?? this.mostrarNaLiga,
       perfilSoAmigos: perfilSoAmigos ?? this.perfilSoAmigos,
       mostrarClasse: mostrarClasse ?? this.mostrarClasse,
+      avatarPedido: avatarPedido ?? this.avatarPedido,
     );
   }
 
@@ -68,5 +76,6 @@ class Definicoes {
     'showInLeague': mostrarNaLiga,
     'friendsOnlyProfile': perfilSoAmigos,
     'showGrade': mostrarClasse,
+    'avatarAsked': avatarPedido,
   };
 }

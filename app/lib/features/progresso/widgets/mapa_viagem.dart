@@ -267,7 +267,7 @@ class _PintorViagem extends CustomPainter {
 
   @override
   bool shouldRepaint(_PintorViagem antigo) =>
-      antigo.viagem.xp != viagem.xp ||
+      antigo.viagem.passos != viagem.passos ||
       antigo.mapa != mapa ||
       antigo.escala != escala;
 }

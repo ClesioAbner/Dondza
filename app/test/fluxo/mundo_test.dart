@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/dados_mundo.dart';
+import '../support/pacote_por_rever.dart';
 import '../support/responder_lugar.dart';
 import '../support/sessao.dart';
 
@@ -69,7 +70,7 @@ void main() {
   }) => responderLugar(tester, lugar, certa: certa);
 
   group('capa', () {
-    testWidgets('a primeira vez fica até «Embarcar»', (tester) async {
+    testWidgets('a primeira vez fica 3 s, ou até «Embarcar»', (tester) async {
       final repo = RepositorioMundoLocal(null, null, false);
       await abrir(
         tester,
@@ -79,7 +80,7 @@ void main() {
       );
       expect(find.byType(CapaVolta), findsOneWidget);
       expect(find.text('Vamos juntos nessa viagem, bro.'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 3));
+      await tester.pump(const Duration(seconds: 2));
       expect(find.byType(CapaVolta), findsOneWidget);
 
       await tocar(tester, 'Embarcar');
@@ -89,6 +90,26 @@ void main() {
       expect(find.text('A seguir: Ponte Maputo-Katembe'), findsOneWidget);
       expect(find.text('Mapa'), findsOneWidget);
       expect(find.text('Passaporte'), findsOneWidget);
+    });
+
+    testWidgets('a primeira vez, sem «Embarcar», segue sozinha em 3 s', (
+      tester,
+    ) async {
+      final repo = RepositorioMundoLocal(null, null, false);
+      await abrir(
+        tester,
+        Rotas.mundo,
+        capa: CapaTeste.primeiraSozinha,
+        repositorio: repo,
+        esperar: false,
+      );
+      expect(find.byType(CapaVolta), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 2900));
+      expect(find.byType(CapaVolta), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 150));
+      await settleImages(tester);
+      expect(find.byType(CapaVolta), findsNothing);
+      expect(repo.embarcou, isTrue);
     });
 
     testWidgets('depois, segue sozinha em 900 ms; um toque salta-a', (
@@ -373,12 +394,21 @@ void main() {
     });
   });
 
-  testWidgets('Volta ao mundo sem lugares revistos', (tester) async {
-    // Em produção só se mostram as zonas revistas: ainda não há nenhuma.
+  testWidgets('em produção, as zonas revistas aparecem', (tester) async {
     await abrir(
       tester,
       Rotas.mundo,
       repositorio: RepositorioMundoLocal(null, null, true),
+    );
+    expect(find.text('Os lugares vêm a caminho'), findsNothing);
+  });
+
+  testWidgets('Volta ao mundo sem lugares revistos', (tester) async {
+    // Em produção só se mostram as zonas revistas: aqui, nenhuma.
+    await abrir(
+      tester,
+      Rotas.mundo,
+      repositorio: RepositorioMundoLocal(null, PacotePorRever(), true),
     );
     expect(find.text('Os lugares vêm a caminho'), findsOneWidget);
   });

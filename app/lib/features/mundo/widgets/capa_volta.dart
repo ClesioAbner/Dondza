@@ -7,23 +7,26 @@ import '../../../design/design.dart';
 /// A capa da Volta ao mundo (`0-capa`): o Dondo à porta do avião em ecrã
 /// inteiro, o título, a frase e «Embarcar».
 ///
-/// Na primeira vez fica até tocar em «Embarcar». Depois aparece 900 ms e
-/// segue sozinha; um toque salta-a. Os textos entram a subir (sem
-/// movimento, aparecem logo).
+/// Segue sozinha ao fim de [sozinhaApos] (3 s na primeira vez, 900 ms
+/// depois); um toque em qualquer lado salta-a. Os textos entram a subir
+/// (sem movimento, aparecem logo).
 class CapaVolta extends StatefulWidget {
   const CapaVolta({
     super.key,
     required this.primeiraVez,
     required this.onSeguir,
     required this.onFechar,
+    this.sozinhaApos,
   });
 
   final bool primeiraVez;
+
+  /// Quando segue sozinha; `null`, só com um toque.
+  final Duration? sozinhaApos;
   final VoidCallback onSeguir;
   final VoidCallback onFechar;
 
   static const imagem = 'lugares/volta-capa.jpg';
-  static const _sozinha = Duration(milliseconds: 900);
 
   @override
   State<CapaVolta> createState() => _CapaVoltaState();
@@ -35,8 +38,8 @@ class _CapaVoltaState extends State<CapaVolta> {
   @override
   void initState() {
     super.initState();
-    if (!widget.primeiraVez) {
-      _relogio = Timer(CapaVolta._sozinha, widget.onSeguir);
+    if (widget.sozinhaApos case final tempo?) {
+      _relogio = Timer(tempo, widget.onSeguir);
     }
   }
 
@@ -145,8 +148,7 @@ class _CapaVoltaState extends State<CapaVolta> {
         ),
       ],
     );
-    if (widget.primeiraVez) return conteudo;
-    // Depois da primeira vez, um toque em qualquer lado salta a capa.
+    // Um toque em qualquer lado salta a capa.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _saltar,

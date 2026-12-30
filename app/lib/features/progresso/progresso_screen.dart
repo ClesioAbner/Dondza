@@ -8,31 +8,30 @@ import '../caminho/passo_em_curso.dart';
 import '../disciplinas/data/repositorio_quiz.dart';
 import '../disciplinas/domain/disciplina.dart';
 import '../inicio/domain/resumo_inicio.dart';
-import '../perfil/data/repositorio_numeros.dart';
 import 'controlador_registo.dart';
 import 'data/repositorio_mapa.dart';
 import 'domain/boletim.dart';
 import 'domain/mapa_mocambique.dart';
 import 'domain/registo_estudo.dart';
 import 'domain/viagem.dart';
+import 'passos_feitos.dart';
 import 'widgets/cartao_boletim.dart';
 import 'widgets/lapis_semana.dart';
 import 'widgets/mapa_viagem.dart';
 
 /// A aba Progresso (`5-progresso`): uma viagem por Moçambique, de Maputo a
-/// Pemba, uma província por etapa de XP; por baixo, um lápis por dia, o
-/// boletim do mês e o Dondo a sugerir a disciplina mais fraca.
+/// Pemba, uma província por cada 3 passos passados; por baixo, um lápis
+/// por dia, o boletim do mês e o Dondo a sugerir a disciplina mais fraca.
 ///
-/// O XP é o mesmo do Perfil (contado no servidor; por agora, dados de
-/// exemplo). Sem XP ainda, só o mapa por pintar e «Partir».
+/// Os passos são os mesmos do Perfil («passos feitos»). Sem passos ainda,
+/// só o mapa por pintar e «Partir».
 class EcraProgresso extends ConsumerWidget {
   const EcraProgresso({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final numeros = ref.watch(numerosPerfilProvider);
     final mapa = ref.watch(mapaMocambiqueProvider);
-    if (numeros.hasError || mapa.hasError) {
+    if (mapa.hasError) {
       return SafeArea(
         bottom: false,
         child: Padding(
@@ -43,9 +42,7 @@ class EcraProgresso extends ConsumerWidget {
               const TituloAba('Progresso'),
               Expanded(
                 child: ErroCarregar(
-                  onTentar: () => ref
-                    ..invalidate(numerosPerfilProvider)
-                    ..invalidate(mapaMocambiqueProvider),
+                  onTentar: () => ref.invalidate(mapaMocambiqueProvider),
                 ),
               ),
             ],
@@ -53,11 +50,11 @@ class EcraProgresso extends ConsumerWidget {
         ),
       );
     }
-    if (numeros.value case final n? when mapa.value != null) {
-      final viagem = Viagem(xp: n.xp);
+    if (mapa.value case final mapa?) {
+      final viagem = Viagem(passos: ref.watch(passosFeitosProvider));
       return viagem.porComecar
-          ? _Comecar(mapa: mapa.value!, viagem: viagem)
-          : _Progresso(mapa: mapa.value!, viagem: viagem);
+          ? _Comecar(mapa: mapa, viagem: viagem)
+          : _Progresso(mapa: mapa, viagem: viagem);
     }
     return const SafeArea(bottom: false, child: ACarregar());
   }
@@ -313,8 +310,8 @@ class _Comecar extends ConsumerWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Cada ${RegrasViagem.xpPorEtapa} XP abre uma '
-                        'província, até ${viagem.rota.last.cidade}.',
+                        'Cada ${RegrasViagem.passosPorEtapa} passos abrem '
+                        'uma província, até ${viagem.rota.last.cidade}.',
                         style: Letra.corpo.copyWith(
                           fontSize: 17,
                           color: Cor.textoSecundario,

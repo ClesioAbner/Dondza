@@ -20,6 +20,7 @@ class CartaoFoco extends StatelessWidget {
     this.texto,
     this.pose = PoseDondo.festa,
     this.altura = 234,
+    this.progresso,
   });
 
   final String titulo;
@@ -32,6 +33,9 @@ class CartaoFoco extends StatelessWidget {
 
   /// 234 em Jogar, 224 no Início.
   final double altura;
+
+  /// No Início: a barra dos passos já passados no nível, de 0 a 1.
+  final double? progresso;
 
   /// A faixa de baixo, onde fica o botão.
   static const _faixa = 72.0;
@@ -49,6 +53,7 @@ class CartaoFoco extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final texto = this.texto;
+    final progresso = this.progresso;
     return Container(
       height: altura,
       clipBehavior: Clip.antiAlias,
@@ -93,16 +98,20 @@ class CartaoFoco extends StatelessWidget {
                   ),
                 ),
                 if (texto != null) ...[
-                  const SizedBox(height: 10),
+                  SizedBox(height: progresso == null ? 10 : 4),
                   Text(
                     texto,
-                    maxLines: 3,
+                    maxLines: progresso == null ? 3 : 1,
                     overflow: TextOverflow.ellipsis,
                     style: Letra.corpo.copyWith(
                       fontSize: 15,
                       color: CorExtra.branco.withValues(alpha: 0.88),
                     ),
                   ),
+                ],
+                if (progresso != null) ...[
+                  const SizedBox(height: 14),
+                  _Barra(progresso),
                 ],
               ],
             ),
@@ -114,6 +123,38 @@ class CartaoFoco extends StatelessWidget {
             child: Botao.branco(botao, onTap: onTap),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A barra fina dos passos do nível: branca sobre branco apagado.
+class _Barra extends StatelessWidget {
+  const _Barra(this.valor);
+
+  final double valor;
+
+  static const _altura = 6.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(_altura / 2),
+        child: SizedBox(
+          height: _altura,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ColoredBox(color: CorExtra.branco.withValues(alpha: 0.22)),
+              FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: valor.clamp(0, 1),
+                child: const ColoredBox(color: CorExtra.branco),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

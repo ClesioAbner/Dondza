@@ -13,6 +13,7 @@ import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/domain/numeros_perfil.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
 import 'package:dondza/features/progresso/domain/registo_estudo.dart';
+import 'package:dondza/features/progresso/passos_feitos.dart';
 import 'package:flutter_riverpod/misc.dart';
 
 import 'sessao.dart';
@@ -187,7 +188,12 @@ List<DiaEstudo> registoBoletim() {
   return dias;
 }
 
-/// Os números do Perfil (e o XP da viagem do Progresso) com [xp].
+/// A viagem do Progresso (e os «passos feitos» do Perfil) com [passos].
+List<Override> comPassos(int passos) => [
+  passosFeitosProvider.overrideWithValue(passos),
+];
+
+/// Os números do Perfil com [xp].
 List<Override> comXp(int xp) => [
   repositorioNumerosProvider.overrideWithValue(NumerosFixos(xp)),
 ];

@@ -18,7 +18,7 @@
      ],
      "certa": 1,
      "explicacao": "Tem forma própria.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -31,7 +31,7 @@
      ],
      "certa": 2,
      "explicacao": "Ocupa todo o espaço que tiver.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -44,7 +44,7 @@
      ],
      "certa": 3,
      "explicacao": "É o ponto de ebulição.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -57,7 +57,7 @@
      ],
      "certa": 0,
      "explicacao": "É o ponto de fusão.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -70,7 +70,7 @@
      ],
      "certa": 1,
      "explicacao": "É o gelo a derreter.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -83,7 +83,7 @@
      ],
      "certa": 2,
      "explicacao": "É a água a fazer gelo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -96,7 +96,7 @@
      ],
      "certa": 3,
      "explicacao": "Passa a vapor e vai para o ar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -109,7 +109,7 @@
      ],
      "certa": 1,
      "explicacao": "O líquido toma a forma do copo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -122,7 +122,7 @@
      ],
      "certa": 0,
      "explicacao": "São as gotas do lado de fora de um copo frio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -135,7 +135,7 @@
      ],
      "certa": 2,
      "explicacao": "São sempre H₂O.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -191,7 +191,7 @@
      ],
      "certa": 3,
      "explicacao": "Não se vêem as partes.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -204,7 +204,7 @@
      ],
      "certa": 2,
      "explicacao": "O óleo fica por cima.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -217,7 +217,7 @@
      ],
      "certa": 1,
      "explicacao": "A areia fica no filtro.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -230,7 +230,7 @@
      ],
      "certa": 0,
      "explicacao": "Fica só o sal.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -243,7 +243,7 @@
      ],
      "certa": 0,
      "explicacao": "O íman puxa o ferro.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -256,7 +256,7 @@
      ],
      "certa": 2,
      "explicacao": "Tem sobretudo azoto e oxigénio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -269,7 +269,7 @@
      ],
      "certa": 2,
      "explicacao": "É cerca de 78%.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -282,7 +282,7 @@
      ],
      "certa": 1,
      "explicacao": "É o que se dissolve.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -295,7 +295,7 @@
      ],
      "certa": 3,
      "explicacao": "É onde o sal se dissolve.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -308,7 +308,7 @@
      ],
      "certa": 3,
      "explicacao": "A solução ficou saturada.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -362,7 +362,7 @@
      ],
      "certa": 1,
      "explicacao": "Vem do latim «ferrum».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -375,7 +375,7 @@
      ],
      "certa": 3,
      "explicacao": "Uma só letra, sempre maiúscula.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -388,7 +388,7 @@
      ],
      "certa": 2,
      "explicacao": "O cálcio é Ca, o cobre é Cu e o cloro é Cl.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -401,7 +401,7 @@
      ],
      "certa": 0,
      "explicacao": "Vem do latim «argentum».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -414,7 +414,7 @@
      ],
      "certa": 3,
      "explicacao": "Vem do latim «natrium».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -427,7 +427,7 @@
      ],
      "certa": 1,
      "explicacao": "Vem do latim «cuprum».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -440,7 +440,7 @@
      ],
      "certa": 3,
      "explicacao": "O 2 pequeno conta os átomos de H.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -453,7 +453,7 @@
      ],
      "certa": 0,
      "explicacao": "Vem do latim «kalium».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -466,7 +466,7 @@
      ],
      "certa": 1,
      "explicacao": "Vem do latim «plumbum».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -479,7 +479,7 @@
      ],
      "certa": 0,
      "explicacao": "Também se chama nitrogénio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -515,7 +515,7 @@
      ],
      "certa": 1,
      "explicacao": "Está no núcleo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -528,7 +528,7 @@
      ],
      "certa": 2,
      "explicacao": "O nome vem de «neutro».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -541,7 +541,7 @@
      ],
      "certa": 0,
      "explicacao": "O núcleo tem quase toda a massa.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -554,7 +554,7 @@
      ],
      "certa": 1,
      "explicacao": "Cada elemento tem o seu.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -567,7 +567,7 @@
      ],
      "certa": 2,
      "explicacao": "É o elemento mais simples.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -580,7 +580,7 @@
      ],
      "certa": 0,
      "explicacao": "Num átomo neutro, são tantos como os protões.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -593,7 +593,7 @@
      ],
      "certa": 0,
      "explicacao": "Como a da água.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -606,7 +606,7 @@
      ],
      "certa": 1,
      "explicacao": "Dois de hidrogénio e um de oxigénio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -619,7 +619,7 @@
      ],
      "certa": 3,
      "explicacao": "11 + 12 = 23.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -632,7 +632,7 @@
      ],
      "certa": 2,
      "explicacao": "Do 1, o hidrogénio, para a frente.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -693,7 +693,7 @@
      ],
      "certa": 1,
      "explicacao": "Vai quase sempre de 0 a 14.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -706,7 +706,7 @@
      ],
      "certa": 2,
      "explicacao": "Por isso é azedo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -719,7 +719,7 @@
      ],
      "certa": 3,
      "explicacao": "O pH está acima de 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -732,7 +732,7 @@
      ],
      "certa": 0,
      "explicacao": "Está abaixo de 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -745,7 +745,7 @@
      ],
      "certa": 1,
      "explicacao": "Está acima de 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -758,7 +758,7 @@
      ],
      "certa": 0,
      "explicacao": "O cítrico é o do limão.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -771,7 +771,7 @@
      ],
      "certa": 3,
      "explicacao": "Ajuda a digerir a comida.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -784,7 +784,7 @@
      ],
      "certa": 0,
      "explicacao": "Nunca se prova nem se toca.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -797,7 +797,7 @@
      ],
      "certa": 2,
      "explicacao": "Chama-se neutralização.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -810,7 +810,7 @@
      ],
      "certa": 1,
      "explicacao": "Numa base, o vermelho fica azul.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],

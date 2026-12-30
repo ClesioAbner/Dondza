@@ -212,7 +212,7 @@ void main() {
         tester,
         Rotas.progresso,
         'Prog7',
-        extra: comRegisto(registoBoletim()),
+        extra: [...comPassos(10), ...comRegisto(registoBoletim())],
       ),
     );
 
@@ -222,7 +222,7 @@ void main() {
         tester,
         Rotas.progresso,
         'Prog30',
-        extra: comRegisto(registoExemplo()),
+        extra: [...comPassos(10), ...comRegisto(registoExemplo())],
         preparar: (tester) async {
           await tester.tap(find.text('30 dias'));
           await esperar(tester);
@@ -232,8 +232,12 @@ void main() {
 
     testWidgets(
       'ProgVazio',
-      (tester) =>
-          capturarFluxo(tester, Rotas.progresso, 'ProgVazio', extra: comXp(0)),
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.progresso,
+        'ProgVazio',
+        extra: comPassos(0),
+      ),
     );
 
     testWidgets(
@@ -242,7 +246,11 @@ void main() {
         tester,
         Rotas.progresso,
         'ProgBoletim',
-        extra: [...quizPng(), ...comRegisto(registoBoletim())],
+        extra: [
+          ...quizPng(),
+          ...comPassos(10),
+          ...comRegisto(registoBoletim()),
+        ],
         preparar: (tester) async {
           await tester.drag(
             find.byType(SingleChildScrollView),

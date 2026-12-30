@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -7,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'core/conta/repositorio_conta.dart';
 import 'core/definicoes/repositorio_definicoes.dart';
+import 'design/avatares.dart';
 import 'features/bandeiras/data/repositorio_progresso_bandeiras.dart';
 import 'features/caminho/data/repositorio_caminho.dart';
 import 'features/caminho/data/repositorio_marra.dart';
@@ -47,6 +50,14 @@ Future<void> main() async {
         RepositorioContaFalso.chave,
         RepositorioDefinicoesLocal.chave,
       },
+    ),
+  );
+
+  // Os avatares ficam lidos já: o Início e o Perfil desenham-nos sem esperar.
+  unawaited(
+    CatalogoAvatares.preparar().then(
+      (_) {},
+      onError: (Object erro) => debugPrint('Avatares por ler: $erro'),
     ),
   );
 

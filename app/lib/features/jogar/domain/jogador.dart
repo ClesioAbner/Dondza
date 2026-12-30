@@ -29,7 +29,7 @@ class Jogador {
   /// «AD», no círculo do placar.
   final String iniciais;
 
-  /// Fotografia de exemplo em `assets/img/<foto>.jpg`; sem ela, o bicho.
+  /// Fotografia de exemplo em `assets/img/<foto>.jpg`; sem ela, a primeira letra do nome.
   final String? foto;
 
   /// «Iniciante», como o servidor o diz.

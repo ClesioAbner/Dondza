@@ -5,14 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/rotas.dart';
 import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
+import '../caminho/domain/caminho.dart';
 import '../caminho/passo_em_curso.dart';
 import '../disciplinas/data/repositorio_quiz.dart';
 import '../disciplinas/domain/caderno.dart';
-import '../disciplinas/widgets/pilha_cadernos.dart';
 import 'controlador_inicio.dart';
 import 'domain/resumo_inicio.dart';
+import 'widgets/aviso_termos.dart';
 import 'widgets/cabecalho_inicio.dart';
-import 'widgets/cartao_continuar.dart';
 import 'widgets/cartao_sala.dart';
 import 'widgets/esqueleto_inicio.dart';
 
@@ -32,6 +32,7 @@ class EcraInicio extends ConsumerWidget {
       child: switch (resumo) {
         AsyncValue(:final value?) => _Conteudo(
           resumo: value,
+          avisoTermos: perfil.termosMudaram,
           cabecalho: CabecalhoInicio(
             perfil: perfil,
             onPerfil: () => context.go(Rotas.perfil),
@@ -48,14 +49,24 @@ class EcraInicio extends ConsumerWidget {
 }
 
 class _Conteudo extends ConsumerWidget {
-  const _Conteudo({required this.resumo, required this.cabecalho});
+  const _Conteudo({
+    required this.resumo,
+    required this.cabecalho,
+    required this.avisoTermos,
+  });
 
   final ResumoInicio resumo;
   final Widget cabecalho;
 
+  /// Os Termos mudaram desde que a pessoa os aceitou.
+  final bool avisoTermos;
+
   /// O `--d` de cada bloco que entra a subir.
   static const _atrasoCartao = Duration(milliseconds: 80);
   static const _atrasoBaixo = Duration(milliseconds: 160);
+
+  /// As três linhas das disciplinas têm 62.
+  static const _alturaLinha = 62.0;
 
   /// Tocar numa disciplina abre sempre o caminho dela.
   static void _abrir(BuildContext context, Caderno caderno) =>
@@ -78,10 +89,20 @@ class _Conteudo extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           cabecalho.entrar(context),
-          const SizedBox(height: 27),
-          CartaoContinuar(
+          const SizedBox(height: 18),
+          if (avisoTermos) ...[
+            AvisoTermos(
+              onVer: () {
+                ref.read(contaProvider.notifier).aceitarTermos();
+                context.push(Rotas.termos);
+              },
+              onFechar: () => ref.read(contaProvider.notifier).aceitarTermos(),
+            ),
+            const SizedBox(height: 18),
+          ],
+          _Foco(
             caderno: resumo.atual,
-            onContinuar: () => _continuar(context, ref, resumo.atual),
+            onTap: () => _continuar(context, ref, resumo.atual),
           ).entrar(context, atraso: _atrasoCartao),
           // O título tem 48 de altura por causa do toque em «Ver todas».
           const SizedBox(height: 12),
@@ -90,16 +111,51 @@ class _Conteudo extends ConsumerWidget {
             acao: 'Ver todas',
             onAcao: () => context.push(Rotas.disciplinas),
           ),
-          PilhaCadernos(
-            cadernos: resumo.seguintes,
-            comecar: true,
-            onAbrir: (caderno) => _abrir(context, caderno),
+          ListaDondza(
+            alturaLinha: _alturaLinha,
+            linhas: [
+              for (final caderno in resumo.seguintes)
+                LinhaLista(
+                  titulo: caderno.nome,
+                  icone: Imagem(
+                    caderno.disciplina.capa,
+                    largura: ListaDondza.tamanhoIconeOmissao,
+                    altura: ListaDondza.tamanhoIconeOmissao,
+                  ),
+                  // O passo em curso, só se já começou.
+                  direita: caderno.comecado ? caderno.textoLicao : null,
+                  onTap: () => _abrir(context, caderno),
+                ),
+            ],
           ),
           const SizedBox(height: 22),
           CartaoSala(onTap: () => context.push(Rotas.criarSala))
               .entrar(context, atraso: _atrasoBaixo),
         ],
       ),
+    );
+  }
+}
+
+/// O cartão verde da disciplina em curso (`CartaoFoco` de 224): o nível e
+/// o passo, a barra dos passos passados e «Continuar a marrar» (numa conta
+/// nova, «Por começar» e «Começar»).
+class _Foco extends StatelessWidget {
+  const _Foco({required this.caderno, required this.onTap});
+
+  final Caderno caderno;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return CartaoFoco(
+      titulo: caderno.nome,
+      texto: caderno.textoNivel,
+      progresso: caderno.feitas / RegrasCaminho.passosPorNivel,
+      botao: caderno.comecado ? 'Continuar a marrar' : 'Começar',
+      pose: PoseDondo.boa,
+      altura: 224,
+      onTap: onTap,
     );
   }
 }

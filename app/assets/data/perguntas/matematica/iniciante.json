@@ -14,7 +14,7 @@
           "opcoes": ["25 meticais", "20 meticais", "30 meticais", "15 meticais"],
           "correta": 0,
           "explicacao": "Metade é dividir por 2: 50 ÷ 2 = 25.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "A fração 2/4 é equivalente a 1/2.",
           "correta": true,
           "explicacao": "Dividindo o numerador e o denominador por 2, 2/4 fica 1/2.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["3 meticais", "10 meticais", "30 meticais", "60 meticais"],
           "correta": 2,
           "explicacao": "10% é a décima parte: 300 ÷ 10 = 30.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["34%", "75%", "43%", "25%"],
           "correta": 1,
           "explicacao": "3/4 = 0,75, e 0,75 × 100 = 75%.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["200 meticais", "250 meticais", "300 meticais", "350 meticais"],
           "correta": 2,
           "explicacao": "Um quinto de 500 é 100, e três quintos são 3 × 100 = 300.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["x = 17", "x = 7", "x = 6", "x = 5"],
           "correta": 1,
           "explicacao": "Passa-se o 5 para o outro membro a subtrair: x = 12 − 5 = 7.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "Na equação 2x = 10, a solução é x = 5.",
           "correta": true,
           "explicacao": "Dividindo os dois membros por 2, fica x = 10 ÷ 2 = 5.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["x = 3", "x = 7", "x = 5", "x = 15"],
           "correta": 2,
           "explicacao": "Somando 4 aos dois membros, 3x = 15; dividindo por 3, x = 5.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["5", "16", "24", "80"],
           "correta": 0,
           "explicacao": "Divide-se 20 por 4, o que dá 5.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-ini-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["27", "14", "16", "15"],
           "correta": 3,
           "explicacao": "A equação é x + 6 = 21, logo x = 21 − 6 = 15.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

@@ -18,7 +18,7 @@
      ],
      "certa": 2,
      "explicacao": "He, she, it: is.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -31,7 +31,7 @@
      ],
      "certa": 0,
      "explicacao": "We, you, they: are.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -44,7 +44,7 @@
      ],
      "certa": 0,
      "explicacao": "Com «I» é sempre «am».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -57,7 +57,7 @@
      ],
      "certa": 1,
      "explicacao": "We, you, they: are.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -70,7 +70,7 @@
      ],
      "certa": 3,
      "explicacao": "He, she, it: is.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -83,7 +83,7 @@
      ],
      "certa": 1,
      "explicacao": "O nome é uma coisa: it is.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -96,7 +96,7 @@
      ],
      "certa": 2,
      "explicacao": "O apóstrofo está no lugar do «a».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -109,7 +109,7 @@
      ],
      "certa": 3,
      "explicacao": "«She» é ela. «He» é ele.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -122,7 +122,7 @@
      ],
      "certa": 0,
      "explicacao": "«They» é eles ou elas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -135,7 +135,7 @@
      ],
      "certa": 1,
      "explicacao": "O «not» vem depois do verbo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -148,7 +148,7 @@
      ],
      "certa": 2,
      "explicacao": "Na pergunta, o verbo passa para a frente.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -161,7 +161,7 @@
      ],
      "certa": 0,
      "explicacao": "São dois: they are.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -174,7 +174,7 @@
      ],
      "certa": 2,
      "explicacao": "Repete-se a pessoa e o verbo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -187,7 +187,7 @@
      ],
      "certa": 3,
      "explicacao": "O apóstrofo está no lugar do «o».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -200,7 +200,7 @@
      ],
      "certa": 2,
      "explicacao": "Em inglês a idade diz-se com «to be»: I am sixteen.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -236,7 +236,7 @@
      ],
      "certa": 0,
      "explicacao": "Basta um S.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -249,7 +249,7 @@
      ],
      "certa": 3,
      "explicacao": "São três: plural.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -262,7 +262,7 @@
      ],
      "certa": 1,
      "explicacao": "São dois: plural.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -275,7 +275,7 @@
      ],
      "certa": 1,
      "explicacao": "É o plural mais usado de «person».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -288,7 +288,7 @@
      ],
      "certa": 3,
      "explicacao": "Depois de X entra ES.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -301,7 +301,7 @@
      ],
      "certa": 0,
      "explicacao": "Consoante e Y: sai o Y, entra IES.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -314,7 +314,7 @@
      ],
      "certa": 2,
      "explicacao": "É um dos teimosos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -327,7 +327,7 @@
      ],
      "certa": 3,
      "explicacao": "É um dos teimosos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -340,7 +340,7 @@
      ],
      "certa": 3,
      "explicacao": "Depois de S entra ES.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -353,7 +353,7 @@
      ],
      "certa": 1,
      "explicacao": "Vogal e Y: basta um S.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -366,7 +366,7 @@
      ],
      "certa": 0,
      "explicacao": "Consoante e Y: sai o Y, entra IES.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -379,7 +379,7 @@
      ],
      "certa": 1,
      "explicacao": "Como «man», que faz «men».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -392,7 +392,7 @@
      ],
      "certa": 0,
      "explicacao": "O OO passa a EE.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -405,7 +405,7 @@
      ],
      "certa": 2,
      "explicacao": "O OO passa a EE, como em «feet».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -418,7 +418,7 @@
      ],
      "certa": 2,
      "explicacao": "O F passa a V.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -480,7 +480,7 @@
      ],
      "certa": 0,
      "explicacao": "Com «he» o verbo leva S.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -493,7 +493,7 @@
      ],
      "certa": 3,
      "explicacao": "Com «I» o verbo não muda.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -506,7 +506,7 @@
      ],
      "certa": 2,
      "explicacao": "«My mother» é «she».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -519,7 +519,7 @@
      ],
      "certa": 0,
      "explicacao": "Com «they» o verbo não muda.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -532,7 +532,7 @@
      ],
      "certa": 3,
      "explicacao": "Com «we» o verbo não muda.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -545,7 +545,7 @@
      ],
      "certa": 3,
      "explicacao": "Com «you» o verbo não muda.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -558,7 +558,7 @@
      ],
      "certa": 3,
      "explicacao": "«Go» faz «goes».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -571,7 +571,7 @@
      ],
      "certa": 1,
      "explicacao": "Depois de CH entra ES.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -584,7 +584,7 @@
      ],
      "certa": 2,
      "explicacao": "He has, she has, it has.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -597,7 +597,7 @@
      ],
      "certa": 0,
      "explicacao": "Com «he» o verbo leva S.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -610,7 +610,7 @@
      ],
      "certa": 1,
      "explicacao": "«The dog» é «it».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -623,7 +623,7 @@
      ],
      "certa": 3,
      "explicacao": "«Every» é cada ou todos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -636,7 +636,7 @@
      ],
      "certa": 1,
      "explicacao": "Consoante e Y: sai o Y, entra IES.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -649,7 +649,7 @@
      ],
      "certa": 0,
      "explicacao": "«The sun» é «it».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -662,7 +662,7 @@
      ],
      "certa": 2,
      "explicacao": "I study every day: estudo todos os dias.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -717,7 +717,7 @@
      ],
      "certa": 1,
      "explicacao": "Com «you» é «do».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -730,7 +730,7 @@
      ],
      "certa": 2,
      "explicacao": "Com «he» é «does».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -743,7 +743,7 @@
      ],
      "certa": 2,
      "explicacao": "Com «they» é «do».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -756,7 +756,7 @@
      ],
      "certa": 1,
      "explicacao": "Com «I» é «don't».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -769,7 +769,7 @@
      ],
      "certa": 0,
      "explicacao": "Com «we» é «don't».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -782,7 +782,7 @@
      ],
      "certa": 1,
      "explicacao": "O apóstrofo está no lugar do «o».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -795,7 +795,7 @@
      ],
      "certa": 3,
      "explicacao": "Com «she» é «doesn't».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -808,7 +808,7 @@
      ],
      "certa": 1,
      "explicacao": "Pergunta com «do», resposta com «do».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -821,7 +821,7 @@
      ],
      "certa": 2,
      "explicacao": "Pergunta com «does», resposta com «doesn't».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -834,7 +834,7 @@
      ],
      "certa": 0,
      "explicacao": "Com «you» é «do».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -847,7 +847,7 @@
      ],
      "certa": 2,
      "explicacao": "Com «she» é «does».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -860,7 +860,7 @@
      ],
      "certa": 3,
      "explicacao": "Com «I» é «don't».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -873,7 +873,7 @@
      ],
      "certa": 0,
      "explicacao": "O S já está no «does».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -886,7 +886,7 @@
      ],
      "certa": 3,
      "explicacao": "O S já está no «doesn't».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -899,7 +899,7 @@
      ],
      "certa": 1,
      "explicacao": "«Your parents» é «they».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -956,7 +956,7 @@
      ],
      "certa": 0,
      "explicacao": "No passado, «watch» leva ED.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -969,7 +969,7 @@
      ],
      "certa": 3,
      "explicacao": "I was, he was, she was.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -982,7 +982,7 @@
      ],
      "certa": 0,
      "explicacao": "«Today» é hoje e «tomorrow» é amanhã.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -995,7 +995,7 @@
      ],
      "certa": 2,
      "explicacao": "I was, he was, she was.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -1008,7 +1008,7 @@
      ],
      "certa": 3,
      "explicacao": "«Next week» é na próxima semana.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -1021,7 +1021,7 @@
      ],
      "certa": 2,
      "explicacao": "O passado de «go» é «went».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1034,7 +1034,7 @@
      ],
      "certa": 2,
      "explicacao": "We were, you were, they were.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1047,7 +1047,7 @@
      ],
      "certa": 1,
      "explicacao": "É um dos que mudam por completo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1060,7 +1060,7 @@
      ],
      "certa": 0,
      "explicacao": "É um dos que mudam por completo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1073,7 +1073,7 @@
      ],
      "certa": 2,
      "explicacao": "É um dos que mudam por completo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1086,7 +1086,7 @@
      ],
      "certa": 1,
      "explicacao": "No passado, a pergunta começa por «did».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1099,7 +1099,7 @@
      ],
      "certa": 3,
      "explicacao": "No passado, a negativa é «didn't».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1112,7 +1112,7 @@
      ],
      "certa": 3,
      "explicacao": "Consoante e Y: sai o Y, entra IED.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -1125,7 +1125,7 @@
      ],
      "certa": 1,
      "explicacao": "O passado já está no «did».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -1138,7 +1138,7 @@
      ],
      "certa": 0,
      "explicacao": "«Brought» é o passado de «bring».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],

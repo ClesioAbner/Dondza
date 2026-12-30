@@ -41,12 +41,15 @@ flutter:
     - assets/img/quadros/
     - assets/img/menu/
     # Da actualização de 2026-12-28: fotografias da Volta ao mundo (lugares
-    # reais, só cortadas; créditos em lugares.json) e os bichos do Avatar.
+    # reais, só cortadas; créditos em lugares.json).
     - assets/img/lugares/
-    - assets/img/bichos/
+    # Os 12 avatares (com {PELE}, {SOMBRA} e {FUNDO}) e as cores deles.
+    - assets/img/avatares/
+    - assets/data/avatares.json
     # O ícone da Dondza dentro da app (gerado por marca/preparar_marca.ps1).
     - assets/img/marca/
     - assets/licencas/
+    - assets/legal/
     # Os .json um a um: SCHEMA.md e o banco antigo (assets/data/disciplinas.json
     # e assets/data/perguntas, a passar para o quiz) não vão dentro da app.
     - assets/data/liga.json

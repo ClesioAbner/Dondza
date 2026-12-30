@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
 import '../../design/design.dart';
-import 'domain/estudo.dart';
 
 /// «Quem lê o teu documento» (`0-antes-de-enviar`): aparece uma só vez,
 /// antes do primeiro envio. Sem «Concordo», nada sai do telemóvel. Devolve
@@ -41,8 +40,8 @@ class EcraAntesDeEnviar extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         const Text(
-          'As perguntas são feitas por uma inteligência artificial da '
-          '${RegrasEstudo.servicoIa}.',
+          // Pedido do utilizador: sem o nome do serviço de IA.
+          'As perguntas são feitas por uma inteligência artificial.',
           style: _texto,
         ),
         const SizedBox(height: 14),

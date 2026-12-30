@@ -1,10 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/aprender/percebe_screen.dart';
-import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
-import 'package:dondza/features/perfil/domain/numeros_perfil.dart';
+import 'package:dondza/features/progresso/data/repositorio_mapa.dart';
 import 'package:dondza/features/progresso/domain/boletim.dart';
+import 'package:dondza/features/progresso/domain/mapa_mocambique.dart';
 import 'package:dondza/features/progresso/domain/registo_estudo.dart';
 import 'package:dondza/features/progresso/domain/viagem.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -26,52 +27,52 @@ void main() {
   const rota = rotaMocambique;
 
   group('a viagem', () {
-    Viagem com(int xp) => Viagem(xp: xp);
+    Viagem com(int passos) => Viagem(passos: passos);
 
-    test('0 XP: por começar, em Maputo', () {
+    test('0 passos: por começar, em Maputo', () {
       final v = com(0);
       expect(v.porComecar, isTrue);
       expect(v.actual.cidade, 'Maputo');
-      expect(v.textoFalta, 'Faltam 150 XP para Xai-Xai');
+      expect(v.textoFalta, 'Faltam 3 passos para Xai-Xai');
     });
 
-    test('149 XP: ainda em Maputo, a 1 XP', () {
-      final v = com(149);
+    test('2 passos: ainda em Maputo, a 1 passo', () {
+      final v = com(2);
       expect(v.porComecar, isFalse);
       expect(v.actual.cidade, 'Maputo');
-      expect(v.textoFalta, 'Falta 1 XP para Xai-Xai');
+      expect(v.textoFalta, 'Falta 1 passo para Xai-Xai');
       expect(v.conquistada(0), isFalse);
     });
 
-    test('150 XP: chega a Xai-Xai e Maputo fica conquistada', () {
-      final v = com(150);
+    test('3 passos: chega a Xai-Xai e Maputo fica conquistada', () {
+      final v = com(3);
       expect(v.actual.cidade, 'Xai-Xai');
       expect(v.conquistada(0), isTrue);
       expect(v.fraccao, 0);
     });
 
-    test('520 XP: na Beira, a 80 XP de Chimoio', () {
-      final v = com(520);
+    test('10 passos: na Beira, a 2 passos de Chimoio', () {
+      final v = com(10);
       expect(v.actual.cidade, 'Beira');
-      expect(v.descricao, 'Estás na Beira, faltam 80 XP para Chimoio');
-      expect(v.fraccao, closeTo(70 / 150, 1e-9));
+      expect(v.descricao, 'Estás na Beira, faltam 2 passos para Chimoio');
+      expect(v.fraccao, closeTo(1 / 3, 1e-9));
     });
 
-    test('600 XP: Chimoio', () {
-      expect(com(600).actual.cidade, 'Chimoio');
-      expect(com(600).descricao, startsWith('Estás em Chimoio'));
+    test('12 passos: Chimoio', () {
+      expect(com(12).actual.cidade, 'Chimoio');
+      expect(com(12).descricao, startsWith('Estás em Chimoio'));
     });
 
-    test('1350 XP: Pemba, falta a última etapa', () {
-      final v = com(1350);
+    test('27 passos: Pemba, falta a última etapa', () {
+      final v = com(27);
       expect(v.actual.cidade, 'Pemba');
       expect(v.seguinte, isNull);
       expect(v.completa, isFalse);
-      expect(v.textoFalta, 'Faltam 150 XP para acabar a viagem');
+      expect(v.textoFalta, 'Faltam 3 passos para acabar a viagem');
     });
 
-    test('5000 XP: viagem completa, tudo conquistado', () {
-      final v = com(5000);
+    test('100 passos: viagem completa, tudo conquistado', () {
+      final v = com(100);
       expect(v.completa, isTrue);
       expect(v.actual.cidade, 'Pemba');
       expect(v.fraccao, 1);
@@ -85,9 +86,9 @@ void main() {
       expect(rota.first.cidade, 'Maputo');
       expect(rota.last.cidade, 'Pemba');
       for (final (i, paragem) in rota.indexed) {
-        expect(paragem.xpParaChegar, i * RegrasViagem.xpPorEtapa);
+        expect(paragem.passosParaChegar, i * RegrasViagem.passosPorEtapa);
       }
-      expect(com(-5).xp, 0);
+      expect(com(-5).passos, 0);
     });
 
     test('uma capital por província, sem repetir', () {
@@ -176,27 +177,27 @@ void main() {
     Future<void> abrir(
       WidgetTester tester, {
       List<Override> mais = const [],
+
+      /// Os passos da viagem: 10 é a Beira.
+      int passos = 10,
     }) async {
       await pumpDondza(
         tester,
         Rotas.progresso,
-        overrides: [...sessao(), ...quizPng(), ...mais],
+        overrides: [...sessao(), ...quizPng(), ...comPassos(passos), ...mais],
       );
       await settleImages(tester);
     }
 
-    testWidgets('com 520 XP: o mapa, a Beira e os lápis', (tester) async {
+    testWidgets('com 10 passos: o mapa, a Beira e os lápis', (tester) async {
       final semantica = tester.ensureSemantics();
-      await abrir(
-        tester,
-        mais: [...comXp(520), ...comRegisto(registoExemplo())],
-      );
+      await abrir(tester, mais: comRegisto(registoExemplo()));
       expect(
-        find.bySemanticsLabel('Estás na Beira, faltam 80 XP para Chimoio'),
+        find.bySemanticsLabel('Estás na Beira, faltam 2 passos para Chimoio'),
         findsOneWidget,
       );
       expect(find.text('Beira'), findsOneWidget);
-      expect(find.text('Faltam 80 XP para Chimoio'), findsOneWidget);
+      expect(find.text('Faltam 2 passos para Chimoio'), findsOneWidget);
       expect(find.text('Chegaste à'), findsOneWidget);
       // A cidade actual não leva nome no mapa; as outras levam.
       expect(find.text('Chimoio'), findsOneWidget);
@@ -253,10 +254,10 @@ void main() {
     });
 
     testWidgets('conta nova: a viagem por começar e «Partir»', (tester) async {
-      await abrir(tester, mais: comXp(0));
+      await abrir(tester, passos: 0);
       expect(find.text('A viagem começa em Maputo'), findsOneWidget);
       expect(
-        find.text('Cada 150 XP abre uma província, até Pemba.'),
+        find.text('Cada 3 passos abrem uma província, até Pemba.'),
         findsOneWidget,
       );
       expect(find.textContaining('esta semana'), findsNothing);
@@ -269,40 +270,43 @@ void main() {
 
     testWidgets('com a viagem completa', (tester) async {
       final semantica = tester.ensureSemantics();
-      await abrir(tester, mais: comXp(5000));
+      await abrir(tester, passos: 100);
       expect(find.text('Viagem completa!'), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('^Viagem completa')), findsWidgets);
       semantica.dispose();
     });
 
-    testWidgets('sem rede: «Tentar outra vez» volta a pedir o XP', (
+    testWidgets('sem rede: «Tentar outra vez» volta a ler o mapa', (
       tester,
     ) async {
-      final numeros = _NumerosSemRede();
+      var semRede = true;
+      final mapa = carregarMapa();
       await abrir(
         tester,
-        mais: [repositorioNumerosProvider.overrideWithValue(numeros)],
+        mais: [
+          mapaMocambiqueProvider.overrideWith((_) async {
+            if (semRede) throw const SocketException('Sem rede');
+            return mapa;
+          }),
+        ],
       );
       expect(find.text('Tentar outra vez'), findsOneWidget);
-      numeros.semRede = false;
+      semRede = false;
       await tester.tap(find.text('Tentar outra vez'));
       await settleImages(tester);
       expect(find.text('Beira'), findsOneWidget);
     });
 
-    for (final xp in [0, 520]) {
-      testWidgets('$xp XP a 360×640 com letra a 130 %', (tester) async {
-        await abrir(
-          tester,
-          mais: [...comXp(xp), ...comRegisto(registoBoletim())],
-        );
+    for (final passos in [0, 10]) {
+      testWidgets('$passos passos a 360×640 com letra a 130 %', (tester) async {
+        await abrir(tester, passos: passos, mais: comRegisto(registoBoletim()));
         tester.view.physicalSize = const Size(360, 640) * 3;
         tester.view.devicePixelRatio = 3;
         tester.platformDispatcher.textScaleFactorTestValue = 1.3;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await settleImages(tester);
         expect(tester.takeException(), isNull);
-        if (xp == 0) {
+        if (passos == 0) {
           expect(
             tester.getRect(find.text('Partir')).bottom,
             lessThanOrEqualTo(640),
@@ -313,18 +317,9 @@ void main() {
   });
 }
 
-/// Sem rede até se mandar o contrário.
-class _NumerosSemRede implements RepositorioNumeros {
-  var semRede = true;
-
-  @override
-  Future<NumerosPerfil> ler() async {
-    if (semRede) throw const SocketException('Sem rede');
-    return const NumerosPerfil(
-      diasSeguidos: 0,
-      xp: 520,
-      lugarLiga: 1,
-      medalhas: [],
-    );
-  }
-}
+/// O mapa de Moçambique, lido do ficheiro da app.
+/// (Síncrono: um ficheiro lido com await dentro de testWidgets não acaba.)
+MapaMocambique carregarMapa() => MapaMocambique.fromJson(
+  jsonDecode(File('assets/data/mundo/mapa_mocambique.json').readAsStringSync())
+      as Map<String, Object?>,
+);

@@ -18,7 +18,7 @@
      ],
      "certa": 1,
      "explicacao": "2 × 3 = 6, e 5 + 6 = 11.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -31,7 +31,7 @@
      ],
      "certa": 0,
      "explicacao": "Primeiro o parêntese: 7 × 3 = 21.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -44,7 +44,7 @@
      ],
      "certa": 2,
      "explicacao": "4 × 2 = 8, e 20 − 8 = 12.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -57,7 +57,7 @@
      ],
      "certa": 0,
      "explicacao": "18 ÷ 3 = 6, e 6 + 3 = 9.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -70,7 +70,7 @@
      ],
      "certa": 2,
      "explicacao": "Primeiro o parêntese: 2 × 5 = 10.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -83,7 +83,7 @@
      ],
      "certa": 3,
      "explicacao": "Dividir vem antes de somar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -96,7 +96,7 @@
      ],
      "certa": 2,
      "explicacao": "Primeiro o parêntese: 18 ÷ 6 = 3.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -109,7 +109,7 @@
      ],
      "certa": 1,
      "explicacao": "Primeiro o parêntese: 30 − 15 = 15.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -122,7 +122,7 @@
      ],
      "certa": 1,
      "explicacao": "6 ÷ 6 = 1, e 6 + 1 = 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -135,7 +135,7 @@
      ],
      "certa": 0,
      "explicacao": "10 × 10 = 100, e 100 − 100 = 0.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -148,7 +148,7 @@
      ],
      "certa": 1,
      "explicacao": "Da esquerda para a direita: 10 + 3 = 13.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -161,7 +161,7 @@
      ],
      "certa": 3,
      "explicacao": "20 − 3 = 17.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -174,7 +174,7 @@
      ],
      "certa": 3,
      "explicacao": "12 + 10 = 22.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -187,7 +187,7 @@
      ],
      "certa": 0,
      "explicacao": "30 dos pães mais 25 do sumo: 55 MT.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -200,7 +200,7 @@
      ],
      "certa": 2,
      "explicacao": "Da esquerda para a direita: 6 × 2 = 12.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -256,7 +256,7 @@
      ],
      "certa": 2,
      "explicacao": "Parte de −2 e anda 7 para a frente.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -269,7 +269,7 @@
      ],
      "certa": 0,
      "explicacao": "Tiras 3 e chegas a 0. Faltam tirar 5.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -282,7 +282,7 @@
      ],
      "certa": 2,
      "explicacao": "É o que está mais perto de zero.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -295,7 +295,7 @@
      ],
      "certa": 0,
      "explicacao": "É o que está mais longe, abaixo de zero.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -308,7 +308,7 @@
      ],
      "certa": 3,
      "explicacao": "Um número mais o seu simétrico dá zero.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -321,7 +321,7 @@
      ],
      "certa": 1,
      "explicacao": "Já estavas abaixo de zero e desces mais 3.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -334,7 +334,7 @@
      ],
      "certa": 1,
      "explicacao": "Menos com menos dá mais: 5 + 3 = 8.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -347,7 +347,7 @@
      ],
      "certa": 1,
      "explicacao": "Sinais diferentes: o resultado é negativo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -360,7 +360,7 @@
      ],
      "certa": 3,
      "explicacao": "−2 + 9 = 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -373,7 +373,7 @@
      ],
      "certa": 1,
      "explicacao": "Está à mesma distância do zero, do outro lado.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -386,7 +386,7 @@
      ],
      "certa": 0,
      "explicacao": "A ordem é −3, −2, −1.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -399,7 +399,7 @@
      ],
      "certa": 2,
      "explicacao": "Sinais iguais: o resultado é positivo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -412,7 +412,7 @@
      ],
      "certa": 0,
      "explicacao": "Sinais diferentes: o resultado é negativo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -425,7 +425,7 @@
      ],
      "certa": 3,
      "explicacao": "−50 + 30 = −20.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -438,7 +438,7 @@
      ],
      "certa": 2,
      "explicacao": "Menos com menos dá mais: −1 + 1 = 0.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -494,7 +494,7 @@
      ],
      "certa": 3,
      "explicacao": "5 × 5 = 25.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -507,7 +507,7 @@
      ],
      "certa": 0,
      "explicacao": "7 × 7 = 49.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -520,7 +520,7 @@
      ],
      "certa": 1,
      "explicacao": "10 × 10 = 100.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -533,7 +533,7 @@
      ],
      "certa": 3,
      "explicacao": "1 × 1 = 1.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -546,7 +546,7 @@
      ],
      "certa": 2,
      "explicacao": "É o 8 vezes ele próprio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -559,7 +559,7 @@
      ],
      "certa": 1,
      "explicacao": "0 × 0 = 0.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -572,7 +572,7 @@
      ],
      "certa": 2,
      "explicacao": "12 × 12 = 144.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -585,7 +585,7 @@
      ],
      "certa": 1,
      "explicacao": "4 + 9 = 13.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -598,7 +598,7 @@
      ],
      "certa": 3,
      "explicacao": "6 × 6 = 36.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -611,7 +611,7 @@
      ],
      "certa": 1,
      "explicacao": "8 × 8 = 64.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -624,7 +624,7 @@
      ],
      "certa": 0,
      "explicacao": "81 − 1 = 80.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -637,7 +637,7 @@
      ],
      "certa": 0,
      "explicacao": "Primeiro o parêntese: 5² = 25.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -650,7 +650,7 @@
      ],
      "certa": 2,
      "explicacao": "−4 × (−4) = 16. Sinais iguais dão mais.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -663,7 +663,7 @@
      ],
      "certa": 2,
      "explicacao": "Primeiro o quadrado: 3 × 4 = 12.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -676,7 +676,7 @@
      ],
      "certa": 3,
      "explicacao": "20 × 20 = 400.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -712,7 +712,7 @@
      ],
      "certa": 1,
      "explicacao": "9 × 9 = 81.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -725,7 +725,7 @@
      ],
      "certa": 2,
      "explicacao": "10 × 10 = 100.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -738,7 +738,7 @@
      ],
      "certa": 3,
      "explicacao": "6 × 6 = 36.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -751,7 +751,7 @@
      ],
      "certa": 0,
      "explicacao": "1 × 1 = 1.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -764,7 +764,7 @@
      ],
      "certa": 3,
      "explicacao": "0 × 0 = 0.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -777,7 +777,7 @@
      ],
      "certa": 2,
      "explicacao": "12 × 12 = 144.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -790,7 +790,7 @@
      ],
      "certa": 1,
      "explicacao": "4 + 3 = 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -803,7 +803,7 @@
      ],
      "certa": 0,
      "explicacao": "8 × 8 = 64.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -816,7 +816,7 @@
      ],
      "certa": 3,
      "explicacao": "√9 = 3, e 2 × 3 = 6.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -829,7 +829,7 @@
      ],
      "certa": 0,
      "explicacao": "11 × 11 = 121.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -842,7 +842,7 @@
      ],
      "certa": 2,
      "explicacao": "8 − 2 = 6.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -855,7 +855,7 @@
      ],
      "certa": 3,
      "explicacao": "Primeiro o parêntese: √25 = 5.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -868,7 +868,7 @@
      ],
      "certa": 1,
      "explicacao": "7² = 49 e 8² = 64.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -881,7 +881,7 @@
      ],
      "certa": 2,
      "explicacao": "20 × 20 = 400.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -894,7 +894,7 @@
      ],
      "certa": 1,
      "explicacao": "A raiz desfaz o quadrado.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -950,7 +950,7 @@
      ],
      "certa": 0,
      "explicacao": "12 − 5 = 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -963,7 +963,7 @@
      ],
      "certa": 2,
      "explicacao": "9 + 3 = 12.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -976,7 +976,7 @@
      ],
      "certa": 1,
      "explicacao": "18 ÷ 2 = 9.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -989,7 +989,7 @@
      ],
      "certa": 0,
      "explicacao": "Só zero vezes 5 dá zero.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -1002,7 +1002,7 @@
      ],
      "certa": 1,
      "explicacao": "21 ÷ 3 = 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -1015,7 +1015,7 @@
      ],
      "certa": 3,
      "explicacao": "32 ÷ 2 = 16.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -1028,7 +1028,7 @@
      ],
      "certa": 3,
      "explicacao": "5 × 4 = 20.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1041,7 +1041,7 @@
      ],
      "certa": 3,
      "explicacao": "3x = 12, por isso x = 4.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1054,7 +1054,7 @@
      ],
      "certa": 1,
      "explicacao": "2x = 10, por isso x = 5.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1067,7 +1067,7 @@
      ],
      "certa": 2,
      "explicacao": "3 − 8 = −5.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1080,7 +1080,7 @@
      ],
      "certa": 0,
      "explicacao": "Fica 2x = 8, e depois x = 4.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1093,7 +1093,7 @@
      ],
      "certa": 0,
      "explicacao": "10 − 6 = 4.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1106,7 +1106,7 @@
      ],
      "certa": 2,
      "explicacao": "x + 1 = 5, por isso x = 4.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -1119,7 +1119,7 @@
      ],
      "certa": 3,
      "explicacao": "Tiras 2x dos dois lados: 2x = 10.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -1132,7 +1132,7 @@
      ],
      "certa": 1,
      "explicacao": "2 × 3 + 1 = 7.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],

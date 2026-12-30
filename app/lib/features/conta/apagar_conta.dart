@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
 import '../../core/conta/controlador_conta.dart';
+import '../../core/conta/repositorio_conta.dart';
 import '../../core/definicoes/repositorio_definicoes.dart';
 import '../bandeiras/data/repositorio_progresso_bandeiras.dart';
 import '../caminho/controlador_caminho.dart';
@@ -50,10 +51,11 @@ final List<ProviderOrFamily> _estadosGuardados = [
 ];
 
 extension ApagarConta on WidgetRef {
-  /// ApagarConta: desmarca o lembrete, apaga a fotografia e tudo o que está
-  /// guardado no telemóvel, e termina a sessão. Com servidor, a conta
-  /// apaga-se primeiro lá (perfil, progresso, pontos e documentos).
+  /// ApagarConta: apaga primeiro no servidor (sem rede, lança e não se
+  /// apaga nada); depois desmarca o lembrete, apaga a fotografia e tudo o
+  /// que está guardado no telemóvel, e termina a sessão.
   Future<void> apagarConta() async {
+    await read(repositorioContaProvider).apagar();
     await semFalhar(read(servicoLembretesProvider).cancelar);
     if (read(contaProvider).perfil?.fotografia case final foto?) {
       try {

@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/dados_mundo.dart';
+import '../support/pacote_por_rever.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -429,8 +430,13 @@ void main() {
     expect(repo.embarcou, isFalse);
     await repo.marcarEmbarque();
     expect(repo.embarcou, isTrue);
-    // Ainda nenhum foi revisto: em produção não aparece nenhum.
-    expect(await RepositorioMundoLocal(null, null, true).lugares(), isEmpty);
+    // Em produção só aparecem os revistos: todos (o professor reviu-os)…
+    expect(await RepositorioMundoLocal(null, null, true).lugares(), isNotEmpty);
+    // …e nenhum, se ainda estivessem por rever.
+    expect(
+      await RepositorioMundoLocal(null, PacotePorRever(), true).lugares(),
+      isEmpty,
+    );
   });
 
   test('os quatro continentes têm contorno', () async {

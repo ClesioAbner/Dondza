@@ -14,7 +14,7 @@
           "opcoes": ["Mutota", "Gungunhana", "Samora Machel", "Eduardo Mondlane"],
           "correta": 1,
           "explicacao": "Gungunhana governou o Estado de Gaza até ser capturado pelos portugueses, em 1895.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "Gungunhana foi capturado em Chaimite, em 1895.",
           "correta": true,
           "explicacao": "Foi preso em Chaimite e levado para o exílio nos Açores, onde morreu.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["Conferência de Lisboa", "Conferência de Paris", "Conferência de Berlim", "Conferência de Londres"],
           "correta": 2,
           "explicacao": "Na Conferência de Berlim, as potências europeias acordaram regras para ocupar territórios africanos.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["machambas", "prazos", "aldeamentos", "feiras"],
           "correta": 1,
           "explicacao": "Os prazos da Coroa eram grandes terras entregues a colonos, que cobravam tributos às populações locais.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["nacionalizadas", "cooperativas", "municipais", "majestáticas"],
           "correta": 3,
           "explicacao": "As companhias majestáticas, como a do Niassa e a de Moçambique, governavam territórios em nome de Portugal.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["Eduardo Mondlane", "Samora Machel", "Joaquim Chissano", "Marcelino dos Santos"],
           "correta": 0,
           "explicacao": "Eduardo Mondlane liderou a FRELIMO desde a fundação, em 1962, até à sua morte, em 1969.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "A FRELIMO foi fundada em 1962, em Dar es Salaam.",
           "correta": true,
           "explicacao": "Nasceu a 25 de junho de 1962, na Tanzânia, da união de três movimentos nacionalistas.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["1962", "1964", "1975", "1969"],
           "correta": 1,
           "explicacao": "A luta armada começou a 25 de setembro de 1964, com o ataque ao posto de Chai, em Cabo Delgado.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["Roma", "Nkomati", "Lusaka", "Lancaster"],
           "correta": 2,
           "explicacao": "Em Lusaka, o governo português e a FRELIMO acordaram a transição para a independência.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-med-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["Joaquim Chissano", "Armando Guebuza", "Alberto Chipande", "Samora Machel"],
           "correta": 3,
           "explicacao": "Depois da morte de Mondlane, em 1969, Samora Machel tornou-se presidente da FRELIMO em 1970.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

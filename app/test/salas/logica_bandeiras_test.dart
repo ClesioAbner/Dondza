@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/dados_salas.dart';
+import '../support/pacote_por_rever.dart';
 
 /// O Duelo de bandeiras com cultura e carimbo (`10-batalha-de-bandeiras`),
 /// os lugares de Moçambique nas perguntas misturadas e os créditos das
@@ -195,10 +196,10 @@ void main() {
       expect(correcao.certa, isTrue);
     });
 
-    test('sem lugares (ainda nenhum revisto), só as do banco', () async {
+    test('sem lugares revistos, só as do banco', () async {
       final quiz = RepositorioQuizLocal(
         sorte: Random(3),
-        lugares: RepositorioMundoLocal(null, null, true).lugares,
+        lugares: RepositorioMundoLocal(null, PacotePorRever(), true).lugares,
       );
       final ronda = await quiz.novaRonda(const FonteMistura(10));
       expect(ronda, hasLength(10));
@@ -207,7 +208,8 @@ void main() {
   });
 
   test('os créditos das fotografias, revistas ou não', () async {
-    final mundo = RepositorioMundoLocal(null, null, true);
+    // Mesmo com tudo por rever, os créditos estão todos.
+    final mundo = RepositorioMundoLocal(null, PacotePorRever(), true);
     expect(await mundo.lugares(), isEmpty);
     final creditos = await mundo.creditos();
     // As fotografias dos 34 lugares e as das perguntas, cada autor uma

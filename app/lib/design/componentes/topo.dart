@@ -142,3 +142,41 @@ class TituloAba extends StatelessWidget {
     );
   }
 }
+
+/// O topo dos ecrãs de conta (Editar perfil, Privacidade e termos): a
+/// seta e, logo a seguir, o título em 28/800.
+class TopoTitulo extends StatelessWidget {
+  const TopoTitulo(this.titulo, {super.key, required this.onVoltar});
+
+  final String titulo;
+  final VoidCallback onVoltar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Margem.ecra - Topo.recuo,
+        8,
+        Margem.ecra,
+        4,
+      ),
+      child: Row(
+        children: [
+          BotaoIcone(icone: Icones.voltar, rotulo: 'Voltar', onTap: onVoltar),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                titulo,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Letra.tituloAba.copyWith(fontSize: 28),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

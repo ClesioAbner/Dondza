@@ -18,7 +18,7 @@
      ],
      "certa": 1,
      "explicacao": "«Feio» é o contrário.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -31,7 +31,7 @@
      ],
      "certa": 3,
      "explicacao": "Um copo cheio, um copo vazio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -44,7 +44,7 @@
      ],
      "certa": 2,
      "explicacao": "«Acabar» é o contrário.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -57,7 +57,7 @@
      ],
      "certa": 1,
      "explicacao": "«Trepar» é quase o mesmo que «subir».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -70,7 +70,7 @@
      ],
      "certa": 3,
      "explicacao": "«Às vezes» fica a meio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -83,7 +83,7 @@
      ],
      "certa": 0,
      "explicacao": "É o sítio onde se habita.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -96,7 +96,7 @@
      ],
      "certa": 0,
      "explicacao": "«Velho» é parecido com «antigo».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -109,7 +109,7 @@
      ],
      "certa": 1,
      "explicacao": "«Atrapalhar» é o contrário.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -122,7 +122,7 @@
      ],
      "certa": 2,
      "explicacao": "«Valentia» diz o mesmo que «coragem».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -135,7 +135,7 @@
      ],
      "certa": 3,
      "explicacao": "«Calmo» é o contrário.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -148,7 +148,7 @@
      ],
      "certa": 2,
      "explicacao": "Os outros pares dizem o mesmo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -161,7 +161,7 @@
      ],
      "certa": 0,
      "explicacao": "Os outros pares dizem o contrário.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -174,7 +174,7 @@
      ],
      "certa": 1,
      "explicacao": "«Abundante» é o contrário.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -187,7 +187,7 @@
      ],
      "certa": 0,
      "explicacao": "«Deixar» e «autorizar» dizem o mesmo que «permitir».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -200,7 +200,7 @@
      ],
      "certa": 2,
      "explicacao": "«Largo» é outra coisa: é o contrário de estreito.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -256,7 +256,7 @@
      ],
      "certa": 3,
      "explicacao": "É uma coisa.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -269,7 +269,7 @@
      ],
      "certa": 1,
      "explicacao": "É uma acção.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -282,7 +282,7 @@
      ],
      "certa": 0,
      "explicacao": "Diz como alguém está.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -295,7 +295,7 @@
      ],
      "certa": 0,
      "explicacao": "É o que o Nelson fez.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -308,7 +308,7 @@
      ],
      "certa": 2,
      "explicacao": "É o nome de uma só cidade. Leva maiúscula.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -321,7 +321,7 @@
      ],
      "certa": 2,
      "explicacao": "Diz como está a sopa.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -334,7 +334,7 @@
      ],
      "certa": 3,
      "explicacao": "Serve para qualquer escola.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -347,7 +347,7 @@
      ],
      "certa": 1,
      "explicacao": "As palavras em -al fazem -ais.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -360,7 +360,7 @@
      ],
      "certa": 1,
      "explicacao": "Como «cão», que faz «cães».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -373,7 +373,7 @@
      ],
      "certa": 3,
      "explicacao": "O actor, a actriz.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -386,7 +386,7 @@
      ],
      "certa": 0,
      "explicacao": "«As raparigas» é plural.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -399,7 +399,7 @@
      ],
      "certa": 2,
      "explicacao": "«Ela» é um pronome.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -412,7 +412,7 @@
      ],
      "certa": 0,
      "explicacao": "«Cardume» é um nome colectivo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -425,7 +425,7 @@
      ],
      "certa": 3,
      "explicacao": "«Enxame» é um nome colectivo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -438,7 +438,7 @@
      ],
      "certa": 1,
      "explicacao": "É um adjectivo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -492,7 +492,7 @@
      ],
      "certa": 2,
      "explicacao": "É tempo que já passou.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -505,7 +505,7 @@
      ],
      "certa": 2,
      "explicacao": "É um sítio para onde vais: a + a.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -518,7 +518,7 @@
      ],
      "certa": 0,
      "explicacao": "É tempo que já passou.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -531,7 +531,7 @@
      ],
      "certa": 3,
      "explicacao": "É um sítio para onde foste: a + a.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -544,7 +544,7 @@
      ],
      "certa": 0,
      "explicacao": "É tempo que já passou.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -557,7 +557,7 @@
      ],
      "certa": 1,
      "explicacao": "«Há» quer dizer que existe.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -570,7 +570,7 @@
      ],
      "certa": 2,
      "explicacao": "Nas horas usa-se «às»: às dez, às onze.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -583,7 +583,7 @@
      ],
      "certa": 3,
      "explicacao": "Por isso leva H.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -596,7 +596,7 @@
      ],
      "certa": 0,
      "explicacao": "A preposição «a» com o artigo «a».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -609,7 +609,7 @@
      ],
      "certa": 1,
      "explicacao": "É tempo que já passou.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -622,7 +622,7 @@
      ],
      "certa": 0,
      "explicacao": "«Há» quer dizer que existem. Nunca é «hão».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -635,7 +635,7 @@
      ],
      "certa": 1,
      "explicacao": "É tempo que ainda vai passar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -648,7 +648,7 @@
      ],
      "certa": 2,
      "explicacao": "Dei a + a professora.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -661,7 +661,7 @@
      ],
      "certa": 3,
      "explicacao": "É distância, não é tempo que passou.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -674,7 +674,7 @@
      ],
      "certa": 3,
      "explicacao": "Há dois anos, faz dois anos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -709,7 +709,7 @@
      ],
      "certa": 3,
      "explicacao": "es-CO-la.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -722,7 +722,7 @@
      ],
      "certa": 0,
      "explicacao": "ja-NE-la.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -735,7 +735,7 @@
      ],
      "certa": 2,
      "explicacao": "fe-LIZ.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -748,7 +748,7 @@
      ],
      "certa": 1,
      "explicacao": "MÚ-si-ca.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -761,7 +761,7 @@
      ],
      "certa": 3,
      "explicacao": "Escreve-se «café».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -774,7 +774,7 @@
      ],
      "certa": 3,
      "explicacao": "com-pu-ta-dor.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -787,7 +787,7 @@
      ],
      "certa": 0,
      "explicacao": "Como em «café» e «jornal».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -800,7 +800,7 @@
      ],
      "certa": 3,
      "explicacao": "Como em «cadeira» e «lápis».",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -813,7 +813,7 @@
      ],
      "certa": 1,
      "explicacao": "jor-NAL: a última é a mais forte.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -826,7 +826,7 @@
      ],
      "certa": 2,
      "explicacao": "ca-DEI-ra: a penúltima é a mais forte.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -839,7 +839,7 @@
      ],
      "certa": 0,
      "explicacao": "É esdrúxula: MÉ-di-co.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -852,7 +852,7 @@
      ],
      "certa": 1,
      "explicacao": "ÁR-vo-re.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -865,7 +865,7 @@
      ],
      "certa": 1,
      "explicacao": "ma-te-MÁ-ti-ca: a antepenúltima é a mais forte.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -878,7 +878,7 @@
      ],
      "certa": 2,
      "explicacao": "Médico, sábado, árvore: levam sempre.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -891,7 +891,7 @@
      ],
      "certa": 0,
      "explicacao": "«Avó» tem o som aberto e «avô» tem o som fechado.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -953,7 +953,7 @@
      ],
      "certa": 1,
      "explicacao": "Quem perdeu? O Ivan.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -966,7 +966,7 @@
      ],
      "certa": 2,
      "explicacao": "A resposta é o sujeito.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -979,7 +979,7 @@
      ],
      "certa": 3,
      "explicacao": "São os dois que estudam.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -992,7 +992,7 @@
      ],
      "certa": 0,
      "explicacao": "O verbo vai para o plural com o sujeito.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -1005,7 +1005,7 @@
      ],
      "certa": 1,
      "explicacao": "Eu canto, tu cantas, ele canta.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -1018,7 +1018,7 @@
      ],
      "certa": 0,
      "explicacao": "É o verbo e o que vem com ele.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1031,7 +1031,7 @@
      ],
      "certa": 2,
      "explicacao": "Eu e tu somos nós.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1044,7 +1044,7 @@
      ],
      "certa": 1,
      "explicacao": "«As chuvas» é plural: elas chegaram.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1057,7 +1057,7 @@
      ],
      "certa": 3,
      "explicacao": "É o verbo que diz o que se faz.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1070,7 +1070,7 @@
      ],
      "certa": 0,
      "explicacao": "Quem ladra? O cão da vizinha.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1083,7 +1083,7 @@
      ],
      "certa": 1,
      "explicacao": "É o verbo e o que vem com ele.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -1096,7 +1096,7 @@
      ],
      "certa": 3,
      "explicacao": "Quem chegou? Os meus primos. O sujeito pode vir no fim.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -1109,7 +1109,7 @@
      ],
      "certa": 1,
      "explicacao": "O verbo «comemos» mostra que somos nós.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -1122,7 +1122,7 @@
      ],
      "certa": 2,
      "explicacao": "Ninguém faz a acção de chover.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -1135,7 +1135,7 @@
      ],
      "certa": 3,
      "explicacao": "«A gente» pede o verbo no singular.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],

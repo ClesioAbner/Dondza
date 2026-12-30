@@ -2,6 +2,7 @@ import '../core/nivel_trilha.dart';
 import '../features/caminho/domain/caminho.dart';
 import '../features/disciplinas/domain/disciplina.dart';
 import '../features/estudo/domain/documento.dart';
+import '../features/legal/texto_legal.dart';
 
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã no
 /// design (o mesmo nome dos goldens em `test/golden/goldens/`).
@@ -20,6 +21,9 @@ abstract final class Rotas {
   // Textos legais (com ou sem sessão)
   static const termos = '/legal/termos'; // Termos
   static const politicaPrivacidade = '/legal/privacidade'; // Política
+  static const pastaLegal = '/legal/';
+  static const legalSegmento = '$pastaLegal:texto'; // 7-politica
+  static String legal(TextoLegal texto) => '$pastaLegal${texto.nome}';
 
   // Disciplinas (fluxo 3): Outras → D_xxx → Q_xxx; D_geo → Geo…
   static const disciplinas = '/disciplinas'; // Outras
@@ -139,12 +143,17 @@ abstract final class Rotas {
   // Perfil (ecrã inteiro, por cima das abas)
   static const medalhas = '/perfil/medalhas'; // Medalhas
   static const editarPerfil = '/perfil/editar'; // EditarPerfil, ClasseEditar
+  static const avatar = '/perfil/avatar'; // 6-escolher-avatar
+
+  /// O avatar na primeira vez em Jogar, com «Agora não».
+  static const primeiraVez = 'primeira';
+  static const avatarPrimeiraVez = '$avatar?$primeiraVez=1';
   static const relatorio = '/perfil/relatorio'; // Relatorio
   static const definicoes = '/perfil/definicoes'; // Definicoes
   static const privacidade = '/perfil/definicoes/privacidade'; // Privacidade
   static const creditos = '/perfil/definicoes/privacidade/creditos';
+  static const bloqueadas = '/perfil/definicoes/privacidade/bloqueadas';
   static const apagarConta = '/perfil/definicoes/apagar'; // ApagarConta
-  static const contaApagada = '/conta-apagada'; // ContaApagada
 
   // Jogar (ecrã inteiro, por cima das abas)
   static const sozinho = '/jogar/sozinho'; // 11-sozinho

@@ -75,13 +75,12 @@ void main() {
     expect(ids, contains('ingles-ini-1-01'));
   });
 
-  test('na versão da loja, um passo sem 10 revistas não abre', () {
+  test('na versão da loja, as perguntas revistas abrem o passo', () {
     final loja = _regras(soRevistas: true);
     final passo = _ler('ingles').passo(NivelTrilha.iniciante, 1)!;
-    // Nenhuma pergunta foi revista por um professor ainda.
-    expect(passo.visiveis(loja), isEmpty);
-    expect(passo.pronto(loja), isFalse);
-    expect(passo.pronto(regras), isTrue);
+    // O banco foi revisto pelo professor (2026-12-30).
+    expect(passo.visiveis(loja), passo.visiveis(regras));
+    expect(passo.pronto(loja), isTrue);
   });
 
   group('escolherMarra', () {

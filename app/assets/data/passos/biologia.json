@@ -18,7 +18,7 @@
      ],
      "certa": 2,
      "explicacao": "Mostra por onde passa a energia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -31,7 +31,7 @@
      ],
      "certa": 3,
      "explicacao": "Como a impala e a cabra.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -44,7 +44,7 @@
      ],
      "certa": 1,
      "explicacao": "Como o leão.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -57,7 +57,7 @@
      ],
      "certa": 0,
      "explicacao": "Quase sempre é uma planta.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -70,7 +70,7 @@
      ],
      "certa": 2,
      "explicacao": "Como o porco e as pessoas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -83,7 +83,7 @@
      ],
      "certa": 2,
      "explicacao": "É o começo de quase todas as cadeias.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -96,7 +96,7 @@
      ],
      "certa": 1,
      "explicacao": "A seta vai do rato para a cobra.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -109,7 +109,7 @@
      ],
      "certa": 3,
      "explicacao": "Fungos e bactérias devolvem os nutrientes à terra.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -122,7 +122,7 @@
      ],
      "certa": 0,
      "explicacao": "Ninguém os come, e comem mais milho.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -135,7 +135,7 @@
      ],
      "certa": 1,
      "explicacao": "Apanha-as com a língua comprida.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -191,7 +191,7 @@
      ],
      "certa": 2,
      "explicacao": "É nas folhas que há mais clorofila.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -204,7 +204,7 @@
      ],
      "certa": 0,
      "explicacao": "É ela que apanha a luz do Sol.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -217,7 +217,7 @@
      ],
      "certa": 2,
      "explicacao": "Quase sempre, da luz do Sol.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -230,7 +230,7 @@
      ],
      "certa": 1,
      "explicacao": "Depois sobe pelo caule até às folhas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -243,7 +243,7 @@
      ],
      "certa": 1,
      "explicacao": "Entra pelas folhas.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -256,7 +256,7 @@
      ],
      "certa": 0,
      "explicacao": "Produz glicose, que é um açúcar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -269,7 +269,7 @@
      ],
      "certa": 1,
      "explicacao": "Sem luz não há energia.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -282,7 +282,7 @@
      ],
      "certa": 3,
      "explicacao": "É lá que está a clorofila.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -295,7 +295,7 @@
      ],
      "certa": 3,
      "explicacao": "Abrem e fecham.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -308,7 +308,7 @@
      ],
      "certa": 2,
      "explicacao": "As algas também têm clorofila.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -344,7 +344,7 @@
      ],
      "certa": 1,
      "explicacao": "A saliva começa logo a trabalhar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -357,7 +357,7 @@
      ],
      "certa": 2,
      "explicacao": "Começa a desfazer o amido.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -370,7 +370,7 @@
      ],
      "certa": 1,
      "explicacao": "Pedaços pequenos digerem-se melhor.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -383,7 +383,7 @@
      ],
      "certa": 0,
      "explicacao": "Pela traqueia passa o ar.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -396,7 +396,7 @@
      ],
      "certa": 2,
      "explicacao": "É muito comprido e está todo dobrado.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -409,7 +409,7 @@
      ],
      "certa": 0,
      "explicacao": "As proteínas ajudam a construir o corpo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -422,7 +422,7 @@
      ],
      "certa": 3,
      "explicacao": "O caju e a goiaba também têm muita.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -435,7 +435,7 @@
      ],
      "certa": 3,
      "explicacao": "O que sobra são as fezes.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -448,7 +448,7 @@
      ],
      "certa": 0,
      "explicacao": "Ajuda a digerir as gorduras.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -461,7 +461,7 @@
      ],
      "certa": 1,
      "explicacao": "O arroz é rico em amido.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -523,7 +523,7 @@
      ],
      "certa": 2,
      "explicacao": "É um músculo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -536,7 +536,7 @@
      ],
      "certa": 2,
      "explicacao": "O oxigénio vem do ar que respiras.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -549,7 +549,7 @@
      ],
      "certa": 3,
      "explicacao": "Os músculos precisam de mais oxigénio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -562,7 +562,7 @@
      ],
      "certa": 0,
      "explicacao": "As artérias levam-no.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -575,7 +575,7 @@
      ],
      "certa": 3,
      "explicacao": "Duas aurículas e dois ventrículos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -588,7 +588,7 @@
      ],
      "certa": 1,
      "explicacao": "É a hemoglobina que o transporta.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -601,7 +601,7 @@
      ],
      "certa": 3,
      "explicacao": "Atacam os micróbios.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -614,7 +614,7 @@
      ],
      "certa": 1,
      "explicacao": "Formam um coágulo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -627,7 +627,7 @@
      ],
      "certa": 0,
      "explicacao": "Quase todas as pessoas têm dois.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -640,7 +640,7 @@
      ],
      "certa": 1,
      "explicacao": "Ligam as artérias às veias.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],
@@ -695,7 +695,7 @@
      ],
      "certa": 2,
      "explicacao": "Todos os seres vivos são feitos de células.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -708,7 +708,7 @@
      ],
      "certa": 3,
      "explicacao": "«Uni» quer dizer um.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -721,7 +721,7 @@
      ],
      "certa": 1,
      "explicacao": "Quase todas são pequenas demais para os nossos olhos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 1
     },
     {
@@ -734,7 +734,7 @@
      ],
      "certa": 0,
      "explicacao": "Funciona como uma porta.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -747,7 +747,7 @@
      ],
      "certa": 2,
      "explicacao": "Usa o açúcar e o oxigénio.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -760,7 +760,7 @@
      ],
      "certa": 0,
      "explicacao": "São as instruções do corpo.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -773,7 +773,7 @@
      ],
      "certa": 3,
      "explicacao": "A bactéria é unicelular.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 2
     },
     {
@@ -786,7 +786,7 @@
      ],
      "certa": 1,
      "explicacao": "Tem também cloroplastos.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -799,7 +799,7 @@
      ],
      "certa": 2,
      "explicacao": "A ordem é célula, tecido, órgão, sistema.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     },
     {
@@ -812,7 +812,7 @@
      ],
      "certa": 0,
      "explicacao": "É lá que estão as mitocôndrias.",
-     "revisto": false,
+     "revisto": true,
      "dificuldade": 3
     }
    ],

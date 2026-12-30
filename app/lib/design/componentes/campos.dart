@@ -7,8 +7,8 @@ import '../medidas.dart';
 
 /// Os campos de escrever do design novo.
 ///
-/// - [CampoTexto]: rótulo de 13 e caixa branca de 52 com contorno de 1,5
-///   (EditarPerfil).
+/// - [CampoTexto]: rótulo de 17 e caixa branca de 56 com contorno de 1,5
+///   (EditarPerfil); [CampoEscolha] tem o mesmo ar e abre uma lista.
 /// - [CampoEmail]: o email, numa caixa de 60 com contorno verde (Email).
 /// - [CampoNome]: o nome, na mesma caixa (Nome).
 /// - [CampoCodigo]: as 6 casas do código enviado por email (Codigo).
@@ -16,19 +16,82 @@ import '../medidas.dart';
 /// Os três da conta não têm rótulo à vista: o título do painel diz o que
 /// escrever, e o leitor de ecrã lê o rótulo.
 
-/// O rótulo por cima de um campo: 13, peso 700.
+/// O rótulo por cima de um campo: 17, peso 700; «(opcional)» sem negrito.
 class _Rotulo extends StatelessWidget {
-  const _Rotulo(this.texto);
+  const _Rotulo(this.texto, {this.opcional = false});
 
   final String texto;
+  final bool opcional;
+
+  static const _estilo = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 17,
+    fontWeight: FontWeight.w700,
+    height: Letra.alturaNormal,
+    color: Cor.texto,
+  );
 
   @override
-  Widget build(BuildContext context) =>
-      ExcludeSemantics(child: Text(texto, style: Letra.contador));
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Text.rich(
+      TextSpan(
+        text: texto,
+        children: [
+          if (opcional)
+            const TextSpan(
+              text: ' (opcional)',
+              style: TextStyle(
+                fontWeight: FontWeight.w400,
+                color: Cor.textoSecundario,
+              ),
+            ),
+        ],
+      ),
+      style: _estilo,
+    ),
+  );
 }
 
-/// Campo de uma linha com rótulo por cima: caixa branca de 52, contorno de
-/// 1,5 (2 e verde quando está a escrever) e o texto a 16 da borda.
+/// A caixa branca dos campos: 56, cantos de 16, contorno de 1,5 (2 e verde
+/// quando está a escrever) e o texto a 16 da borda.
+class _Caixa extends StatelessWidget {
+  const _Caixa({required this.activa, required this.child});
+
+  final bool activa;
+  final Widget child;
+
+  /// O texto fica sempre no mesmo sítio: 1,5 de contorno + 16.
+  static const _recuo = 17.5;
+
+  @override
+  Widget build(BuildContext context) {
+    final contorno = activa
+        ? const BorderSide(color: Cor.verde, width: 2)
+        : const BorderSide(color: CorExtra.contorno, width: 1.5);
+    return Container(
+      height: Altura.botao,
+      alignment: Alignment.centerLeft,
+      padding: EdgeInsets.symmetric(horizontal: _recuo - contorno.width),
+      decoration: BoxDecoration(
+        color: CorExtra.branco,
+        borderRadius: BorderRadius.circular(Raio.campo),
+        border: Border.fromBorderSide(contorno),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// O texto dentro da caixa: 18.
+const _textoCampo = TextStyle(
+  fontFamily: Letra.familia,
+  fontSize: 18,
+  fontWeight: FontWeight.w500,
+  height: Letra.alturaNormal,
+  color: Cor.texto,
+);
+
+/// Campo de uma linha com rótulo por cima (EditarPerfil).
 class CampoTexto extends StatefulWidget {
   const CampoTexto({
     super.key,
@@ -37,6 +100,8 @@ class CampoTexto extends StatefulWidget {
     this.teclado = TextInputType.text,
     this.maiusculas = TextCapitalization.sentences,
     this.onChanged,
+    this.opcional = false,
+    this.filtros,
   });
 
   final String rotulo;
@@ -45,15 +110,18 @@ class CampoTexto extends StatefulWidget {
   final TextCapitalization maiusculas;
   final ValueChanged<String>? onChanged;
 
+  /// Mostra «(opcional)» a seguir ao rótulo.
+  final bool opcional;
+
+  /// O que se pode escrever (o nome: só letras, até 40).
+  final List<TextInputFormatter>? filtros;
+
   @override
   State<CampoTexto> createState() => _EstadoCampoTexto();
 }
 
 class _EstadoCampoTexto extends State<CampoTexto> {
   final _foco = FocusNode();
-
-  /// O texto fica sempre no mesmo sítio: 1,5 de contorno + 16 (HTML).
-  static const _recuo = 17.5;
 
   @override
   void initState() {
@@ -69,27 +137,17 @@ class _EstadoCampoTexto extends State<CampoTexto> {
 
   @override
   Widget build(BuildContext context) {
-    final contorno = _foco.hasFocus
-        ? const BorderSide(color: Cor.verde, width: 2)
-        : const BorderSide(color: CorExtra.contorno, width: 1.5);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Rotulo(widget.rotulo),
-        const SizedBox(height: 6),
+        _Rotulo(widget.rotulo, opcional: widget.opcional),
+        const SizedBox(height: 8),
         // Toda a caixa abre o teclado, não só a linha do texto.
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _foco.requestFocus,
-          child: Container(
-            height: Altura.campo,
-            alignment: Alignment.centerLeft,
-            padding: EdgeInsets.symmetric(horizontal: _recuo - contorno.width),
-            decoration: BoxDecoration(
-              color: CorExtra.branco,
-              borderRadius: BorderRadius.circular(Raio.campo),
-              border: Border.fromBorderSide(contorno),
-            ),
+          child: _Caixa(
+            activa: _foco.hasFocus,
             child: Semantics(
               label: widget.rotulo,
               child: TextField(
@@ -97,10 +155,62 @@ class _EstadoCampoTexto extends State<CampoTexto> {
                 focusNode: _foco,
                 keyboardType: widget.teclado,
                 textCapitalization: widget.maiusculas,
+                inputFormatters: widget.filtros,
                 onChanged: widget.onChanged,
-                style: Letra.botao.copyWith(fontWeight: FontWeight.w500),
+                style: _textoCampo,
                 cursorColor: Cor.verde,
                 decoration: const InputDecoration.collapsed(hintText: null),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Um campo que abre uma lista (a classe no EditarPerfil): o mesmo rótulo e
+/// a mesma caixa do [CampoTexto], com o valor escolhido ou a [dica].
+class CampoEscolha extends StatelessWidget {
+  const CampoEscolha({
+    super.key,
+    required this.rotulo,
+    required this.valor,
+    required this.onTap,
+    this.dica = 'Escolher',
+    this.opcional = false,
+  });
+
+  final String rotulo;
+
+  /// O valor escolhido; `null` mostra a [dica].
+  final String? valor;
+  final VoidCallback onTap;
+  final String dica;
+  final bool opcional;
+
+  @override
+  Widget build(BuildContext context) {
+    final valor = this.valor;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Rotulo(rotulo, opcional: opcional),
+        const SizedBox(height: 8),
+        Semantics(
+          button: true,
+          label: '$rotulo: ${valor ?? dica}',
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: _Caixa(
+              activa: false,
+              child: Text(
+                valor ?? dica,
+                style: valor == null
+                    ? _textoCampo.copyWith(color: Cor.textoApagado)
+                    : _textoCampo,
               ),
             ),
           ),

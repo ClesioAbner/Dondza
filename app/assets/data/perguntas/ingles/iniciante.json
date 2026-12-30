@@ -14,7 +14,7 @@
           "opcoes": ["Good night", "Good morning", "Goodbye", "See you"],
           "correta": 1,
           "explicacao": "«Good morning» é o cumprimento da manhã; «good night» usa-se para se despedir à noite.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "«Twelve» is the number 12.",
           "correta": true,
           "explicacao": "«Twelve» é doze; não confundir com «twenty», que é vinte.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["fifty", "five", "fifteen", "fourteen"],
           "correta": 2,
           "explicacao": "15 é «fifteen»; «fifty» é 50, um erro muito comum.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["fine", "name", "from", "years"],
           "correta": 0,
           "explicacao": "«I'm fine, thank you» é a resposta habitual a «How are you?».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["eighty meticais", "eighteen meticais", "twelve meticais", "forty-two meticais"],
           "correta": 1,
           "explicacao": "30 − 12 = 18, que em inglês é «eighteen»; «eighty» é 80.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["go", "goes", "going", "gone"],
           "correta": 1,
           "explicacao": "Na 3.ª pessoa do singular (he, she, it), o verbo leva -s ou -es: she goes.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "«They plays football» is correct.",
           "correta": false,
           "explicacao": "Com «they» o verbo não leva -s: o certo é «They play football».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["Does you live in Beira?", "Are you live in Beira?", "Do you live in Beira?", "Live you in Beira?"],
           "correta": 2,
           "explicacao": "No present simple, as perguntas com «you» fazem-se com «do»: Do you live…?",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["do", "is", "does", "are"],
           "correta": 2,
           "explicacao": "Na negativa da 3.ª pessoa do singular usa-se «does not», e o verbo fica na forma base.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-ini-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["I eat always xima at lunch.", "Always I eat xima at lunch.", "I eat xima always at lunch.", "I always eat xima at lunch."],
           "correta": 3,
           "explicacao": "Os advérbios de frequência, como «always», vêm antes do verbo principal.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

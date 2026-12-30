@@ -2,26 +2,29 @@ import 'dart:io';
 
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/apoio.dart';
 import 'package:dondza/core/conta/controlador_conta.dart';
 import 'package:dondza/core/conta/forma_entrada.dart';
 import 'package:dondza/core/conta/perfil.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/partilha.dart';
+import 'package:dondza/design/design.dart';
 import 'package:dondza/features/conta/apagar_conta.dart';
+import 'package:dondza/features/conta/codigo_screen.dart';
 import 'package:dondza/features/entrada/capa_screen.dart';
 import 'package:dondza/features/lembretes/sem_permissao_screen.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
-import 'package:dondza/features/liga/liga_screen.dart';
+import 'package:dondza/features/perfil/apagar_conta_screen.dart';
+import 'package:dondza/features/perfil/avatar_screen.dart';
 import 'package:dondza/features/perfil/data/repositorio_mensagens.dart';
 import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/data/seletor_fotografia.dart';
-import 'package:dondza/features/perfil/medalhas_screen.dart';
-import 'package:dondza/features/perfil/widgets/pedir_classe.dart';
 import 'package:dondza/features/progresso/controlador_registo.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
 import 'package:flutter/widgets.dart' show EditableText, Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
@@ -59,6 +62,7 @@ void main() {
 
     /// Com uma fotografia do disco no ecrã, não se espera pelas imagens.
     bool esperarImagens = true,
+    List<Override> mais = const [],
   }) async {
     await pumpDondza(
       tester,
@@ -76,6 +80,7 @@ void main() {
           null => null,
         },
         ...lembretes(servico),
+        ...mais,
         // Como as preferências da app: apagar deixa o registo vazio.
         apagarDadosProvider.overrideWithValue(() async {
           dadosApagados = true;
@@ -111,60 +116,43 @@ void main() {
   }
 
   group('Perfil', () {
-    testWidgets('mostra o aluno, os números e as medalhas', (tester) async {
-      await abrir(tester, Rotas.perfil);
+    testWidgets('mostra o aluno, os três números e as ligações', (
+      tester,
+    ) async {
+      await abrir(tester, Rotas.perfil, mais: comPassos(10));
       expect(find.text('Ayrton Macamo'), findsOneWidget);
       expect(find.text('10.ª classe, Maputo\nE. S. Josina Machel'), findsOne);
-      expect(find.text('520'), findsOneWidget);
-      expect(find.text('12.º'), findsOneWidget);
-      expect(find.text('na liga'), findsOneWidget);
-      expect(find.text('Duelista'), findsOneWidget);
-      expect(find.text('Vê quem está à tua frente'), findsOneWidget);
+      expect(find.text('7'), findsOneWidget);
+      expect(find.text('dias seguidos'), findsOneWidget);
+      expect(find.text('10'), findsOneWidget);
+      expect(find.text('passos feitos'), findsOneWidget);
+      expect(find.text('9'), findsOneWidget);
+      expect(find.text('batalhas ganhas'), findsOneWidget);
+      // A Liga e as medalhas saíram do Perfil (o fluxo novo não as tem).
+      expect(find.text('Vê quem está à tua frente'), findsNothing);
+      expect(find.text('Relatório do dia'), findsOneWidget);
+      expect(find.text('Fala connosco'), findsOneWidget);
     });
 
-    testWidgets('com classe, o Perfil não a pede', (tester) async {
-      await abrir(tester, Rotas.perfil);
-      expect(find.byType(PedirClasse), findsNothing);
-    });
-
-    testWidgets('sem classe, o cartão pede-a e guarda a escolha', (
-      tester,
-    ) async {
-      await abrir(
-        tester,
-        Rotas.perfil,
-        perfil: const Perfil(nome: 'Tomás Cossa'),
-      );
-      expect(find.text('Qual é a tua classe?'), findsOneWidget);
-
-      await tocarTexto(tester, 'Qual é a tua classe?');
-      expect(find.text('Em que classe estás?'), findsOneWidget);
-      await tocarTexto(tester, '11.ª');
-      await tocarTexto(tester, 'Guardar');
-
-      expect(perfilAtual(tester).classe, '11.ª classe');
-      expect(find.byType(PedirClasse), findsNothing);
-    });
-
-    testWidgets('as ligações: Definições, medalhas, Liga e Relatório', (
+    testWidgets('«Notas do mês» só com duas disciplinas com nota', (
       tester,
     ) async {
       await abrir(tester, Rotas.perfil);
+      expect(find.text('Notas do mês'), findsNothing);
+
+      registo = RepositorioRegistoMemoria(registoBoletim());
+      await abrir(tester, Rotas.perfil);
+      expect(find.text('Notas do mês'), findsOneWidget);
+      expect(find.text('A melhor'), findsOneWidget);
+      expect(find.text('A precisar de ti'), findsOneWidget);
+    });
+
+    testWidgets('as ligações: Definições, Relatório e Ajuda', (tester) async {
+      // Com passos, «Ver a semana» abre o Progresso com os números.
+      await abrir(tester, Rotas.perfil, mais: comPassos(10));
       await tocar(tester, find.bySemanticsLabel(RegExp('^Definições, ')));
       expect(find.text('Meta diária'), findsOneWidget);
       await tocar(tester, find.bySemanticsLabel('Voltar'));
-
-      await tocar(tester, find.bySemanticsLabel('Ver todas as medalhas'));
-      expect(find.byType(EcraMedalhas), findsOneWidget);
-      GoRouter.of(tester.element(find.byType(EcraMedalhas))).pop();
-      await esperar(tester);
-
-      // A Liga tem a seta para voltar ao Perfil.
-      await tocarTexto(tester, 'Liga');
-      expect(find.byType(EcraLiga), findsOneWidget);
-      await tocar(tester, find.bySemanticsLabel('Voltar'));
-      expect(find.byType(EcraLiga), findsNothing);
-      expect(find.text('Vê quem está à tua frente'), findsOneWidget);
 
       await tocarTexto(tester, 'Relatório do dia');
       expect(find.text('110%'), findsOneWidget);
@@ -174,7 +162,20 @@ void main() {
       expect(find.textContaining('esta semana'), findsOneWidget);
     });
 
-    testWidgets('conta nova: nome comprido, sem escola, foto nem medalhas', (
+    testWidgets('«Ajuda» abre um e-mail para o apoio', (tester) async {
+      await abrir(tester, Rotas.perfil);
+      await tocarTexto(tester, 'Ajuda');
+      expect(partilha.emails.single.para, Apoio.email);
+      expect(partilha.emails.single.assunto, Apoio.assuntoAjuda);
+    });
+
+    testWidgets('tocar no avatar abre «O teu avatar»', (tester) async {
+      await abrir(tester, Rotas.perfil);
+      await tocar(tester, find.bySemanticsLabel('Mudar o avatar'));
+      expect(find.byType(EcraAvatar), findsOneWidget);
+    });
+
+    testWidgets('conta nova: nome comprido, sem escola nem foto', (
       tester,
     ) async {
       numeros = NumerosContaNova();
@@ -186,10 +187,7 @@ void main() {
       // Sem classe, cidade nem escola, a linha por baixo do nome desaparece.
       expect(find.textContaining('classe,'), findsNothing);
       expect(find.textContaining('E. S.'), findsNothing);
-      // Sem medalhas: as quatro primeiras, a cinzento e ditas «por ganhar».
-      expect(find.bySemanticsLabel('Campeão, por ganhar'), findsOne);
-      expect(find.bySemanticsLabel('Contas, por ganhar'), findsOne);
-      expect(find.text('Sala cheia'), findsNothing);
+      expect(find.text('dias seguidos'), findsOneWidget);
     });
 
     testWidgets('os números falham → «Tentar outra vez»', (tester) async {
@@ -203,6 +201,10 @@ void main() {
   });
 
   group('EditarPerfil', () {
+    Finder guardar() => find.widgetWithText(Botao, 'Guardar');
+    bool guardarActivo(WidgetTester tester) =>
+        tester.widget<Botao>(guardar()).onTap != null;
+
     testWidgets('nome, escola apagada, classe e fotografia → Guardar', (
       tester,
     ) async {
@@ -211,41 +213,56 @@ void main() {
       fotografia.caminho = foto;
       await abrir(tester, Rotas.perfil);
       await tocarTexto(tester, 'Editar');
+      expect(guardarActivo(tester), isFalse);
 
       await tester.enterText(find.bySemanticsLabel('Nome'), 'Ayrton Sitoe');
-      await tester.enterText(find.bySemanticsLabel('Escola (opcional)'), ' ');
+      await tester.enterText(find.bySemanticsLabel('Escola'), ' ');
       await tester.pump();
-      await tocarTexto(tester, 'Classe');
+      expect(guardarActivo(tester), isTrue);
+      await tocar(tester, find.bySemanticsLabel(RegExp('^Classe: ')));
       expect(find.text('Em que classe estás?'), findsOneWidget);
-      await tocarTexto(tester, '12.ª');
-      await tocarTexto(tester, 'Guardar');
-      expect(find.text('12.ª'), findsOneWidget);
-      await tocarSemImagens(tester, 'Mudar fotografia');
+      await tocarTexto(tester, '12.ª classe');
+      await tocar(tester, guardar());
+      expect(find.text('12.ª classe'), findsOneWidget);
+      await tocarSemImagens(tester, 'Usar uma fotografia');
       expect(fotografia.aberturas, 1);
 
-      await tocarSemImagens(tester, 'Guardar alterações');
+      await tester.tap(guardar());
+      await esperar(tester);
       expect(find.text('Ayrton Sitoe'), findsOneWidget);
-      expect(find.text('12.ª classe, Maputo'), findsOneWidget);
       final perfil = perfilAtual(tester);
       expect(perfil.escola, isNull);
       expect(perfil.classe, '12.ª classe');
       expect(perfil.fotografia, foto);
     });
 
-    testWidgets('sem nome não se pode guardar; voltar não muda nada', (
+    testWidgets('«Guardar» só acende quando algo muda e o nome serve', (
       tester,
     ) async {
       await abrir(tester, Rotas.editarPerfil);
+      expect(guardarActivo(tester), isFalse);
       await tester.enterText(find.bySemanticsLabel('Nome'), '  ');
       await tester.pump();
-      await tocarTexto(tester, 'Guardar alterações');
-      expect(find.text('Mudar fotografia'), findsOneWidget);
+      expect(guardarActivo(tester), isFalse);
+      await tester.enterText(find.bySemanticsLabel('Nome'), 'Ayrton Macamo');
+      await tester.pump();
+      expect(guardarActivo(tester), isFalse);
+    });
 
-      // Fechar a fotografia sem escolher não muda nada.
-      await tocarTexto(tester, 'Mudar fotografia');
+    testWidgets('sair com alterações pergunta primeiro', (tester) async {
+      await abrir(tester, Rotas.perfil);
+      await tocarTexto(tester, 'Editar');
+      await tester.enterText(find.bySemanticsLabel('Nome'), 'Ayrton Sitoe');
+      await tester.pump();
       await tocar(tester, find.bySemanticsLabel('Voltar'));
+      expect(find.text('Sair sem guardar?'), findsOneWidget);
+      await tocarTexto(tester, 'Continuar a editar');
+      expect(find.text('Editar perfil'), findsOneWidget);
+
+      await tocar(tester, find.bySemanticsLabel('Voltar'));
+      await tocarTexto(tester, 'Sair sem guardar');
+      expect(find.text('Editar perfil'), findsNothing);
       expect(perfilAtual(tester).nome, 'Ayrton Macamo');
-      expect(perfilAtual(tester).fotografia, isNull);
     });
 
     testWidgets('a fotografia antiga só se apaga depois de guardar', (
@@ -263,15 +280,15 @@ void main() {
       );
 
       // Escolher e sair sem guardar: a nova apaga-se, a antiga fica.
-      await tocarSemImagens(tester, 'Mudar fotografia');
+      await tocarSemImagens(tester, 'Usar uma fotografia');
       await tester.tap(find.bySemanticsLabel('Voltar'));
       await esperar(tester);
+      await tocarSemImagens(tester, 'Sair sem guardar');
       expect(fotografia.apagadas, [nova]);
       expect(perfilAtual(tester).fotografia, antiga);
     });
 
     testWidgets('guardar com outra fotografia apaga a antiga', (tester) async {
-      // Só interessa que ficheiros se apagam: não precisam de existir.
       const antiga = '/dados/perfil-1.jpg';
       const nova = '/dados/perfil-2.jpg';
       fotografia.caminho = nova;
@@ -281,8 +298,9 @@ void main() {
         perfil: ayrton.copyWith(fotografia: antiga),
         esperarImagens: false,
       );
-      await tocarSemImagens(tester, 'Mudar fotografia');
-      await tocarSemImagens(tester, 'Guardar alterações');
+      await tocarSemImagens(tester, 'Usar uma fotografia');
+      await tester.tap(guardar());
+      await esperar(tester);
       expect(perfilAtual(tester).fotografia, nova);
       expect(fotografia.apagadas, [antiga]);
     });
@@ -404,15 +422,13 @@ void main() {
         'Conta',
         'Entras com',
         'Google',
-        'Privacidade e dados',
+        'Privacidade e termos',
         'Ajuda',
         'Reportar um problema',
         'Dar uma sugestão',
         'Sobre',
         'Partilhar a app',
         'Avaliar a app',
-        'Termos',
-        'Política de privacidade',
       ]) {
         expect(find.text(texto), findsOneWidget, reason: texto);
       }
@@ -478,33 +494,96 @@ void main() {
   });
 
   group('apagar a conta', () {
-    testWidgets('«Cancelar» volta às Definições sem apagar', (tester) async {
+    testWidgets('«Ficar com a conta» volta sem apagar', (tester) async {
       await abrir(tester, Rotas.definicoes);
       await tocarTexto(tester, 'Apagar conta');
-      expect(find.text('Apagar a tua conta?'), findsOneWidget);
-      await tocarTexto(tester, 'Cancelar');
+      expect(find.text('Apagar a conta'), findsOneWidget);
+      await tocarTexto(tester, 'Ficar com a conta');
       expect(find.text('Meta diária'), findsOneWidget);
       expect(dadosApagados, isFalse);
     });
 
-    testWidgets('apaga tudo, mostra ContaApagada e «Fechar» vai à Capa', (
+    testWidgets('a tabela tem os números da pessoa, sem os zeros', (
       tester,
     ) async {
+      await abrir(tester, Rotas.apagarConta, mais: comPassos(10));
+      expect(find.text('Passos feitos'), findsOneWidget);
+      expect(find.text('Batalhas ganhas'), findsOneWidget);
+      expect(find.text('Amigos'), findsOneWidget);
+      // Sem documentos enviados: a linha não aparece.
+      expect(find.text('Documentos'), findsNothing);
+    });
+
+    testWidgets('entra outra vez, apaga tudo e volta à Capa', (tester) async {
       servico.horaAgendada = 18;
-      await abrir(tester, Rotas.definicoes);
+      // A conta de exemplo entrou com o Google: o Google dá a mesma conta.
+      await abrir(
+        tester,
+        Rotas.definicoes,
+        perfil: RepositorioContaFalso.exemplo,
+      );
       expect(contentor(tester).read(registoProvider), isNotEmpty);
 
       await tocarTexto(tester, 'Apagar conta');
-      await tocarTexto(tester, 'Apagar definitivamente');
-      expect(find.text('Conta apagada'), findsOneWidget);
+      // Pede a conta Google outra vez, sem folha.
+      await tocarSemImagens(tester, 'Apagar a minha conta');
+      expect(find.byType(EcraCapa), findsOneWidget);
+      expect(find.text(EcraApagarConta.apagada), findsOneWidget);
       expect(dadosApagados, isTrue);
       expect(servico.horaAgendada, isNull);
       expect(contentor(tester).read(contaProvider).entrou, isFalse);
       // O registo voltou a ler o que ficou guardado: nada.
       expect(contentor(tester).read(registoProvider), isEmpty);
+    });
 
-      await tocarTexto(tester, 'Fechar');
+    testWidgets('outra conta Google não apaga', (tester) async {
+      // O Ayrton entrou com o Google, mas o Google dá a conta da Ana.
+      await abrir(tester, Rotas.apagarConta);
+      await tocarSemImagens(tester, 'Apagar a minha conta');
+      expect(find.text('Essa não é a conta com que entraste.'), findsOneWidget);
+      expect(dadosApagados, isFalse);
+    });
+
+    testWidgets('com e-mail, pede o código antes de apagar', (tester) async {
+      await abrir(
+        tester,
+        Rotas.apagarConta,
+        perfil: ayrton.copyWith(entrada: FormaEntrada.email),
+      );
+      await tocarSemImagens(tester, 'Apagar a minha conta');
+      expect(find.text('Confirma que és tu'), findsOneWidget);
+      await tester.enterText(
+        find.byType(EditableText),
+        RepositorioContaFalso.codigoErrado,
+      );
+      await esperar(tester);
+      expect(find.text(EcraCodigo.avisoErrado), findsOneWidget);
+      expect(dadosApagados, isFalse);
+
+      await tester.enterText(find.byType(EditableText), '123456');
+      await esperar(tester);
+      await settleImages(tester);
       expect(find.byType(EcraCapa), findsOneWidget);
+      expect(dadosApagados, isTrue);
+    });
+
+    testWidgets('sem rede não apaga nem finge que apagou', (tester) async {
+      await pumpDondza(
+        tester,
+        Rotas.apagarConta,
+        overrides: [
+          ...sessao(conta: _ContaQueNaoApaga(RepositorioContaFalso.exemplo)),
+          apagarDadosProvider.overrideWithValue(() async {
+            dadosApagados = true;
+          }),
+        ],
+      );
+      await settleImages(tester);
+      await tocarSemImagens(tester, 'Apagar a minha conta');
+      expect(find.text(EcraApagarConta.semRede), findsOneWidget);
+      expect(find.text('Apagar a conta'), findsOneWidget);
+      expect(dadosApagados, isFalse);
+      expect(contentor(tester).read(contaProvider).entrou, isTrue);
     });
   });
 
@@ -528,22 +607,19 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await abrir(tester, Rotas.editarPerfil);
-      await tocarTexto(tester, 'Classe');
+      await tocar(tester, find.bySemanticsLabel(RegExp('^Classe: ')));
       expect(tester.takeException(), isNull);
       await tocarTexto(tester, 'Guardar');
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a folha da hora e ContaApagada', (tester) async {
+    testWidgets('a folha da hora', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await abrir(tester, Rotas.definicoes);
       await tocarTexto(tester, 'Lembrete');
       expect(tester.takeException(), isNull);
       await tocarTexto(tester, 'Guardar');
-      await tocarTexto(tester, 'Apagar conta');
-      await tocarTexto(tester, 'Apagar definitivamente');
-      expect(find.text('Conta apagada'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -563,4 +639,12 @@ class _MensagensSemRede implements RepositorioMensagens {
   @override
   Future<void> enviar(TipoMensagem tipo, String texto) async =>
       throw Exception('Sem rede');
+}
+
+/// Uma conta cujo servidor não responde ao apagar (sem rede).
+class _ContaQueNaoApaga extends RepositorioContaFalso {
+  _ContaQueNaoApaga(Perfil super.perfil) : super.emMemoria();
+
+  @override
+  Future<void> apagar() async => throw const SocketException('Sem rede');
 }

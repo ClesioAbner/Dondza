@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/definicoes/repositorio_definicoes.dart';
 import '../../design/design.dart';
 import 'data/repositorio_amigos.dart';
 import 'domain/desafio.dart';
@@ -22,6 +24,24 @@ class EcraJogar extends ConsumerStatefulWidget {
 class _EstadoJogar extends ConsumerState<EcraJogar> {
   /// As Dúvidas ainda não têm desenho no fluxo novo.
   void _duvidas() => avisarFalha(context, 'As Dúvidas chegam em breve.');
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _pedirAvatar());
+  }
+
+  /// Na primeira vez em Jogar, quem ainda não tem cara ([Perfil.temCara]) vê
+  /// o ecrã de o escolher, com «Agora não». Só uma vez.
+  void _pedirAvatar() {
+    if (!mounted) return;
+    final perfil = ref.read(contaProvider).perfil;
+    final definicoes = ref.read(definicoesProvider.notifier);
+    if (perfil == null || ref.read(definicoesProvider).avatarPedido) return;
+    definicoes.actualizar((d) => d.copyWith(avatarPedido: true));
+    if (perfil.temCara) return;
+    context.push(Rotas.avatarPrimeiraVez);
+  }
 
   /// O primeiro desafio por responder que ainda não se abriu.
   void _abrirDesafio(List<Desafio>? recebidos) {

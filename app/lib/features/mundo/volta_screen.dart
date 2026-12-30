@@ -61,6 +61,7 @@ class EcraVoltaAoMundo extends ConsumerWidget {
             color: Cor.fundo,
             child: CapaVolta(
               primeiraVez: !repositorio.embarcou,
+              sozinhaApos: ref.read(tempoCapaProvider)(!repositorio.embarcou),
               onSeguir: () {
                 if (!repositorio.embarcou) {
                   repositorio.marcarEmbarque().ignore();

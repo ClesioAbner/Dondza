@@ -14,7 +14,7 @@
           "opcoes": ["sólido, mole e duro", "sólido, líquido e gasoso", "líquido, quente e frio", "gasoso, leve e pesado"],
           "correta": 1,
           "explicacao": "No dia a dia, a matéria aparece no estado sólido, líquido ou gasoso.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l1-q2",
@@ -22,7 +22,7 @@
           "enunciado": "A água do mar é uma substância pura.",
           "correta": false,
           "explicacao": "A água do mar é uma mistura: tem sais e outras substâncias dissolvidas na água.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l1-q3",
@@ -31,7 +31,7 @@
           "opcoes": ["filtração", "destilação", "separação magnética", "decantação"],
           "correta": 2,
           "explicacao": "O íman atrai o ferro e não atrai a areia, por isso separa-os.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l1-q4",
@@ -40,7 +40,7 @@
           "opcoes": ["fusão", "vaporização", "solidificação", "condensação"],
           "correta": 1,
           "explicacao": "Na vaporização um líquido passa a gás, como a água que ferve na panela.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l1-q5",
@@ -49,7 +49,7 @@
           "opcoes": ["por filtração", "por decantação", "por fusão", "por evaporação"],
           "correta": 3,
           "explicacao": "O sol e o vento evaporam a água, e o sal, que não evapora, fica no fundo.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -65,7 +65,7 @@
           "opcoes": ["Ox", "O", "Os", "Oi"],
           "correta": 1,
           "explicacao": "O oxigénio representa-se só pela letra O; Os é o ósmio.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l2-q2",
@@ -73,7 +73,7 @@
           "enunciado": "O símbolo químico do sódio é Na.",
           "correta": true,
           "explicacao": "Na vem do nome latino «natrium», por isso o sódio é Na e não So.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l2-q3",
@@ -82,7 +82,7 @@
           "opcoes": ["ordem alfabética", "data de descoberta", "número atómico", "tamanho da amostra"],
           "correta": 2,
           "explicacao": "A tabela atual ordena os elementos pelo número atómico, isto é, o número de protões.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l2-q4",
@@ -91,7 +91,7 @@
           "opcoes": ["períodos", "camadas", "grupos", "séries"],
           "correta": 2,
           "explicacao": "As colunas são os grupos e as linhas horizontais são os períodos.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-ini-l2-q5",
@@ -100,7 +100,7 @@
           "opcoes": ["12", "6", "3", "14"],
           "correta": 1,
           "explicacao": "O número atómico é o número de protões do núcleo, por isso o carbono tem 6.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

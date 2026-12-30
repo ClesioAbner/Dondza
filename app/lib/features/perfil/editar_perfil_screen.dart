@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
@@ -9,13 +11,16 @@ import '../../core/conta/classes.dart';
 import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/perfil.dart';
 import '../../design/design.dart';
+import '../conta/rascunho_conta.dart';
 import '../conta/widgets/folha_classe.dart';
 import 'data/seletor_fotografia.dart';
 import 'widgets/foto_perfil.dart';
 
-/// EditarPerfil: a fotografia, o nome, a escola (opcional), a cidade e a
-/// classe (ClasseEditar, a folha «Em que classe estás?»). Nada muda até
-/// «Guardar alterações»; sem nome não se pode guardar.
+/// EditarPerfil (`5-editar-perfil`): o avatar com «Mudar avatar» e «Usar
+/// uma fotografia», o nome (obrigatório, com as regras do registo), a
+/// classe (uma lista, com «Não dizer»), a cidade e a escola. Nada muda até
+/// «Guardar», que só acende se algo mudou; sair com alterações por guardar
+/// pergunta primeiro.
 class EcraEditarPerfil extends ConsumerStatefulWidget {
   const EcraEditarPerfil({super.key});
 
@@ -28,11 +33,11 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
   late final Perfil _inicio =
       ref.read(contaProvider).perfil ?? const Perfil(nome: '');
   late final _nome = TextEditingController(text: _inicio.nome);
-  late final _escola = TextEditingController(text: _inicio.escola);
+  late final _escola = TextEditingController(text: _inicio.escola ?? '');
   late final _cidade = TextEditingController(
-    text: _inicio.cidade ?? _inicio.provincia,
+    text: _inicio.cidade ?? _inicio.provincia ?? '',
   );
-  late String _classe = Classes.curta(_inicio.classe);
+  late String? _classe = Classes.daGuardada(_inicio.classe);
   late String? _fotografia = _inicio.fotografia;
 
   /// Lido no início: no dispose já não se pode usar o ref.
@@ -41,21 +46,12 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
   /// Já se guardou: a fotografia escolhida ficou no perfil.
   var _guardou = false;
 
-  /// Os atrasos de entrada dos campos (`--d` dos HTML).
-  static const _atrasos = [80, 140, 200, 260];
+  static const _avatar = 104.0;
 
   @override
   void initState() {
     super.initState();
     _seletor = ref.read(seletorFotografiaProvider);
-  }
-
-  /// Apaga a cópia escolhida aqui se ela não ficou no perfil.
-  void _apagarEscolhida() {
-    final escolhida = _fotografia;
-    if (escolhida != null && escolhida != _inicio.fotografia) {
-      unawaited(_seletor.apagar(escolhida));
-    }
   }
 
   @override
@@ -68,7 +64,28 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
     super.dispose();
   }
 
-  Future<void> _mudarFotografia() async {
+  static String? _opcional(TextEditingController campo) =>
+      campo.text.trim().isEmpty ? null : campo.text.trim();
+
+  /// Algo mudou desde que o ecrã abriu.
+  bool get _mudou =>
+      _nome.text.trim() != _inicio.nome ||
+      _opcional(_escola) != _inicio.escola ||
+      _opcional(_cidade) != (_inicio.cidade ?? _inicio.provincia) ||
+      _classe != Classes.daGuardada(_inicio.classe) ||
+      _fotografia != _inicio.fotografia;
+
+  bool get _nomeValido => _nome.text.trim().length >= RascunhoConta.minNome;
+
+  /// Apaga a cópia escolhida aqui se ela não ficou no perfil.
+  void _apagarEscolhida() {
+    final escolhida = _fotografia;
+    if (escolhida != null && escolhida != _inicio.fotografia) {
+      unawaited(_seletor.apagar(escolhida));
+    }
+  }
+
+  Future<void> _usarFotografia() async {
     final String? caminho;
     try {
       caminho = await _seletor.escolher();
@@ -85,23 +102,22 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
   }
 
   Future<void> _escolherClasse() async {
-    final classe = await abrirFolhaClasse(context, atual: _classe);
-    if (classe != null && mounted) setState(() => _classe = classe);
+    final escolha = await abrirFolhaClasse(context, atual: _classe);
+    if (escolha == null || !mounted) return;
+    setState(() => _classe = escolha == Classes.naoDizer ? null : escolha);
   }
 
   void _guardar() {
-    String? opcional(TextEditingController campo) =>
-        campo.text.trim().isEmpty ? null : campo.text.trim();
-    final cidade = opcional(_cidade);
+    final cidade = _opcional(_cidade);
     ref
         .read(contaProvider.notifier)
         .actualizar(
           (perfil) => perfil.editado(
             nome: _nome.text.trim(),
-            escola: opcional(_escola),
+            escola: _opcional(_escola),
             cidade: cidade,
             provincia: cidade,
-            classe: Classes.porExtenso(_classe),
+            classe: _classe,
             fotografia: _fotografia,
           ),
         );
@@ -114,72 +130,169 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
     context.voltarOuIr(Rotas.perfil);
   }
 
-  Duration _atraso(int i) => Duration(milliseconds: _atrasos[i]);
+  /// Voltar: com alterações por guardar, pergunta primeiro.
+  Future<void> _voltar() async {
+    if (_mudou) {
+      final sair = await confirmarNaFolha(
+        context,
+        titulo: 'Sair sem guardar?',
+        texto: 'O que mudaste no perfil perde-se.',
+        ficar: 'Continuar a editar',
+        sair: 'Sair sem guardar',
+      );
+      if (!sair || !mounted) return;
+    }
+    context.voltarOuIr(Rotas.perfil);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final pronto = _nome.text.trim().isNotEmpty;
+    // O avatar pode mudar no ecrã de escolher, aberto daqui.
+    final perfil = ref.watch(contaProvider).perfil ?? _inicio;
     void mudou(String _) => setState(() {});
 
-    return EcraPasso(
-      titulo: 'Editar perfil',
-      onVoltar: () => context.voltarOuIr(Rotas.perfil),
-      filhos: [
-        Column(
-          children: [
-            FotoPerfil(
-              perfil: _inicio.copyWith(fotografia: _fotografia),
-              tamanho: 96,
-              anel: 4,
-              corAnel: CorExtra.verdeClaro,
-            ),
-            const SizedBox(height: 4),
-            Tocavel(
-              onTap: _mudarFotografia,
-              child: SizedBox(
-                height: Altura.toque,
-                child: Center(
-                  child: Text(
-                    'Mudar fotografia',
-                    style: Letra.contador.copyWith(
-                      fontSize: 14,
-                      color: Cor.verdeEscuro,
-                    ),
+    return PopScope(
+      canPop: !_mudou,
+      onPopInvokedWithResult: (saiu, _) {
+        if (!saiu) unawaited(_voltar());
+      },
+      child: Scaffold(
+        backgroundColor: Cor.fundo,
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TopoTitulo('Editar perfil', onVoltar: _voltar),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(
+                    Margem.ecra,
+                    12,
+                    Margem.ecra,
+                    16,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          FotoPerfil(
+                            perfil: perfil.copyWith(fotografia: _fotografia),
+                            tamanho: _avatar,
+                          ),
+                          const SizedBox(width: 18),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _Ligacao(
+                                  'Mudar avatar',
+                                  onTap: () => context.push(Rotas.avatar),
+                                ),
+                                _Ligacao(
+                                  'Usar uma fotografia',
+                                  onTap: _usarFotografia,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ).surgir(context),
+                      const SizedBox(height: 14),
+                      Text(
+                        'A fotografia só aparece aos teus amigos. As outras '
+                        'pessoas vêem sempre o avatar.',
+                        style: Letra.corpo.copyWith(
+                          fontSize: 16,
+                          color: Cor.textoSecundario,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      CampoTexto(
+                        rotulo: 'Nome',
+                        controller: _nome,
+                        maiusculas: TextCapitalization.words,
+                        onChanged: mudou,
+                        filtros: [
+                          // As regras do registo (Nome): letras, espaços,
+                          // apóstrofo e hífen, até 40.
+                          FilteringTextInputFormatter.allow(
+                            RegExp(r"[\p{L}\p{M} '’-]", unicode: true),
+                          ),
+                          LengthLimitingTextInputFormatter(
+                            RascunhoConta.maxNome,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 18),
+                      CampoEscolha(
+                        rotulo: 'Classe',
+                        opcional: true,
+                        valor: _classe,
+                        onTap: _escolherClasse,
+                      ),
+                      const SizedBox(height: 18),
+                      CampoTexto(
+                        rotulo: 'Cidade',
+                        opcional: true,
+                        controller: _cidade,
+                        maiusculas: TextCapitalization.words,
+                        onChanged: mudou,
+                      ),
+                      const SizedBox(height: 18),
+                      CampoTexto(
+                        rotulo: 'Escola',
+                        opcional: true,
+                        controller: _escola,
+                        maiusculas: TextCapitalization.words,
+                        onChanged: mudou,
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ),
-          ],
-        ).surgir(context),
-        const SizedBox(height: 14),
-        CampoTexto(
-          rotulo: 'Nome',
-          controller: _nome,
-          maiusculas: TextCapitalization.words,
-          onChanged: mudou,
-        ).entrar(context, atraso: _atraso(0)),
-        const SizedBox(height: 14),
-        CampoTexto(
-          rotulo: 'Escola (opcional)',
-          controller: _escola,
-          maiusculas: TextCapitalization.words,
-        ).entrar(context, atraso: _atraso(1)),
-        const SizedBox(height: 14),
-        CampoTexto(
-          rotulo: 'Cidade',
-          controller: _cidade,
-          maiusculas: TextCapitalization.words,
-        ).entrar(context, atraso: _atraso(2)),
-        const SizedBox(height: 10),
-        CartaoLinha(
-          titulo: 'Classe',
-          valor: _classe,
-          onTap: _escolherClasse,
-        ).entrar(context, atraso: _atraso(3)),
-        const SizedBox(height: 16),
-        const Spacer(),
-      ],
-      rodape: Botao('Guardar alterações', onTap: pronto ? _guardar : null),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Margem.ecra,
+                  8,
+                  Margem.ecra,
+                  16,
+                ),
+                child: Botao(
+                  'Guardar',
+                  onTap: _mudou && _nomeValido ? _guardar : null,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «Mudar avatar» e «Usar uma fotografia»: texto verde, 48 de altura.
+class _Ligacao extends StatelessWidget {
+  const _Ligacao(this.texto, {required this.onTap});
+
+  final String texto;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tocavel(
+      onTap: onTap,
+      rotulo: texto,
+      child: SizedBox(
+        height: Altura.toque,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            texto,
+            style: Letra.botao.copyWith(fontSize: 18, color: Cor.verdeEscuro),
+          ),
+        ),
+      ),
     );
   }
 }

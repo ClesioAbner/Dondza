@@ -1,6 +1,8 @@
+import 'dart:io';
+
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/features/legal/documento_legal_screen.dart';
-import 'package:dondza/features/legal/textos_legais.dart';
+import 'package:dondza/features/legal/texto_legal.dart';
 import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,8 +34,7 @@ void main() {
     await abrirFolha(tester);
     await tocar(tester, 'Termos');
     expect(find.byType(EcraDocumentoLegal), findsOneWidget);
-    expect(find.text('Jogar com respeito'), findsOneWidget);
-    expect(find.text(DocumentoLegal.actualizado), findsOneWidget);
+    expect(find.text(TextoLegal.termos.titulo), findsWidgets);
 
     await tester.tap(find.bySemanticsLabel('Voltar'));
     await settleImages(tester);
@@ -46,7 +47,7 @@ void main() {
   ) async {
     await abrirFolha(tester);
     await tocar(tester, 'Política de privacidade');
-    expect(find.text('O que guardamos'), findsOneWidget);
+    expect(find.text(TextoLegal.privacidade.titulo), findsWidgets);
   });
 
   testWidgets('as ligações da folha têm 48 de altura e nome para o leitor', (
@@ -65,21 +66,26 @@ void main() {
     }
   });
 
-  testWidgets('com conta, as Definições abrem os dois textos', (tester) async {
-    await pumpDondza(tester, Rotas.definicoes, overrides: sessao());
+  testWidgets('com conta, «Privacidade e termos» abre os textos', (
+    tester,
+  ) async {
+    await pumpDondza(tester, Rotas.privacidade, overrides: sessao());
     await settleImages(tester);
-    await tocar(tester, 'Termos');
-    expect(find.text('As perguntas'), findsOneWidget);
+    await tocar(tester, TextoLegal.termos.titulo);
+    expect(find.byType(EcraDocumentoLegal), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Voltar'));
+    await tester.tap(find.bySemanticsLabel('Voltar').first);
     await settleImages(tester);
-    await tocar(tester, 'Política de privacidade');
-    expect(find.text('Os teus direitos'), findsOneWidget);
+    await tocar(tester, TextoLegal.regras.titulo);
+    expect(find.byType(EcraDocumentoLegal), findsOneWidget);
   });
 
   test('cada parte tem título e pelo menos um parágrafo', () {
-    for (final documento in DocumentoLegal.values) {
-      expect(documento.seccoes, isNotEmpty);
+    for (final texto in TextoLegal.values) {
+      final documento = DocumentoLegal.doHtml(
+        File(texto.ficheiro).readAsStringSync(),
+      );
+      expect(documento.seccoes, isNotEmpty, reason: texto.nome);
       for (final seccao in documento.seccoes) {
         expect(seccao.titulo, isNotEmpty);
         expect(seccao.paragrafos, isNotEmpty, reason: seccao.titulo);

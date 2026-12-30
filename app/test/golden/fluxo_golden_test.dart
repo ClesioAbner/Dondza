@@ -257,7 +257,7 @@ void main() {
       (tester) => _capturar(tester, Rotas.termos, 'Termos', perfil: null),
     );
 
-    // Uma conta nova não tem classe: o Perfil pede-a.
+    // Uma conta nova, sem classe: a linha por baixo do nome desaparece.
     testWidgets(
       'PerfilSemClasse',
       (tester) => _capturar(

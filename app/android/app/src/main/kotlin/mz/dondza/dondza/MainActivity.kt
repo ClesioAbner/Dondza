@@ -13,13 +13,14 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * A actividade da app. Atende três canais:
+ * A actividade da app. Atende quatro canais:
  * - `dondza/lembretes` (`servico_lembretes.dart`): pedir a licença das
  *   notificações, marcar ou desmarcar o lembrete diário e abrir as definições;
  * - `dondza/ficheiros`: o selector de ficheiros (`seletor_ficheiros.dart`) e
  *   o de fotografias (`seletor_fotografia.dart`).
  * - `dondza/partilhar` (`partilha.dart`): partilhar um texto (o código de uma
  *   sala, a app) e abrir a página da app na Play Store.
+ * - `dondza/app` (`versao_app.dart`): a versão instalada («1.0.0»).
  */
 class MainActivity : FlutterActivity() {
     /** A resposta ao pedido de licença que está no ecrã. */
@@ -61,6 +62,13 @@ class MainActivity : FlutterActivity() {
                     else -> resposta.notImplemented()
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_APP)
+            .setMethodCallHandler { chamada, resposta ->
+                when (chamada.method) {
+                    "versao" -> resposta.success(versao())
+                    else -> resposta.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_PARTILHAR)
             .setMethodCallHandler { chamada, resposta ->
                 when (chamada.method) {
@@ -73,6 +81,18 @@ class MainActivity : FlutterActivity() {
                     }
                     "loja" -> {
                         abrirLoja()
+                        resposta.success(null)
+                    }
+                    "email" -> {
+                        escreverEmail(
+                            chamada.argument<String>("para") ?: "",
+                            chamada.argument<String>("assunto") ?: "",
+                            chamada.argument<String>("texto"),
+                        )
+                        resposta.success(null)
+                    }
+                    "link" -> {
+                        abrirLink(chamada.argument<String>("endereco") ?: "")
                         resposta.success(null)
                     }
                     else -> resposta.notImplemented()
@@ -155,6 +175,28 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /** Uma mensagem nova na app de e-mail (só as apps de e-mail respondem a mailto). */
+    private fun escreverEmail(para: String, assunto: String, texto: String?) {
+        val intencao = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+            .putExtra(Intent.EXTRA_EMAIL, arrayOf(para))
+            .putExtra(Intent.EXTRA_SUBJECT, assunto)
+        if (texto != null) intencao.putExtra(Intent.EXTRA_TEXT, texto)
+        try {
+            startActivity(intencao)
+        } catch (semEmail: ActivityNotFoundException) {
+            // Sem app de e-mail: não há nada a abrir.
+        }
+    }
+
+    /** Um link dos textos legais, no navegador. */
+    private fun abrirLink(endereco: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(endereco)))
+        } catch (semNavegador: ActivityNotFoundException) {
+            // Sem navegador: não há nada a abrir.
+        }
+    }
+
     private fun abrirDefinicoes() {
         val intencao = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -168,10 +210,19 @@ class MainActivity : FlutterActivity() {
         startActivity(intencao)
     }
 
+    /** O `versionName` instalado (o `version` do pubspec, sem o +número). */
+    private fun versao(): String? =
+        try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (erro: PackageManager.NameNotFoundException) {
+            null
+        }
+
     private companion object {
         const val CANAL = "dondza/lembretes"
         const val CANAL_FICHEIROS = "dondza/ficheiros"
         const val CANAL_PARTILHAR = "dondza/partilhar"
+        const val CANAL_APP = "dondza/app"
         const val LOJA_WEB = "https://play.google.com/store/apps/details?id="
         const val PEDIDO = 7301
     }

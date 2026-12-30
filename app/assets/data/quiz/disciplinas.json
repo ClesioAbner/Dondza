@@ -18,7 +18,7 @@
             "48"
           ],
           "explicacao": "7 × 8 é somar 8 sete vezes: 8 + 8 + 8 + 8 + 8 + 8 + 8 = 56.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-002",
@@ -31,7 +31,7 @@
             "16"
           ],
           "explicacao": "Dividir é procurar o número que, vezes 12, dá 144: 12 × 12 = 144.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-003",
@@ -44,7 +44,7 @@
             "75"
           ],
           "explicacao": "25% é um quarto. Um quarto de 200 é 200 ÷ 4 = 50.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-004",
@@ -57,7 +57,7 @@
             "12"
           ],
           "explicacao": "3² = 3 × 3 = 9 e 4² = 4 × 4 = 16. Logo, 9 + 16 = 25.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-005",
@@ -70,7 +70,7 @@
             "360°"
           ],
           "explicacao": "Em qualquer triângulo, os três ângulos internos somam sempre 180°.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-006",
@@ -83,7 +83,7 @@
             "5"
           ],
           "explicacao": "Tira 5 aos dois lados: 3x = 12. Divide por 3: x = 4. Confirma: 3 × 4 + 5 = 17.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-007",
@@ -96,7 +96,7 @@
             "72 cm²"
           ],
           "explicacao": "A área do quadrado é lado × lado: 9 × 9 = 81 cm².",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-008",
@@ -109,7 +109,7 @@
             "39"
           ],
           "explicacao": "29 só se divide por 1 e por 29. Os outros têm mais divisores: 27 = 3 × 9, 33 = 3 × 11, 39 = 3 × 13.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-009",
@@ -122,7 +122,7 @@
             "2/9"
           ],
           "explicacao": "Põe as frações com o mesmo denominador: 2/3 = 4/6. Depois 4/6 + 1/6 = 5/6.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-010",
@@ -135,7 +135,7 @@
             "2"
           ],
           "explicacao": "Múltiplos de 4: 4, 8, 12… Múltiplos de 6: 6, 12… O menor que se repete é 12.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-011",
@@ -148,7 +148,7 @@
             "18 cm"
           ],
           "explicacao": "O perímetro é a soma dos lados: 8 + 5 + 8 + 5 = 26 cm.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-012",
@@ -161,7 +161,7 @@
             "−13"
           ],
           "explicacao": "Menos vezes menos dá mais: (−6) × (−7) = +42.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-013",
@@ -174,7 +174,7 @@
             "5 e 6"
           ],
           "explicacao": "Procura dois números que somam 5 e multiplicam 6: 2 e 3. Assim, (x − 2)(x − 3) = 0.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-014",
@@ -187,7 +187,7 @@
             "9"
           ],
           "explicacao": "Pelo teorema de Pitágoras: 6² + 8² = 36 + 64 = 100, e √100 = 10.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-015",
@@ -200,7 +200,7 @@
             "4"
           ],
           "explicacao": "Troca x por 5: f(5) = 2 × 5 − 1 = 10 − 1 = 9.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "mat-016",
@@ -213,7 +213,7 @@
             "30"
           ],
           "explicacao": "log₁₀ 1000 pergunta: 10 elevado a quanto dá 1000? 10³ = 1000, logo é 3.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -234,7 +234,7 @@
             "pãeis"
           ],
           "explicacao": "As palavras em «-ão» podem fazer o plural em «-ões», «-ães» ou «-ãos». «Pão» faz «pães».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-002",
@@ -247,7 +247,7 @@
             "muito"
           ],
           "explicacao": "Um verbo indica uma ação ou um estado. «Correr» é uma ação e termina em «-er», como muitos verbos.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-003",
@@ -260,7 +260,7 @@
             "animado"
           ],
           "explicacao": "Antónimo é a palavra de sentido contrário. O contrário de «alegre» é «triste».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-004",
@@ -273,7 +273,7 @@
             "adiar"
           ],
           "explicacao": "Sinónimo é a palavra de sentido igual ou parecido. «Começar» e «iniciar» querem dizer o mesmo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-005",
@@ -286,7 +286,7 @@
             "atrisa"
           ],
           "explicacao": "O feminino de «ator» é «atriz», como «embaixador» → «embaixatriz».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-006",
@@ -299,7 +299,7 @@
             "leu o livro"
           ],
           "explicacao": "O sujeito é quem faz a ação. Quem leu o livro? «A menina».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-007",
@@ -312,7 +312,7 @@
             "cidadãs"
           ],
           "explicacao": "«Cidadão» faz o plural em «-ãos»: «cidadãos», como «irmão» → «irmãos».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-008",
@@ -325,7 +325,7 @@
             "Ah dois anos que estudo aqui."
           ],
           "explicacao": "Para falar de tempo que já passou usa-se «há», do verbo haver: «Há dois anos…».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-009",
@@ -338,7 +338,7 @@
             "irmos"
           ],
           "explicacao": "«Ontem» pede o passado. O verbo ir, com «nós», no pretérito perfeito é «fomos».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-010",
@@ -351,7 +351,7 @@
             "enxame"
           ],
           "explicacao": "Coletivo é a palavra que nomeia um grupo. Um grupo de peixes é um «cardume».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-011",
@@ -364,7 +364,7 @@
             "Ironia"
           ],
           "explicacao": "A metáfora compara sem usar «como»: os olhos são chamados estrelas.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-012",
@@ -377,7 +377,7 @@
             "apressar"
           ],
           "explicacao": "O advérbio diz como, quando ou onde se faz a ação. Muitos terminam em «-mente», como «rapidamente».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-013",
@@ -390,7 +390,7 @@
             "pronome"
           ],
           "explicacao": "«Azul» diz como é o caderno, dá-lhe uma característica. Por isso é um adjetivo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "por-014",
@@ -403,7 +403,7 @@
             "amor"
           ],
           "explicacao": "Esdrúxula é a palavra com a sílaba forte na antepenúltima: ma-te-MÁ-ti-ca.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -424,7 +424,7 @@
             "Note"
           ],
           "explicacao": "«Livro» em inglês diz-se «book».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-002",
@@ -437,7 +437,7 @@
             "Igreja"
           ],
           "explicacao": "«School» quer dizer «escola».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-003",
@@ -450,7 +450,7 @@
             "Welcome"
           ],
           "explicacao": "«Obrigado» em inglês diz-se «thank you».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-004",
@@ -463,7 +463,7 @@
             "be"
           ],
           "explicacao": "Com «I» (eu), o verbo to be é «am»: «I am a student» (eu sou estudante).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-005",
@@ -476,7 +476,7 @@
             "gone"
           ],
           "explicacao": "No presente, com she, he e it, junta-se «-s» ou «-es» ao verbo: go → goes.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-006",
@@ -489,7 +489,7 @@
             "childrens"
           ],
           "explicacao": "«Child» tem plural irregular: «children» (crianças).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-007",
@@ -502,7 +502,7 @@
             "eats"
           ],
           "explicacao": "«Eat» é um verbo irregular: o passado é «ate» (comeu).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-008",
@@ -515,7 +515,7 @@
             "Laboratório"
           ],
           "explicacao": "«Library» é «biblioteca». Livraria diz-se «bookshop».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-009",
@@ -528,7 +528,7 @@
             "empty"
           ],
           "explicacao": "«Cheap» é barato. O contrário é «expensive» (caro).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-010",
@@ -541,7 +541,7 @@
             "do"
           ],
           "explicacao": "Com «they» usa-se «are». «Now» indica que a ação está a acontecer: «are playing».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-011",
@@ -554,7 +554,7 @@
             "Who are you?"
           ],
           "explicacao": "Para saber a idade pergunta-se «How old are you?» (Quantos anos tens?).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-012",
@@ -567,7 +567,7 @@
             "are"
           ],
           "explicacao": "Numa condição possível no futuro: «If» + presente, e depois «will» + verbo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-013",
@@ -580,7 +580,7 @@
             "best"
           ],
           "explicacao": "«Good» é irregular: good → better → the best.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ing-014",
@@ -593,7 +593,7 @@
             "during"
           ],
           "explicacao": "«Since» indica o momento em que começou (desde 2020). «For» indica a duração (há 5 anos).",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -614,7 +614,7 @@
             "Pascal"
           ],
           "explicacao": "A força mede-se em newton (N), em honra de Isaac Newton.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-002",
@@ -627,7 +627,7 @@
             "Ampere"
           ],
           "explicacao": "No Sistema Internacional, a energia mede-se em joule (J).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-003",
@@ -640,7 +640,7 @@
             "80 °C"
           ],
           "explicacao": "Ao nível do mar, a água pura ferve a 100 °C. Em zonas altas ferve a menos.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-004",
@@ -653,7 +653,7 @@
             "Termómetro"
           ],
           "explicacao": "O amperímetro mede a corrente elétrica, em amperes (A). Liga-se em série no circuito.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-005",
@@ -666,7 +666,7 @@
             "no ferro"
           ],
           "explicacao": "O som precisa de matéria (ar, água, sólidos) para se propagar. No vácuo não há nada que vibre.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-006",
@@ -679,7 +679,7 @@
             "25 km/h"
           ],
           "explicacao": "Velocidade = distância ÷ tempo: 100 km ÷ 2 h = 50 km/h.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-007",
@@ -692,7 +692,7 @@
             "Coulomb"
           ],
           "explicacao": "A potência mede-se em watt (W): 1 W é 1 joule por segundo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-008",
@@ -705,7 +705,7 @@
             "P = F/A"
           ],
           "explicacao": "A força é a massa vezes a aceleração: F = m × a.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-009",
@@ -718,7 +718,7 @@
             "energia solar"
           ],
           "explicacao": "Numa pilha, uma reação química faz mover eletrões: a energia química passa a elétrica.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-010",
@@ -731,7 +731,7 @@
             "watt"
           ],
           "explicacao": "A resistência elétrica mede-se em ohm (Ω).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-011",
@@ -744,7 +744,7 @@
             "150 000 km/s"
           ],
           "explicacao": "A luz viaja no vácuo a cerca de 300 000 km por segundo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-012",
@@ -757,7 +757,7 @@
             "12 m/s²"
           ],
           "explicacao": "Perto da superfície da Terra, um corpo em queda livre ganha cerca de 9,8 m/s de velocidade em cada segundo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-013",
@@ -770,7 +770,7 @@
             "virtual e invertida"
           ],
           "explicacao": "O espelho plano dá uma imagem virtual (atrás do espelho), direita e do mesmo tamanho.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "fis-014",
@@ -783,7 +783,7 @@
             "0,3 A"
           ],
           "explicacao": "Pela lei de Ohm, I = V ÷ R = 12 ÷ 4 = 3 A.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -811,7 +811,7 @@
             "NaCl"
           ],
           "explicacao": "Cada molécula de água tem 2 átomos de hidrogénio e 1 de oxigénio: H₂O.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-002",
@@ -824,7 +824,7 @@
             "Ou"
           ],
           "explicacao": "O símbolo do ouro é Au, do latim «aurum».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-003",
@@ -837,7 +837,7 @@
             "HCl"
           ],
           "explicacao": "O sal de cozinha é o cloreto de sódio: sódio (Na) e cloro (Cl).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-004",
@@ -850,7 +850,7 @@
             "Hidrogénio"
           ],
           "explicacao": "Na fotossíntese, as plantas absorvem dióxido de carbono (CO₂) e libertam oxigénio.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-005",
@@ -863,7 +863,7 @@
             "Ir"
           ],
           "explicacao": "O símbolo do ferro é Fe, do latim «ferrum».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-006",
@@ -876,7 +876,7 @@
             "igual a 14"
           ],
           "explicacao": "Na escala de pH, 7 é neutro. Abaixo de 7 é ácido e acima é básico.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-007",
@@ -889,7 +889,7 @@
             "Árgon"
           ],
           "explicacao": "O ar tem cerca de 78% de azoto (nitrogénio) e 21% de oxigénio.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-008",
@@ -902,7 +902,7 @@
             "camadas"
           ],
           "explicacao": "O número atómico é o número de protões no núcleo. Cada elemento tem o seu.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-009",
@@ -915,7 +915,7 @@
             "sublimação"
           ],
           "explicacao": "A fusão é a passagem de sólido a líquido, como o gelo a derreter.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-010",
@@ -928,7 +928,7 @@
             "Núcleo"
           ],
           "explicacao": "O eletrão tem carga negativa, o protão positiva e o neutrão não tem carga.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-011",
@@ -941,7 +941,7 @@
             "Sd"
           ],
           "explicacao": "O símbolo do sódio é Na, do latim «natrium».",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-012",
@@ -954,7 +954,7 @@
             "Hidrogénio"
           ],
           "explicacao": "Os gases nobres quase não reagem: hélio, néon, árgon, crípton, xénon e rádon.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-013",
@@ -967,7 +967,7 @@
             "filtração"
           ],
           "explicacao": "A ferrugem forma-se quando o ferro reage com o oxigénio e a água: é uma oxidação.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "qui-014",
@@ -980,7 +980,7 @@
             "4"
           ],
           "explicacao": "CO₂ tem 1 átomo de carbono e 2 de oxigénio: 1 + 2 = 3 átomos.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -1001,7 +1001,7 @@
             "Coluna"
           ],
           "explicacao": "Um dispositivo de entrada manda dados para o computador. O teclado é um deles; o ecrã é de saída.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-002",
@@ -1014,7 +1014,7 @@
             "Cópia de ficheiros"
           ],
           "explicacao": "CPU vem do inglês «Central Processing Unit»: a unidade central de processamento.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-003",
@@ -1027,7 +1027,7 @@
             "PDF"
           ],
           "explicacao": "O sistema operativo gere o aparelho e as apps. Android, Windows e Linux são exemplos.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-004",
@@ -1040,7 +1040,7 @@
             "Placa de som"
           ],
           "explicacao": "O disco ou o SSD guardam os ficheiros mesmo com o aparelho desligado. A RAM apaga-se.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-005",
@@ -1053,7 +1053,7 @@
             "10"
           ],
           "explicacao": "Um byte tem 8 bits. Cada bit é um 0 ou um 1.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-006",
@@ -1066,7 +1066,7 @@
             "O nome da escola"
           ],
           "explicacao": "Uma frase longa e única é difícil de adivinhar e fácil de lembrar. Não a uses em vários sítios.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-007",
@@ -1079,7 +1079,7 @@
             "Um formato de imagem"
           ],
           "explicacao": "Phishing é uma mensagem falsa que finge ser de confiança para roubar senhas ou dados.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-008",
@@ -1092,7 +1092,7 @@
             "Ligar o computador"
           ],
           "explicacao": "O navegador (Chrome, Firefox…) abre e mostra páginas da web.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-009",
@@ -1105,7 +1105,7 @@
             "Porta de ligação total"
           ],
           "explicacao": "HTTP vem de «HyperText Transfer Protocol»: as regras para trocar páginas web.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-010",
@@ -1118,7 +1118,7 @@
             "5"
           ],
           "explicacao": "Da direita para a esquerda, as casas valem 1, 2, 4 e 8: 1010 = 8 + 0 + 2 + 0 = 10.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-011",
@@ -1131,7 +1131,7 @@
             "=MEDIA(A1;A5)"
           ],
           "explicacao": "A função SOMA junta um intervalo de células. A1:A5 quer dizer de A1 até A5.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-012",
@@ -1144,7 +1144,7 @@
             "Marca de telemóvel"
           ],
           "explicacao": "Um algoritmo é uma sequência ordenada de passos para resolver um problema, como uma receita.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-013",
@@ -1157,7 +1157,7 @@
             "JPEG"
           ],
           "explicacao": "Python é uma linguagem de programação. Serve para escrever programas.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "inf-014",
@@ -1170,7 +1170,7 @@
             "guarda"
           ],
           "explicacao": "Ctrl + Z desfaz a última ação. Ctrl + Y costuma refazer.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -1191,7 +1191,7 @@
             "Tete"
           ],
           "explicacao": "A capital de Moçambique é Maputo, no sul do país.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-002",
@@ -1204,7 +1204,7 @@
             "Árctico"
           ],
           "explicacao": "Toda a costa de Moçambique, com cerca de 2500 km, é banhada pelo oceano Índico.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-003",
@@ -1217,7 +1217,7 @@
             "12"
           ],
           "explicacao": "São 10 províncias: Niassa, Cabo Delgado, Nampula, Zambézia, Tete, Manica, Sofala, Inhambane, Gaza e Maputo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-004",
@@ -1230,7 +1230,7 @@
             "Europa"
           ],
           "explicacao": "A Ásia é o maior continente, em área e em população.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-005",
@@ -1243,7 +1243,7 @@
             "Lubango"
           ],
           "explicacao": "A capital de Angola é Luanda.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-006",
@@ -1256,7 +1256,7 @@
             "Essuatíni"
           ],
           "explicacao": "Moçambique faz fronteira com a Tanzânia, o Malawi, a Zâmbia, o Zimbabwe, a África do Sul e o Essuatíni. O Botsuana não.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-007",
@@ -1269,7 +1269,7 @@
             "Gobi"
           ],
           "explicacao": "O Saara, no norte de África, é o maior deserto quente do mundo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-008",
@@ -1282,7 +1282,7 @@
             "Seul"
           ],
           "explicacao": "A capital do Japão é Tóquio.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-009",
@@ -1295,7 +1295,7 @@
             "Rovuma"
           ],
           "explicacao": "A barragem de Cahora Bassa, em Tete, fica no rio Zambeze.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-010",
@@ -1308,7 +1308,7 @@
             "Monte Domué"
           ],
           "explicacao": "O Monte Binga, em Manica, junto à fronteira com o Zimbabwe, tem cerca de 2436 m.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-011",
@@ -1321,7 +1321,7 @@
             "Pungué"
           ],
           "explicacao": "O rio Rovuma separa Moçambique da Tanzânia, no norte do país.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-012",
@@ -1334,7 +1334,7 @@
             "Brasil"
           ],
           "explicacao": "A Rússia é o país mais extenso do mundo, entre a Europa e a Ásia.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-013",
@@ -1347,7 +1347,7 @@
             "Mwanza"
           ],
           "explicacao": "A capital oficial da Tanzânia é Dodoma. Dar es Salaam é a maior cidade.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "geo-014",
@@ -1360,7 +1360,7 @@
             "Perth"
           ],
           "explicacao": "A capital da Austrália é Camberra. Sydney é a maior cidade, mas não é a capital.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -1381,7 +1381,7 @@
             "1992"
           ],
           "explicacao": "Moçambique ficou independente a 25 de Junho de 1975.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-002",
@@ -1394,7 +1394,7 @@
             "Armando Guebuza"
           ],
           "explicacao": "Samora Machel foi o primeiro Presidente, de 1975 até à sua morte, em 1986.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-003",
@@ -1407,7 +1407,7 @@
             "3 de Fevereiro"
           ],
           "explicacao": "A Independência celebra-se a 25 de Junho, dia em que foi proclamada, em 1975.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-004",
@@ -1420,7 +1420,7 @@
             "Uria Simango"
           ],
           "explicacao": "Eduardo Mondlane foi o primeiro presidente da FRELIMO, de 1962 até ser assassinado, em 1969.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-005",
@@ -1433,7 +1433,7 @@
             "Porto Amélia"
           ],
           "explicacao": "No tempo colonial, Maputo chamava-se Lourenço Marques. O nome mudou em 1976.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-006",
@@ -1446,7 +1446,7 @@
             "1970"
           ],
           "explicacao": "A FRELIMO foi fundada em 1962, em Dar es Salaam, na Tanzânia.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-007",
@@ -1459,7 +1459,7 @@
             "3 de Fevereiro de 1969"
           ],
           "explicacao": "A luta armada começou a 25 de Setembro de 1964, com o ataque a Chai, em Cabo Delgado.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-008",
@@ -1472,7 +1472,7 @@
             "19 de Outubro"
           ],
           "explicacao": "O Dia dos Heróis é a 3 de Fevereiro, data da morte de Eduardo Mondlane, em 1969.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-009",
@@ -1485,7 +1485,7 @@
             "Maguiguane"
           ],
           "explicacao": "Ngungunhane foi o último imperador de Gaza. Foi preso pelos portugueses em 1895.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-010",
@@ -1498,7 +1498,7 @@
             "Acordo de Berlim"
           ],
           "explicacao": "O Acordo de Lusaka, assinado a 7 de Setembro de 1974 entre Portugal e a FRELIMO, marcou o caminho para a independência.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-011",
@@ -1511,7 +1511,7 @@
             "Pretória"
           ],
           "explicacao": "O Acordo Geral de Paz foi assinado em Roma, a 4 de Outubro de 1992, e terminou a guerra civil.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-012",
@@ -1524,7 +1524,7 @@
             "Diogo Cão"
           ],
           "explicacao": "Vasco da Gama passou pela costa moçambicana em 1498, na viagem para a Índia.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-013",
@@ -1537,7 +1537,7 @@
             "Sofala"
           ],
           "explicacao": "A Ilha de Moçambique foi a capital até 1898, quando a capital passou para Lourenço Marques.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-014",
@@ -1550,7 +1550,7 @@
             "25 de Junho"
           ],
           "explicacao": "O Dia da Mulher Moçambicana é a 7 de Abril, data da morte de Josina Machel, em 1971.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-015",
@@ -1563,7 +1563,7 @@
             "1992"
           ],
           "explicacao": "Samora Machel morreu a 19 de Outubro de 1986, num acidente de avião em Mbuzini.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "his-016",
@@ -1576,7 +1576,7 @@
             "1999"
           ],
           "explicacao": "As primeiras eleições multipartidárias foram em Outubro de 1994, depois do Acordo Geral de Paz.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -1597,7 +1597,7 @@
             "Maia"
           ],
           "explicacao": "As pirâmides de Gizé foram construídas pelos antigos egípcios, há mais de 4500 anos.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-002",
@@ -1610,7 +1610,7 @@
             "1950"
           ],
           "explicacao": "A Segunda Guerra Mundial terminou em 1945.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-003",
@@ -1623,7 +1623,7 @@
             "Marco Polo"
           ],
           "explicacao": "Cristóvão Colombo chegou à América em 1492, ao serviço de Espanha.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-004",
@@ -1636,7 +1636,7 @@
             "Esparta"
           ],
           "explicacao": "A democracia antiga nasceu em Atenas, na Grécia, por volta do século V antes de Cristo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-005",
@@ -1649,7 +1649,7 @@
             "1939"
           ],
           "explicacao": "A Primeira Guerra Mundial começou em 1914 e terminou em 1918.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-006",
@@ -1662,7 +1662,7 @@
             "Steve Biko"
           ],
           "explicacao": "Nelson Mandela foi eleito em 1994, nas primeiras eleições livres da África do Sul.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-007",
@@ -1675,7 +1675,7 @@
             "1848"
           ],
           "explicacao": "A Revolução Francesa começou em 1789, com a tomada da Bastilha.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-008",
@@ -1688,7 +1688,7 @@
             "Muro das Lamentações"
           ],
           "explicacao": "O Muro de Berlim caiu em 1989. A Alemanha voltou a unir-se em 1990.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-009",
@@ -1701,7 +1701,7 @@
             "1957"
           ],
           "explicacao": "Em 1969, Neil Armstrong foi o primeiro ser humano a pisar a Lua.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-010",
@@ -1714,7 +1714,7 @@
             "Edison"
           ],
           "explicacao": "Johannes Gutenberg criou a imprensa de tipos móveis por volta de 1450, na Alemanha.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-011",
@@ -1727,7 +1727,7 @@
             "cidades flutuantes"
           ],
           "explicacao": "O Grande Zimbabwe é famoso pelas muralhas de pedra, construídas sem argamassa.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-012",
@@ -1740,7 +1740,7 @@
             "criação da ONU"
           ],
           "explicacao": "Na Conferência de Berlim, as potências europeias definiram regras para dividir África entre si.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-013",
@@ -1753,7 +1753,7 @@
             "1963"
           ],
           "explicacao": "A ONU foi criada em 1945, logo depois da Segunda Guerra Mundial.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "hmu-014",
@@ -1766,7 +1766,7 @@
             "Angola"
           ],
           "explicacao": "A Etiópia manteve a independência. A Itália só a ocupou entre 1936 e 1941.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -1787,7 +1787,7 @@
             "360"
           ],
           "explicacao": "Um ano normal tem 365 dias. O bissexto tem mais um, o 29 de Fevereiro: 366.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-002",
@@ -1800,7 +1800,7 @@
             "Neptuno"
           ],
           "explicacao": "Júpiter é o maior planeta do Sistema Solar.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-003",
@@ -1813,7 +1813,7 @@
             "Hipopótamo"
           ],
           "explicacao": "A baleia-azul é o maior mamífero e o maior animal que já existiu.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-004",
@@ -1826,7 +1826,7 @@
             "Escudo"
           ],
           "explicacao": "A moeda de Moçambique é o metical (MZN).",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-005",
@@ -1839,7 +1839,7 @@
             "Mercúrio"
           ],
           "explicacao": "Marte parece vermelho por causa do óxido de ferro (ferrugem) no solo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-006",
@@ -1852,7 +1852,7 @@
             "12"
           ],
           "explicacao": "Cada equipa de futebol tem 11 jogadores em campo, incluindo o guarda-redes.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-007",
@@ -1865,7 +1865,7 @@
             "Rim"
           ],
           "explicacao": "O coração bombeia o sangue para todo o corpo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-008",
@@ -1878,7 +1878,7 @@
             "Leonor Piuza"
           ],
           "explicacao": "Maria de Lurdes Mutola foi campeã olímpica dos 800 m em Sydney, em 2000.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-009",
@@ -1891,7 +1891,7 @@
             "Etosha"
           ],
           "explicacao": "O Parque Nacional da Gorongosa fica em Sofala, no centro de Moçambique.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-010",
@@ -1904,7 +1904,7 @@
             "300"
           ],
           "explicacao": "Um adulto tem, em regra, 206 ossos. Os bebés nascem com mais, que depois se juntam.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-011",
@@ -1917,7 +1917,7 @@
             "Inglês"
           ],
           "explicacao": "O português é a língua oficial. Também se falam muitas línguas bantu, como o emakhuwa e o changana.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "ger-012",
@@ -1930,7 +1930,7 @@
             "3"
           ],
           "explicacao": "Os Jogos Olímpicos de Verão realizam-se de 4 em 4 anos.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -1951,7 +1951,7 @@
             "Actor"
           ],
           "explicacao": "Malangatana Valente Ngwenya foi sobretudo pintor, conhecido no mundo inteiro. Também escreveu poesia.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-002",
@@ -1964,7 +1964,7 @@
             "Ungulani Ba Ka Khosa"
           ],
           "explicacao": "«Terra Sonâmbula», de 1992, é um romance de Mia Couto.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-003",
@@ -1977,7 +1977,7 @@
             "Mia Couto"
           ],
           "explicacao": "«Niketche» é um romance de Paulina Chiziane, publicado em 2002.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-004",
@@ -1990,7 +1990,7 @@
             "culinária"
           ],
           "explicacao": "Alberto Chissano foi escultor, conhecido pelas figuras em madeira.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-005",
@@ -2003,7 +2003,7 @@
             "arquiteto"
           ],
           "explicacao": "José Craveirinha foi poeta. Venceu o Prémio Camões em 1991.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-006",
@@ -2016,7 +2016,7 @@
             "Luís Bernardo Honwana"
           ],
           "explicacao": "Mia Couto venceu o Prémio Camões em 2013.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-007",
@@ -2029,7 +2029,7 @@
             "Prémio Booker"
           ],
           "explicacao": "Paulina Chiziane venceu o Prémio Camões em 2021. Foi a primeira mulher africana a recebê-lo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-008",
@@ -2042,7 +2042,7 @@
             "ópera"
           ],
           "explicacao": "Ricardo Rangel foi fotojornalista, um dos grandes nomes da fotografia moçambicana.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-009",
@@ -2055,7 +2055,7 @@
             "música"
           ],
           "explicacao": "Reinata Sadimba é ceramista maconde, conhecida pelas figuras em barro.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-010",
@@ -2068,7 +2068,7 @@
             "Eduardo White"
           ],
           "explicacao": "«Nós Matámos o Cão-Tinhoso», de 1964, é um livro de contos de Luís Bernardo Honwana.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-011",
@@ -2081,7 +2081,7 @@
             "teatro de sombras"
           ],
           "explicacao": "A marrabenta é música e dança do sul de Moçambique, nascida em Maputo.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-012",
@@ -2094,7 +2094,7 @@
             "papel"
           ],
           "explicacao": "Gonçalo Mabunda faz esculturas com armas desativadas da guerra civil.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "art-013",
@@ -2107,7 +2107,7 @@
             "Lina Magaia"
           ],
           "explicacao": "«Sangue Negro» reúne os poemas de Noémia de Sousa.",
-          "revisto": false
+          "revisto": true
         }
       ]
     },
@@ -2128,7 +2128,7 @@
             "Xadrez"
           ],
           "explicacao": "No ntxuva, os jogadores movem pedrinhas ou sementes entre filas de covas, para capturar as do adversário.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-002",
@@ -2141,7 +2141,7 @@
             "corre com um saco"
           ],
           "explicacao": "Na neca, desenham-se casas no chão e o jogador salta de casa em casa, sem pisar as linhas.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-003",
@@ -2154,7 +2154,7 @@
             "um prato"
           ],
           "explicacao": "A capulana é um pano tradicional colorido, usado como saia, para carregar bebés e muito mais.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-004",
@@ -2167,7 +2167,7 @@
             "um tambor"
           ],
           "explicacao": "A timbila é feita de teclas de madeira com cabaças por baixo, como um xilofone.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-005",
@@ -2180,7 +2180,7 @@
             "Senas"
           ],
           "explicacao": "A timbila é tradição do povo chope. A UNESCO reconheceu-a como Património da Humanidade.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-006",
@@ -2193,7 +2193,7 @@
             "Tete"
           ],
           "explicacao": "Os chopes vivem sobretudo na província de Inhambane, em zonas como Zavala.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-007",
@@ -2206,7 +2206,7 @@
             "Ndau"
           ],
           "explicacao": "O mapiko é uma dança com máscaras de madeira do povo maconde, em Cabo Delgado.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-008",
@@ -2219,7 +2219,7 @@
             "Sofala"
           ],
           "explicacao": "O Nyau (Gule Wamkulu) é uma dança com máscaras do povo chewa, que vive em Tete.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-009",
@@ -2232,7 +2232,7 @@
             "Maputo"
           ],
           "explicacao": "O tufo é uma dança das mulheres de Nampula e da Ilha de Moçambique, ao som de pandeiros.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-010",
@@ -2245,7 +2245,7 @@
             "planalto de Niassa"
           ],
           "explicacao": "O xigubo é uma dança guerreira do sul do país.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-011",
@@ -2258,7 +2258,7 @@
             "eucalipto"
           ],
           "explicacao": "A matapa faz-se com folhas de mandioca piladas, cozidas com amendoim e, muitas vezes, coco.",
-          "revisto": false
+          "revisto": true
         },
         {
           "id": "jog-012",
@@ -2271,7 +2271,7 @@
             "cevada"
           ],
           "explicacao": "A xima faz-se com farinha de milho e água, mexida até ficar firme.",
-          "revisto": false
+          "revisto": true
         }
       ]
     }

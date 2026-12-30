@@ -66,8 +66,12 @@ Map<String, DateTime> carimbosDe(Set<String> feitos) => {
 
 /// Como está a capa (`0-capa`) ao abrir a Volta.
 enum CapaTeste {
-  /// Nunca tocou em «Embarcar»: a capa fica até lá.
+  /// Nunca tocou em «Embarcar»: a capa fica até lá (no teste, não segue
+  /// sozinha ao fim de 3 s, para se poder ver).
   primeira,
+
+  /// Nunca tocou em «Embarcar», com os 3 s verdadeiros.
+  primeiraSozinha,
 
   /// Já embarcou noutro dia: a capa aparece 900 ms e segue.
   depois,
@@ -101,9 +105,15 @@ List<Override> comVolta({
     )),
   );
   if (dicas != null) unawaited(repo.guardarDicas(dicas));
-  if (capa != CapaTeste.primeira) unawaited(repo.marcarEmbarque());
+  final primeiraVez =
+      capa == CapaTeste.primeira || capa == CapaTeste.primeiraSozinha;
+  if (!primeiraVez) unawaited(repo.marcarEmbarque());
   return [
     repositorioMundoProvider.overrideWithValue(repo),
+    if (capa == CapaTeste.primeira)
+      tempoCapaProvider.overrideWithValue(
+        (primeira) => primeira ? null : const Duration(milliseconds: 900),
+      ),
     if (capa == CapaTeste.vista) capaVistaProvider.overrideWith(_CapaVista.new),
     ...quizPng(),
   ];
