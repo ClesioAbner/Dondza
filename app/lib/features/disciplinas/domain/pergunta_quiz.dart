@@ -32,6 +32,7 @@ class PerguntaQuiz {
     this.credito,
     this.dica,
     this.cultura,
+    this.origem,
   });
 
   /// Estável: o mesmo id em todas as rondas (ex.: `his-007`).
@@ -65,6 +66,9 @@ class PerguntaQuiz {
   /// Numa pergunta de cultura do Duelo de bandeiras, o país dela: o
   /// código (que é o carimbo) e o nome.
   final ({String codigo, String nome})? cultura;
+
+  /// De onde vem, no Sozinho: «Matemática, passo 3».
+  final String? origem;
 }
 
 /// A correcção de uma resposta.

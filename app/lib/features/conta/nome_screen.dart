@@ -6,10 +6,11 @@ import '../../app/rotas.dart';
 import '../../design/design.dart';
 import 'acoes_conta.dart';
 import 'rascunho_conta.dart';
-import 'widgets/ecra_entrada.dart';
+import 'widgets/painel_conta.dart';
 
-/// Nome: o último passo de uma conta nova. «Continuar» cria a conta e abre
-/// o Início. Com Google ou Facebook o nome já vem escrito.
+/// Nome: o último passo de uma conta nova. «Começar a marrar» cria a conta
+/// e abre o Início. Com Google ou Facebook o nome já vem escrito. De 2 a 40
+/// letras, com acentos e apóstrofo.
 class EcraNome extends ConsumerStatefulWidget {
   const EcraNome({super.key});
 
@@ -28,7 +29,7 @@ class _EstadoNome extends ConsumerState<EcraNome> {
     super.dispose();
   }
 
-  bool get _pronto => _nome.text.trim().isNotEmpty;
+  bool get _pronto => _nome.text.trim().length >= RascunhoConta.minNome;
 
   void _continuar() {
     if (!_pronto) return;
@@ -37,19 +38,19 @@ class _EstadoNome extends ConsumerState<EcraNome> {
 
   @override
   Widget build(BuildContext context) {
-    return EcraEntrada(
+    return PainelConta(
       onVoltar: () => context.voltarOuIr(Rotas.capa),
       titulo: 'Como te chamas?',
       texto: 'É o nome que os teus colegas vão ver.',
-      filhos: [
+      corpo: [
         CampoNome(
           controller: _nome,
           maximo: RascunhoConta.maxNome,
           onChanged: (_) => setState(() {}),
           onEnviar: _continuar,
-        ).entrar(context, atraso: const Duration(milliseconds: 150)),
+        ),
       ],
-      rodape: Botao('Continuar', onTap: _pronto ? _continuar : null),
+      botao: Botao('Começar a marrar', onTap: _pronto ? _continuar : null),
     );
   }
 }

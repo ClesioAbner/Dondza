@@ -24,9 +24,14 @@ class Respostas extends StatelessWidget {
     required this.opcoes,
     required this.estados,
     required this.onEscolher,
+    this.junto = const {},
   });
 
   final List<String> opcoes;
+
+  /// Uma marca ao lado de uma opção, pelo índice: a cara do Dondo na que
+  /// ele escolheu. O texto é para o leitor de ecrã.
+  final Map<int, ({Widget marca, String texto})> junto;
 
   /// O estado de cada opção, pela mesma ordem.
   final List<EstadoOpcao> estados;
@@ -66,6 +71,7 @@ class Respostas extends StatelessWidget {
               texto: opcao,
               estado: estados[i],
               apagada: _corrigida && estados[i] == EstadoOpcao.normal,
+              junto: junto[i],
               onTap: onEscolher == null ? null : () => onEscolher(i),
             ),
           ],
@@ -82,7 +88,10 @@ class _Resposta extends StatelessWidget {
     required this.estado,
     required this.apagada,
     required this.onTap,
+    this.junto,
   });
+
+  final ({Widget marca, String texto})? junto;
 
   final String letra;
   final String texto;
@@ -91,10 +100,16 @@ class _Resposta extends StatelessWidget {
   final VoidCallback? onTap;
 
   static const _raio = 16.0;
+
+  /// O tamanho da marca do outro (a cara do Dondo).
+  static const tamanhoJunto = 30.0;
   static const _larguraLetra = 36.0;
 
   String get _rotulo {
-    final base = '$letra, $texto';
+    final doOutro = junto;
+    final base = doOutro == null
+        ? '$letra, $texto'
+        : '$letra, $texto, ${doOutro.texto}';
     return switch (estado) {
       EstadoOpcao.normal => base,
       EstadoOpcao.escolhida => '$base, escolhida',
@@ -151,6 +166,8 @@ class _Resposta extends StatelessWidget {
               ),
             ),
           ),
+          // O lugar da marca do outro, que fica por cima (não se apaga).
+          if (junto != null) const SizedBox(width: 8 + tamanhoJunto),
           if (marca != null) ...[
             const SizedBox(width: 8),
             Icone(marca, cor: CorExtra.branco, tamanho: 22, espessura: 3),
@@ -161,7 +178,22 @@ class _Resposta extends StatelessWidget {
     return Tocavel(
       onTap: onTap,
       rotulo: _rotulo,
-      child: Opacity(opacity: apagada ? 0.45 : 1, child: linha),
+      child: switch (junto) {
+        final junto? => Stack(
+          alignment: Alignment.centerRight,
+          children: [
+            Opacity(opacity: apagada ? 0.45 : 1, child: linha),
+            Padding(
+              padding: EdgeInsets.only(right: marca == null ? 12 : 42),
+              child: SizedBox.square(
+                dimension: tamanhoJunto,
+                child: ExcludeSemantics(child: junto.marca),
+              ),
+            ),
+          ],
+        ),
+        null => Opacity(opacity: apagada ? 0.45 : 1, child: linha),
+      },
     );
   }
 }

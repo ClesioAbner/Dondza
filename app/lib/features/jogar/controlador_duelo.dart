@@ -8,16 +8,26 @@ import 'data/repositorio_duelos.dart';
 import 'domain/duelo.dart';
 
 /// A batalha 1 contra 1 em jogo (`null` fora de uma batalha). Fica depois
-/// do fim, para a VitoriaB a mostrar.
+/// do fim, para o resultado a mostrar.
+///
+/// Tocar numa resposta envia-a logo ([responder]); a correcção chega
+/// quando os dois responderam. A certa fica à vista
+/// [RegrasDuelo.mostrarCerta] e segue-se sozinho para a pergunta seguinte.
 class ControladorDuelo extends Notifier<PartidaDuelo?> {
   /// Uma resposta a caminho: outro toque (ou o tempo a acabar) não manda
   /// outra.
   bool _aResponder = false;
 
+  /// A certa à vista, antes de seguir.
+  Timer? _mostrar;
+
   RepositorioDuelos get _repositorio => ref.read(repositorioDuelosProvider);
 
   @override
-  PartidaDuelo? build() => null;
+  PartidaDuelo? build() {
+    ref.onDispose(() => _mostrar?.cancel());
+    return null;
+  }
 
   /// Encontrámos: pede as perguntas e começa. Devolve `false` se o
   /// adversário saiu antes do início.
@@ -29,21 +39,25 @@ class ControladorDuelo extends Notifier<PartidaDuelo?> {
       disciplina: FonteMistura.id,
       adversario: encontro.adversario,
       perguntas: novo.perguntas,
+      desafio: encontro.desafio,
     );
     return true;
   }
 
-  void escolher(int opcao) {
-    final partida = state;
-    if (partida == null || _aResponder) return;
-    state = partida.escolher(opcao);
-  }
+  /// Um desafio a um amigo: as mesmas 10 perguntas para os dois. Se ele
+  /// estiver ligado, é ao mesmo tempo; se não, cada um joga quando pode.
+  Future<bool> comecarDesafio(Desafio desafio) => comecar(
+    Encontro(
+      adversario: desafio.amigo,
+      // O nível e as vitórias só aparecem no Encontrámos, que aqui não há.
+      nivel: '',
+      vitorias: 0,
+      desafio: desafio.ligado ? null : desafio,
+    ),
+  );
 
-  /// «Verificar». Sem escolha, ou já respondida, nada.
-  Future<void> verificar() async {
-    final escolhida = state?.escolhida;
-    if (escolhida != null) await _responder(escolhida);
-  }
+  /// Tocar numa resposta: vai logo, sem «Confirmar».
+  Future<void> responder(int opcao) => _responder(opcao);
 
   /// O tempo acabou: conta como errada.
   Future<void> esgotar() => _responder(null);
@@ -53,15 +67,19 @@ class ControladorDuelo extends Notifier<PartidaDuelo?> {
     if (partida == null || partida.terminada || partida.respondida) return;
     if (_aResponder) return;
     _aResponder = true;
+    final enviada = escolhida == null ? partida : partida.escolher(escolhida);
+    state = enviada;
     try {
-      final resposta = await _repositorio.responder(
-        partida.id,
-        partida.atual.id,
-        escolhida,
+      final resposta = await _comRede(
+        () => _repositorio.responder(partida.id, partida.atual.id, escolhida),
       );
       // Saiu da batalha entretanto.
       if (state?.id != partida.id) return;
-      state = partida.corrigir(resposta);
+      if (resposta == null) {
+        state = enviada.semRede();
+        return;
+      }
+      state = enviada.corrigir(resposta);
       unawaited(
         ref
             .read(registoProvider.notifier)
@@ -73,20 +91,46 @@ class ControladorDuelo extends Notifier<PartidaDuelo?> {
                   : partida.disciplina,
             ),
       );
+      _mostrar?.cancel();
+      _mostrar = Timer(RegrasDuelo.mostrarCerta, seguinte);
     } finally {
       _aResponder = false;
     }
   }
 
-  /// «Continuar»: a pergunta seguinte ou, depois da última, o fim.
+  /// Se a rede cai, tenta voltar durante [RegrasDuelo.voltarRede]. Devolve
+  /// `null` se não conseguiu.
+  Future<T?> _comRede<T>(Future<T> Function() pedido) async {
+    // 15 s, de 3 em 3: cinco esperas depois da primeira tentativa.
+    final esperas =
+        RegrasDuelo.voltarRede.inSeconds ~/ RegrasDuelo.tentarDeNovo.inSeconds;
+    for (var i = 0; ; i++) {
+      try {
+        return await pedido();
+      } on Object {
+        if (i >= esperas) return null;
+        await Future<void>.delayed(RegrasDuelo.tentarDeNovo);
+      }
+    }
+  }
+
+  /// A pergunta seguinte ou, depois da última, o fim.
   void seguinte() {
+    _mostrar?.cancel();
     final partida = state;
     if (partida == null || !partida.respondida) return;
     state = partida.seguinte();
   }
 
-  /// O × a meio: a batalha não conta.
-  void sair() => state = null;
+  /// Sair a meio (depois de confirmar): conta como derrota.
+  void sair() {
+    _mostrar?.cancel();
+    final partida = state;
+    if (partida != null && !partida.terminada) {
+      unawaited(_repositorio.desistir(partida.id).catchError((_) {}));
+    }
+    state = null;
+  }
 }
 
 final controladorDueloProvider =

@@ -20,6 +20,9 @@ sealed class OrigemJogo {
 
   /// O que mede o jogo no Pódio: «10 perguntas», «8 rondas».
   String medida(int total);
+
+  /// As perguntas são bandeiras («De que país é?»).
+  bool get bandeiras;
 }
 
 /// O jogo de uma sala, com as regras escolhidas em CriarSala.
@@ -36,7 +39,12 @@ class JogoDaSala extends OrigemJogo {
   String get nome => config.nomeDisciplina;
 
   @override
-  String medida(int total) => total == 1 ? '1 pergunta' : '$total perguntas';
+  String medida(int total) => config.bandeiras
+      ? (total == 1 ? '1 bandeira' : '$total bandeiras')
+      : (total == 1 ? '1 pergunta' : '$total perguntas');
+
+  @override
+  bool get bandeiras => config.bandeiras;
 
   @override
   bool operator ==(Object other) =>
@@ -61,6 +69,9 @@ class DueloBandeiras extends OrigemJogo {
 
   @override
   String medida(int total) => total == 1 ? '1 ronda' : '$total rondas';
+
+  @override
+  bool get bandeiras => true;
 
   @override
   bool operator ==(Object other) => other is DueloBandeiras;

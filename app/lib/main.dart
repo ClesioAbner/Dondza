@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'core/conta/repositorio_conta.dart';
 import 'core/definicoes/repositorio_definicoes.dart';
+import 'features/bandeiras/data/repositorio_progresso_bandeiras.dart';
 import 'features/caminho/data/repositorio_caminho.dart';
 import 'features/caminho/data/repositorio_marra.dart';
 import 'features/conta/apagar_conta.dart';
@@ -31,6 +32,7 @@ Future<void> main() async {
     cacheOptions: const SharedPreferencesWithCacheOptions(
       allowList: {
         RepositorioCaminhoLocal.chave,
+        RepositorioProgressoBandeirasLocal.chave,
         RepositorioCaminhoLocal.chaveAntiga,
         RepositorioMarraLocal.chave,
         RepositorioRegistoLocal.chave,
@@ -38,6 +40,7 @@ Future<void> main() async {
         RepositorioEstudoLocal.chave,
         RepositorioEstudoLocal.chaveConsentimento,
         RepositorioEstudoLocal.chavePedido,
+        RepositorioEstudoLocal.chaveDicas,
         RepositorioMundoLocal.chave,
         RepositorioMundoLocal.chaveDicas,
         RepositorioContaFalso.chave,
@@ -54,6 +57,9 @@ Future<void> main() async {
         ),
         repositorioDefinicoesProvider.overrideWithValue(
           RepositorioDefinicoesLocal(prefs),
+        ),
+        repositorioProgressoBandeirasProvider.overrideWithValue(
+          RepositorioProgressoBandeirasLocal(prefs),
         ),
         repositorioCaminhoProvider.overrideWithValue(
           RepositorioCaminhoLocal(prefs),

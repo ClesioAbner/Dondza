@@ -16,16 +16,16 @@ class DocumentoInexistente implements Exception {
   const DocumentoInexistente();
 }
 
-/// Uma sessão de estudo (QuizDoc, Aberta). Continua um documento por
-/// acabar; um acabado começa de novo. Em «Rever erros» só aparecem as
-/// erradas e as respostas não mudam o documento. Cada resposta corrigida
-/// conta no registo do dia (Progresso).
+/// Uma sessão de estudo. Continua um documento por acabar; um acabado
+/// começa de novo. Em «Marrar as que falhei» só aparecem as erradas e as
+/// respostas não mudam o documento. Cada resposta corrigida conta no
+/// registo do dia (Progresso).
 class ControladorEstudo extends AsyncNotifier<SessaoEstudo> {
   ControladorEstudo(this.pedido);
 
   final PedidoSessao pedido;
 
-  /// Para o «tempo» do FimEstudo.
+  /// Para o «6 minutos» do resultado.
   late DateTime _inicio;
 
   /// Uma correcção a caminho: outro toque não manda outra.
@@ -48,7 +48,9 @@ class ControladorEstudo extends AsyncNotifier<SessaoEstudo> {
     return SessaoEstudo(
       documento: documento,
       perguntas: documento.porResponder,
-      antes: documento.respondidas,
+      marcasAntes: [
+        for (final p in documento.ativas) ?documento.respostas[p.id],
+      ],
     );
   }
 
@@ -66,15 +68,16 @@ class ControladorEstudo extends AsyncNotifier<SessaoEstudo> {
     state = AsyncData(sessao.escrever(texto));
   }
 
-  /// «Verificar» ou «Comparar resposta». Pode falhar (sem rede): a sessão
-  /// fica como estava, para tentar outra vez.
+  /// «Confirmar» ou «Comparar com o documento». Pode falhar (sem rede): a
+  /// sessão fica como estava, para tentar outra vez. A que volta no fim
+  /// não conta.
   Future<void> verificar() async {
     final sessao = _sessao;
     if (sessao == null || !sessao.podeVerificar || _aVerificar) return;
     _aVerificar = true;
     try {
       final pergunta = sessao.atual;
-      final contar = !pedido.revisao;
+      final contar = !pedido.revisao && !sessao.repeticao;
       final SessaoEstudo corrigida;
       final bool certa;
       if (pergunta.aberta) {
@@ -100,7 +103,9 @@ class ControladorEstudo extends AsyncNotifier<SessaoEstudo> {
       state = AsyncData(corrigida);
       // Estudar mostra logo o documento como ficou.
       if (contar) ref.invalidate(documentosProvider);
-      unawaited(ref.read(registoProvider.notifier).registar(certa: certa));
+      if (!sessao.repeticao) {
+        unawaited(ref.read(registoProvider.notifier).registar(certa: certa));
+      }
     } finally {
       _aVerificar = false;
     }
@@ -111,28 +116,58 @@ class ControladorEstudo extends AsyncNotifier<SessaoEstudo> {
     if (sessao != null) state = AsyncData(sessao.seguinte());
   }
 
-  /// Depois de reportar: a pergunta sai e passa-se à seguinte.
-  void saltar() {
+  /// «É ofensiva»: a pergunta sai logo e deixa de contar no documento.
+  Future<void> esconder() async {
     final sessao = _sessao;
-    if (sessao != null) state = AsyncData(sessao.saltar());
+    if (sessao == null || sessao.terminada) return;
+    final pergunta = sessao.atual;
+    state = AsyncData(sessao.saltar());
+    await _repositorio.reportar(
+      pedido.documento,
+      pergunta.id,
+      MotivoReporte.ofensivo,
+    );
+    if (ref.mounted) ref.invalidate(documentosProvider);
   }
 
-  /// O fim do estudo (FimEstudo). Num documento conta tudo o que se
-  /// respondeu nele; em «Rever erros», só esta sessão.
+  /// «Não concordo com a correcção»: conta como certa e fica registado.
+  Future<void> discordar() async {
+    final sessao = _sessao;
+    final correcao = sessao?.correcaoAberta;
+    if (sessao == null || correcao == null || correcao.certa) return;
+    state = AsyncData(sessao.discordar());
+    await _repositorio.discordar(pedido.documento, sessao.atual.id);
+    if (ref.mounted) ref.invalidate(documentosProvider);
+  }
+
+  /// As dicas que ainda há hoje.
+  int get dicasHoje => _repositorio.dicasHoje;
+
+  /// «Pedir dica»: gasta uma das 3 do dia.
+  Future<void> pedirDica() async {
+    final sessao = _sessao;
+    if (sessao == null || sessao.terminada || sessao.dica != null) return;
+    final dica = await _repositorio.pedirDica(
+      pedido.documento,
+      sessao.atual.id,
+    );
+    final agora = _sessao;
+    if (dica == null || agora == null || !ref.mounted) return;
+    state = AsyncData(agora.comDica(dica));
+  }
+
+  /// O fim da sessão (`11-resultado`): uma marca por pergunta e as que
+  /// falhou nesta sessão.
   Future<ResultadoEstudo> terminar() async {
     final sessao = _sessao;
     if (sessao == null) throw StateError('A sessão não começou.');
-    final documento = pedido.revisao
-        ? null
-        : await _repositorio.documento(pedido.documento);
-    final erradas = sessao.respondidas - sessao.certas;
+    final certas = sessao.resultados.where((c) => c).length;
     final resultado = ResultadoEstudo(
       documento: pedido.documento,
-      certas: documento?.certas ?? sessao.certas,
-      total: documento?.ativas.length ?? sessao.respondidas,
-      xp: sessao.certas * RegrasEstudo.xpPorCerta,
+      marcas: sessao.marcas,
+      falhadas: sessao.falhadas,
+      xp: certas * RegrasEstudo.xpPorCerta,
       tempo: ref.read(relogioProvider)().difference(_inicio),
-      temErros: documento == null ? erradas > 0 : documento.erradas.isNotEmpty,
     );
     ref.read(fimEstudoProvider.notifier).mostrar(resultado);
     ref.invalidate(documentosProvider);

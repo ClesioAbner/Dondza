@@ -3,6 +3,7 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dondza/features/estudo/controlador_estudo.dart';
 import 'package:dondza/features/estudo/data/gerador_perguntas.dart';
@@ -11,7 +12,9 @@ import 'package:dondza/features/estudo/data/repositorio_estudo.dart';
 import 'package:dondza/features/estudo/data/seletor_ficheiros.dart';
 import 'package:dondza/features/estudo/domain/documento.dart';
 import 'package:dondza/features/estudo/domain/estudo.dart';
+import 'package:dondza/features/estudo/widgets/figura_documento.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show MemoryImage;
 import 'package:flutter_riverpod/misc.dart';
 
 /// Um gerador que devolve sempre [perguntas] e corrige as abertas com
@@ -51,6 +54,16 @@ class GeradorFixo implements GeradorPerguntas {
     required String modelo,
     required String resposta,
   }) async => abertasCertas;
+
+  /// Quais as ideias ditas; sem nada, todas como [abertasCertas].
+  List<bool>? ditas;
+
+  @override
+  Future<List<bool>> ideiasDitas({
+    required String pergunta,
+    required List<String> ideias,
+    required String resposta,
+  }) async => ditas ?? [for (final _ in ideias) abertasCertas];
 }
 
 /// Um leitor que devolve [documento] ou lança [erro].
@@ -96,21 +109,59 @@ const paginaOrganelos =
     'A membrana plasmática controla o que entra e o que sai.\n'
     'Os ribossomas produzem as proteínas.';
 
-/// A pergunta do QuizDoc.
-const fotossintese = PerguntaGerada(
-  enunciado: 'Em que organelo ocorre a fotossíntese?',
-  opcoes: ['Mitocôndria', 'Cloroplasto', 'Núcleo', 'Ribossoma'],
-  certa: 1,
-  pagina: 3,
+/// O recorte da célula vegetal (`5-pergunta-com-figura`), com o círculo
+/// no cloroplasto. Nos testes vem de `test/fixtures/estudo/celula.png`.
+const figuraCelula = FiguraPergunta(
+  url: 'teste://celula.png',
+  largura: 980,
+  altura: 680,
+  x: 0.553,
+  y: 0.169,
+  raio: 0.097,
 );
 
-/// A pergunta da Aberta.
-const membrana = PerguntaGerada(
-  enunciado: 'Explica para que serve a membrana celular.',
-  resposta:
-      'A membrana celular controla o que entra e sai da célula e protege-a.',
+/// A pergunta com figura (`5`, `7-certa`, `8-errada`).
+const fotossintese = PerguntaGerada(
+  enunciado: 'Que organelo é este?',
+  opcoes: ['Mitocôndria', 'Cloroplasto', 'Núcleo', 'Vacúolo'],
+  certa: 1,
   pagina: 3,
+  figura: figuraCelula,
+  excerto:
+      'A fotossíntese ocorre nos cloroplastos, organelos com clorofila, o '
+      'pigmento que lhes dá a cor verde. É neles que a planta usa a luz do '
+      'Sol para produzir o alimento.',
+  destaques: ['fotossíntese ocorre nos cloroplastos'],
+  explicacao: 'É no cloroplasto que a planta faz o alimento.',
 );
+
+/// A pergunta sem figura (`6-pergunta-sem-figura`).
+const energia = PerguntaGerada(
+  enunciado: 'Que organelo liberta a energia de que a célula precisa?',
+  opcoes: ['Mitocôndria', 'Cloroplasto', 'Núcleo', 'Vacúolo'],
+  certa: 0,
+  pagina: 3,
+  excerto: 'As mitocôndrias fazem a respiração celular e libertam energia.',
+  destaques: ['libertam energia'],
+);
+
+/// A pergunta de escrever (`9-escrever`, `10-comparar`), com duas ideias.
+const membrana = PerguntaGerada(
+  enunciado: 'Para que serve a membrana plasmática?',
+  resposta: textoMembrana,
+  excerto: textoMembrana,
+  pagina: 4,
+  destaques: ['separa a célula do meio exterior', 'regula as trocas'],
+  ideias: ['Separa a célula do exterior', 'Controla o que entra e sai'],
+);
+
+const textoMembrana =
+    'A membrana plasmática separa a célula do meio exterior e regula as '
+    'trocas de substâncias entre os dois.';
+
+/// O que se escreve em `9-escrever`.
+const respostaMembrana =
+    'Separa a célula do exterior e controla o que entra e o que sai';
 
 /// Uma escolha múltipla qualquer; a certa é a primeira.
 PerguntaGerada escolha(int n) => PerguntaGerada(
@@ -175,8 +226,22 @@ DocumentoGuardado documentoQuizDoc() => DocumentoGuardado(
   respostas: {'bio-1': true, 'bio-2': true},
 );
 
-/// O documento da Aberta: 10 perguntas, 3 respondidas, a 4.ª é a da
-/// membrana («4/10»).
+/// O documento sem figura: 10 perguntas, 5 certas, a 6.ª é a da energia
+/// («6 de 10»).
+DocumentoGuardado documentoSemFigura() => DocumentoGuardado(
+  id: 'bio',
+  nome: 'Célula.pdf',
+  disciplina: 'Biologia',
+  perguntas: [
+    for (var i = 1; i <= 5; i++) escolha(i),
+    energia,
+    for (var i = 7; i <= 10; i++) escolha(i),
+  ],
+  respostas: {for (var i = 1; i <= 5; i++) 'bio-$i': true},
+);
+
+/// O documento da escrita: 10 perguntas, 3 certas, a 4.ª é a da membrana
+/// («4 de 10»).
 DocumentoGuardado documentoAberta() => DocumentoGuardado(
   id: 'bio',
   nome: 'Célula.pdf',
@@ -188,7 +253,7 @@ DocumentoGuardado documentoAberta() => DocumentoGuardado(
     membrana,
     for (var i = 5; i <= 10; i++) aberta(i),
   ],
-  respostas: {'bio-1': true, 'bio-2': true, 'bio-3': false},
+  respostas: {'bio-1': true, 'bio-2': true, 'bio-3': true},
 );
 
 /// O estudo com [iniciais], o [gerador], o [seletor] e o [leitor] dados.
@@ -218,17 +283,53 @@ List<Override> comEstudo({
   ];
 }
 
-/// O FimEstudo do PNG: «8/10 certas», «+80 XP», «6 min».
-List<Override> comFimEstudo([
-  ResultadoEstudo resultado = const ResultadoEstudo(
-    documento: 'bio',
-    certas: 8,
-    total: 10,
-    xp: 80,
-    tempo: Duration(minutes: 6),
-    temErros: true,
+/// O resultado do PNG (`11-resultado`): 8 certas em 10, 6 minutos,
+/// falhou a 3.ª e a 7.ª.
+const resultadoPng = ResultadoEstudo(
+  documento: 'bio',
+  marcas: [true, true, false, true, true, true, false, true, true, true],
+  tempo: Duration(minutes: 6),
+  xp: 80,
+  falhadas: [
+    FalhadaEstudo(
+      pergunta: PerguntaEstudo(
+        id: 'bio-3',
+        enunciado: 'Que organelo é este?',
+        pagina: 3,
+      ),
+      numero: 3,
+      excerto: ExcertoDocumento(
+        texto: 'A fotossíntese ocorre nos cloroplastos.',
+        pagina: 3,
+      ),
+    ),
+    FalhadaEstudo(
+      pergunta: PerguntaEstudo(
+        id: 'bio-7',
+        enunciado: 'O que faz o ribossoma?',
+        pagina: 5,
+      ),
+      numero: 7,
+      excerto: ExcertoDocumento(
+        texto: 'Os ribossomas produzem as proteínas.',
+        pagina: 5,
+      ),
+    ),
+  ],
+);
+
+/// O resultado já à vista.
+List<Override> comFimEstudo([ResultadoEstudo resultado = resultadoPng]) => [
+  fimEstudoProvider.overrideWith(() => _FimFixo(resultado)),
+];
+
+/// As figuras vêm do disco: `test/fixtures/estudo/celula.png`.
+final List<Override> comFiguras = [
+  imagemFiguraProvider.overrideWithValue(
+    (_) =>
+        MemoryImage(File('test/fixtures/estudo/celula.png').readAsBytesSync()),
   ),
-]) => [fimEstudoProvider.overrideWith(() => _FimFixo(resultado))];
+];
 
 class _FimFixo extends ControladorFimEstudo {
   _FimFixo(this._resultado);

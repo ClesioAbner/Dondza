@@ -1,19 +1,17 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
 import '../../design/design.dart';
-import '../salas/widgets/folha_codigo.dart';
-import 'aviso_jogar.dart';
-import 'widgets/folha_treino.dart';
+import 'data/repositorio_amigos.dart';
+import 'domain/desafio.dart';
 
 /// A aba Jogar (`6-jogar/1-jogar`): a «Batalha rápida» num [CartaoFoco]
 /// com um só botão, «Jogar agora», que encontra alguém sem ter de escolher.
 /// Por baixo, as outras formas de jogar numa [ListaDondza]: com um amigo,
-/// criar ou entrar numa sala, sozinho e as bandeiras.
+/// criar ou entrar numa sala, sozinho e as bandeiras. Um desafio por
+/// responder abre por cima (`5-desafio-recebido`), uma vez.
 class EcraJogar extends ConsumerStatefulWidget {
   const EcraJogar({super.key});
 
@@ -22,46 +20,24 @@ class EcraJogar extends ConsumerStatefulWidget {
 }
 
 class _EstadoJogar extends ConsumerState<EcraJogar> {
-  /// Quanto tempo o aviso do fim do treino fica à vista.
-  static const duracaoAviso = Duration(seconds: 3);
-
-  Timer? _fimAviso;
-
-  @override
-  void dispose() {
-    _fimAviso?.cancel();
-    super.dispose();
-  }
-
-  /// «Sozinho»: a folha do treino → o treino. Ao voltar, o aviso «Treino
-  /// guardado» (se chegou ao fim) fica uns segundos.
-  Future<void> _sozinho() async {
-    final pedido = await abrirFolhaTreino(context);
-    if (pedido == null || !mounted) return;
-    await context.push<void>(
-      Rotas.treino(pedido.disciplina, pedido.quantidade),
-    );
-    if (!mounted || ref.read(avisoJogarProvider) == null) return;
-    _fimAviso?.cancel();
-    _fimAviso = Timer(duracaoAviso, () {
-      if (mounted) ref.read(avisoJogarProvider.notifier).limpar();
-    });
-  }
-
-  /// «Entrar numa sala»: o código e, se a sala existe, a sala.
-  Future<void> _entrarNumaSala() async {
-    final sala = await abrirFolhaCodigo(context);
-    if (sala != null && mounted) {
-      await context.push<void>(Rotas.sala(sala.codigo));
-    }
-  }
-
   /// As Dúvidas ainda não têm desenho no fluxo novo.
   void _duvidas() => avisarFalha(context, 'As Dúvidas chegam em breve.');
 
+  /// O primeiro desafio por responder que ainda não se abriu.
+  void _abrirDesafio(List<Desafio>? recebidos) {
+    final vistos = ref.read(desafiosVistosProvider);
+    final desafio = recebidos?.where((d) => !vistos.contains(d.id)).firstOrNull;
+    if (desafio == null) return;
+    ref.read(desafiosVistosProvider.notifier).ver(desafio.id);
+    context.push(Rotas.desafioRecebido(desafio.id));
+  }
+
   @override
   Widget build(BuildContext context) {
-    final aviso = ref.watch(avisoJogarProvider);
+    ref.listen(
+      desafiosRecebidosProvider,
+      (_, recebidos) => _abrirDesafio(recebidos.value),
+    );
     return SafeArea(
       bottom: false,
       child: Stack(
@@ -109,9 +85,13 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
                     _modo(
                       'Entrar numa sala',
                       'modo_entrar.svg',
-                      _entrarNumaSala,
+                      () => context.push(Rotas.entrarSala),
                     ),
-                    _modo('Sozinho', 'modo_sozinho.svg', _sozinho),
+                    _modo(
+                      'Sozinho',
+                      'modo_sozinho.svg',
+                      () => context.push(Rotas.sozinho),
+                    ),
                     _modo(
                       'Bandeiras',
                       'fl_mz.svg',
@@ -123,14 +103,6 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
               ],
             ),
           ),
-          if (aviso != null)
-            Positioned(
-              left: Margem.ecra,
-              right: Margem.ecra,
-              bottom: 12,
-              child: AvisoFeito(aviso)
-                  .entrar(context, atraso: const Duration(milliseconds: 300)),
-            ),
         ],
       ),
     );
@@ -144,17 +116,9 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
     VoidCallback onTap, {
     bool bandeira = false,
   }) {
-    const lado = ListaDondza.tamanhoIcone;
     return LinhaLista(
       titulo: nome,
-      icone: bandeira
-          ? Center(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: Imagem(imagem, largura: lado, altura: lado * 2 / 3),
-              ),
-            )
-          : Imagem(imagem, largura: lado, altura: lado),
+      icone: IconeModo(imagem, bandeira: bandeira),
       onTap: onTap,
     );
   }

@@ -6,11 +6,11 @@ import 'package:flutter_riverpod/misc.dart';
 
 import '../../core/conta/controlador_conta.dart';
 import '../../core/definicoes/repositorio_definicoes.dart';
+import '../bandeiras/data/repositorio_progresso_bandeiras.dart';
 import '../caminho/controlador_caminho.dart';
 import '../estudo/controlador_criacao.dart';
 import '../estudo/controlador_envio.dart';
 import '../estudo/data/repositorio_estudo.dart';
-import '../jogar/aviso_jogar.dart';
 import '../jogar/controlador_duelo.dart';
 import '../jogar/data/repositorio_duelos.dart';
 import '../lembretes/servico_lembretes.dart';
@@ -39,12 +39,12 @@ final List<ProviderOrFamily> _estadosGuardados = [
   controladorCriacaoProvider,
   numerosPerfilProvider,
   repositorioMensagensProvider,
-  avisoJogarProvider,
   controladorDueloProvider,
   repositorioDuelosProvider,
   controladorJogoGrupoProvider,
   repositorioSalasProvider,
   voltaProvider,
+  progressoBandeirasProvider,
   dicasProvider,
   passaporteProvider,
 ];

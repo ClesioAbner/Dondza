@@ -7,11 +7,11 @@ import '../../design/design.dart';
 import '../estudo/widgets/redirecionar.dart';
 import 'controlador_duelo.dart';
 import 'domain/duelo.dart';
+import 'widgets/resumo_batalha.dart';
 
-/// VitoriaB: «Ganhaste!», os pontos de cada um e o XP, «Desforra» e
-/// «Voltar a Jogar». A derrota e o empate não têm desenho: o mesmo ecrã,
-/// com outro título e outra mascote. Contra o Dondo é treino: diz-se que
-/// não conta para a liga e, em vez da desforra, «Jogar outra vez».
+/// O fim da batalha (`9-ganhaste`, `9-perdeste`, `9-empate`): um só ecrã.
+/// Ganha quem tiver mais certas; empate é empate, sem desempate por tempo.
+/// Contra o Dondo diz-se que é treino e não conta para as batalhas ganhas.
 class EcraFimDuelo extends ConsumerWidget {
   const EcraFimDuelo({super.key});
 
@@ -23,100 +23,133 @@ class EcraFimDuelo extends ConsumerWidget {
     }
     final textos = TextosFimDuelo.de(partida);
     void voltar() => context.go(Rotas.jogar);
-    return EcraPasso(
-      onVoltar: voltar,
-      filhos: [
-        const Spacer(),
-        Center(child: Imagem(textos.mascote, largura: 220, altura: 220))
-            .surgir(context),
-        const SizedBox(height: 20),
-        TituloEcra(textos.titulo, centrado: true),
-        const SizedBox(height: 10),
-        SubtituloEcra(textos.subtitulo, centrado: true),
-        const SizedBox(height: 24),
-        LinhaNumeros([
-          (valor: '${partida.pontosTu}', rotulo: 'tu'),
-          (valor: '${partida.pontosAdversario}', rotulo: 'adversário'),
-          (valor: '+${partida.xp}', rotulo: 'XP'),
-        ]),
-        const Spacer(),
-      ],
-      rodape: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (partida.adversario.bot)
-            Botao('Jogar outra vez', onTap: () => context.go(Rotas.procurar()))
-          else
-            Botao(
-              'Desforra',
-              onTap: () =>
-                  context.go(Rotas.procurar(contra: partida.adversario.id)),
+    // Desforra e desempate: o convite vai à mesma pessoa (ou ao Dondo).
+    void outraVez() =>
+        context.go(Rotas.procurar(contra: partida.adversario.id));
+    final ganhou = partida.resultado == ResultadoDuelo.vitoria;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (saiu, _) {
+        if (!saiu) voltar();
+      },
+      child: Scaffold(
+        backgroundColor: Cor.fundo,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CabecaResultado(
+                      cor: ganhou ? CorCabeca.passou : CorCabeca.aindaNao,
+                      subtitulo: textos.subtitulo,
+                      titulo: textos.titulo,
+                      corpo: textos.corpo,
+                      dondo: ganhou ? EstadoDondo.festeja : EstadoDondo.explica,
+                      pose: switch (partida.resultado) {
+                        ResultadoDuelo.vitoria => null,
+                        ResultadoDuelo.derrota => PoseDondo.ups,
+                        ResultadoDuelo.empate => PoseDondo.boa,
+                      },
+                      onFechar: voltar,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+                      child: ResumoBatalha.duelo(partida: partida),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          const SizedBox(height: 8),
-          Botao.texto('Voltar a Jogar', onTap: voltar),
-        ],
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Margem.ecra,
+                  8,
+                  Margem.ecra,
+                  8,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Botao(
+                      textos.principal,
+                      onTap: ganhou
+                          ? () => context.go(Rotas.procurar())
+                          : outraVez,
+                    ),
+                    const SizedBox(height: 6),
+                    if (textos.rever case final rever?)
+                      Botao.texto(
+                        rever,
+                        onTap: () => context.push(Rotas.reverBatalha),
+                      )
+                    else
+                      Botao.texto('Voltar a Jogar', onTap: voltar),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// O título, a frase e a mascote do fim, conforme o resultado.
+/// Os textos do fim, conforme o resultado. Nomes sem artigo («Nelson
+/// ganhou»); o Dondo é a excepção («O Dondo ganhou»).
 class TextosFimDuelo {
   const TextosFimDuelo({
-    required this.titulo,
     required this.subtitulo,
-    required this.mascote,
+    required this.titulo,
+    required this.corpo,
+    required this.principal,
+    this.rever,
   });
 
   factory TextosFimDuelo.de(PartidaDuelo partida) {
-    final diferenca = (partida.pontosTu - partida.pontosAdversario).abs();
-    if (partida.adversario.bot) {
-      return TextosFimDuelo(
-        titulo: switch (partida.resultado) {
-          ResultadoDuelo.vitoria => 'Ganhaste ao Dondo!',
-          ResultadoDuelo.derrota => 'O Dondo ganhou',
-          ResultadoDuelo.empate => 'Empate com o Dondo',
-        },
-        subtitulo: 'Foi um treino: não conta para a liga.',
-        mascote: switch (partida.resultado) {
-          ResultadoDuelo.vitoria => 'masc_festa.png',
-          ResultadoDuelo.derrota => 'masc_pensa.png',
-          ResultadoDuelo.empate => 'masc_boa.png',
-        },
-      );
-    }
-    return switch (partida.resultado) {
-      ResultadoDuelo.vitoria => TextosFimDuelo(
-        titulo: 'Ganhaste!',
-        subtitulo: 'Por ${_respostas(diferenca)}. Boa batalha.',
-        mascote: 'masc_festa.png',
-      ),
-      ResultadoDuelo.derrota => TextosFimDuelo(
-        titulo: 'Perdeste',
-        subtitulo: 'Por ${_respostas(diferenca)}. Pede a desforra.',
-        mascote: 'masc_pensa.png',
-      ),
-      ResultadoDuelo.empate => TextosFimDuelo(
-        titulo: 'Empate!',
-        subtitulo: partida.pontosTu == 1
-            ? 'Os dois com 1 certa. Joga a desforra.'
-            : 'Os dois com ${partida.pontosTu} certas. Joga a desforra.',
-        mascote: 'masc_boa.png',
-      ),
-    };
+    final outro = partida.adversario;
+    final falhadas = partida.erradas.length;
+    return TextosFimDuelo(
+      subtitulo: outro.bot ? 'Treino com o Dondo' : 'Batalha com ${outro.nome}',
+      titulo: switch (partida.resultado) {
+        ResultadoDuelo.vitoria => 'Ganhaste!',
+        ResultadoDuelo.derrota =>
+          outro.bot ? 'O Dondo ganhou' : '${outro.nome} ganhou',
+        ResultadoDuelo.empate => 'Empate!',
+      },
+      corpo: '${partida.pontosTu} contra ${partida.pontosAdversario}',
+      principal: switch (partida.resultado) {
+        ResultadoDuelo.vitoria => 'Jogar outra vez',
+        ResultadoDuelo.derrota => 'Quero desforra',
+        ResultadoDuelo.empate => 'Desempatar',
+      },
+      // Quem perdeu pode rever as que falhou.
+      rever: partida.resultado == ResultadoDuelo.derrota && falhadas > 0
+          ? (falhadas == 1
+                ? 'Rever a que falhei'
+                : 'Rever as $falhadas que falhei')
+          : null,
+    );
   }
 
-  final String titulo;
+  /// «Batalha com Nelson».
   final String subtitulo;
 
-  /// Em `assets/img/`.
-  final String mascote;
+  /// «Ganhaste!», «Nelson ganhou», «Empate!».
+  final String titulo;
 
-  /// «uma resposta», «duas respostas», «3 respostas».
-  static String _respostas(int n) => switch (n) {
-    1 => 'uma resposta',
-    2 => 'duas respostas',
-    _ => '$n respostas',
-  };
+  /// «7 contra 5».
+  final String corpo;
+
+  /// O botão cheio: «Jogar outra vez», «Quero desforra», «Desempatar».
+  final String principal;
+
+  /// «Rever as 5 que falhei», só depois de perder.
+  final String? rever;
 }

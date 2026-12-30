@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/conta/repositorio_conta.dart';
 import '../../design/design.dart';
 import '../conta/acoes_conta.dart';
 import '../conta/widgets/folha_conta.dart';
+import 'widgets/foto_capa.dart';
 
 /// Capa: três alunos de uniforme numa rua de acácias, a frase e os dois
 /// caminhos: «Começar» (o único botão cheio) e «Já tenho conta» (só texto).
@@ -16,16 +16,11 @@ import '../conta/widgets/folha_conta.dart';
 class EcraCapa extends ConsumerWidget {
   const EcraCapa({super.key});
 
+  /// A fotografia (a entrada carrega-a antes de a Capa abrir).
+  static String get fotografia => Imagem.caminho(FotoCapa.ficheiro);
+
   /// A sombra por baixo do texto: a fotografia fica limpa em cima e escurece
   /// a partir do meio, até ao verde-noite onde estão a frase e os botões.
-  /// Quanto a fotografia sobe, em fracção da altura do ecrã.
-  static const _subida = 0.19;
-
-  static const _ficheiro = 'capa_acacias.jpg';
-
-  /// A fotografia (a entrada carrega-a antes de a Capa abrir).
-  static String get fotografia => Imagem.caminho(_ficheiro);
-
   static const _sombra = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
@@ -50,15 +45,19 @@ class EcraCapa extends ConsumerWidget {
     WidgetRef ref, {
     bool jaTemConta = false,
   }) async {
-    final escolha = await abrirFolhaConta(context, jaTemConta: jaTemConta);
-    if (escolha == null || !context.mounted) return;
-    switch (escolha) {
-      case EscolhaConta.google:
-        await ref.entrarComRede(context, RedeSocial.google);
-      case EscolhaConta.facebook:
-        await ref.entrarComRede(context, RedeSocial.facebook);
-      case EscolhaConta.email:
+    final saida = await abrirFolhaConta(
+      context,
+      jaTemConta: jaTemConta,
+      perguntarRede: ref.perguntarRede,
+    );
+    if (!context.mounted) return;
+    switch (saida) {
+      case null:
+        return;
+      case PeloEmail():
         await context.push(Rotas.email);
+      case PelaRede(:final rede, :final perfil):
+        ref.seguirRede(context, rede, perfil);
     }
   }
 
@@ -71,16 +70,7 @@ class EcraCapa extends ConsumerWidget {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            Semantics(
-              image: true,
-              label: 'Três alunos de uniforme numa rua de acácias',
-              // Sobe um quinto, como na referência: os alunos ficam a meio
-              // e por baixo deles só a sombra, onde está o texto.
-              child: const FractionalTranslation(
-                translation: Offset(0, -_subida),
-                child: Imagem(_ficheiro, ajuste: BoxFit.cover, reduzir: true),
-              ),
-            ),
+            const FotoCapa(),
             const DecoratedBox(decoration: BoxDecoration(gradient: _sombra)),
             SafeArea(
               child: Padding(

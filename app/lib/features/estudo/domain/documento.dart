@@ -23,7 +23,7 @@ abstract final class LimitesDocumento {
   /// minuto do plano gratuito do Groq.
   static const caracteresIa = 28000;
 
-  /// Um PDF com menos letras do que isto é só imagem (ErroScan).
+  /// Um PDF com menos letras do que isto é só imagem (ErroFicheiro, fotografias).
   static const letrasMinimas = 40;
 }
 
@@ -93,17 +93,63 @@ class DocumentoLido {
 String textoPaginas(int paginas) =>
     paginas == 1 ? '1 página' : '$paginas páginas';
 
+/// O que impede de ler um ficheiro (`12-ficheiro-ilegivel`): o mesmo
+/// ecrã, com outra frase.
+enum ProblemaFicheiro {
+  /// Sem texto para ler: fotografias (o servidor tenta a leitura de
+  /// imagem antes, quando a tiver).
+  fotografias(
+    'sem texto legível',
+    'As páginas são fotografias escuras ou tremidas. Tira-as outra vez '
+        'com luz, ou envia o PDF original.',
+  ),
+  palavraPasse(
+    'com palavra-passe',
+    'O ficheiro tem palavra-passe. Tira-a e envia-o outra vez.',
+  ),
+  grande('mais de 10 MB', 'O ficheiro passa de 10 MB. Envia um mais pequeno.'),
+  vazio('vazio', 'O ficheiro está vazio. Escolhe outro.'),
+  semRede('por enviar', 'Estás sem internet. Liga-te e envia outra vez.'),
+  outro(
+    'não se consegue abrir',
+    'Só consigo ler PDF ou Word, até 10 MB. Envia o ficheiro original.',
+  );
+
+  const ProblemaFicheiro(this.detalhe, this.texto);
+
+  /// Por baixo do nome: «6 páginas, sem texto legível».
+  final String detalhe;
+
+  /// A frase do ecrã.
+  final String texto;
+
+  static ProblemaFicheiro deNome(String? nome) =>
+      values.asNameMap()[nome] ?? outro;
+}
+
 /// Porque é que um documento não se pode usar.
 sealed class ErroDocumento implements Exception {
   const ErroDocumento();
+
+  ProblemaFicheiro get problema;
 }
 
-/// Não é PDF nem DOCX, passa de 10 MB, ou está estragado (ErroFicheiro).
+/// Não é PDF nem DOCX, passa de 10 MB, está vazio, com palavra-passe ou
+/// estragado.
 final class FicheiroInvalido extends ErroDocumento {
-  const FicheiroInvalido();
+  const FicheiroInvalido([this.problema = ProblemaFicheiro.outro]);
+
+  @override
+  final ProblemaFicheiro problema;
 }
 
-/// Um PDF só com imagens, sem texto para ler (ErroScan).
+/// Um PDF só com imagens, sem texto para ler.
 final class PdfSemTexto extends ErroDocumento {
-  const PdfSemTexto();
+  const PdfSemTexto({this.paginas});
+
+  /// As páginas do PDF, para «6 páginas, sem texto legível».
+  final int? paginas;
+
+  @override
+  ProblemaFicheiro get problema => ProblemaFicheiro.fotografias;
 }

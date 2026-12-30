@@ -8,10 +8,11 @@ import '../../core/conta/email.dart';
 import '../../core/conta/repositorio_conta.dart';
 import '../../design/design.dart';
 import 'rascunho_conta.dart';
-import 'widgets/ecra_entrada.dart';
+import 'widgets/painel_conta.dart';
 
 /// Email: o endereço para onde vai o código de 6 números. «Mandar código»
 /// só acende com um email que pareça válido; quem confirma é o servidor.
+/// Sem rede, o aviso aparece no próprio painel e o email fica escrito.
 class EcraEmail extends ConsumerStatefulWidget {
   const EcraEmail({super.key});
 
@@ -22,6 +23,7 @@ class EcraEmail extends ConsumerStatefulWidget {
 class _EstadoEmail extends ConsumerState<EcraEmail> {
   final _email = TextEditingController();
   bool _aEnviar = false;
+  bool _semRede = false;
 
   @override
   void dispose() {
@@ -40,11 +42,10 @@ class _EstadoEmail extends ConsumerState<EcraEmail> {
     } on Object {
       // Sem rede ou o servidor falhou: o botão volta e a pessoa tenta outra vez.
       if (mounted) {
-        setState(() => _aEnviar = false);
-        avisarFalha(
-          context,
-          'Não foi possível enviar o código. Tenta outra vez.',
-        );
+        setState(() {
+          _aEnviar = false;
+          _semRede = true;
+        });
       }
       return;
     }
@@ -56,18 +57,20 @@ class _EstadoEmail extends ConsumerState<EcraEmail> {
 
   @override
   Widget build(BuildContext context) {
-    return EcraEntrada(
+    return PainelConta(
       onVoltar: () => context.voltarOuIr(Rotas.capa),
       titulo: 'Qual é o teu email?',
       texto: 'Mandamos-te um código de 6 números.',
-      filhos: [
+      corpo: [
         CampoEmail(
           controller: _email,
-          onChanged: (_) => setState(() {}),
+          // O aviso sai quando se volta a escrever.
+          onChanged: (_) => setState(() => _semRede = false),
           onEnviar: _enviar,
-        ).entrar(context, atraso: const Duration(milliseconds: 150)),
+        ),
+        if (_semRede) const AvisoErro(AvisoErro.semInternet),
       ],
-      rodape: Botao('Mandar código', onTap: _podeEnviar ? _enviar : null),
+      botao: Botao('Mandar código', onTap: _podeEnviar ? _enviar : null),
     );
   }
 }

@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 import '../cores.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
+import '../movimento.dart';
 import 'tocavel.dart';
 
 /// Uma linha da [ListaDondza].
@@ -11,14 +13,21 @@ class LinhaLista {
   const LinhaLista({
     required this.titulo,
     required this.onTap,
+    this.subtitulo,
     this.icone,
     this.direita,
     this.rotulo,
     this.destacada = false,
     this.apagada = false,
+    this.cor,
+    this.seta = true,
+    this.chave,
   });
 
   final String titulo;
+
+  /// A linha cinzenta por baixo do título («Matemática, passo 3»).
+  final String? subtitulo;
 
   /// `null`: a linha não se toca (e não tem seta).
   final VoidCallback? onTap;
@@ -37,6 +46,16 @@ class LinhaLista {
 
   /// Ainda não se pode escolher (a cinzento).
   final bool apagada;
+
+  /// A cor do título, se não for a do texto (as acções de uma pessoa:
+  /// «Desafiar» a verde, «Denunciar» a vermelho).
+  final Color? cor;
+
+  /// A seta das linhas que se tocam; as acções não a têm.
+  final bool seta;
+
+  /// Quem é a linha (a pessoa na sala): uma linha nova aparece em 200 ms.
+  final Object? chave;
 }
 
 /// A lista da Dondza (Disciplinas, Jogar, sala): um só bloco branco, com
@@ -48,6 +67,8 @@ class ListaDondza extends StatelessWidget {
     super.key,
     required this.linhas,
     this.alturaLinha = Altura.linha,
+    this.tamanhoIcone = tamanhoIconeOmissao,
+    this.grande = false,
   });
 
   final List<LinhaLista> linhas;
@@ -55,17 +76,37 @@ class ListaDondza extends StatelessWidget {
   /// 60 nas listas, 62 no Perfil.
   final double alturaLinha;
 
+  /// O ícone (34; os avatares da sala, 40).
+  final double tamanhoIcone;
+
+  /// Linhas grandes, com a letra maior (18 e 16): as Bandeiras.
+  final bool grande;
+
   /// O ícone e onde começa o texto (e o separador).
-  static const tamanhoIcone = 34.0;
+  static const tamanhoIconeOmissao = 34.0;
+
+  /// Quanto demora a aparecer uma linha nova.
+  static const _aparecer = Duration(milliseconds: 200);
   static const _margem = 14.0;
   static const _entreIconeTexto = 14.0;
+
+  Widget _linha(LinhaLista linha, double margem) => _Linha(
+    linha,
+    altura: alturaLinha,
+    comIcone: linhas.any((l) => l.icone != null),
+    tamanhoIcone: tamanhoIcone,
+    margem: margem,
+    grande: grande,
+  );
 
   @override
   Widget build(BuildContext context) {
     final comIcone = linhas.any((l) => l.icone != null);
+    final margem = tamanhoIcone > tamanhoIconeOmissao ? 16.0 : _margem;
     final inicioTexto = comIcone
-        ? _margem + tamanhoIcone + _entreIconeTexto
+        ? margem + tamanhoIcone + _entreIconeTexto
         : _margem + 4;
+    final semMovimento = context.semMovimento;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: CorExtra.branco,
@@ -86,7 +127,18 @@ class ListaDondza extends StatelessWidget {
                     child: ColoredBox(color: Cor.separador),
                   ),
                 ),
-              _Linha(linha, altura: alturaLinha, comIcone: comIcone),
+              if (linha.chave case final chave?)
+                KeyedSubtree(
+                  key: ValueKey(chave),
+                  child: semMovimento
+                      ? _linha(linha, margem)
+                      : _linha(
+                          linha,
+                          margem,
+                        ).animate().fadeIn(duration: _aparecer),
+                )
+              else
+                _linha(linha, margem),
             ],
           ],
         ),
@@ -96,29 +148,36 @@ class ListaDondza extends StatelessWidget {
 }
 
 class _Linha extends StatelessWidget {
-  const _Linha(this.linha, {required this.altura, required this.comIcone});
+  const _Linha(
+    this.linha, {
+    required this.altura,
+    required this.comIcone,
+    required this.tamanhoIcone,
+    required this.margem,
+    required this.grande,
+  });
 
   final LinhaLista linha;
   final double altura;
   final bool comIcone;
+  final double tamanhoIcone;
+  final double margem;
+  final bool grande;
 
   @override
   Widget build(BuildContext context) {
     final linha = this.linha;
     final direita = linha.direita;
-    final cor = linha.apagada ? Cor.textoApagado : Cor.texto;
+    final cor = linha.apagada ? Cor.textoApagado : (linha.cor ?? Cor.texto);
     final conteudo = Container(
       constraints: BoxConstraints(minHeight: altura),
       color: linha.destacada ? Cor.menta : null,
-      padding: const EdgeInsets.symmetric(
-        horizontal: ListaDondza._margem,
-        vertical: 6,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: margem, vertical: 6),
       child: Row(
         children: [
           if (comIcone) ...[
             SizedBox.square(
-              dimension: ListaDondza.tamanhoIcone,
+              dimension: tamanhoIcone,
               child: Opacity(
                 opacity: linha.apagada ? 0.45 : 1,
                 child: linha.icone,
@@ -127,15 +186,29 @@ class _Linha extends StatelessWidget {
             const SizedBox(width: ListaDondza._entreIconeTexto),
           ],
           Expanded(
-            child: Text(
-              linha.titulo,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: Letra.botao.copyWith(
-                fontSize: 16.5,
-                fontWeight: FontWeight.w700,
-                color: cor,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  linha.titulo,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Letra.botao.copyWith(
+                    fontSize: grande ? 18 : 16.5,
+                    fontWeight: FontWeight.w700,
+                    color: cor,
+                  ),
+                ),
+                if (linha.subtitulo case final subtitulo?)
+                  Text(
+                    subtitulo,
+                    style: Letra.apoio.copyWith(
+                      fontSize: grande ? 16 : 14.5,
+                      color: Cor.textoSecundario,
+                    ),
+                  ),
+              ],
             ),
           ),
           if (direita != null) ...[
@@ -149,7 +222,7 @@ class _Linha extends StatelessWidget {
               ),
             ),
           ],
-          if (linha.onTap != null) ...[
+          if (linha.onTap != null && linha.seta) ...[
             const SizedBox(width: 6),
             const Icone(Icones.seguinte, cor: Cor.textoSecundario, tamanho: 20),
           ],
@@ -159,8 +232,7 @@ class _Linha extends StatelessWidget {
     return Tocavel(
       onTap: linha.onTap,
       rotulo:
-          linha.rotulo ??
-          (direita == null ? linha.titulo : '${linha.titulo}, $direita'),
+          linha.rotulo ?? [linha.titulo, ?linha.subtitulo, ?direita].join(', '),
       child: conteudo,
     );
   }

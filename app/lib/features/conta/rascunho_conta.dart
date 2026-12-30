@@ -26,8 +26,9 @@ class RascunhoConta {
   static const perguntasPorDia = 10;
   static const horaLembrete = 18;
 
-  /// O nome mais comprido que se aceita (cabe no topo do Início com
-  /// reticências).
+  /// O nome mais curto e o mais comprido que se aceitam (o comprido cabe
+  /// no topo do Início com reticências).
+  static const minNome = 2;
   static const maxNome = 40;
 
   Perfil paraPerfil() => Perfil(

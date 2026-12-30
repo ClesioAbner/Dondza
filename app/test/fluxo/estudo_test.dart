@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/design/design.dart';
 import 'package:dondza/features/estudo/data/gerador_perguntas.dart';
 import 'package:dondza/features/estudo/data/leitor_documentos.dart';
 import 'package:dondza/features/estudo/data/repositorio_estudo.dart';
@@ -17,7 +18,8 @@ import '../support/dados_estudo.dart';
 import '../support/sessao.dart';
 
 /// Estudar com documentos: Estudar → Consentimento → Enviar → Nova sessão
-/// → A criar → QuizDoc/Aberta → Reportar → FimEstudo, e os erros.
+/// → A criar → a sessão (escolher, escrever, «Há um erro») → o resultado,
+/// e os ficheiros que não se lêem.
 void main() {
   setUpAll(loadAppFonts);
 
@@ -50,6 +52,7 @@ void main() {
         repositorioEstudoProvider.overrideWithValue(repositorio),
         seletorFicheirosProvider.overrideWithValue(seletor),
         leitorDocumentosProvider.overrideWithValue(leitor),
+        ...comFiguras,
       ],
     );
     await settleImages(tester);
@@ -83,8 +86,8 @@ void main() {
         expect(find.text('Os teus documentos'), findsNothing);
 
         await tocar(tester, 'Enviar PDF ou Word');
-        expect(find.text('Antes de enviares'), findsOneWidget);
-        await tocar(tester, 'Aceito e continuo');
+        expect(find.text('Quem lê o teu documento'), findsOneWidget);
+        await tocar(tester, 'Concordo, continuar');
         expect(repositorio.consentiu, isTrue);
         expect(find.text('Escolhe os teus apontamentos'), findsOneWidget);
         expect(find.text('PDF ou Word, até 10 MB'), findsOneWidget);
@@ -192,7 +195,7 @@ void main() {
     testWidgets('o consentimento só se pede uma vez', (tester) async {
       await abrir(tester, Rotas.estudar, consentiu: true);
       await tocar(tester, 'Enviar PDF ou Word');
-      expect(find.text('Antes de enviares'), findsNothing);
+      expect(find.text('Quem lê o teu documento'), findsNothing);
       expect(find.text('Escolher no telemóvel'), findsOneWidget);
     });
 
@@ -200,7 +203,7 @@ void main() {
       await abrir(tester, Rotas.estudar);
       await tocar(tester, 'Enviar PDF ou Word');
       await tocar(tester, 'Agora não');
-      expect(find.text('Antes de enviares'), findsNothing);
+      expect(find.text('Quem lê o teu documento'), findsNothing);
       expect(seletor.aberturas, 0);
       expect(repositorio.consentiu, isFalse);
     });
@@ -217,21 +220,24 @@ void main() {
       expect(find.text('Enviar PDF ou Word'), findsOneWidget);
     });
 
-    testWidgets('um PDF só de imagem leva ao ErroScan', (tester) async {
-      leitor = LeitorFixo(erro: const PdfSemTexto());
+    testWidgets('um PDF de fotografias: «Não consegui ler» → «Enviar outro»', (
+      tester,
+    ) async {
+      leitor = LeitorFixo(erro: const PdfSemTexto(paginas: 6));
       await abrir(tester, Rotas.estudar, consentiu: true);
       await tocar(tester, 'Enviar PDF ou Word');
       await tocar(tester, 'Escolher no telemóvel');
       await settleImages(tester);
-      expect(find.text('Não conseguimos ler'), findsOneWidget);
-      expect(find.textContaining('Este PDF é só imagem'), findsOneWidget);
+      expect(find.text('Não consegui ler este ficheiro.'), findsOneWidget);
+      expect(find.text(ProblemaFicheiro.fotografias.texto), findsOneWidget);
+      expect(find.textContaining('6 páginas'), findsOneWidget);
 
-      // «Escolher outro ficheiro» volta a abrir o Enviar.
-      await tocar(tester, 'Escolher outro ficheiro');
+      // «Enviar outro» volta a abrir a escolha do ficheiro.
+      await tocar(tester, 'Enviar outro');
       expect(find.text('PDF ou Word, até 10 MB'), findsOneWidget);
     });
 
-    testWidgets('um ficheiro inválido leva ao ErroFicheiro; «Cancelar» sai', (
+    testWidgets('um ficheiro inválido: o porquê e «Voltar» a Estudar', (
       tester,
     ) async {
       leitor = LeitorFixo(erro: const FicheiroInvalido());
@@ -239,9 +245,9 @@ void main() {
       await tocar(tester, 'Enviar PDF ou Word');
       await tocar(tester, 'Escolher no telemóvel');
       await settleImages(tester);
-      expect(find.text('Aceitamos PDF ou DOCX até 10 MB.'), findsOneWidget);
+      expect(find.text(ProblemaFicheiro.outro.texto), findsOneWidget);
 
-      await tocar(tester, 'Cancelar');
+      await tocar(tester, 'Voltar');
       await settleImages(tester);
       expect(find.text('Enviar PDF ou Word'), findsOneWidget);
     });
@@ -307,7 +313,12 @@ void main() {
   });
 
   group('estudar', () {
-    testWidgets('certa → Verificar → Continuar → FimEstudo sem erros', (
+    Future<void> responder(WidgetTester tester, String opcao) async {
+      await tocar(tester, opcao);
+      await tocar(tester, 'Confirmar');
+    }
+
+    testWidgets('certa → «Certa.» com o documento → o resultado sem falhas', (
       tester,
     ) async {
       await abrir(
@@ -317,20 +328,22 @@ void main() {
           documento([fotossintese]),
         ],
       );
-      expect(find.text('Gerada por IA, página 3'), findsOneWidget);
-      await tocar(tester, 'Cloroplasto');
-      await tocar(tester, 'Verificar');
-      await tocar(tester, 'Continuar');
+      expect(find.text('Do teu documento, página 3'), findsOneWidget);
+      await responder(tester, 'Cloroplasto');
+      expect(find.text('Certa.'), findsOneWidget);
+      expect(find.text(fotossintese.explicacao!), findsOneWidget);
+      expect(find.text('No teu documento, página 3'), findsOneWidget);
+
+      await tocar(tester, 'Próxima');
       await settleImages(tester);
-      expect(find.text('Estudo concluído!'), findsOneWidget);
-      expect(find.text('Acertaste todas as perguntas.'), findsOneWidget);
-      expect(find.text('Estudar outra vez'), findsOneWidget);
+      expect(find.text('certa em 1'), findsOneWidget);
+      expect(find.text('Falta-te perceber estas'), findsNothing);
+      expect(find.text('Nova sessão'), findsOneWidget);
       expect((await repositorio.documento('doc'))!.certas, 1);
     });
 
-    testWidgets('errada → «Rever erros» refaz só essa sem mudar a nota', (
-      tester,
-    ) async {
+    testWidgets('errada volta no fim uma vez; «Marrar a que falhei» não '
+        'muda a nota', (tester) async {
       await abrir(
         tester,
         Rotas.estudoDoc('doc'),
@@ -338,30 +351,43 @@ void main() {
           documento([fotossintese, escolha(2)]),
         ],
       );
-      await tocar(tester, 'Mitocôndria');
-      await tocar(tester, 'Verificar');
-      await tocar(tester, 'Continuar');
-      await tocar(tester, 'Certa 2');
-      await tocar(tester, 'Verificar');
-      await tocar(tester, 'Continuar');
-      await settleImages(tester);
-      expect(find.text('Revê as perguntas que falhaste.'), findsOneWidget);
+      await responder(tester, 'Mitocôndria');
+      expect(find.text('Era Cloroplasto.'), findsOneWidget);
+      expect(
+        find.text('Esta volta a aparecer no fim da sessão.'),
+        findsOneWidget,
+      );
+      await tocar(tester, 'Percebi, próxima');
+      await responder(tester, 'Certa 2');
+      await tocar(tester, 'Próxima');
 
-      await tocar(tester, 'Rever erros');
+      // A errada volta, mas só conta a primeira vez.
+      expect(find.text(fotossintese.enunciado), findsOneWidget);
+      await responder(tester, 'Mitocôndria');
+      expect(
+        find.text('Esta volta a aparecer no fim da sessão.'),
+        findsNothing,
+      );
+      await tocar(tester, 'Percebi, próxima');
+      await settleImages(tester);
+      expect(find.text('certa em 2'), findsOneWidget);
+      expect(find.text('Falta-te perceber estas'), findsOneWidget);
+      expect(find.text('Pergunta 1, página 3'), findsOneWidget);
+
+      await tocar(tester, 'Marrar a que falhei');
       await settleImages(tester);
       expect(find.text(fotossintese.enunciado), findsOneWidget);
-      await tocar(tester, 'Cloroplasto');
-      await tocar(tester, 'Verificar');
-      await tocar(tester, 'Continuar');
+      await responder(tester, 'Cloroplasto');
+      await tocar(tester, 'Próxima');
       await settleImages(tester);
-      expect(find.text('Estudo concluído!'), findsOneWidget);
+      expect(find.text('Nova sessão'), findsOneWidget);
 
       final doc = (await repositorio.documento('doc'))!;
       expect(doc.certas, 1);
       expect(doc.erradas, hasLength(1));
     });
 
-    testWidgets('aberta: escrever → comparar → resposta do documento', (
+    testWidgets('escrever → «Comparar com o documento» → as duas ideias', (
       tester,
     ) async {
       await abrir(
@@ -371,19 +397,19 @@ void main() {
           documento([membrana]),
         ],
       );
-      await tester.enterText(find.byType(TextField), 'Controla o que entra.');
+      expect(find.text('Escreve com as tuas palavras.'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), respostaMembrana);
       await esperar(tester);
-      await tocar(tester, 'Comparar resposta');
-      expect(find.text('Certo!'), findsOneWidget);
-      expect(find.text('Resposta do documento'), findsOneWidget);
-      expect(find.text(membrana.resposta!), findsOneWidget);
+      await tocar(tester, 'Comparar com o documento');
+      expect(find.text('Disseste as duas ideias.'), findsOneWidget);
+      expect(find.text('Faltou'), findsNothing);
 
-      await tocar(tester, 'Continuar');
+      await tocar(tester, 'Próxima');
       await settleImages(tester);
-      expect(find.text('Estudo concluído!'), findsOneWidget);
+      expect(find.text('certa em 1'), findsOneWidget);
     });
 
-    testWidgets('aberta longe do documento: «Compara com a resposta…»', (
+    testWidgets('escrever longe do documento: «Faltou» e «Não concordo»', (
       tester,
     ) async {
       gerador = GeradorFixo([membrana], abertasCertas: false);
@@ -396,12 +422,85 @@ void main() {
       );
       await tester.enterText(find.byType(TextField), 'Não sei.');
       await esperar(tester);
-      await tocar(tester, 'Comparar resposta');
-      expect(find.text('Compara com a resposta do documento.'), findsOneWidget);
-      expect(find.text('Certo!'), findsNothing);
+      await tocar(tester, 'Comparar com o documento');
+      expect(find.text('Ainda não é isto.'), findsOneWidget);
+      expect(find.text('Faltou'), findsNWidgets(2));
+
+      expect((await repositorio.documento('doc'))!.certas, 0);
+      // O servidor regista a discordância; até lá, passa a contar como certa.
+      await tocar(tester, 'Não concordo com a correcção');
+      expect((await repositorio.documento('doc'))!.certas, 1);
     });
 
-    testWidgets('reportar → «Obrigado. Vamos rever.» → próxima pergunta', (
+    testWidgets('3 dicas por dia; depois «Amanhã há mais»', (tester) async {
+      await abrir(
+        tester,
+        Rotas.estudoDoc('doc'),
+        iniciais: [
+          documento([aberta(1), aberta(2), aberta(3), aberta(4)]),
+        ],
+      );
+      for (var n = 1; n <= 3; n++) {
+        await tocar(tester, 'Pedir dica');
+        expect(find.text('Começa por: «A resposta $n.…»'), findsOneWidget);
+        await tester.enterText(find.byType(TextField), 'A resposta $n.');
+        await esperar(tester);
+        await tocar(tester, 'Comparar com o documento');
+        await tocar(tester, 'Próxima');
+      }
+      expect(find.text('Explica a ideia 4.'), findsOneWidget);
+      expect(find.text('Amanhã há mais'), findsOneWidget);
+      expect(find.text('Pedir dica'), findsNothing);
+      expect(repositorio.dicasHoje, 0);
+    });
+
+    testWidgets('tocar na figura abre-a em grande', (tester) async {
+      await abrir(
+        tester,
+        Rotas.estudoDoc('doc'),
+        iniciais: [
+          documento([fotossintese]),
+        ],
+      );
+      await tester.tap(
+        find.bySemanticsLabel(
+          'A figura do teu documento. Toca para ver em grande.',
+        ),
+      );
+      await esperar(tester);
+      expect(find.byType(InteractiveViewer), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Fechar'));
+      await esperar(tester);
+      expect(find.byType(InteractiveViewer), findsNothing);
+      expect(find.text(fotossintese.enunciado), findsOneWidget);
+    });
+
+    testWidgets('até 15 perguntas, um traço por pergunta', (tester) async {
+      await abrir(
+        tester,
+        Rotas.estudoDoc('doc'),
+        iniciais: [
+          documento([for (var i = 1; i <= 15; i++) escolha(i)]),
+        ],
+      );
+      expect(find.byType(TopoMarra), findsOneWidget);
+      expect(find.byType(TopoJogo), findsNothing);
+    });
+
+    testWidgets('com 16 perguntas, a barra é contínua', (tester) async {
+      await abrir(
+        tester,
+        Rotas.estudoDoc('doc'),
+        iniciais: [
+          documento([for (var i = 1; i <= 16; i++) escolha(i)]),
+        ],
+      );
+      expect(find.byType(TopoJogo), findsOneWidget);
+      expect(find.byType(TopoMarra), findsNothing);
+    });
+
+    testWidgets('«Há um erro» → «É ofensiva» esconde-a → próxima', (
       tester,
     ) async {
       await abrir(
@@ -409,31 +508,51 @@ void main() {
         Rotas.estudoDoc('bio'),
         iniciais: [documentoQuizDoc()],
       );
-      await tocar(tester, 'Reportar');
-      expect(find.text('Qual é o problema?'), findsOneWidget);
-      await tocar(tester, 'A resposta está errada');
-      expect(find.text('Obrigado. Vamos rever.'), findsOneWidget);
-
-      await tocar(tester, 'Próxima pergunta');
-      await settleImages(tester);
+      await responder(tester, 'Cloroplasto');
+      await tester.tap(find.bySemanticsLabel('Há um erro nesta pergunta'));
+      await esperar(tester);
+      expect(find.text('O que se passa com esta pergunta?'), findsOneWidget);
+      await tocar(tester, 'É ofensiva');
+      await tocar(tester, 'Enviar');
+      expect(find.text('Obrigado. Vamos ver.'), findsOneWidget);
       expect(find.text('Pergunta 4?'), findsOneWidget);
       final doc = (await repositorio.documento('bio'))!;
       expect(doc.reportadas, {'bio-3'});
     });
 
-    testWidgets('fechar a folha de reportar volta à pergunta', (tester) async {
+    testWidgets('«Cancelar» na folha de «Há um erro» fica na pergunta', (
+      tester,
+    ) async {
       await abrir(
         tester,
         Rotas.estudoDoc('bio'),
         iniciais: [documentoQuizDoc()],
       );
-      await tocar(tester, 'Reportar');
-      await tester.tapAt(const Offset(200, 120));
+      await responder(tester, 'Cloroplasto');
+      await tester.tap(find.bySemanticsLabel('Há um erro nesta pergunta'));
       await esperar(tester);
-      await settleImages(tester);
-      expect(find.text('Qual é o problema?'), findsNothing);
-      expect(find.text(fotossintese.enunciado), findsOneWidget);
+      await tocar(tester, 'Cancelar');
+      expect(find.text('O que se passa com esta pergunta?'), findsNothing);
+      expect(find.text('Certa.'), findsOneWidget);
       expect((await repositorio.documento('bio'))!.reportadas, isEmpty);
+    });
+
+    testWidgets('a 360 × 640, a correcção cabe e o botão vê-se', (
+      tester,
+    ) async {
+      await abrir(
+        tester,
+        Rotas.estudoDoc('bio'),
+        iniciais: [documentoQuizDoc()],
+      );
+      tester.view.physicalSize = const Size(360, 640) * 3;
+      tester.view.devicePixelRatio = 3;
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await responder(tester, 'Mitocôndria');
+      expect(tester.takeException(), isNull);
+      final botao = tester.getRect(find.text('Percebi, próxima'));
+      expect(botao.bottom, lessThanOrEqualTo(640));
     });
   });
 
@@ -465,8 +584,8 @@ void main() {
       '${Rotas.estudar} (vazio)': () => const [],
       Rotas.estudoDoc('bio'): () => [documentoQuizDoc()],
       '${Rotas.estudoDoc('bio')} (aberta)': () => [documentoAberta()],
-      Rotas.estudoErro(scan: true): () => const [],
-      Rotas.estudoErro(scan: false): () => const [],
+      Rotas.estudoErro(ProblemaFicheiro.fotografias): () => const [],
+      Rotas.estudoErro(ProblemaFicheiro.grande): () => const [],
     };
     for (final MapEntry(key: nome, value: iniciais) in ecras.entries) {
       testWidgets(nome, (tester) async {
@@ -477,7 +596,28 @@ void main() {
       });
     }
 
-    testWidgets('folhas, Nova sessão, A criar e FimEstudo', (tester) async {
+    testWidgets('o consentimento, o Enviar, a Nova sessão e A criar', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      gerador = _GeradorLento();
+      await abrir(tester, Rotas.estudar);
+      await tocar(tester, 'Enviar PDF ou Word');
+      expect(tester.takeException(), isNull);
+      await tocar(tester, 'Concordo, continuar');
+      expect(tester.takeException(), isNull);
+      await tocar(tester, 'Escolher no telemóvel');
+      expect(find.text('Nova sessão'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tocar(tester, 'Criar 10 perguntas');
+      expect(find.text('A ler os teus apontamentos'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a correcção, «Há um erro», o resultado e a Nova sessão', (
+      tester,
+    ) async {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await abrir(
@@ -487,24 +627,20 @@ void main() {
           documento([fotossintese]),
         ],
       );
-      await tocar(tester, 'Reportar');
+      await tocar(tester, 'Cloroplasto');
+      await tocar(tester, 'Confirmar');
       expect(tester.takeException(), isNull);
-      await tocar(tester, 'Outro problema');
+      await tester.tap(find.bySemanticsLabel('Há um erro nesta pergunta'));
+      await esperar(tester);
       expect(tester.takeException(), isNull);
-      await tocar(tester, 'Próxima pergunta');
+      await tocar(tester, 'Cancelar');
+      await tocar(tester, 'Próxima');
       await settleImages(tester);
-      expect(find.text('Estudo concluído!'), findsOneWidget);
+      expect(find.text('certa em 1'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await tocar(tester, 'Voltar a Estudar');
-      await tocar(tester, 'Enviar PDF ou Word');
-      expect(tester.takeException(), isNull);
-      await tocar(tester, 'Aceito e continuo');
-      expect(tester.takeException(), isNull);
-      await tocar(tester, 'Escolher no telemóvel');
-      expect(find.text('Nova sessão'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-      await tocar(tester, 'Criar 10 perguntas');
+      await tocar(tester, 'Nova sessão');
+      await settleImages(tester);
       expect(tester.takeException(), isNull);
     });
   });
@@ -529,4 +665,11 @@ class _GeradorLento implements GeradorPerguntas {
     required String modelo,
     required String resposta,
   }) async => true;
+
+  @override
+  Future<List<bool>> ideiasDitas({
+    required String pergunta,
+    required List<String> ideias,
+    required String resposta,
+  }) async => [for (final _ in ideias) true];
 }

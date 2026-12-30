@@ -153,9 +153,6 @@ abstract final class CorExtra {
   ];
   static const fitaCola = Color(0xCCFDBD95);
 
-  /// O fundo verde do Encontrámos, de cima para baixo.
-  static const verdeEncontro = [verdeTopo, Color(0xFF23533A)];
-
   /// O texto de apoio sobre verde.
   static const textoSobreVerde = Color(0xFFCDE3D4);
 
@@ -206,7 +203,7 @@ abstract final class CorExtra {
   /// O número de quem perdeu a última batalha (Jogar, `6-jogar`).
   static const placarApagado = Color(0xFFB8C8BC);
 
-  /// O visto do aviso escuro «Obrigado. Vamos rever.» (Reportado).
+  /// O visto verde-claro sobre o fundo escuro (o aviso de feito).
   static const certoNoite = Color(0xFF8FE0A8);
 
   /// Apagar a conta: o botão e o texto vermelhos (ApagarConta, Definições).

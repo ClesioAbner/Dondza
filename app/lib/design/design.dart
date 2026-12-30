@@ -2,14 +2,17 @@
 /// movimento, ícones e componentes. Os ecrãs novos importam só isto.
 library;
 
+export 'componentes/anel_tempo.dart';
 export 'componentes/avatar.dart';
 export 'componentes/aviso.dart';
+export 'componentes/aviso_erro.dart';
 export 'componentes/aviso_feito.dart';
 export 'componentes/balao_fala.dart';
 export 'componentes/barra_progresso.dart';
 export 'componentes/bloco_mascote.dart';
 export 'componentes/botao.dart';
 export 'componentes/botao_escolha.dart';
+export 'componentes/cabeca_resultado.dart';
 export 'componentes/cabecalho_seccao.dart';
 export 'componentes/campo_resposta.dart';
 export 'componentes/campos.dart';
@@ -26,12 +29,16 @@ export 'componentes/ecra_passo.dart';
 export 'componentes/esqueleto.dart';
 export 'componentes/estados.dart';
 export 'componentes/folha.dart';
+export 'componentes/folha_confirmar.dart';
 export 'componentes/grupo_ligacoes.dart';
 export 'componentes/grupo_linhas.dart';
+export 'componentes/icone_modo.dart';
 export 'componentes/imagem.dart';
 export 'componentes/interruptor.dart';
 export 'componentes/linha_com_icone.dart';
 export 'componentes/lista_dondza.dart';
+export 'componentes/lista_escolha.dart';
+export 'componentes/lista_que_esbate.dart';
 export 'componentes/logo.dart';
 export 'componentes/menu_dondza.dart';
 export 'componentes/opcao_resposta.dart';

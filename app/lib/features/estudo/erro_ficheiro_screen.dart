@@ -4,46 +4,129 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
 import '../../design/design.dart';
+import 'domain/documento.dart';
+import 'domain/estudo.dart';
+import 'widgets/apontamentos.dart';
 import 'widgets/folhas_estudo.dart';
 
-/// ErroFicheiro e ErroScan: «Não conseguimos ler». «Escolher outro
-/// ficheiro» volta à folha Enviar.
+/// «Não consegui ler este ficheiro.» (`12-ficheiro-ilegivel`): o ficheiro,
+/// o Dondo e a frase do [problema] (fotografias, palavra-passe, mais de
+/// 10 MB, vazio, sem internet). «Enviar outro» volta a escolher.
 class EcraErroFicheiro extends ConsumerWidget {
-  const EcraErroFicheiro({super.key, required this.scan});
+  const EcraErroFicheiro({
+    super.key,
+    required this.problema,
+    this.nome,
+    this.paginas,
+  });
 
-  /// ErroScan: um PDF só com imagens.
-  final bool scan;
+  final ProblemaFicheiro problema;
+
+  /// O ficheiro escolhido («Fotos do caderno.pdf»), se se sabe.
+  final String? nome;
+  final int? paginas;
+
+  static const _titulo = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 35,
+    fontWeight: FontWeight.w800,
+    height: 1.08,
+    letterSpacing: -1.4,
+    color: Cor.texto,
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    void cancelar() => context.go(Rotas.estudar);
+    void voltar() => context.go(Rotas.estudar);
+    final nome = this.nome;
     return EcraPasso(
-      onVoltar: cancelar,
+      titulo: 'Nova sessão',
+      onVoltar: voltar,
       filhos: [
+        if (nome != null) ...[
+          const SizedBox(height: 8),
+          _Ficheiro(
+            nome: nome,
+            detalhe: [
+              if (paginas case final n?) textoPaginas(n),
+              problema.detalhe,
+            ].join(', '),
+          ),
+        ],
         const Spacer(),
-        BlocoMascote(
-          imagem: 'masc_ups.png',
-          tamanho: 180,
-          titulo: 'Não conseguimos ler',
-          texto: scan
-              ? 'Este PDF é só imagem. Envia um com texto que se possa '
-                    'selecionar.'
-              : 'Aceitamos PDF ou DOCX até 10 MB.',
+        const Center(
+          child: ExcludeSemantics(
+            child: DondoReaccao(EstadoDondo.explica, tamanho: 190),
+          ),
         ),
-        const Spacer(),
+        const SizedBox(height: 24),
+        Semantics(
+          header: true,
+          child: const Text('Não consegui ler este ficheiro.', style: _titulo),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          problema.texto,
+          style: Letra.corpo.copyWith(
+            fontSize: 17,
+            height: 1.45,
+            color: Cor.textoSecundario,
+          ),
+        ),
+        const Spacer(flex: 2),
       ],
       rodape: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Botao(
-            'Escolher outro ficheiro',
+            'Enviar outro',
             onTap: () =>
                 enviarDocumento(context, ref, abrir: AbrirSessao.substituir),
           ),
           const SizedBox(height: 8),
-          Botao.texto('Cancelar', onTap: cancelar),
+          Botao.texto('Voltar', onTap: voltar),
         ],
       ),
+    );
+  }
+}
+
+/// O ficheiro que não se leu: a miniatura, o nome e porquê.
+class _Ficheiro extends StatelessWidget {
+  const _Ficheiro({required this.nome, required this.detalhe});
+
+  final String nome;
+  final String detalhe;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Apontamentos(largura: 36),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tituloDoFicheiro(nome),
+                style: Letra.botao.copyWith(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w800,
+                  color: Cor.texto,
+                ),
+              ),
+              Text(
+                detalhe,
+                style: Letra.apoio.copyWith(
+                  fontSize: 14,
+                  color: Cor.textoSecundario,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

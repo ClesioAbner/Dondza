@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import '../../../core/relogio.dart';
+import '../../disciplinas/domain/pergunta_quiz.dart';
 import 'documento.dart';
 
 /// «Como respondes» (Nova sessão): escolher entre 4 opções, escrever, ou
@@ -32,6 +33,22 @@ abstract final class RegrasEstudo {
 
   /// Como nas lições do Caminho.
   static const xpPorCerta = 10;
+
+  /// A barra tem um traço por pergunta até 15; acima é contínua.
+  static const marcasAte = 15;
+
+  /// As dicas de «Pedir dica» por dia (voltam à meia-noite de Maputo).
+  static const dicasPorDia = 3;
+
+  /// O serviço de IA que faz as perguntas (`0-antes-de-enviar`), da
+  /// configuração: `--dart-define=DONDZA_IA_SERVICO=…`.
+  static const servicoIa = String.fromEnvironment(
+    'DONDZA_IA_SERVICO',
+    defaultValue: 'Groq',
+  );
+
+  /// Uma figura só aparece com 600 píxeis de largura ou mais.
+  static const larguraMinimaFigura = 600;
 
   /// Quantas perguntas um documento de [paginas] aguenta: de 1 a 30.
   static int maximoPara(int paginas) =>
@@ -122,6 +139,100 @@ class ProgressoCriacao {
   final int perguntas;
 }
 
+/// A figura de uma pergunta: sempre um recorte do documento da pessoa
+/// (nunca da internet, de IA ou da app). [x], [y] e [raio] (de 0 a 1, na
+/// largura) dizem onde a app desenha o círculo laranja.
+class FiguraPergunta {
+  const FiguraPergunta({
+    required this.url,
+    required this.largura,
+    required this.altura,
+    this.x,
+    this.y,
+    this.raio,
+  });
+
+  /// Lê a figura do servidor ou do telemóvel; `null` se lhe falta algo.
+  static FiguraPergunta? deJson(Object? json) {
+    if (json is! Map) return null;
+    final url = json['url'];
+    final largura = json['largura'];
+    final altura = json['altura'];
+    if (url is! String || url.isEmpty || largura is! int || altura is! int) {
+      return null;
+    }
+    double? fracao(Object? v) =>
+        v is num && v >= 0 && v <= 1 ? v.toDouble() : null;
+    return FiguraPergunta(
+      url: url,
+      largura: largura,
+      altura: altura,
+      x: fracao(json['x']),
+      y: fracao(json['y']),
+      raio: fracao(json['raio']),
+    );
+  }
+
+  final String url;
+
+  /// Em píxeis, do recorte.
+  final int largura;
+  final int altura;
+  final double? x;
+  final double? y;
+  final double? raio;
+
+  /// Pequena demais: a pergunta sai sem figura.
+  bool get mostrar => largura >= RegrasEstudo.larguraMinimaFigura && altura > 0;
+
+  /// O círculo só se vier a posição toda.
+  bool get temCirculo => x != null && y != null && raio != null;
+
+  Map<String, Object?> toJson() => {
+    'url': url,
+    'largura': largura,
+    'altura': altura,
+    'x': ?x,
+    'y': ?y,
+    'raio': ?raio,
+  };
+}
+
+/// O pedaço da página onde está a resposta, com o que se sublinha. É o
+/// texto exacto do documento (sem recorte da página por agora).
+class ExcertoDocumento {
+  const ExcertoDocumento({
+    required this.texto,
+    this.pagina,
+    this.destaques = const [],
+  });
+
+  final String texto;
+  final int? pagina;
+
+  /// Os pedaços de [texto] sublinhados a laranja.
+  final List<String> destaques;
+
+  /// «No teu documento, página 3».
+  String get titulo =>
+      pagina == null ? 'No teu documento' : 'No teu documento, página $pagina';
+}
+
+/// A correcção de uma escolha: a certa, o pedaço do documento e, se a IA
+/// a deu, a explicação («É no cloroplasto que a planta faz o alimento.»).
+class CorrecaoEstudo {
+  const CorrecaoEstudo({required this.correcao, this.excerto, this.explicacao});
+
+  final Correcao correcao;
+  final ExcertoDocumento? excerto;
+  final String? explicacao;
+
+  bool get certa => correcao.certa;
+}
+
+/// Uma ideia da resposta do documento e se a pessoa a disse.
+typedef IdeiaComparada = ({String texto, bool dita});
+
 /// Uma pergunta gerada como chega ao cliente: sem a resposta. Quem corrige
 /// é o repositório, como fará o servidor.
 class PerguntaEstudo {
@@ -130,6 +241,7 @@ class PerguntaEstudo {
     required this.enunciado,
     this.opcoes = const [],
     this.pagina,
+    this.figura,
   });
 
   /// Estável: `<documento>-<n>`.
@@ -139,20 +251,59 @@ class PerguntaEstudo {
   /// As 4 opções; vazia numa pergunta aberta.
   final List<String> opcoes;
 
-  /// A página do documento de onde vem («Gerada por IA, página 3»).
+  /// A página do documento de onde vem («Do teu documento, página 3»).
   final int? pagina;
+
+  /// O recorte do documento, se a pergunta tem figura.
+  final FiguraPergunta? figura;
 
   /// Pergunta aberta (Aberta): escreve-se a resposta.
   bool get aberta => opcoes.isEmpty;
 }
 
-/// A correcção de uma resposta aberta: se está certa e a resposta do
-/// documento, para comparar.
+/// A correcção de uma resposta escrita, comparada por ideias e não
+/// palavra a palavra: as ideias ditas levam visto, as que faltam «Faltou».
 class CorrecaoAberta {
-  const CorrecaoAberta({required this.certa, required this.respostaModelo});
+  const CorrecaoAberta({
+    required this.certa,
+    required this.respostaModelo,
+    this.ideias = const [],
+    this.excerto,
+  });
 
   final bool certa;
+
+  /// A resposta do documento.
   final String respostaModelo;
+  final List<IdeiaComparada> ideias;
+  final ExcertoDocumento? excerto;
+
+  /// «Disseste as duas ideias.», «Faltou uma ideia.», «Ainda não é isto.»
+  String get titulo {
+    final ditas = ideias.where((i) => i.dita).length;
+    final faltam = ideias.length - ditas;
+    if (ideias.isEmpty) {
+      return certa ? 'Disseste a ideia.' : 'Ainda não é isto.';
+    }
+    if (faltam == 0) {
+      return switch (ideias.length) {
+        1 => 'Disseste a ideia.',
+        2 => 'Disseste as duas ideias.',
+        3 => 'Disseste as três ideias.',
+        final n => 'Disseste as $n ideias.',
+      };
+    }
+    if (ditas == 0) return 'Ainda não é isto.';
+    return faltam == 1 ? 'Faltou uma ideia.' : 'Faltaram $faltam ideias.';
+  }
+
+  /// «Não concordo com a correcção»: conta como certa.
+  CorrecaoAberta aceite() => CorrecaoAberta(
+    certa: true,
+    respostaModelo: respostaModelo,
+    ideias: ideias,
+    excerto: excerto,
+  );
 }
 
 /// Os motivos de Reportar.
@@ -241,29 +392,56 @@ class DocumentoEstudo {
   bool get terminado => porResponder.isEmpty;
 }
 
-/// O fim de um estudo (FimEstudo).
+/// Uma pergunta que falhou, para «Falta-te perceber estas».
+class FalhadaEstudo {
+  const FalhadaEstudo({
+    required this.pergunta,
+    required this.numero,
+    this.excerto,
+  });
+
+  final PerguntaEstudo pergunta;
+
+  /// A ordem na sessão («Pergunta 3»).
+  final int numero;
+  final ExcertoDocumento? excerto;
+
+  /// «Pergunta 3, página 3».
+  String get detalhe => [
+    'Pergunta $numero',
+    if (pergunta.pagina case final p?) 'página $p',
+  ].join(', ');
+}
+
+/// O fim de uma sessão (`11-resultado`).
 class ResultadoEstudo {
   const ResultadoEstudo({
     required this.documento,
-    required this.certas,
-    required this.total,
-    required this.xp,
+    required this.marcas,
     required this.tempo,
-    required this.temErros,
+    this.falhadas = const [],
+    this.xp = 0,
   });
 
   final String documento;
-  final int certas;
-  final int total;
-  final int xp;
+
+  /// Uma por pergunta, pela ordem: se acertou.
+  final List<bool> marcas;
   final Duration tempo;
+  final List<FalhadaEstudo> falhadas;
+  final int xp;
 
-  /// Se há erradas para «Rever erros».
-  final bool temErros;
+  int get certas => marcas.where((c) => c).length;
+  int get total => marcas.length;
 
-  /// «6 min» (pelo menos 1).
+  /// «6 minutos» (pelo menos 1).
   String get textoTempo {
-    final minutos = tempo.inSeconds / 60;
-    return '${minutos < 1 ? 1 : minutos.round()} min';
+    final minutos = math.max(1, (tempo.inSeconds / 60).round());
+    return minutos == 1 ? '1 minuto' : '$minutos minutos';
   }
+
+  /// «Marrar as 2 que falhei», «Marrar a que falhei».
+  String get textoMarrar => falhadas.length == 1
+      ? 'Marrar a que falhei'
+      : 'Marrar as ${falhadas.length} que falhei';
 }

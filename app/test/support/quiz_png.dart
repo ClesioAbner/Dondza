@@ -52,6 +52,8 @@ class RepositorioQuizPng implements RepositorioQuiz {
     if (fonte is FonteLicao) return _licao;
     // Os lugares da Volta ao mundo: as perguntas verdadeiras.
     if (fonte is FonteLugar) return _banco.novaRonda(fonte);
+    // O Sozinho: as perguntas verdadeiras dos passos passados.
+    if (fonte is FonteSozinho) return _banco.novaRonda(fonte);
     final (primeira, total) = switch (fonte) {
       FonteDisciplina() => (_qHis, 10),
       FonteTreino(disciplina: 'mat', :final quantidade) => (
@@ -65,7 +67,7 @@ class RepositorioQuizPng implements RepositorioQuiz {
       FonteGeo(modo: ModoGeo.mapa) => (_geoMapa, 8),
       FonteGeo(modo: ModoGeo.cultura) => (_geoCultura, 6),
       FonteLicao() => throw StateError('As lições vêm de _licao.'),
-      FonteLugar() => throw StateError('Os lugares vêm do banco.'),
+      FonteLugar() || FonteSozinho() => throw StateError('Vêm do banco.'),
     };
     return [
       primeira,

@@ -8,7 +8,6 @@ import '../../../app/rotas.dart';
 import '../../../design/design.dart';
 import '../controlador_envio.dart';
 import '../data/repositorio_estudo.dart';
-import '../domain/estudo.dart';
 import 'apontamentos.dart';
 
 /// O que fazer com a Nova sessão depois de se escolher o ficheiro.
@@ -23,7 +22,7 @@ enum AbrirSessao {
   ficar,
 }
 
-/// «Enviar PDF ou Word»: o Consentimento (só da primeira vez), a folha
+/// «Enviar PDF ou Word»: «Quem lê o teu documento» (só da primeira vez), a folha
 /// Enviar e o seletor do Android; com um ficheiro escolhido, abre a Nova
 /// sessão como diz [abrir].
 Future<void> enviarDocumento(
@@ -33,11 +32,7 @@ Future<void> enviarDocumento(
 }) async {
   final repositorio = ref.read(repositorioEstudoProvider);
   if (!repositorio.consentiu) {
-    final aceitou = await abrirFolha<bool>(
-      context,
-      titulo: 'Antes de enviares',
-      conteudo: (_) => const _Consentimento(),
-    );
+    final aceitou = await context.push<bool>(Rotas.estudoAntesDeEnviar);
     if (aceitou != true || !context.mounted) return;
     await repositorio.consentir();
     if (!context.mounted) return;
@@ -64,56 +59,6 @@ Future<void> enviarDocumento(
       context.pushReplacement(Rotas.estudoSessao);
     case AbrirSessao.ficar:
       break;
-  }
-}
-
-/// Consentimento: o documento vai para a IA.
-class _Consentimento extends StatelessWidget {
-  const _Consentimento();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 8, bottom: 6),
-          child: Text(
-            'O documento é enviado a um serviço de inteligência artificial '
-            'para gerar perguntas. Não envies dados pessoais. Podes apagá-lo '
-            'quando quiseres.',
-            style: Letra.corpo.copyWith(fontSize: 14, height: 1.55),
-          ),
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Tocavel(
-            onTap: () => context.push(Rotas.politicaPrivacidade),
-            child: SizedBox(
-              height: Altura.toque,
-              child: Align(
-                alignment: Alignment.centerLeft,
-                widthFactor: 1,
-                child: Text(
-                  'Política de privacidade',
-                  style: Letra.seccao.copyWith(
-                    fontSize: 14,
-                    color: Cor.verdeEscuro,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        Botao(
-          'Aceito e continuo',
-          onTap: () => Navigator.of(context).pop(true),
-        ),
-        const SizedBox(height: 4),
-        Botao.texto('Agora não', onTap: () => Navigator.of(context).pop()),
-      ],
-    );
   }
 }
 
@@ -193,28 +138,4 @@ class _Enviar extends StatelessWidget {
       ],
     );
   }
-}
-
-/// Reportar: «Qual é o problema?». `null` se fechou sem escolher.
-Future<MotivoReporte?> escolherMotivo(BuildContext context) {
-  return abrirFolha<MotivoReporte>(
-    context,
-    titulo: 'Qual é o problema?',
-    conteudo: (context) => Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final motivo in MotivoReporte.values) ...[
-          const SizedBox(height: 10),
-          CartaoLinha(
-            titulo: motivo.texto,
-            seta: true,
-            tamanhoSeta: 18,
-            onTap: () => Navigator.of(context).pop(motivo),
-          ).entrar(context),
-        ],
-        const SizedBox(height: 8),
-      ],
-    ),
-  );
 }

@@ -36,8 +36,7 @@ void main() {
     await tester.pump();
     await tocar(tester, 'Mandar código');
     await tester.enterText(find.byType(EditableText).first, '123456');
-    await tester.pump();
-    await tocar(tester, 'Confirmar');
+    await settleImages(tester);
     expect(find.text('Como te chamas?'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('Voltar'));
@@ -46,7 +45,7 @@ void main() {
     expect(contentor(tester).read(contaProvider).entrou, isFalse);
   });
 
-  testWidgets('sem rede, «Mandar código» avisa e volta a ficar activo', (
+  testWidgets('sem rede, «Mandar código» avisa no painel e guarda o email', (
     tester,
   ) async {
     await pumpDondza(
@@ -58,11 +57,9 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, 'ana@gmail.com');
     await tester.pump();
     await tocar(tester, 'Mandar código');
-    expect(
-      find.text('Não foi possível enviar o código. Tenta outra vez.'),
-      findsOneWidget,
-    );
+    expect(find.text('Sem internet. Tenta outra vez.'), findsOneWidget);
     expect(find.text('Qual é o teu email?'), findsOneWidget);
+    expect(find.text('ana@gmail.com'), findsOneWidget);
   });
 
   testWidgets('o aviso de código errado sai ao escrever', (tester) async {
@@ -71,12 +68,15 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, 'tomas@gmail.com');
     await tester.pump();
     await tocar(tester, 'Mandar código');
-    await tester.enterText(find.byType(EditableText).first, '12');
-    await tocar(tester, 'Confirmar');
-    expect(find.text('Código errado. Confirma os números.'), findsOneWidget);
-    await tester.enterText(find.byType(EditableText).first, '123');
+    await tester.enterText(
+      find.byType(EditableText).first,
+      RepositorioContaFalso.codigoErrado,
+    );
+    await settleImages(tester);
+    expect(find.text('Código errado. Vê o email outra vez.'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText).first, '1');
     await tester.pump();
-    expect(find.text('Código errado. Confirma os números.'), findsNothing);
+    expect(find.text('Código errado. Vê o email outra vez.'), findsNothing);
   });
 
   testWidgets('tocar em qualquer parte da caixa abre o teclado', (

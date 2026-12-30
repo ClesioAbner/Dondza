@@ -1,6 +1,7 @@
 import '../core/nivel_trilha.dart';
 import '../features/caminho/domain/caminho.dart';
 import '../features/disciplinas/domain/disciplina.dart';
+import '../features/estudo/domain/documento.dart';
 
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã no
 /// design (o mesmo nome dos goldens em `test/golden/goldens/`).
@@ -103,16 +104,22 @@ abstract final class Rotas {
   static const estudoSessao = '/estudo/nova-sessao'; // Nova sessão
   static const estudoCriar = '/estudo/a-criar'; // A criar
   static const estudoErroSegmento = '/estudo/erro/:tipo';
-  static String estudoErro({required bool scan}) =>
-      '/estudo/erro/${scan ? 'scan' : 'ficheiro'}'; // ErroScan, ErroFicheiro
+  static String estudoErro(
+    ProblemaFicheiro problema, {
+    String? nome,
+    int? paginas,
+  }) => Uri(
+    path: '/estudo/erro/${problema.name}',
+    queryParameters: {
+      'nome': ?nome,
+      if (paginas != null) 'paginas': '$paginas',
+    },
+  ).toString(); // 12-ficheiro-ilegivel
+  static const estudoAntesDeEnviar =
+      '/estudo/antes-de-enviar'; // 0-antes-de-enviar
   static const estudoDocSegmento = '/estudo/doc/:id';
   static String estudoDoc(String id, {bool erros = false}) =>
       '/estudo/doc/$id${erros ? '?erros=1' : ''}'; // QuizDoc, Aberta
-  static const estudoReportarSegmento = '/estudo/reportar/:id';
-  static String estudoReportar(String id, String pergunta) => Uri(
-    path: '/estudo/reportar/$id',
-    queryParameters: {'p': pergunta},
-  ).toString(); // Reportar, Reportado
   static const estudoFimSegmento = '/estudo/fim/:id';
   static String estudoFim(String id) => '/estudo/fim/$id'; // FimEstudo
 
@@ -121,7 +128,7 @@ abstract final class Rotas {
   static const estudar = '/estudar'; // Estudar
   static const progresso = '/progresso'; // Prog7
 
-  static const jogar = '/jogar'; // Jogar, JogarVazio, JogarOk, Praticar
+  static const jogar = '/jogar'; // Jogar
   static const liga = '/liga'; // Liga (Liga, Turma, Escola)
   static const perfil = '/perfil'; // Perfil, SkPerfil
 
@@ -136,9 +143,12 @@ abstract final class Rotas {
   static const contaApagada = '/conta-apagada'; // ContaApagada
 
   // Jogar (ecrã inteiro, por cima das abas)
-  static const treinoSegmento = '/jogar/treino/:disciplina/:quantidade';
-  static String treino(String disciplina, int quantidade) =>
-      '/jogar/treino/$disciplina/$quantidade'; // treino de Praticar
+  static const sozinho = '/jogar/sozinho'; // 11-sozinho
+  static const jogoSozinhoSegmento = '/jogar/sozinho/jogo';
+
+  /// O jogo do Sozinho com a [escolha] (`mat` ou `mistura`) e [quantidade].
+  static String jogoSozinho(String escolha, int quantidade) =>
+      '$jogoSozinhoSegmento?escolha=$escolha&n=$quantidade';
   static const procurarSegmento = '/batalhas/procurar';
 
   /// À procura (Batalha rápida); com [contra], a desforra contra essa
@@ -149,14 +159,36 @@ abstract final class Rotas {
   ).toString();
   static const encontramos = '/batalhas/encontramos'; // Encontrámos
   static const amigo = '/jogar/amigo'; // Desafia um amigo
+
+  /// «Desafiar» nas opções de uma pessoa: o desafio já com ela escolhida.
+  static String desafiar(String pessoa) =>
+      Uri(path: amigo, queryParameters: {'para': pessoa}).toString();
+  static const desafioRecebidoSegmento = '/jogar/desafio/:id';
+  static String desafioRecebido(String id) =>
+      '/jogar/desafio/$id'; // 5-desafio-recebido
+  static const faltaAmigo = '/batalhas/falta'; // 5-falta-o-amigo
   static const duelo = '/batalhas/duelo'; // Duelo
   static const fimDuelo = '/batalhas/fim'; // VitoriaB (e derrota, empate)
-  static const bandeiras = '/batalhas/bandeiras'; // Duelo4
+  static const reverBatalha = '/batalhas/fim/rever'; // as que falhei
+  // Bandeiras (secção 6.1)
+  static const bandeiras = '/jogar/bandeiras'; // 1-com-quem-jogas
+  static const jogoBandeirasSegmento = '/jogar/bandeiras/:modo';
+
+  /// Sozinho (`sozinho`) ou contra o Dondo (`dondo`).
+  static String jogoBandeiras(String modo) => '/jogar/bandeiras/$modo';
+
+  /// O Duelo de bandeiras a quatro, com a pergunta de cultura (fase 2).
+  static const dueloBandeiras = '/batalhas/bandeiras/duelo'; // Duelo4
 
   // Salas com amigos
-  static const criarSala = '/salas/criar'; // CriarSala, Codigo_Sala
+  static const criarSala = '/salas/criar'; // CriarSala
+
+  /// Uma sala nova já em «10 bandeiras».
+  static const criarSalaBandeiras = '$criarSala?jogo=bandeiras';
+  static const entrarSala = '/salas/entrar'; // 7-entrar-numa-sala
   static const salaSegmento = '/salas/espera/:codigo';
   static String sala(String codigo) => '/salas/espera/$codigo'; // Sala
   static const jogoGrupo = '/salas/jogo'; // o jogo de uma sala
-  static const podio = '/salas/podio'; // Podio (e o fim do Duelo4)
+  static const classificacao =
+      '/salas/classificacao'; // 10-classificacao-da-sala (e o fim do Duelo4)
 }

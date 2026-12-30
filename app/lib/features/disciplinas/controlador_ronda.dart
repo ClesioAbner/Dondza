@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../caminho/data/repositorio_marra.dart';
-import '../jogar/aviso_jogar.dart';
 import '../progresso/controlador_registo.dart';
 import 'data/repositorio_quiz.dart';
 import 'domain/fonte_ronda.dart';
@@ -87,7 +86,6 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     if (ronda == null) return;
     final depois = ronda.seguinte();
     state = AsyncData(depois);
-    if (depois.terminada && !ronda.terminada) _registarFim(depois);
   }
 
   /// A Marra acabou e já contou: deixa de estar a meio.
@@ -95,15 +93,6 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     if (fonte case final FonteLicao licao) {
       await _marras.apagar(licao.disciplina);
     }
-  }
-
-  /// A ronda acabou: num treino, deixa o aviso do JogarOk. As lições contam
-  /// no Caminho ([ControladorCaminhos]); o XP e as respostas, no registo.
-  void _registarFim(Ronda ronda) {
-    if (fonte is! FonteTreino) return;
-    ref
-        .read(avisoJogarProvider.notifier)
-        .mostrar('Treino guardado: +${ronda.xp} XP');
   }
 
   /// Uma ronda nova, com outras perguntas.

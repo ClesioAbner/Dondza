@@ -3,16 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../../design/design.dart';
 import '../domain/sala.dart';
 
-/// «Mudar o jogo» (Sala, só quem manda nela): a disciplina, quantas
-/// perguntas e o tempo de cada uma. Devolve o jogo novo, ou `null` se a
-/// folha se fechou sem guardar.
+/// «O que vão jogar?» (`6-sala-mudar-o-jogo`, só para quem criou a sala):
+/// as perguntas misturadas ou as bandeiras. Devolve o jogo escolhido em
+/// «Guardar», ou `null` se a folha se fechou. Quem já está na sala vê a
+/// mudança logo.
 Future<ConfigSala?> abrirFolhaJogo(
   BuildContext context, {
   required ConfigSala atual,
 }) {
   return abrirFolha<ConfigSala>(
     context,
-    titulo: 'Mudar o jogo',
+    pega: false,
     conteudo: (_) => _EscolhaJogo(atual: atual),
   );
 }
@@ -27,9 +28,10 @@ class _EscolhaJogo extends StatefulWidget {
 }
 
 class _EstadoEscolhaJogo extends State<_EscolhaJogo> {
-  late var _config = widget.atual;
+  /// Os dois jogos, pela ordem da folha.
+  static const _jogos = [ConfigSala(), ConfigSala.bandeiras()];
 
-  void _mudar(ConfigSala config) => setState(() => _config = config);
+  late var _escolhido = widget.atual.bandeiras ? 1 : 0;
 
   @override
   Widget build(BuildContext context) {
@@ -37,35 +39,38 @@ class _EstadoEscolhaJogo extends State<_EscolhaJogo> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 12),
-        LinhaEscolhas(
-          titulo: 'Disciplina',
-          opcoes: ConfigSala.disciplinas,
-          escolhida: _config.disciplina,
-          onEscolher: (d) => _mudar(_config.copyWith(disciplina: d)),
+        Semantics(
+          header: true,
+          child: Text(
+            'O que vão jogar?',
+            style: Letra.titulo.copyWith(fontSize: 24),
+          ),
         ),
-        const SizedBox(height: 18),
-        LinhaEscolhas(
-          titulo: 'Perguntas',
-          opcoes: [
-            for (final n in ConfigSala.opcoesPerguntas) (valor: n, texto: '$n'),
+        const SizedBox(height: 16),
+        ListaEscolha(
+          tamanhoLetra: 17,
+          alturaLinha: 80,
+          opcoes: const [
+            LinhaEscolha(
+              'Perguntas misturadas',
+              subtitulo: 'Dos passos que todos já passaram',
+              icone: IconeModo('modo_sozinho.svg'),
+            ),
+            LinhaEscolha(
+              'Bandeiras',
+              subtitulo: '10 países, dos mais perto aos mais longe',
+              icone: IconeModo('fl_mz.svg', bandeira: true),
+            ),
           ],
-          escolhida: _config.perguntas,
-          onEscolher: (n) => _mudar(_config.copyWith(perguntas: n)),
+          escolhida: _escolhido,
+          onEscolher: (i) => setState(() => _escolhido = i),
         ),
-        const SizedBox(height: 18),
-        LinhaEscolhas(
-          titulo: 'Tempo por pergunta',
-          opcoes: [
-            for (final s in ConfigSala.opcoesSegundos)
-              (valor: s, texto: '$s s'),
-          ],
-          escolhida: _config.segundos,
-          onEscolher: (s) => _mudar(_config.copyWith(segundos: s)),
+        const SizedBox(height: 20),
+        Botao(
+          'Guardar',
+          onTap: () => Navigator.of(context).pop(_jogos[_escolhido]),
         ),
-        const SizedBox(height: 24),
-        Botao('Guardar', onTap: () => Navigator.of(context).pop(_config)),
-        const SizedBox(height: 4),
+        const SizedBox(height: 16),
       ],
     );
   }

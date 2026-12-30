@@ -17,8 +17,10 @@ typedef EnviarJson = Future<Map<String, Object?>> Function(
 ///
 /// O servidor tem dois pedidos:
 /// - `POST /perguntas` `{nome, texto, tipo, quantidade}` →
-///   `{disciplina, perguntas: [{enunciado, opcoes, certa, resposta, pagina}]}`
+///   `{disciplina, perguntas: [{enunciado, opcoes, certa, resposta, pagina,
+///   excerto, destaques, explicacao, ideias, figura, dificuldade}]}`
 /// - `POST /corrigir` `{pergunta, modelo, resposta}` → `{certa}`
+/// - `POST /ideias` `{pergunta, ideias, resposta}` → `{ditas: [bool]}`
 ///
 /// Quando houver contas no servidor, é ele que deve guardar as respostas
 /// certas e corrigir (regras do fluxo); por agora guarda-as o repositório.
@@ -66,6 +68,24 @@ class GeradorServidor implements GeradorPerguntas {
       'resposta': resposta,
     });
     return correcao['certa'] == true;
+  }
+
+  @override
+  Future<List<bool>> ideiasDitas({
+    required String pergunta,
+    required List<String> ideias,
+    required String resposta,
+  }) async {
+    final correcao = await _enviar(endereco.resolve('ideias'), {
+      'pergunta': pergunta,
+      'ideias': ideias,
+      'resposta': resposta,
+    });
+    final ditas = correcao['ditas'];
+    return [
+      for (var i = 0; i < ideias.length; i++)
+        ditas is List && i < ditas.length && ditas[i] == true,
+    ];
   }
 }
 

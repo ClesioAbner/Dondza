@@ -22,7 +22,7 @@ import 'widgets/regua.dart';
 ///
 /// O máximo é o que o documento aguenta ([RegrasEstudo.maximoPara]).
 /// Começa na última escolha, ou em 10. Enquanto o documento se lê, espera;
-/// se não se consegue ler, abre o ErroFicheiro ou o ErroScan.
+/// se não se consegue ler, abre o ErroFicheiro com o porquê.
 class EcraNovaSessao extends ConsumerStatefulWidget {
   const EcraNovaSessao({super.key});
 
@@ -43,7 +43,14 @@ class _EstadoNovaSessao extends ConsumerState<EcraNovaSessao> {
     _saiu = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      context.pushReplacement(Rotas.estudoErro(scan: erro is PdfSemTexto));
+      final envio = ref.read(envioProvider);
+      context.pushReplacement(
+        Rotas.estudoErro(
+          erro is ErroDocumento ? erro.problema : ProblemaFicheiro.outro,
+          nome: envio?.ficheiro.nome,
+          paginas: erro is PdfSemTexto ? erro.paginas : null,
+        ),
+      );
       ref.read(envioProvider.notifier).limpar();
     });
   }

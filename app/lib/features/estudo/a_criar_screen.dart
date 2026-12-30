@@ -56,16 +56,8 @@ class EcraACriar extends ConsumerWidget {
               ),
             ),
           ),
-          if (progresso != null)
-            _Progresso(progresso)
-          else ...[
-            const SizedBox(height: 12),
-            Text(
-              'Podes sair: a sessão aparece em Estudar quando estiver '
-              'pronta.',
-              style: Letra.corpo.copyWith(fontSize: 16),
-            ),
-          ],
+          // Sem números do servidor, só o título: não se inventam.
+          if (progresso != null) _Progresso(progresso),
           const Spacer(),
           const SizedBox(height: 16),
         ],

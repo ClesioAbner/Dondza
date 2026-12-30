@@ -94,9 +94,13 @@ class RepositorioContaFalso implements RepositorioConta {
   @override
   Future<void> enviarCodigo(String email) async {}
 
+  /// O código que os exemplos dão como errado (`12-conta/4-codigo-errado`);
+  /// qualquer outro de 6 números está certo.
+  static const codigoErrado = '481920';
+
   @override
   Future<bool> confirmarCodigo(String email, String codigo) async =>
-      RegExp(r'^\d{6}$').hasMatch(codigo);
+      codigo != codigoErrado && RegExp(r'^\d{6}$').hasMatch(codigo);
 
   /// O email da Ana já tem conta e entra logo; qualquer outro é uma conta
   /// nova (pede o nome).

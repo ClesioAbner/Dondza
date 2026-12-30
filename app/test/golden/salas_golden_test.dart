@@ -19,25 +19,31 @@ void main() {
   setUpAll(loadAppFonts);
 
   group('salas', () {
+    // `7-entrar-numa-sala`: quatro algarismos escritos.
     testWidgets(
-      'Codigo_Sala',
+      'EntrarSala',
       (tester) => capturarFluxo(
         tester,
-        Rotas.jogar,
-        'Codigo_Sala',
+        Rotas.entrarSala,
+        'EntrarSala',
         extra: comSalas(salasTeste(abertas: true)),
         preparar: (tester) async {
-          await tester.tap(find.text('Entrar numa sala'));
-          await esperar(tester);
-          await tester.enterText(find.byType(EditableText), codigoPng);
-          // Sem o cursor a piscar, como no PNG.
+          await tester.enterText(find.byType(EditableText), '4829');
+          // Sem o cursor a piscar.
           FocusManager.instance.primaryFocus?.unfocus();
           await esperar(tester);
         },
       ),
     );
 
-    // A tua sala com [lugares] carteiras e [sentados] pessoas (tu primeiro),
+    // Para a sala de 10 cheia: os colegas do repositório são só 6.
+    const maisColegas = [
+      Jogador(id: 'rt', nome: 'Rute', iniciais: 'RT'),
+      Jogador(id: 'jo', nome: 'Jordão', iniciais: 'JO'),
+      Jogador(id: 'lu', nome: 'Lurdes', iniciais: 'LU'),
+    ];
+
+    // A tua sala com [lugares] lugares e [sentados] pessoas (tu primeiro),
     // como nas imagens 6-sala-de-02 a 6-sala-de-10.
     List<Override> salaCom(int lugares, int sentados) => comSalas(
       RepositorioSalasFalso(
@@ -50,7 +56,10 @@ void main() {
             anfitriao: Jogador.tu,
             jogadores: [
               Jogador.tu,
-              ...RepositorioSalasFalso.colegas.take(sentados - 1),
+              ...[
+                ...RepositorioSalasFalso.colegas,
+                ...maisColegas,
+              ].take(sentados - 1),
             ],
             lugares: lugares,
           ),
@@ -59,11 +68,11 @@ void main() {
     );
 
     for (final (lugares, sentados) in [
-      (2, 2),
+      (2, 1),
       (4, 3),
       (6, 4),
-      (8, 5),
-      (10, 7),
+      (8, 6),
+      (10, 10),
     ]) {
       final nome = lugares == 4 ? 'Sala' : 'Sala$lugares';
       testWidgets(
@@ -76,6 +85,46 @@ void main() {
         ),
       );
     }
+
+    // `6-sala-mudar-o-jogo`.
+    testWidgets(
+      'Sala_Mudar',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.sala(codigoPng),
+        'Sala_Mudar',
+        extra: salaCom(4, 3),
+        preparar: (tester) async {
+          await tester.tap(find.text('Mudar'));
+          await esperar(tester);
+        },
+      ),
+    );
+
+    // `6-sala-quem-entrou`: a sala de Ayrton, à espera que comece.
+    testWidgets(
+      'Sala_QuemEntrou',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.sala(codigoPng),
+        'Sala_QuemEntrou',
+        extra: comSalas(
+          RepositorioSalasFalso(
+            quiz: RepositorioQuizPng(),
+            chegada: Duration.zero,
+            abertas: [
+              salaDeAyrton.copyWith(
+                jogadores: [
+                  ayrton,
+                  RepositorioSalasFalso.colegas.first,
+                  Jogador.tu,
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
 
     testWidgets(
       'Jogador',
@@ -91,13 +140,23 @@ void main() {
       ),
     );
 
+    // `10-classificacao-da-sala`.
     testWidgets(
-      'Podio',
+      'Classificacao',
       (tester) => capturarFluxo(
         tester,
-        Rotas.podio,
-        'Podio',
-        extra: [...comSalas(salasTeste()), ...comJogoGrupo(podioPng())],
+        Rotas.classificacao,
+        'Classificacao',
+        extra: [
+          ...comSalas(
+            RepositorioSalasFalso(
+              quiz: RepositorioQuizPng(),
+              chegada: Duration.zero,
+              abertas: [salaDeAyrton],
+            ),
+          ),
+          ...comJogoGrupo(classificacaoPng()),
+        ],
       ),
     );
 

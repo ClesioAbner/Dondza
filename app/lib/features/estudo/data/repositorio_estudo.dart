@@ -38,21 +38,33 @@ abstract interface class RepositorioEstudo {
     void Function(ProgressoCriacao)? aoAvancar,
   });
 
-  /// Corrige uma escolha múltipla. Com [contar], fica no documento.
-  Future<Correcao> verificar(
+  /// Corrige uma escolha múltipla e dá o pedaço do documento. Com
+  /// [contar], fica no documento.
+  Future<CorrecaoEstudo> verificar(
     String documento,
     String pergunta,
     int escolhida, {
     bool contar = true,
   });
 
-  /// Corrige uma pergunta aberta e devolve a resposta do documento.
+  /// Compara uma resposta escrita com o documento, por ideias.
   Future<CorrecaoAberta> comparar(
     String documento,
     String pergunta,
     String resposta, {
     bool contar = true,
   });
+
+  /// «Não concordo com a correcção»: a escrita conta como certa e o caso
+  /// fica registado.
+  Future<void> discordar(String documento, String pergunta);
+
+  /// As dicas que ainda há hoje (3 por dia; voltam à meia-noite de
+  /// Maputo). O servidor conta-as por conta.
+  int get dicasHoje;
+
+  /// Uma dica para a escrita; `null` se já não há dicas hoje.
+  Future<String?> pedirDica(String documento, String pergunta);
 
   /// Começa o documento outra vez (as respostas apagam-se).
   Future<DocumentoEstudo> recomecar(String documento);
@@ -84,8 +96,10 @@ class DocumentoGuardado {
     this.criado,
     Map<String, bool>? respostas,
     Map<String, MotivoReporte>? reportes,
+    Set<String>? discordancias,
   }) : respostas = respostas ?? {},
-       reportes = reportes ?? {};
+       reportes = reportes ?? {},
+       discordancias = discordancias ?? {};
 
   factory DocumentoGuardado.deJson(Map<String, Object?> json) {
     final perguntas = json['perguntas'] as List? ?? const [];
@@ -111,6 +125,10 @@ class DocumentoGuardado {
         for (final MapEntry(:key, :value) in reportes.entries)
           '$key': ?motivos[value],
       },
+      discordancias: {
+        for (final id in json['discordancias'] as List? ?? const [])
+          if (id is String) id,
+      },
     );
   }
 
@@ -124,6 +142,9 @@ class DocumentoGuardado {
   final List<PerguntaGerada> perguntas;
   final Map<String, bool> respostas;
   final Map<String, MotivoReporte> reportes;
+
+  /// As escritas em que a pessoa não concordou com a correcção.
+  final Set<String> discordancias;
 
   /// O id estável da pergunta [i].
   String idPergunta(int i) => '$id-${i + 1}';
@@ -147,6 +168,7 @@ class DocumentoGuardado {
           enunciado: p.enunciado,
           opcoes: p.opcoes,
           pagina: p.pagina,
+          figura: p.figura,
         ),
     ],
     respostas: Map.unmodifiable(respostas),
@@ -166,6 +188,7 @@ class DocumentoGuardado {
     'reportes': {
       for (final MapEntry(:key, :value) in reportes.entries) key: value.name,
     },
+    if (discordancias.isNotEmpty) 'discordancias': discordancias.toList(),
   };
 }
 
@@ -181,7 +204,8 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
        _agora = agora ?? DateTime.now,
        _documentos = [...iniciais, ..._lerDe(prefs)],
        _consentiu = prefs?.getBool(chaveConsentimento) ?? false,
-       _ultimoPedido = _pedidoDe(prefs?.getString(chavePedido));
+       _ultimoPedido = _pedidoDe(prefs?.getString(chavePedido)),
+       _dicas = prefs?.getString(chaveDicas);
 
   static const chave = 'dondza.estudo.v1';
   static const chaveConsentimento = 'dondza.estudo-consentimento.v1';
@@ -189,12 +213,16 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
   /// A última escolha da Nova sessão: «10:escolhaMultipla».
   static const chavePedido = 'dondza.estudo-pedido.v1';
 
+  /// As dicas gastas hoje: «2026-12-30:2» (o dia em Maputo).
+  static const chaveDicas = 'dondza.estudo-dicas.v1';
+
   final GeradorPerguntas _gerador;
   final SharedPreferencesWithCache? _prefs;
   final DateTime Function() _agora;
   final List<DocumentoGuardado> _documentos;
   bool _consentiu;
   PedidoPerguntas? _ultimoPedido;
+  String? _dicas;
 
   static PedidoPerguntas? _pedidoDe(String? texto) {
     final partes = texto?.split(':');
@@ -290,11 +318,20 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
   }) async {
     final geradas = await _gerador.gerar(lido, pedido);
     if (geradas.perguntas.isEmpty) throw const SemPerguntas();
+    // Da mais fácil para a mais difícil, se vier a dificuldade; senão,
+    // pela ordem das páginas (sort estável).
+    final perguntas = [...geradas.perguntas];
+    if (perguntas.every((p) => p.dificuldade != null)) {
+      mergeSort(
+        perguntas,
+        compare: (a, b) => a.dificuldade!.compareTo(b.dificuldade!),
+      );
+    }
     final doc = DocumentoGuardado(
       id: _idNovo(),
       nome: lido.nome,
       disciplina: geradas.disciplina,
-      perguntas: geradas.perguntas,
+      perguntas: perguntas,
       paginas: lido.totalPaginas,
       criado: _agora(),
     );
@@ -304,21 +341,26 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
   }
 
   @override
-  Future<Correcao> verificar(
+  Future<CorrecaoEstudo> verificar(
     String documento,
     String pergunta,
     int escolhida, {
     bool contar = true,
   }) async {
     final doc = _doc(documento);
-    final certa = _pergunta(doc, pergunta).certa;
+    final gerada = _pergunta(doc, pergunta);
+    final certa = gerada.certa;
     if (certa == null) throw StateError('A pergunta $pergunta é aberta.');
     final correcao = Correcao(escolhida: escolhida, indiceCerto: certa);
     if (contar) {
       doc.respostas[pergunta] = correcao.certa;
       await _guardar();
     }
-    return correcao;
+    return CorrecaoEstudo(
+      correcao: correcao,
+      excerto: gerada.excertoDocumento,
+      explicacao: gerada.explicacao,
+    );
   }
 
   @override
@@ -334,16 +376,74 @@ class RepositorioEstudoLocal implements RepositorioEstudo {
     if (!gerada.aberta || modelo == null) {
       throw StateError('A pergunta $pergunta não é aberta.');
     }
-    final certa = await _gerador.corrigirAberta(
-      pergunta: gerada.enunciado,
-      modelo: modelo,
-      resposta: resposta,
-    );
+    // Por ideias; uma pergunta guardada antes das ideias corrige-se toda.
+    final ideias = gerada.ideias;
+    final ditas = ideias.isEmpty
+        ? const <bool>[]
+        : await _gerador.ideiasDitas(
+            pergunta: gerada.enunciado,
+            ideias: ideias,
+            resposta: resposta,
+          );
+    final certa = ideias.isEmpty
+        ? await _gerador.corrigirAberta(
+            pergunta: gerada.enunciado,
+            modelo: modelo,
+            resposta: resposta,
+          )
+        : ditas.every((d) => d);
     if (contar) {
       doc.respostas[pergunta] = certa;
       await _guardar();
     }
-    return CorrecaoAberta(certa: certa, respostaModelo: modelo);
+    return CorrecaoAberta(
+      certa: certa,
+      respostaModelo: modelo,
+      ideias: [
+        for (final (i, ideia) in ideias.indexed)
+          (texto: ideia, dita: i < ditas.length && ditas[i]),
+      ],
+      excerto: gerada.excertoDocumento,
+    );
+  }
+
+  @override
+  Future<void> discordar(String documento, String pergunta) async {
+    final doc = _doc(documento);
+    _pergunta(doc, pergunta);
+    doc.discordancias.add(pergunta);
+    if (doc.respostas.containsKey(pergunta)) doc.respostas[pergunta] = true;
+    await _guardar();
+  }
+
+  /// O dia em Maputo (UTC+2), para as dicas.
+  String get _hoje {
+    final maputo = _agora().toUtc().add(const Duration(hours: 2));
+    return '${maputo.year}-${maputo.month}-${maputo.day}';
+  }
+
+  int get _dicasGastas {
+    final partes = (_dicas ?? '').split(':');
+    if (partes.length != 2 || partes[0] != _hoje) return 0;
+    return int.tryParse(partes[1]) ?? 0;
+  }
+
+  @override
+  int get dicasHoje => (RegrasEstudo.dicasPorDia - _dicasGastas).clamp(
+    0,
+    RegrasEstudo.dicasPorDia,
+  );
+
+  @override
+  Future<String?> pedirDica(String documento, String pergunta) async {
+    if (dicasHoje == 0) return null;
+    final gerada = _pergunta(_doc(documento), pergunta);
+    final base = gerada.ideias.firstOrNull ?? gerada.resposta ?? gerada.excerto;
+    if (base == null) return null;
+    _dicas = '$_hoje:${_dicasGastas + 1}';
+    await _prefs?.setString(chaveDicas, _dicas!);
+    final palavras = base.split(RegExp(r'\s+'));
+    return 'Começa por: «${palavras.take(3).join(' ')}…»';
   }
 
   @override

@@ -7,7 +7,6 @@ import 'dart:math';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
-import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/salas/controlador_cultura.dart';
 import 'package:dondza/features/salas/controlador_jogo_grupo.dart';
@@ -116,7 +115,7 @@ const perguntaMocambique = PerguntaQuiz(
 PartidaGrupo duelo4Png() => PartidaGrupo(
   id: 'grupo-png',
   origem: const DueloBandeiras(),
-  jogadores: [Jogador.tu, ...RepositorioDuelosFalso.adversarios],
+  jogadores: [Jogador.tu, ...RepositorioSalasFalso.adversarios],
   perguntas: List.filled(DueloBandeiras.rondas, perguntaDuelo4),
 );
 
@@ -125,7 +124,7 @@ PartidaGrupo duelo4Cultura({PerguntaQuiz pergunta = perguntaDuelo4}) =>
     PartidaGrupo(
       id: 'grupo-png',
       origem: const DueloBandeiras(),
-      jogadores: [Jogador.tu, ...RepositorioDuelosFalso.adversarios],
+      jogadores: [Jogador.tu, ...RepositorioSalasFalso.adversarios],
       perguntas: List.filled(DueloBandeiras.rondas, pergunta),
       indice: 3,
       pontos: const {'tu': 3, 'ad': 3, 'mk': 2, 'ne': 3},
@@ -145,21 +144,37 @@ class _CulturaFixa extends ControladorCultura {
   CulturaDuelo? build() => _cultura;
 }
 
-/// O Pódio do PNG: Português, 10 perguntas; tu em 1.º, a Adélia em 2.º e o
-/// Mário em 3.º.
-PartidaGrupo podioPng() => PartidaGrupo(
-  id: 'grupo-png',
-  origem: const JogoDaSala(codigo: codigoPng, config: ConfigSala()),
-  jogadores: const [Jogador.tu, adelia, mario],
-  perguntas: List.filled(
-    10,
-    const PerguntaQuiz(
-      id: 'p',
-      enunciado: '?',
-      opcoes: ['a', 'b'],
-      nivel: NivelTrilha.iniciante,
-    ),
-  ),
-  indice: 10,
-  pontos: const {'tu': 8, 'ad': 6, 'mk': 4},
+const ayrton = Jogador(id: 'ay', nome: 'Ayrton', iniciais: 'AY');
+
+/// A sala do PNG da classificação: quem a criou foi o Ayrton.
+const salaDeAyrton = Sala(
+  codigo: codigoPng,
+  config: ConfigSala(),
+  anfitriao: ayrton,
+  jogadores: [ayrton, Jogador.tu],
 );
+
+/// A classificação do PNG (`10-classificacao-da-sala`): Mércia 9, tu 8,
+/// Nelson 7, Célia 5, Adélia 4 e Ivan 3. Com [empate], tu também com 9.
+PartidaGrupo classificacaoPng({bool empate = false}) {
+  const mercia = Jogador(id: 'me', nome: 'Mércia', iniciais: 'ME');
+  const nelson = Jogador(id: 'nl', nome: 'Nelson', iniciais: 'NL');
+  const celia = Jogador(id: 'ce', nome: 'Célia', iniciais: 'CE');
+  const ivan = Jogador(id: 'iv', nome: 'Ivan', iniciais: 'IV');
+  return PartidaGrupo(
+    id: 'grupo-png',
+    origem: const JogoDaSala(codigo: codigoPng, config: ConfigSala()),
+    jogadores: const [mercia, Jogador.tu, nelson, celia, adelia, ivan],
+    perguntas: List.filled(
+      10,
+      const PerguntaQuiz(
+        id: 'p',
+        enunciado: '?',
+        opcoes: ['a', 'b'],
+        nivel: NivelTrilha.iniciante,
+      ),
+    ),
+    indice: 10,
+    pontos: {'me': 9, 'tu': empate ? 9 : 8, 'nl': 7, 'ce': 5, 'ad': 4, 'iv': 3},
+  );
+}

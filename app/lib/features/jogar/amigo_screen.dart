@@ -1,29 +1,36 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/conta/controlador_conta.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
+import 'acoes_pessoa.dart';
+import 'controlador_duelo.dart';
 import 'data/repositorio_amigos.dart';
 import 'domain/amigo.dart';
-import 'widgets/folha_desafio.dart';
+import 'widgets/avatar_jogador.dart';
 
-/// Desafia um amigo (`6-jogar/5-desafia-um-amigo`): a lista dos amigos
-/// (quem te ganhou da última vez primeiro), o resumo da última batalha e a
-/// folha com uma frase pronta. «Outra frase» passa à seguinte; só há
-/// frases do ficheiro, nunca texto livre. «Enviar desafio» manda uma
-/// notificação; sem amigos, só «Convidar».
+/// Desafia um amigo (`6-jogar/5-desafia-um-amigo`): os amigos em cima
+/// (quem te ganhou da última vez primeiro), o resumo da última batalha e
+/// três frases para escolher, todas do ficheiro: nunca texto livre, porque
+/// há menores na app. «Enviar desafio» manda a notificação e, como o amigo
+/// não precisa de estar ligado, começas logo as tuas 10 perguntas.
+/// Carregar demoradamente num amigo abre as opções dele. Sem amigos, só
+/// «Convidar».
 class EcraDesafiarAmigo extends ConsumerStatefulWidget {
-  const EcraDesafiarAmigo({super.key});
+  const EcraDesafiarAmigo({super.key, this.para});
+
+  /// O amigo já escolhido («Desafiar» nas opções de uma pessoa).
+  final String? para;
 
   @override
   ConsumerState<EcraDesafiarAmigo> createState() => _EstadoDesafiar();
 }
 
 class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
-  String? _escolhido;
+  late String? _escolhido = widget.para;
   var _frase = 0;
   var _aEnviar = false;
 
@@ -37,26 +44,42 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
     }
   }
 
+  void _escolher(Amigo amigo) => setState(() {
+    _escolhido = amigo.jogador.id;
+    _frase = 0;
+  });
+
+  Future<void> _opcoes(Amigo amigo) async {
+    final accao = await opcoesDaPessoa(
+      context,
+      ref,
+      amigo.jogador,
+      amigos: true,
+    );
+    if (accao == AccaoPessoa.desafiar && mounted) _escolher(amigo);
+  }
+
+  /// Manda o desafio e começa as tuas 10 perguntas.
   Future<void> _enviar(Amigo amigo, String frase) async {
     setState(() => _aEnviar = true);
     try {
-      final ligado = await ref
+      final desafio = await ref
           .read(repositorioAmigosProvider)
           .desafiar(amigo, frase);
+      final pronto = await ref
+          .read(controladorDueloProvider.notifier)
+          .comecarDesafio(desafio);
       if (!mounted) return;
-      final nome = amigo.jogador.nome;
-      avisarFalha(
-        context,
-        ligado
-            ? 'Desafio enviado. $nome recebe-o já.'
-            : 'Desafio enviado. Fica à espera de $nome durante '
-                  '${esperaDesafio.inHours} horas.',
-      );
-      _voltar();
+      if (pronto) {
+        avisarFalha(context, 'Desafio enviado a ${amigo.jogador.nome}.');
+        context.go(Rotas.duelo);
+      } else {
+        setState(() => _aEnviar = false);
+      }
     } on Object {
       if (mounted) {
         setState(() => _aEnviar = false);
-        avisarFalha(context, 'Sem ligação. Tenta outra vez.');
+        avisarFalha(context, 'Sem internet. Tenta outra vez.');
       }
     }
   }
@@ -65,177 +88,212 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
   Widget build(BuildContext context) {
     final amigos = ref.watch(amigosProvider);
     final frases = ref.watch(frasesDesafioProvider);
-    final titulo = Semantics(
-      header: true,
-      child: Text(
-        'Desafia um amigo',
-        style: Letra.tituloAba.copyWith(
-          fontSize: 32,
-          fontWeight: FontWeight.w900,
-          letterSpacing: -1.2,
-        ),
-      ),
-    );
-
-    if (amigos.hasError || frases.hasError) {
-      return EcraPasso(
-        onVoltar: _voltar,
-        filhos: [
-          titulo,
-          Expanded(
-            child: ErroCarregar(
-              onTentar: () => ref
-                ..invalidate(amigosProvider)
-                ..invalidate(frasesDesafioProvider),
-            ),
-          ),
-        ],
-      );
-    }
     final lista = amigos.value;
     final textos = frases.value;
-    if (lista == null || textos == null) {
-      return EcraPasso(
-        onVoltar: _voltar,
-        filhos: [
-          titulo,
-          const Expanded(child: ACarregar()),
-        ],
+
+    final Widget corpo;
+    Widget? rodape;
+    if (amigos.hasError || frases.hasError) {
+      corpo = ErroCarregar(
+        onTentar: () => ref
+          ..invalidate(amigosProvider)
+          ..invalidate(frasesDesafioProvider),
       );
-    }
-    if (lista.isEmpty) {
-      return EcraPasso(
-        onVoltar: _voltar,
-        filhos: [
-          titulo,
-          const Spacer(),
-          const Center(child: DondoReaccao(EstadoDondo.recebe, tamanho: 200)),
-          const SizedBox(height: 18),
-          const TituloEcra('Ainda não tens amigos aqui', centrado: true),
-          const SizedBox(height: 8),
-          const SubtituloEcra(
-            'Convida a tua turma para jogar contigo.',
-            centrado: true,
-          ),
-          const Spacer(),
-        ],
-        rodape: Botao('Convidar', onTap: _convidar),
+    } else if (lista == null || textos == null) {
+      corpo = const ACarregar();
+    } else if (lista.isEmpty) {
+      corpo = const _SemAmigos();
+      rodape = Botao('Convidar', onTap: _convidar);
+    } else {
+      final amigo = lista.firstWhere(
+        (a) => a.jogador.id == _escolhido,
+        orElse: () => lista.first,
+      );
+      final opcoes = textos.de(amigo.grupo);
+      final frase = opcoes[_frase.clamp(0, opcoes.length - 1)];
+      corpo = _Escolhas(
+        amigos: lista,
+        escolhido: amigo,
+        frases: opcoes,
+        frase: _frase,
+        onAmigo: _escolher,
+        onOpcoes: _opcoes,
+        onFrase: (i) => setState(() => _frase = i),
+        onConvidar: _convidar,
+      );
+      rodape = Botao(
+        'Enviar desafio',
+        onTap: _aEnviar ? null : () => _enviar(amigo, frase),
       );
     }
 
-    final amigo = lista.firstWhere(
-      (a) => a.jogador.id == _escolhido,
-      orElse: () => lista.first,
-    );
-    final opcoes = textos.de(amigo.grupo);
-    final frase = opcoes[_frase % opcoes.length];
-    final eu = ref.watch(contaProvider.select((c) => c.perfil?.primeiroNome));
-    return EcraPasso(
-      onVoltar: _voltar,
-      filhos: [
-        titulo,
-        const SizedBox(height: 16),
-        _ListaAmigos(
-          amigos: lista,
-          escolhido: amigo,
-          onEscolher: (a) => setState(() {
-            _escolhido = a.jogador.id;
-            _frase = 0;
-          }),
-          onConvidar: _convidar,
+    return Scaffold(
+      backgroundColor: Cor.fundo,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+              child: Topo(
+                titulo: 'Desafia um amigo',
+                grande: true,
+                onVoltar: _voltar,
+              ),
+            ),
+            Expanded(child: corpo),
+            if (rodape != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Margem.ecra,
+                  8,
+                  Margem.ecra,
+                  8,
+                ),
+                child: rodape,
+              ),
+          ],
         ),
-        const SizedBox(height: 18),
-        Text(
-          amigo.resumo,
-          style: Letra.corpo.copyWith(
-            fontSize: 19,
-            fontWeight: FontWeight.w700,
-            color: Cor.textoSecundario,
-          ),
-        ),
-        const SizedBox(height: 18),
-        FolhaDesafio(
-          para: amigo.jogador.nome,
-          frase: frase,
-          assinatura: eu ?? '',
-        ),
-        const SizedBox(height: 18),
-        Center(child: _OutraFrase(onTap: () => setState(() => _frase++))),
-        const SizedBox(height: 12),
-      ],
-      rodape: Botao(
-        'Enviar desafio',
-        onTap: _aEnviar ? null : () => _enviar(amigo, frase),
       ),
     );
   }
 }
 
-/// Os amigos numa fila que desliza, e «Convidar» no fim. A fila vai de
-/// ponta a ponta do ecrã: cinco cabem sem deslizar.
-class _ListaAmigos extends StatelessWidget {
-  const _ListaAmigos({
+/// Os amigos, o resumo da última batalha e as três frases.
+class _Escolhas extends StatelessWidget {
+  const _Escolhas({
+    required this.amigos,
+    required this.escolhido,
+    required this.frases,
+    required this.frase,
+    required this.onAmigo,
+    required this.onOpcoes,
+    required this.onFrase,
+    required this.onConvidar,
+  });
+
+  final List<Amigo> amigos;
+  final Amigo escolhido;
+  final List<String> frases;
+  final int frase;
+  final ValueChanged<Amigo> onAmigo;
+  final ValueChanged<Amigo> onOpcoes;
+  final ValueChanged<int> onFrase;
+  final VoidCallback onConvidar;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(top: 12, bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _FilaAmigos(
+            amigos: amigos,
+            escolhido: escolhido,
+            onEscolher: onAmigo,
+            onOpcoes: onOpcoes,
+            onConvidar: onConvidar,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 34),
+                Text(
+                  escolhido.resumo,
+                  style: Letra.corpo.copyWith(
+                    fontSize: 17,
+                    color: Cor.textoSecundario,
+                  ),
+                ),
+                const SizedBox(height: 22),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'O que lhe dizes?',
+                    style: Letra.titulo.copyWith(fontSize: 22),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ListaEscolha(
+                  opcoes: [for (final f in frases) LinhaEscolha(f)],
+                  escolhida: frase,
+                  onEscolher: onFrase,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Os amigos numa fila que desliza, de ponta a ponta do ecrã, e
+/// «Convidar» no fim. Cinco cabem sem deslizar; com mais, o último fica
+/// cortado a meio, para se perceber que há mais.
+class _FilaAmigos extends StatelessWidget {
+  const _FilaAmigos({
     required this.amigos,
     required this.escolhido,
     required this.onEscolher,
+    required this.onOpcoes,
     required this.onConvidar,
   });
 
   final List<Amigo> amigos;
   final Amigo escolhido;
   final ValueChanged<Amigo> onEscolher;
+  final ValueChanged<Amigo> onOpcoes;
   final VoidCallback onConvidar;
 
-  static const _foto = 60.0;
+  /// O avatar e o anel verde de quem está escolhido (3 de folga e 3 de
+  /// traço).
+  static const _foto = 58.0;
+  static const _anel = 70.0;
 
-  /// Da borda do ecrã à primeira fotografia.
-  static const _margem = 8.0;
+  /// A largura de cada pessoa e a margem até à primeira.
+  static const _largura = 74.0;
+  static const _margem = 15.0;
 
   @override
   Widget build(BuildContext context) {
-    // 112 com a letra normal; o nome (16) pode crescer.
+    // 96 com a letra normal; o nome (16) pode crescer.
     final aMais = MediaQuery.textScalerOf(context).scale(16) - 16;
     return SizedBox(
-      height: 112 + aMais * 1.4,
-      child: OverflowBox(
-        maxWidth: MediaQuery.sizeOf(context).width,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: _margem),
-          children: [
-            for (final amigo in amigos)
-              _Pessoa(
-                nome: amigo.jogador.nome,
-                escolhido: amigo == escolhido,
-                onTap: () => onEscolher(amigo),
-                foto: Avatar(
-                  id: amigo.jogador.id,
-                  foto: amigo.jogador.foto,
-                  tamanho: _foto,
-                  anel: amigo == escolhido ? 3 : 2,
-                  corAnel: amigo == escolhido ? Cor.laranja : CorExtra.branco,
-                  descricao: amigo.jogador.nome,
-                ),
-              ),
+      height: 96 + aMais * 1.4,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: _margem),
+        children: [
+          for (final amigo in amigos)
             _Pessoa(
-              nome: 'Convidar',
-              escolhido: false,
-              onTap: onConvidar,
-              foto: Container(
-                width: _foto,
-                height: _foto,
-                decoration: BoxDecoration(
-                  color: CorExtra.branco,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: CorExtra.contorno, width: 1.5),
-                ),
-                child: const Center(
-                  child: Icone(Icones.mais, cor: Cor.texto, tamanho: 24),
-                ),
+              nome: amigo.jogador.nome,
+              escolhido: amigo == escolhido,
+              onTap: () => onEscolher(amigo),
+              onLongPress: () => onOpcoes(amigo),
+              foto: AvatarJogador(amigo.jogador, tamanho: _foto),
+            ),
+          _Pessoa(
+            nome: 'Convidar',
+            escolhido: false,
+            onTap: onConvidar,
+            foto: Container(
+              width: _foto,
+              height: _foto,
+              decoration: BoxDecoration(
+                color: CorExtra.branco,
+                shape: BoxShape.circle,
+                border: Border.all(color: CorExtra.contorno, width: 1.5),
+              ),
+              child: const Center(
+                child: Icone(Icones.mais, cor: Cor.verde, tamanho: 26),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -247,33 +305,46 @@ class _Pessoa extends StatelessWidget {
     required this.escolhido,
     required this.onTap,
     required this.foto,
+    this.onLongPress,
   });
 
   final String nome;
   final bool escolhido;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
   final Widget foto;
 
   @override
   Widget build(BuildContext context) {
     return Tocavel(
       onTap: onTap,
+      onLongPress: onLongPress,
       rotulo: nome,
       escolhido: escolhido,
       child: SizedBox(
-        width: 75,
+        width: _FilaAmigos._largura,
         child: Column(
           children: [
-            const SizedBox(height: 6),
-            foto,
-            const SizedBox(height: 10),
+            Container(
+              width: _FilaAmigos._anel,
+              height: _FilaAmigos._anel,
+              alignment: Alignment.center,
+              decoration: escolhido
+                  ? BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Cor.verde, width: 3),
+                    )
+                  : null,
+              child: foto,
+            ),
+            const SizedBox(height: 4),
             Text(
               nome,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Letra.botao.copyWith(
                 fontSize: 16,
-                fontWeight: escolhido ? FontWeight.w800 : FontWeight.w600,
+                fontWeight: escolhido ? FontWeight.w800 : FontWeight.w700,
                 color: Cor.texto,
               ),
             ),
@@ -284,34 +355,24 @@ class _Pessoa extends StatelessWidget {
   }
 }
 
-/// «Outra frase», pequeno e ao centro.
-class _OutraFrase extends StatelessWidget {
-  const _OutraFrase({required this.onTap});
-
-  final VoidCallback onTap;
+/// Sem amigos: o Dondo a acenar e o convite.
+class _SemAmigos extends StatelessWidget {
+  const _SemAmigos();
 
   @override
   Widget build(BuildContext context) {
-    return Tocavel(
-      onTap: onTap,
-      child: Container(
-        height: Altura.toque,
-        padding: const EdgeInsets.symmetric(horizontal: 22),
-        decoration: BoxDecoration(
-          color: CorExtra.botaoSuave,
-          borderRadius: BorderRadius.circular(Raio.botao),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+    return const Center(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: Margem.ecra),
+        child: Column(
           children: [
-            const Icone(Icones.outraVez, cor: Cor.verde, tamanho: 20),
-            const SizedBox(width: 10),
-            Text(
-              'Outra frase',
-              style: Letra.botao.copyWith(
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
-              ),
+            DondoReaccao(EstadoDondo.recebe, tamanho: 200),
+            SizedBox(height: 18),
+            TituloEcra('Ainda não tens amigos aqui', centrado: true),
+            SizedBox(height: 8),
+            SubtituloEcra(
+              'Convida a tua turma para jogar contigo.',
+              centrado: true,
             ),
           ],
         ),

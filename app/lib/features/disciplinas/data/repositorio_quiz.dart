@@ -106,6 +106,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
   @override
   Future<List<PerguntaQuiz>> novaRonda(FonteRonda fonte) async {
     if (fonte is FonteLicao) return _rondaPasso(fonte);
+    if (fonte is FonteSozinho) return _rondaSozinho(fonte);
     final banco = await _banco;
     _chave.clear();
     _explicacoes.clear();
@@ -113,6 +114,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
       FonteDisciplina(:final id) => _rondaDisciplina(banco.disciplina(id)),
       FonteGeo(:final modo) => _rondaGeo(banco, modo),
       FonteLicao() => throw StateError('A Marra vem de _rondaPasso.'),
+      FonteSozinho() => throw StateError('O Sozinho vem de _rondaSozinho.'),
       FonteTreino(:final disciplina, :final quantidade) => _rondaDisciplina(
         banco.disciplina(disciplina),
         quantidade: quantidade,
@@ -283,6 +285,49 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     ];
   }
 
+  /// O Sozinho: as perguntas dos passos já passados, baralhadas, cada uma
+  /// com a sua origem («Matemática, passo 3»).
+  Future<List<PerguntaQuiz>> _rondaSozinho(FonteSozinho fonte) async {
+    final regras = await _passos.regras();
+    final banco = await _banco;
+    final nomes = {
+      for (final d in banco.disciplinas) d.disciplina.id: d.disciplina.nome,
+    };
+    final todas = <(PerguntaPasso, NivelTrilha, String)>[];
+    for (final p in fonte.passos) {
+      final conteudo = await _passos.disciplina(
+        Disciplina.idsFluxo[p.disciplina] ?? p.disciplina,
+      );
+      final passo = conteudo.passo(p.nivel, p.numero);
+      if (passo == null) continue;
+      final origem = '${nomes[p.disciplina] ?? ''}, passo ${p.numero}';
+      for (final pergunta in passo.visiveis(regras)) {
+        if (!_escondidas.contains(pergunta.id)) {
+          todas.add((pergunta, passo.nivel, origem));
+        }
+      }
+    }
+    todas.shuffle(_sorte);
+    _chave.clear();
+    _explicacoes.clear();
+    return [
+      for (final (p, nivel, origem) in todas.take(fonte.quantidade))
+        _pergunta(
+          id: p.id,
+          enunciado: p.pergunta,
+          certa: p.opcoes[p.certa],
+          erradas: [
+            for (final (i, opcao) in p.opcoes.indexed)
+              if (i != p.certa) opcao,
+          ],
+          nivel: nivel,
+          revisto: p.revisto,
+          explicacao: p.explicacao.isEmpty ? null : p.explicacao,
+          origem: origem,
+        ),
+    ];
+  }
+
   List<PerguntaQuiz> _rondaGeo(BancoQuiz banco, ModoGeo modo) {
     final nomes = [for (final p in banco.paises) p.nome];
     switch (modo) {
@@ -394,6 +439,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     String? credito,
     String? dica,
     String? explicacao,
+    String? origem,
   }) {
     final opcoes = [certa, ...erradas]..shuffle(_sorte);
     _chave[id] = opcoes.indexOf(certa);
@@ -408,6 +454,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
       imagem: imagem,
       credito: credito,
       dica: dica,
+      origem: origem,
     );
   }
 

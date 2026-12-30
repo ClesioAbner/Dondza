@@ -1,8 +1,8 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
 import '../disciplinas/domain/pergunta_quiz.dart';
@@ -10,12 +10,16 @@ import '../disciplinas/widgets/foto_pergunta.dart';
 import '../estudo/widgets/redirecionar.dart';
 import 'controlador_duelo.dart';
 import 'domain/duelo.dart';
-import 'widgets/placar_duelo.dart';
 import 'widgets/relogio_pergunta.dart';
+import 'widgets/topo_batalha.dart';
 
-/// Duelo: 7 perguntas de 15 segundos contra o adversário, com o placar em
-/// cima. Escolher → Verificar → certa ou errada → Continuar. Se o tempo
-/// acaba, a pergunta conta como errada. Depois da última, a VitoriaB.
+/// A batalha (`8-batalha`): as mesmas 10 perguntas para os dois, 15
+/// segundos cada. Tocar numa resposta envia-a logo; «À espera de Nelson…»
+/// até o outro responder (`8-batalha-a-espera`); depois a certa fica 1,5 s
+/// à vista e segue sozinho. Sem dicas.
+///
+/// Sair (o botão voltar do Android) pede confirmação (`8-batalha-sair`) e
+/// conta como derrota. Depois da última pergunta, o resultado.
 class EcraDuelo extends ConsumerStatefulWidget {
   const EcraDuelo({super.key});
 
@@ -28,28 +32,54 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
   ControladorDuelo get _controlador =>
       ref.read(controladorDueloProvider.notifier);
 
-  /// Manda a resposta; sem rede, avisa e deixa tentar outra vez.
-  Future<void> _responder(Future<void> Function() resposta) async {
-    try {
-      await resposta();
-    } on Object {
-      if (mounted) avisarFalha(context, 'Sem ligação. Tenta outra vez.');
-    }
-  }
+  static const _contexto = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 17,
+    fontWeight: FontWeight.w400,
+    height: Letra.alturaNormal,
+    color: Cor.textoSecundario,
+  );
 
-  void _continuar(PartidaDuelo partida) {
-    _controlador.seguinte();
-    if (partida.ultima) context.go(Rotas.fimDuelo);
-  }
+  static const _pergunta = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 36,
+    fontWeight: FontWeight.w800,
+    height: 1.1,
+    letterSpacing: -1.2,
+    color: Cor.texto,
+  );
 
-  void _sair() {
+  Future<void> _pedirSair(PartidaDuelo partida) async {
+    final sair = await confirmarNaFolha(
+      context,
+      titulo: 'Queres sair da batalha?',
+      texto: partida.adversario.bot
+          ? 'É só um treino com o Dondo.'
+          : 'Se saíres agora, ${partida.adversario.nome} ganha.',
+      ficar: 'Continuar a jogar',
+      sair: 'Sair',
+      sairApaga: true,
+    );
+    if (!sair || !mounted) return;
     pararRelogio();
     _controlador.sair();
-    context.voltarOuIr(Rotas.jogar);
+    context.go(Rotas.jogar);
+  }
+
+  void _responder(int opcao) {
+    HapticFeedback.selectionClick();
+    _controlador.responder(opcao);
   }
 
   @override
   Widget build(BuildContext context) {
+    // Depois da última, o resultado.
+    ref.listen(controladorDueloProvider, (_, partida) {
+      if (partida != null && partida.terminada) {
+        // O desafio que o amigo ainda não jogou: «Falta Nelson».
+        context.go(partida.semAdversario ? Rotas.faltaAmigo : Rotas.fimDuelo);
+      }
+    });
     final partida = ref.watch(controladorDueloProvider);
     if (partida == null || partida.terminada) {
       return const Redirecionar(Rotas.jogar);
@@ -61,27 +91,37 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
       esgotar: _controlador.esgotar,
     );
     final pergunta = partida.atual;
-    final escolher = partida.respondida ? null : _controlador.escolher;
-    return Scaffold(
-      backgroundColor: Cor.fundo,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(Margem.ecra, 0, Margem.ecra, 8),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (saiu, _) {
+        if (!saiu) _pedirSair(partida);
+      },
+      child: Scaffold(
+        backgroundColor: Cor.fundo,
+        body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              PlacarDuelo(partida: partida, segundos: restantes, onSair: _sair),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 2, 20, 0),
+                child: TopoBatalha.duelo(partida: partida, segundos: restantes),
+              ),
               Expanded(
                 child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 30, 20, 24),
                   child: Column(
                     // Uma pergunta nova entra de novo.
                     key: ValueKey(pergunta.id),
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: 36),
+                      Text(
+                        'Pergunta ${partida.indice + 1} de ${partida.total}',
+                        style: _contexto,
+                      ),
+                      const SizedBox(height: 4),
                       Semantics(
                         header: true,
-                        child: Text(pergunta.enunciado, style: Letra.pergunta),
+                        child: Text(pergunta.enunciado, style: _pergunta),
                       ).entrar(context),
                       // Um lugar de Moçambique, nas perguntas misturadas.
                       if (pergunta.forma == FormaPergunta.fotografia &&
@@ -91,39 +131,26 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
                           foto: pergunta.imagem!,
                           credito: pergunta.credito,
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 16),
                       ] else
                         const SizedBox(height: 32),
-                      for (final (i, opcao) in pergunta.opcoes.indexed) ...[
-                        if (i > 0) const SizedBox(height: 12),
-                        OpcaoResposta(
-                          texto: opcao,
-                          estado: partida.estadoDe(i),
-                          onTap: escolher == null ? null : () => escolher(i),
-                        ),
-                      ],
-                      const SizedBox(height: 16),
+                      Respostas(
+                        opcoes: pergunta.opcoes,
+                        estados: [
+                          for (var i = 0; i < pergunta.opcoes.length; i++)
+                            partida.estadoDe(i),
+                        ],
+                        onEscolher:
+                            partida.escolhida == null && !partida.respondida
+                            ? _responder
+                            : null,
+                      ),
+                      const SizedBox(height: 28),
+                      _Rodape(partida: partida),
                     ],
                   ),
                 ),
               ),
-              if (partida.esgotada) ...[
-                Text(
-                  'O tempo acabou.',
-                  textAlign: TextAlign.center,
-                  style: Letra.seccao.copyWith(color: Cor.laranja),
-                ),
-                const SizedBox(height: 12),
-              ],
-              if (partida.respondida)
-                Botao('Continuar', onTap: () => _continuar(partida))
-              else
-                Botao(
-                  'Verificar',
-                  onTap: partida.escolhida == null
-                      ? null
-                      : () => _responder(_controlador.verificar),
-                ),
             ],
           ),
         ),
@@ -132,7 +159,35 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
   }
 }
 
-/// O estado de cada opção para o desenho: escolhida antes de responder;
+/// Por baixo das respostas: «À espera de Nelson…» ou «O tempo acabou.».
+class _Rodape extends StatelessWidget {
+  const _Rodape({required this.partida});
+
+  final PartidaDuelo partida;
+
+  @override
+  Widget build(BuildContext context) {
+    final texto = partida.esgotada
+        ? 'O tempo acabou.'
+        : partida.aEsperar
+        ? 'À espera de ${partida.adversario.nome}...'
+        : null;
+    if (texto == null) return const SizedBox.shrink();
+    return Semantics(
+      liveRegion: true,
+      child: Text(
+        texto,
+        textAlign: TextAlign.center,
+        style: Letra.corpo.copyWith(
+          fontSize: 18,
+          color: partida.esgotada ? Cor.perigo : Cor.textoSecundario,
+        ),
+      ),
+    );
+  }
+}
+
+/// O estado de cada opção para o desenho: a enviada antes da correcção;
 /// certa e errada depois.
 extension EstadoNoDuelo on PartidaDuelo {
   EstadoOpcao estadoDe(int opcao) {

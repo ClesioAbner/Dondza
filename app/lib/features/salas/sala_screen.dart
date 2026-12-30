@@ -11,22 +11,27 @@ import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/perfil.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
+import '../denuncias/widgets/folha_denuncia.dart';
+import '../jogar/data/repositorio_amigos.dart';
 import '../jogar/domain/jogador.dart';
+import '../jogar/widgets/folha_pessoa.dart';
 import 'controlador_jogo_grupo.dart';
 import 'data/repositorio_salas.dart';
 import 'domain/jogo_grupo.dart';
 import 'domain/sala.dart';
-import 'widgets/carteiras_sala.dart';
-import 'widgets/escolha_lugares.dart';
-import 'widgets/folha_jogador.dart';
+import 'widgets/cartao_codigo_sala.dart';
 import 'widgets/folha_jogo.dart';
-import 'widgets/quadro_codigo.dart';
+import 'widgets/lista_sala.dart';
 
-/// Sala: a sala de espera da turma, ao vivo. O código a giz no quadro
-/// (tocar copia-o), «Quantos jogam?» e as carteiras de quem já entrou.
-/// Quem manda na sala muda o jogo e os lugares, chama mais colegas e
-/// começa; os outros esperam por essa pessoa. Quando o jogo começa, abre-se
-/// o jogo. Cada um joga por si.
+/// A sala (`6-sala-de-…`), ao vivo, num só ecrã: o jogo e «Mudar», o
+/// cartão verde com o código e «Convidar», «Quantos jogam?» e quem está
+/// «Na sala», por ordem de chegada. Só quem criou a sala muda o jogo e os
+/// lugares e vê «Começar» (com 2 ou mais); os outros vêem «À espera que
+/// Ayrton comece» (`6-sala-quem-entrou`). Quando o jogo começa, abre-se o
+/// jogo. Cada um joga por si.
+///
+/// Só a lista de pessoas faz scroll; o código, os números e o botão ficam
+/// parados. Com letra grande ou um ecrã baixo, a página toda faz scroll.
 class EcraSala extends ConsumerStatefulWidget {
   const EcraSala({super.key, required this.codigo});
 
@@ -44,6 +49,9 @@ class _EstadoSala extends ConsumerState<EcraSala> {
 
   static const _semLigacao = 'Sem ligação. Tenta outra vez.';
 
+  /// Abaixo desta altura, a página toda faz scroll.
+  static const _alturaListaParada = 560.0;
+
   void _sair() {
     unawaited(_repositorio.sair(widget.codigo).catchError((Object _) {}));
     context.voltarOuIr(Rotas.jogar);
@@ -60,11 +68,11 @@ class _EstadoSala extends ConsumerState<EcraSala> {
 
   Future<void> _copiar(Sala sala) async {
     await Clipboard.setData(ClipboardData(text: sala.codigo));
-    if (mounted) avisarFalha(context, 'Código copiado.');
+    if (mounted) avisarFalha(context, 'Código copiado');
   }
 
-  /// «Chamar mais»: a folha de partilha do Android, com o código.
-  Future<void> _chamar(Sala sala) async {
+  /// «Convidar»: a partilha do Android, com o código e o link.
+  Future<void> _convidar(Sala sala) async {
     try {
       await ref.read(partilhaProvider).partilhar(sala.convite);
     } on Object {
@@ -94,18 +102,21 @@ class _EstadoSala extends ConsumerState<EcraSala> {
     }
   }
 
-  Future<void> _colega(String id, Sala sala) async {
-    final jogador = sala.jogadores.firstWhere((j) => j.id == id);
-    final accao = await abrirFolhaJogador(context, jogador);
+  /// Tocar num colega: bloquear ou denunciar (ainda não são amigos).
+  Future<void> _colega(Jogador jogador) async {
+    final accao = await abrirFolhaPessoa(context, jogador, amigos: false);
     if (accao == null || !mounted) return;
     try {
       switch (accao) {
-        case AccaoJogador.reportar:
+        case AccaoPessoa.denunciar:
+          ref.read(escondidasProvider.notifier).esconder(jogador.id);
           await _repositorio.reportar(widget.codigo, jogador.id);
-          if (mounted) avisarFalha(context, 'Obrigado. Vamos rever.');
-        case AccaoJogador.bloquear:
+          if (mounted) avisarFalha(context, obrigadoDenuncia);
+        case AccaoPessoa.bloquear:
           await _repositorio.bloquear(widget.codigo, jogador.id);
           if (mounted) avisarFalha(context, 'Bloqueaste ${jogador.nome}.');
+        case AccaoPessoa.desafiar || AccaoPessoa.tirar:
+          break;
       }
     } on Object {
       if (mounted) avisarFalha(context, _semLigacao);
@@ -120,148 +131,236 @@ class _EstadoSala extends ConsumerState<EcraSala> {
         unawaited(_jogar(sala));
       }
     });
-    return switch (ref.watch(provider)) {
-      AsyncData(:final value) => _salaDeEspera(value),
-      AsyncError(:final error) => EcraPasso(
-        titulo: 'Sala da turma',
-        onVoltar: _sair,
-        filhos: [
-          Expanded(
-            child: error is SalaNaoEncontrada
-                ? const _SalaFechada()
-                : ErroCarregar(onTentar: () => ref.invalidate(provider)),
-          ),
-        ],
-      ),
-      _ => EcraPasso(
-        titulo: 'Sala da turma',
-        onVoltar: _sair,
-        filhos: const [Expanded(child: ACarregar())],
-      ),
-    };
-  }
-
-  Widget _salaDeEspera(Sala sala) {
     final perfil = ref.watch(contaProvider).perfil;
-    final largura = MediaQuery.sizeOf(context).width - 2 * Margem.ecra;
-    return EcraPasso(
-      onVoltar: _sair,
-      rotuloTopo: 'Sair da sala',
-      direitaTopo: sala.souAnfitriao
-          ? _MudarJogo(onTap: () => _mudarJogo(sala))
-          : null,
-      filhos: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Sala de ${_nome(sala.anfitriao, perfil)}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Letra.pergunta.copyWith(
-              fontSize: 34,
-              height: 1.15,
-              letterSpacing: -1.2,
+    final sala = ref.watch(provider);
+    final titulo = switch (sala) {
+      AsyncData(:final value) => 'Sala de ${_nome(value.anfitriao, perfil)}',
+      _ => 'Sala',
+    };
+    return Scaffold(
+      backgroundColor: Cor.fundo,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+              child: Topo(
+                titulo: titulo,
+                grande: true,
+                rotulo: 'Sair da sala',
+                onVoltar: _sair,
+              ),
             ),
-          ),
-        ).entrar(context),
-        const SizedBox(height: 12),
-        QuadroCodigo(
-          sala: sala,
-          onCopiar: () => _copiar(sala),
-        ).entrar(context, atraso: const Duration(milliseconds: 80)),
-        const SizedBox(height: 16),
-        EscolhaLugares(
-          sala: sala,
-          onEscolher: sala.souAnfitriao
-              ? (n) => _pedir(() => _repositorio.mudarLugares(widget.codigo, n))
-              : null,
+            Expanded(
+              child: switch (sala) {
+                AsyncData(:final value) => _corpo(value, perfil),
+                AsyncError(:final error) =>
+                  error is SalaNaoEncontrada
+                      ? const _SalaFechada()
+                      : ErroCarregar(onTentar: () => ref.invalidate(provider)),
+                _ => const ACarregar(),
+              },
+            ),
+            if (sala case AsyncData(:final value))
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Margem.ecra,
+                  8,
+                  Margem.ecra,
+                  8,
+                ),
+                child: value.souAnfitriao
+                    ? Botao(
+                        'Começar',
+                        onTap: value.podeComecar
+                            ? () => _pedir(
+                                () => _repositorio.comecar(widget.codigo),
+                              )
+                            : null,
+                      )
+                    : _AEspera(_nome(value.anfitriao, perfil)),
+              ),
+          ],
         ),
-        const Spacer(),
-        const SizedBox(height: 20),
-        CarteirasSala(
-          lugares: sala.lugares,
-          largura: largura,
-          ocupantes: [for (final j in sala.jogadores) _ocupante(j, perfil)],
-          onTocar: (ocupante) => _colega(ocupante.id, sala),
-        ),
-        const SizedBox(height: 12),
-        const Spacer(),
-      ],
-      rodape: _Botoes(
-        sala: sala,
-        anfitriao: _nome(sala.anfitriao, perfil),
-        onChamar: () => _chamar(sala),
-        onComecar: () => _pedir(() => _repositorio.comecar(widget.codigo)),
       ),
     );
   }
 
-  /// Tu apareces com o teu primeiro nome e a tua fotografia.
+  Widget _corpo(Sala sala, Perfil? perfil) {
+    final cabeca = _Cabeca(
+      sala: sala,
+      onMudar: () => _mudarJogo(sala),
+      onCopiar: () => _copiar(sala),
+      onConvidar: () => _convidar(sala),
+      onLugares: (n) =>
+          _pedir(() => _repositorio.mudarLugares(widget.codigo, n)),
+    );
+    final lista = ListaSala(
+      sala: sala,
+      nome: (j) => _nome(j, perfil),
+      onPessoa: _colega,
+    );
+    return LayoutBuilder(
+      builder: (context, limites) {
+        if (limites.maxHeight < _alturaListaParada) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(Margem.abas, 0, Margem.abas, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [cabeca, lista],
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+              child: cabeca,
+            ),
+            Expanded(
+              child: ListaQueEsbate(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(
+                    Margem.abas,
+                    0,
+                    Margem.abas,
+                    24,
+                  ),
+                  child: lista,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Tu apareces com o teu primeiro nome.
   static String _nome(Jogador jogador, Perfil? perfil) =>
       jogador.souEu && perfil != null ? perfil.primeiroNome : jogador.nome;
-
-  static Ocupante _ocupante(Jogador jogador, Perfil? perfil) => Ocupante(
-    id: jogador.souEu && perfil != null ? perfil.identificador : jogador.id,
-    nome: _nome(jogador, perfil),
-    foto: jogador.souEu ? perfil?.foto : jogador.foto,
-    ficheiro: jogador.souEu ? perfil?.fotografia : null,
-    souEu: jogador.souEu,
-  );
 }
 
-/// «Mudar o jogo», em verde, no canto do topo.
-class _MudarJogo extends StatelessWidget {
-  const _MudarJogo({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tocavel(
-      onTap: onTap,
-      child: SizedBox(
-        height: Altura.toque,
-        child: Center(
-          widthFactor: 1,
-          child: Text(
-            'Mudar o jogo',
-            style: Letra.seccao.copyWith(color: Cor.verdeEscuro),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Em baixo: «Chamar mais» enquanto houver lugares e «Começar» (com 2 ou
-/// mais) para quem manda na sala; os outros vêem «À espera de …».
-class _Botoes extends StatelessWidget {
-  const _Botoes({
+/// O que fica parado: o jogo e «Mudar», o cartão do código, «Quantos
+/// jogam?» (só para quem criou) e o título «Na sala» com «3 de 4».
+class _Cabeca extends StatelessWidget {
+  const _Cabeca({
     required this.sala,
-    required this.anfitriao,
-    required this.onChamar,
-    required this.onComecar,
+    required this.onMudar,
+    required this.onCopiar,
+    required this.onConvidar,
+    required this.onLugares,
   });
 
   final Sala sala;
-
-  /// O nome de quem manda na sala.
-  final String anfitriao;
-  final VoidCallback onChamar;
-  final VoidCallback onComecar;
+  final VoidCallback onMudar;
+  final VoidCallback onCopiar;
+  final VoidCallback onConvidar;
+  final ValueChanged<int> onLugares;
 
   @override
   Widget build(BuildContext context) {
-    final principal = sala.souAnfitriao
-        ? Botao('Começar', onTap: sala.podeComecar ? onComecar : null)
-        : Botao('À espera de $anfitriao', onTap: null);
-    if (sala.cheia) return principal;
-    return Row(
+    final anfitriao = sala.souAnfitriao;
+    final cinzento = Letra.corpo.copyWith(
+      fontSize: 17,
+      color: Cor.textoSecundario,
+    );
+    final seccao = Letra.titulo.copyWith(fontSize: 22);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(child: Botao.suave('Chamar mais', onTap: onChamar)),
-        const SizedBox(width: 12),
-        Expanded(child: principal),
+        SizedBox(
+          height: Altura.toque,
+          child: Row(
+            children: [
+              Expanded(child: Text(sala.config.resumo, style: cinzento)),
+              if (anfitriao)
+                Tocavel(
+                  onTap: onMudar,
+                  rotulo: 'Mudar o jogo',
+                  child: SizedBox(
+                    height: Altura.toque,
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(
+                        'Mudar',
+                        style: Letra.botao.copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                          color: Cor.verde,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        CartaoCodigoSala(
+          codigo: sala.textoCodigo,
+          onCopiar: onCopiar,
+          onConvidar: sala.cheia ? null : onConvidar,
+        ),
+        if (anfitriao) ...[
+          const SizedBox(height: 22),
+          Semantics(header: true, child: Text('Quantos jogam?', style: seccao)),
+          const SizedBox(height: 12),
+          Segmentos.claro(
+            tamanhoLetra: 19,
+            opcoes: [
+              for (final n in Sala.opcoesLugares)
+                Segmento(
+                  '$n',
+                  // Não se pode escolher menos do que quem já entrou.
+                  bloqueado: !sala.cabe(n),
+                  rotulo: '$n lugares',
+                ),
+            ],
+            escolhida: Sala.opcoesLugares.indexOf(sala.lugares),
+            onEscolher: (i) => onLugares(Sala.opcoesLugares[i]),
+          ),
+        ],
+        const SizedBox(height: 22),
+        Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text('Na sala', style: seccao),
+              ),
+            ),
+            Text(
+              '${sala.jogadores.length} de ${sala.lugares}',
+              style: cinzento,
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
       ],
+    );
+  }
+}
+
+/// Quem não criou a sala espera por quem a criou.
+class _AEspera extends StatelessWidget {
+  const _AEspera(this.anfitriao);
+
+  final String anfitriao;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: Altura.botao,
+      child: Center(
+        child: Text(
+          'À espera que $anfitriao comece',
+          textAlign: TextAlign.center,
+          style: Letra.corpo.copyWith(fontSize: 17, color: Cor.textoSecundario),
+        ),
+      ),
     );
   }
 }
@@ -272,18 +371,21 @@ class _SalaFechada extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Imagem('masc_pensa.png', largura: 120, altura: 120),
-        SizedBox(height: 16),
-        TituloEcra('Esta sala já fechou', centrado: true),
-        SizedBox(height: 8),
-        SubtituloEcra(
-          'Cria outra ou entra com um código novo.',
-          centrado: true,
-        ),
-      ],
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: Margem.ecra),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Imagem('masc_pensa.png', largura: 120, altura: 120),
+          SizedBox(height: 16),
+          TituloEcra('Esta sala já fechou', centrado: true),
+          SizedBox(height: 8),
+          SubtituloEcra(
+            'Cria outra ou entra com um código novo.',
+            centrado: true,
+          ),
+        ],
+      ),
     );
   }
 }

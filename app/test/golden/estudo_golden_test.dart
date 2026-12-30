@@ -1,5 +1,5 @@
-// Capturas da etapa 5 (Estudar com documentos), para comparar com
-// o PNG do design com o mesmo ID.
+// Capturas de Estudar e da sessão de estudo (`11-sessao-de-estudo`), para
+// comparar com a imagem do design com o mesmo número.
 import 'dart:async';
 
 import 'package:dondza/app/rotas.dart';
@@ -7,6 +7,7 @@ import 'package:dondza/features/estudo/data/gerador_perguntas.dart';
 import 'package:dondza/features/estudo/domain/documento.dart';
 import 'package:dondza/features/estudo/domain/estudo.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
@@ -16,7 +17,7 @@ import '../support/dados_estudo.dart';
 void main() {
   setUpAll(loadAppFonts);
 
-  group('etapa 5: estudar', () {
+  group('11: sessão de estudo', () {
     testWidgets(
       'Estudar',
       (tester) => capturarFluxo(
@@ -37,6 +38,7 @@ void main() {
       ),
     );
 
+    // 0-antes-de-enviar
     testWidgets(
       'Consentimento',
       (tester) => capturarFluxo(
@@ -107,56 +109,104 @@ void main() {
       ),
     );
 
+    // 5-pergunta-com-figura
     testWidgets(
       'QuizDoc',
       (tester) => capturarFluxo(
         tester,
         Rotas.estudoDoc('bio'),
         'QuizDoc',
-        extra: comEstudo(iniciais: [documentoQuizDoc()]),
+        extra: [
+          ...comEstudo(iniciais: [documentoQuizDoc()]),
+          ...comFiguras,
+        ],
+        preparar: (tester) async {
+          await tester.tap(find.text('Cloroplasto'));
+          await esperar(tester);
+        },
       ),
     );
 
+    // 6-pergunta-sem-figura
     testWidgets(
-      'Aberta',
+      'SemFigura',
       (tester) => capturarFluxo(
         tester,
         Rotas.estudoDoc('bio'),
-        'Aberta',
+        'SemFigura',
+        extra: comEstudo(iniciais: [documentoSemFigura()]),
+        preparar: (tester) async {
+          await tester.tap(find.text('Mitocôndria'));
+          await esperar(tester);
+        },
+      ),
+    );
+
+    // 7-certa
+    testWidgets(
+      'Certa',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.estudoDoc('bio'),
+        'Certa',
+        extra: [
+          ...comEstudo(iniciais: [documentoQuizDoc()]),
+          ...comFiguras,
+        ],
+        preparar: (tester) => _responder(tester, 'Cloroplasto'),
+      ),
+    );
+
+    // 8-errada
+    testWidgets(
+      'Errada',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.estudoDoc('bio'),
+        'Errada',
+        extra: [
+          ...comEstudo(iniciais: [documentoQuizDoc()]),
+          ...comFiguras,
+        ],
+        preparar: (tester) => _responder(tester, 'Mitocôndria'),
+      ),
+    );
+
+    // 9-escrever
+    testWidgets(
+      'Escrever',
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.estudoDoc('bio'),
+        'Escrever',
         extra: comEstudo(iniciais: [documentoAberta()]),
-      ),
-    );
-
-    testWidgets(
-      'Reportar',
-      (tester) => capturarFluxo(
-        tester,
-        Rotas.estudoDoc('bio'),
-        'Reportar',
-        extra: comEstudo(iniciais: [documentoQuizDoc()]),
         preparar: (tester) async {
-          await tester.tap(find.text('Reportar'));
+          await tester.enterText(find.byType(TextField), respostaMembrana);
+          await esperar(tester);
+          FocusManager.instance.primaryFocus?.unfocus();
           await esperar(tester);
         },
       ),
     );
 
+    // 10-comparar
     testWidgets(
-      'Reportado',
+      'Comparar',
       (tester) => capturarFluxo(
         tester,
         Rotas.estudoDoc('bio'),
-        'Reportado',
-        extra: comEstudo(iniciais: [documentoQuizDoc()]),
+        'Comparar',
+        extra: comEstudo(iniciais: [documentoAberta()]),
         preparar: (tester) async {
-          await tester.tap(find.text('Reportar'));
+          await tester.enterText(find.byType(TextField), respostaMembrana);
           await esperar(tester);
-          await tester.tap(find.text('A resposta está errada'));
+          await tester.tap(find.text('Comparar com o documento'));
           await esperar(tester);
         },
       ),
     );
 
+    // 11-resultado
     testWidgets(
       'FimEstudo',
       (tester) => capturarFluxo(
@@ -167,26 +217,29 @@ void main() {
       ),
     );
 
+    // 12-ficheiro-ilegivel
     testWidgets(
       'ErroFicheiro',
       (tester) => capturarFluxo(
         tester,
-        Rotas.estudoErro(scan: false),
+        Rotas.estudoErro(
+          ProblemaFicheiro.fotografias,
+          nome: 'Fotos do caderno.pdf',
+          paginas: 6,
+        ),
         'ErroFicheiro',
         extra: comEstudo(),
       ),
     );
-
-    testWidgets(
-      'ErroScan',
-      (tester) => capturarFluxo(
-        tester,
-        Rotas.estudoErro(scan: true),
-        'ErroScan',
-        extra: comEstudo(),
-      ),
-    );
   });
+}
+
+/// Toca em [opcao] e em «Confirmar».
+Future<void> _responder(WidgetTester tester, String opcao) async {
+  await tester.tap(find.text(opcao));
+  await esperar(tester);
+  await tester.tap(find.text('Confirmar'));
+  await esperar(tester);
 }
 
 /// Uma IA que nunca responde (Gerar fica «A ler o teu documento…»).
@@ -203,4 +256,11 @@ class _GeradorParado implements GeradorPerguntas {
     required String modelo,
     required String resposta,
   }) async => true;
+
+  @override
+  Future<List<bool>> ideiasDitas({
+    required String pergunta,
+    required List<String> ideias,
+    required String resposta,
+  }) async => [for (final _ in ideias) true];
 }

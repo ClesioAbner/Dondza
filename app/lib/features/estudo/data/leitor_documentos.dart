@@ -9,7 +9,7 @@ import '../domain/documento.dart';
 import 'leitor_docx.dart';
 
 /// Lê o texto do ficheiro escolhido, no telemóvel: só o texto segue para a
-/// IA. Lança [FicheiroInvalido] (ErroFicheiro) ou [PdfSemTexto] (ErroScan).
+/// IA. Lança [FicheiroInvalido] ou [PdfSemTexto] (o ErroFicheiro).
 abstract interface class LeitorDocumentos {
   Future<DocumentoLido> ler(FicheiroEscolhido ficheiro);
 }
@@ -35,12 +35,11 @@ class LeitorDocumentosLocal implements LeitorDocumentos {
   Future<DocumentoLido> ler(FicheiroEscolhido ficheiro) async {
     final tipo = TipoFicheiro.deNome(ficheiro.nome);
     final bytes = ficheiro.bytes;
-    if (tipo == null ||
-        bytes == null ||
-        bytes.isEmpty ||
-        ficheiro.tamanho > LimitesDocumento.bytes) {
-      throw const FicheiroInvalido();
+    if (bytes == null || ficheiro.tamanho > LimitesDocumento.bytes) {
+      throw const FicheiroInvalido(ProblemaFicheiro.grande);
     }
+    if (bytes.isEmpty) throw const FicheiroInvalido(ProblemaFicheiro.vazio);
+    if (tipo == null) throw const FicheiroInvalido();
     final List<String> paginas;
     int? totalPaginas;
     try {
@@ -52,15 +51,19 @@ class LeitorDocumentosLocal implements LeitorDocumentos {
           paginas = docx.paginas;
           totalPaginas = docx.totalPaginas;
       }
-    } on Object {
-      // Estragado, protegido por senha ou com outra extensão.
-      throw const FicheiroInvalido();
+    } on Object catch (erro) {
+      // Protegido por palavra-passe, estragado ou com outra extensão.
+      throw FicheiroInvalido(
+        '$erro'.toLowerCase().contains('password')
+            ? ProblemaFicheiro.palavraPasse
+            : ProblemaFicheiro.outro,
+      );
     }
     final letras = paginas.fold(0, (soma, p) => soma + _letras(p));
     if (letras < LimitesDocumento.letrasMinimas) {
       throw tipo == TipoFicheiro.pdf
-          ? const PdfSemTexto()
-          : const FicheiroInvalido();
+          ? PdfSemTexto(paginas: paginas.length)
+          : const FicheiroInvalido(ProblemaFicheiro.vazio);
     }
     return DocumentoLido(
       nome: ficheiro.nome,

@@ -3,8 +3,11 @@
 library;
 
 import '../../disciplinas/domain/pergunta_quiz.dart';
+import '../../disciplinas/domain/ronda.dart';
+import 'desafio.dart';
 import 'jogador.dart';
 
+export 'desafio.dart';
 export 'jogador.dart';
 
 abstract final class RegrasDuelo {
@@ -16,8 +19,13 @@ abstract final class RegrasDuelo {
   /// fim, joga-se contra o Dondo.
   static const procura = Duration(seconds: 10);
 
-  /// «6 contra 4» dá «+60 XP».
-  static const xpPorCerta = 10;
+  /// Depois de os dois responderem, a certa fica à vista este tempo.
+  static const mostrarCerta = Duration(milliseconds: 1500);
+
+  /// Sem rede, tenta-se voltar durante este tempo, de [tentarDeNovo] em
+  /// [tentarDeNovo].
+  static const voltarRede = Duration(seconds: 15);
+  static const tentarDeNovo = Duration(seconds: 3);
 
   /// As disciplinas das salas: o id do banco e o nome curto.
   static const disciplinas = [
@@ -55,9 +63,14 @@ class Encontro {
     required this.adversario,
     required this.nivel,
     required this.vitorias,
+    this.desafio,
   });
 
   final Jogador adversario;
+
+  /// Um desafio a um amigo que não está ligado (ou recebido): cada um joga
+  /// quando pode.
+  final Desafio? desafio;
 
   /// O teu nível («Iniciante») e as tuas vitórias.
   final String nivel;
@@ -76,25 +89,31 @@ class DueloNovo {
   final List<PerguntaQuiz> perguntas;
 }
 
-/// A correcção de uma resposta, que o servidor só manda depois de se
-/// responder: a certa, e se o adversário acertou essa pergunta.
+/// A correcção de uma resposta, que o servidor só manda quando os dois
+/// responderam (ou o tempo acabou): a certa, a explicação e se o
+/// adversário acertou essa pergunta.
 class RespostaDuelo {
   const RespostaDuelo({
     required this.escolhida,
     required this.indiceCerto,
     required this.adversarioCerta,
+    this.explicacao,
   });
 
   /// `null` se o tempo acabou sem resposta.
   final int? escolhida;
   final int indiceCerto;
-  final bool adversarioCerta;
+
+  /// `null` se o adversário ainda não jogou (um desafio à espera dele).
+  final bool? adversarioCerta;
+  final String? explicacao;
 
   bool get certa => escolhida == indiceCerto;
 }
 
-/// O estado de uma batalha: escolher → Verificar (ou o tempo acaba) →
-/// certa ou errada → Continuar, até à 7.ª pergunta.
+/// O estado de uma batalha (`8-batalha`): tocar numa resposta envia-a logo
+/// → à espera do outro → a certa durante 1,5 s → a pergunta seguinte, até
+/// à 10.ª.
 class PartidaDuelo {
   const PartidaDuelo({
     required this.id,
@@ -104,8 +123,10 @@ class PartidaDuelo {
     this.indice = 0,
     this.escolhida,
     this.resposta,
-    this.pontosTu = 0,
-    this.pontosAdversario = 0,
+    this.marcasTu = const [],
+    this.marcasAdversario = const [],
+    this.erradas = const [],
+    this.desafio,
   });
 
   final String id;
@@ -115,14 +136,26 @@ class PartidaDuelo {
 
   /// A pergunta em jogo (igual ao total quando acabou).
   final int indice;
+
+  /// A resposta enviada, à espera da correcção.
   final int? escolhida;
 
-  /// A correcção da pergunta em jogo, depois de responder.
+  /// A correcção da pergunta em jogo.
   final RespostaDuelo? resposta;
 
-  /// As certas de cada um até agora (o placar do topo).
-  final int pontosTu;
-  final int pontosAdversario;
+  /// Uma marca por pergunta já corrigida, de cada um: os traços do fim.
+  final List<bool> marcasTu;
+  final List<bool> marcasAdversario;
+
+  /// As que falhaste, para «Rever as que falhei».
+  final List<RespostaDada> erradas;
+
+  /// O desafio, se for um (cada um joga quando pode).
+  final Desafio? desafio;
+
+  /// Um desafio que o amigo ainda não jogou: não há certas dele para
+  /// mostrar, e o fim é «Já jogaste. Falta Nelson.».
+  bool get semAdversario => desafio != null && !desafio!.amigoJogou;
 
   int get total => perguntas.length;
   bool get terminada => indice >= total;
@@ -130,43 +163,86 @@ class PartidaDuelo {
   PerguntaQuiz get atual => perguntas[indice];
   bool get ultima => indice == total - 1;
 
+  /// Já respondeu e espera pelo adversário (ou pelo fim do tempo).
+  bool get aEsperar => escolhida != null && resposta == null;
+
   /// O tempo acabou sem resposta.
   bool get esgotada => resposta != null && resposta!.escolhida == null;
 
-  ResultadoDuelo get resultado => ResultadoDuelo.de(pontosTu, pontosAdversario);
-  int get xp => pontosTu * RegrasDuelo.xpPorCerta;
+  /// As certas de cada um até agora.
+  int get pontosTu => marcasTu.where((certa) => certa).length;
+  int get pontosAdversario => marcasAdversario.where((certa) => certa).length;
 
+  ResultadoDuelo get resultado => ResultadoDuelo.de(pontosTu, pontosAdversario);
+
+  /// Envia [opcao]: depois disso já não se muda.
   PartidaDuelo escolher(int opcao) =>
-      terminada || respondida ? this : _copia(escolhida: opcao);
+      terminada || respondida || escolhida != null
+      ? this
+      : _copia(escolhida: opcao);
 
   PartidaDuelo corrigir(RespostaDuelo resposta) {
     if (terminada || respondida) return this;
     return _copia(
       escolhida: resposta.escolhida,
       resposta: resposta,
-      pontosTu: pontosTu + (resposta.certa ? 1 : 0),
-      pontosAdversario: pontosAdversario + (resposta.adversarioCerta ? 1 : 0),
+      marcasTu: [...marcasTu, resposta.certa],
+      marcasAdversario: [...marcasAdversario, ?resposta.adversarioCerta],
+      erradas: resposta.certa
+          ? erradas
+          : [
+              ...erradas,
+              RespostaDada(
+                pergunta: atual,
+                correcao: Correcao(
+                  // Sem resposta (o tempo acabou): nenhuma fica marcada.
+                  escolhida: resposta.escolhida ?? -1,
+                  indiceCerto: resposta.indiceCerto,
+                  explicacao: resposta.explicacao,
+                ),
+              ),
+            ],
     );
   }
 
   PartidaDuelo seguinte() => respondida ? _copia(indice: indice + 1) : this;
+
+  /// A rede não voltou a tempo: as perguntas que faltam contam como
+  /// erradas e a batalha acaba.
+  PartidaDuelo semRede() => PartidaDuelo(
+    id: id,
+    disciplina: disciplina,
+    adversario: adversario,
+    perguntas: perguntas,
+    indice: total,
+    marcasTu: [
+      ...marcasTu,
+      for (var i = marcasTu.length; i < total; i++) false,
+    ],
+    marcasAdversario: marcasAdversario,
+    erradas: erradas,
+    desafio: desafio,
+  );
 
   /// Sem [escolhida] nem [resposta]: começa limpa (pergunta seguinte).
   PartidaDuelo _copia({
     int? indice,
     int? escolhida,
     RespostaDuelo? resposta,
-    int? pontosTu,
-    int? pontosAdversario,
+    List<bool>? marcasTu,
+    List<bool>? marcasAdversario,
+    List<RespostaDada>? erradas,
   }) => PartidaDuelo(
     id: id,
     disciplina: disciplina,
     adversario: adversario,
     perguntas: perguntas,
     indice: indice ?? this.indice,
-    escolhida: indice == null ? escolhida : null,
-    resposta: indice == null ? resposta : null,
-    pontosTu: pontosTu ?? this.pontosTu,
-    pontosAdversario: pontosAdversario ?? this.pontosAdversario,
+    escolhida: indice == null ? (escolhida ?? this.escolhida) : null,
+    resposta: indice == null ? (resposta ?? this.resposta) : null,
+    marcasTu: marcasTu ?? this.marcasTu,
+    marcasAdversario: marcasAdversario ?? this.marcasAdversario,
+    erradas: erradas ?? this.erradas,
+    desafio: desafio,
   );
 }

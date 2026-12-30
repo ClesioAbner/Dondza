@@ -5,6 +5,9 @@ import '../core/nivel_trilha.dart';
 import '../features/abas/estrutura_abas.dart';
 import '../features/aprender/experimenta_screen.dart';
 import '../features/aprender/percebe_screen.dart';
+import '../features/bandeiras/bandeiras_screen.dart';
+import '../features/bandeiras/controlador_bandeiras.dart';
+import '../features/bandeiras/jogo_bandeiras_screen.dart';
 import '../features/caminho/caminho_screen.dart';
 import '../features/caminho/domain/caminho.dart';
 import '../features/caminho/licao_screen.dart';
@@ -23,11 +26,17 @@ import '../features/entrada/capa_screen.dart';
 import '../features/estudo/estudar_screen.dart';
 import '../features/inicio/home_screen.dart';
 import '../features/jogar/amigo_screen.dart';
+import '../features/jogar/desafio_recebido_screen.dart';
+import '../features/jogar/domain/sozinho.dart';
 import '../features/jogar/duelo_screen.dart';
 import '../features/jogar/encontramos_screen.dart';
+import '../features/jogar/falta_amigo_screen.dart';
 import '../features/jogar/fim_duelo_screen.dart';
 import '../features/jogar/jogar_screen.dart';
+import '../features/jogar/jogo_sozinho_screen.dart';
 import '../features/jogar/procurar_screen.dart';
+import '../features/jogar/rever_batalha_screen.dart';
+import '../features/jogar/sozinho_screen.dart';
 import '../features/legal/documento_legal_screen.dart';
 import '../features/legal/textos_legais.dart';
 import '../features/lembretes/sem_permissao_screen.dart';
@@ -42,10 +51,12 @@ import '../features/perfil/perfil_screen.dart';
 import '../features/perfil/privacidade_screen.dart';
 import '../features/perfil/relatorio_screen.dart';
 import '../features/progresso/progresso_screen.dart';
+import '../features/salas/classificacao_screen.dart';
 import '../features/salas/criar_sala_screen.dart';
 import '../features/salas/domain/jogo_grupo.dart';
+import '../features/salas/domain/sala.dart';
+import '../features/salas/entrar_sala_screen.dart';
 import '../features/salas/jogo_grupo_screen.dart';
-import '../features/salas/podio_screen.dart';
 import '../features/salas/sala_screen.dart';
 import 'guarda_conta.dart';
 import 'navegacao_estudo.dart';
@@ -293,26 +304,25 @@ List<RouteBase> _perfil() => [
   _fade(Rotas.contaApagada, const EcraContaApagada()),
 ];
 
-/// Fluxo 4, Jogar (etapa 6), em ecrã inteiro por cima das abas: o treino de
-/// Praticar; À procura → Encontrámos → Duelo → VitoriaB; o Duelo de bandeiras
+/// Fluxo 4, Jogar (etapa 6), em ecrã inteiro por cima das abas: o Sozinho; À procura → Encontrámos → Duelo → VitoriaB; o Duelo de bandeiras
 /// (Duelo4); e as salas: CriarSala (com o Codigo_Sala) → Sala → jogo →
 /// Podio.
 List<RouteBase> _jogar() => [
+  _fade(Rotas.sozinho, const EcraSozinho()),
   GoRoute(
-    path: Rotas.treinoSegmento,
+    path: Rotas.jogoSozinhoSegmento,
     pageBuilder: (_, state) {
-      final disciplina = state.pathParameters['disciplina'] ?? 'mat';
-      final quantidade =
-          int.tryParse(state.pathParameters['quantidade'] ?? '') ?? 5;
+      final parametros = state.uri.queryParameters;
+      final quantidade = int.tryParse(parametros['n'] ?? '');
       return paginaSuave(
         state,
-
-        EcraQuiz(
-          fonte: FonteTreino(
-            disciplina: disciplina,
-            quantidade: quantidade.clamp(1, 20),
-          ),
-          voltarPara: Rotas.jogar,
+        EcraJogoSozinho(
+          // Uma escolha nova começa do zero.
+          key: ValueKey(state.uri.toString()),
+          escolha: parametros['escolha'] ?? tudoMisturado,
+          quantidade: quantidadesSozinho.contains(quantidade)
+              ? quantidade!
+              : quantidadesSozinho.first,
         ),
       );
     },
@@ -329,18 +339,57 @@ List<RouteBase> _jogar() => [
     ),
   ),
   _fade(Rotas.encontramos, const EcraEncontramos()),
-  _fade(Rotas.amigo, const EcraDesafiarAmigo()),
+  GoRoute(
+    path: Rotas.amigo,
+    pageBuilder: (_, state) => paginaSuave(
+      state,
+      EcraDesafiarAmigo(para: state.uri.queryParameters['para']),
+    ),
+  ),
+  GoRoute(
+    path: Rotas.desafioRecebidoSegmento,
+    pageBuilder: (_, state) => paginaSuave(
+      state,
+      EcraDesafioRecebido(id: state.pathParameters['id']!),
+    ),
+  ),
+  _fade(Rotas.faltaAmigo, const EcraFaltaAmigo()),
   _fade(Rotas.duelo, const EcraDuelo()),
   _fade(Rotas.fimDuelo, const EcraFimDuelo()),
-  _fade(Rotas.bandeiras, const EcraJogoGrupo(aComecar: DueloBandeiras())),
-  _fade(Rotas.criarSala, const EcraCriarSala()),
+  _fade(Rotas.reverBatalha, const EcraReverBatalha()),
+  _fade(Rotas.bandeiras, const EcraBandeiras()),
+  GoRoute(
+    path: Rotas.jogoBandeirasSegmento,
+    pageBuilder: (_, state) => paginaSuave(
+      state,
+      EcraJogoBandeiras(
+        key: ValueKey(state.uri.toString()),
+        modo: ModoBandeiras.deCaminho(state.pathParameters['modo']),
+      ),
+    ),
+  ),
+  // O Duelo de bandeiras a quatro, com a cultura (fase 2): na versão 1
+  // nenhum ecrã abre esta rota; o código fica, como pede o fluxo.
+  _fade(Rotas.dueloBandeiras, const EcraJogoGrupo(aComecar: DueloBandeiras())),
+  GoRoute(
+    path: Rotas.criarSala,
+    pageBuilder: (_, state) => paginaSuave(
+      state,
+      EcraCriarSala(
+        config: state.uri.queryParameters['jogo'] == 'bandeiras'
+            ? const ConfigSala.bandeiras()
+            : const ConfigSala(),
+      ),
+    ),
+  ),
+  _fade(Rotas.entrarSala, const EcraEntrarSala()),
   GoRoute(
     path: Rotas.salaSegmento,
     pageBuilder: (_, state) =>
         paginaSuave(state, EcraSala(codigo: state.pathParameters['codigo']!)),
   ),
   _fade(Rotas.jogoGrupo, const EcraJogoGrupo()),
-  _fade(Rotas.podio, const EcraPodio()),
+  _fade(Rotas.classificacao, const EcraClassificacao()),
 ];
 
 /// As 5 abas do fluxo novo (Início, Estudar, Jogar, Progresso, Perfil),

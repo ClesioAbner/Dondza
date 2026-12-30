@@ -134,16 +134,21 @@ class _Procura extends StatelessWidget {
                   return Semantics(
                     liveRegion: true,
                     header: true,
-                    child: Text(
-                      qualquer
-                          ? 'À procura de alguém para jogar'
-                          : 'À procura de alguém do teu nível',
-                      textAlign: TextAlign.center,
-                      style: Letra.tituloAba.copyWith(
-                        fontSize: 32,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: -1.2,
-                        height: 1.1,
+                    // Mais estreito, para partir como no PNG: «À procura
+                    // de / alguém do teu nível».
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 300),
+                      child: Text(
+                        qualquer
+                            ? 'À procura de alguém para jogar'
+                            : 'À procura de alguém do teu nível',
+                        textAlign: TextAlign.center,
+                        style: Letra.tituloAba.copyWith(
+                          fontSize: 32,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -1.2,
+                          height: 1.1,
+                        ),
                       ),
                     ),
                   );

@@ -1,24 +1,25 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
 import '../estudo/widgets/redirecionar.dart';
-import '../perfil/widgets/foto_perfil.dart';
 import 'controlador_duelo.dart';
 import 'domain/duelo.dart';
-import 'widgets/caderno_aberto.dart';
+import 'widgets/avatar_jogador.dart';
 
 /// Encontrámos (`6-jogar/3-encontramos`) ou, se ninguém apareceu, «Jogas
-/// comigo!» com o Dondo (`4-ninguem-apareceu`, sempre dito como treino).
+/// com o Dondo» (`4-ninguem-apareceu`, sempre dito como treino): o mesmo
+/// ecrã, em fundo liso verde-escuro, com os dois avatares de 124, o nome,
+/// as batalhas ganhas e a contagem 3, 2, 1.
 ///
-/// As páginas abrem-se (350 ms), as fotografias caem no sítio (250 ms) e
-/// só depois começa 3, 2, 1. As perguntas pedem-se logo ao abrir. Se o
-/// adversário sair antes do início, volta-se a procurar.
+/// Os avatares entram dos lados (250 ms) e só depois começa a contagem.
+/// As perguntas pedem-se logo ao abrir. Se o adversário sair antes do
+/// início, volta-se a procurar, sem penalizar ninguém.
 class EcraEncontramos extends ConsumerStatefulWidget {
   const EcraEncontramos({super.key});
 
@@ -31,13 +32,10 @@ class EcraEncontramos extends ConsumerStatefulWidget {
 
 class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
     with SingleTickerProviderStateMixin {
-  static const _abrir = Duration(milliseconds: 350);
-  static const _cair = Duration(milliseconds: 250);
+  static const _entrar = Duration(milliseconds: 250);
+  static const _avatar = 124.0;
 
-  late final _entrada = AnimationController(
-    vsync: this,
-    duration: _abrir + _cair,
-  );
+  late final _entrada = AnimationController(vsync: this, duration: _entrar);
 
   Future<bool>? _perguntas;
   Timer? _contagem;
@@ -106,144 +104,128 @@ class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
     });
   }
 
+  void _sair() {
+    _saiu = true;
+    ref.read(controladorDueloProvider.notifier).sair();
+    context.go(Rotas.jogar);
+  }
+
   @override
   Widget build(BuildContext context) {
     final encontro = ref.watch(encontroProvider);
     if (encontro == null) return const Redirecionar(Rotas.jogar);
-    final perfil = ref.watch(contaProvider.select((c) => c.perfil));
     final outro = encontro.adversario;
+    final branco = Letra.corpo.copyWith(color: CorExtra.textoSobreVerde);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (saiu, _) {
-        if (saiu) return;
-        _saiu = true;
-        ref.read(controladorDueloProvider.notifier).sair();
-        context.go(Rotas.jogar);
+        if (!saiu) _sair();
       },
-      child: Scaffold(
-        body: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: CorExtra.verdeEncontro,
-            ),
-          ),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(18, 24, 18, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        encontro.treino ? 'Jogas comigo!' : 'Encontrámos!',
-                        style: Letra.tituloAba.copyWith(
-                          fontSize: 40,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: -1.6,
-                          color: CorExtra.branco,
-                        ),
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: Scaffold(
+          backgroundColor: Cor.verdeEscuro,
+          body: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, limites) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: limites.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Margem.ecra,
+                        52,
+                        Margem.ecra,
+                        36,
                       ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(6, 2, 6, 22),
-                    child: Text(
-                      '${RegrasDuelo.perguntas} perguntas misturadas',
-                      style: Letra.corpo.copyWith(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w700,
-                        color: CorExtra.textoSobreVerde,
-                      ),
-                    ),
-                  ),
-                  AnimatedBuilder(
-                    animation: _entrada,
-                    builder: (context, _) {
-                      final abrir = Curves.easeOut.transform(
-                        (_entrada.value *
-                                (_abrir + _cair).inMilliseconds /
-                                _abrir.inMilliseconds)
-                            .clamp(0, 1),
-                      );
-                      final cair = Curves.easeOutBack.transform(
-                        ((_entrada.value * (_abrir + _cair).inMilliseconds -
-                                    _abrir.inMilliseconds) /
-                                _cair.inMilliseconds)
-                            .clamp(0, 1),
-                      );
-                      return CadernoAberto(
-                        abrir: abrir,
-                        cima: Semantics(
-                          label: descricaoJogador(outro),
-                          child: ExcludeSemantics(
-                            child: PaginaJogador(
-                              nome: outro.nome,
-                              nivel: outro.bot
-                                  ? 'Só para treinar'
-                                  : outro.nivel,
-                              vitorias: outro.bot ? null : outro.vitorias,
-                              cor: Cor.verde,
-                              cair: cair,
-                              fotografia: outro.bot
-                                  ? const ColoredBox(
-                                      color: CorExtra.verdeClaro,
-                                      child: Imagem(
-                                        'dondo3d/dondo3d_boa.png',
-                                        reduzir: true,
-                                        largura: 112,
+                      child: Column(
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              encontro.treino
+                                  ? 'Jogas com o Dondo'
+                                  : 'Encontrámos!',
+                              textAlign: TextAlign.center,
+                              style: Letra.pergunta.copyWith(
+                                fontSize: 36,
+                                letterSpacing: -1.2,
+                                color: CorExtra.branco,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            encontro.treino
+                                ? 'Só para treinar'
+                                : '${RegrasDuelo.perguntas} perguntas misturadas',
+                            style: branco.copyWith(fontSize: 17),
+                          ),
+                          const SizedBox(height: 58),
+                          AnimatedBuilder(
+                            animation: _entrada,
+                            builder: (context, _) {
+                              final t = Curves.easeOutCubic.transform(
+                                _entrada.value,
+                              );
+                              return Row(
+                                children: [
+                                  Expanded(
+                                    child: FractionalTranslation(
+                                      translation: Offset(-(1 - t) * 1.2, 0),
+                                      child: _Lado(
+                                        jogador: Jogador.tu,
+                                        nome: 'Tu',
+                                        abaixo: _ganhas(encontro.vitorias),
+                                        tamanho: _avatar,
                                       ),
-                                    )
-                                  : Avatar(
-                                      id: outro.id,
-                                      foto: outro.foto,
-                                      tamanho: 112,
-                                      redondo: false,
                                     ),
+                                  ),
+                                  Expanded(
+                                    child: FractionalTranslation(
+                                      translation: Offset((1 - t) * 1.2, 0),
+                                      child: _Lado(
+                                        jogador: outro,
+                                        nome: outro.nome,
+                                        abaixo: outro.bot
+                                            ? 'Treino'
+                                            : _ganhas(outro.vitorias ?? 0),
+                                        tamanho: _avatar,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                          const Spacer(),
+                          const SizedBox(height: 32),
+                          AnelTempo(
+                            valor: _falta,
+                            // Como no PNG: o anel já começou a esvaziar.
+                            fraccao: (_falta - 0.25) / 3,
+                            rotulo: 'Começa em $_falta',
+                            tamanho: 140,
+                            espessura: 9,
+                            trilho: CorExtra.brancoTrilho,
+                            corNumero: CorExtra.branco,
+                            letra: 64,
+                          ),
+                          const Spacer(),
+                          const SizedBox(height: 32),
+                          Text(
+                            'Lápis na mão!',
+                            style: Letra.botao.copyWith(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: CorExtra.branco,
                             ),
                           ),
-                        ),
-                        baixo: Semantics(
-                          label:
-                              'Tu, ${encontro.nivel}, '
-                              '${encontro.vitorias} vitórias',
-                          child: ExcludeSemantics(
-                            child: PaginaJogador(
-                              nome: perfil?.primeiroNome ?? 'Tu',
-                              nivel: encontro.nivel,
-                              vitorias: encontro.vitorias,
-                              cor: Cor.laranja,
-                              inclinacao: 0.05,
-                              cair: cair,
-                              fotografia: perfil == null
-                                  ? const SizedBox.shrink()
-                                  : FotoPerfil(
-                                      perfil: perfil,
-                                      tamanho: 112,
-                                      redondo: false,
-                                    ),
-                            ),
-                          ),
-                        ),
-                        centro: _Contagem(_falta),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 26),
-                  Text(
-                    'Lápis na mão!',
-                    textAlign: TextAlign.center,
-                    style: Letra.tituloCartao.copyWith(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
-                      color: CorExtra.branco,
+                        ],
+                      ),
                     ),
                   ),
-                ],
+                ),
               ),
             ),
           ),
@@ -251,46 +233,53 @@ class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
       ),
     );
   }
+
+  /// «12 ganhas», «1 ganha».
+  static String _ganhas(int n) => n == 1 ? '1 ganha' : '$n ganhas';
 }
 
-/// O círculo branco com o número da contagem, num anel laranja.
-class _Contagem extends StatelessWidget {
-  const _Contagem(this.falta);
+/// Um lado: o avatar de 124, o nome e, por baixo, as ganhas (ou «Treino»).
+class _Lado extends StatelessWidget {
+  const _Lado({
+    required this.jogador,
+    required this.nome,
+    required this.abaixo,
+    required this.tamanho,
+  });
 
-  final int falta;
+  final Jogador jogador;
+  final String nome;
+  final String abaixo;
+  final double tamanho;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      liveRegion: true,
-      label: 'Começa em $falta',
-      child: ExcludeSemantics(
-        child: Container(
-          width: 112,
-          height: 112,
-          padding: const EdgeInsets.all(7),
-          decoration: const BoxDecoration(
-            color: CorExtra.branco,
-            shape: BoxShape.circle,
-            boxShadow: Sombra.flutuante,
-          ),
-          child: Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: Cor.laranja, width: 6),
-            ),
-            child: Text(
-              '$falta',
-              style: Letra.tituloAba.copyWith(
-                fontSize: 60,
-                fontWeight: FontWeight.w900,
-                color: Cor.laranja,
-                height: 1,
-              ),
+      label: '$nome, $abaixo',
+      excludeSemantics: true,
+      child: Column(
+        children: [
+          AvatarJogador(jogador, tamanho: tamanho),
+          const SizedBox(height: 14),
+          Text(
+            nome,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Letra.destaque.copyWith(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: CorExtra.branco,
             ),
           ),
-        ),
+          const SizedBox(height: 2),
+          Text(
+            abaixo,
+            style: Letra.corpo.copyWith(
+              fontSize: 15,
+              color: CorExtra.textoSobreVerde,
+            ),
+          ),
+        ],
       ),
     );
   }

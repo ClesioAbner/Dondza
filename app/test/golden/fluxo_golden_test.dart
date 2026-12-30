@@ -4,6 +4,7 @@
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/conta/perfil.dart';
+import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:dondza/features/entrada/entrada_dondza.dart';
@@ -172,6 +173,18 @@ void main() {
       ),
     );
 
+    // A folha «Entra na tua conta» (Já tenho conta).
+    testWidgets(
+      'Entrar',
+      (tester) => _capturar(
+        tester,
+        Rotas.capa,
+        'Entrar',
+        perfil: null,
+        preparar: (tester) => _tocar(tester, 'Já tenho conta'),
+      ),
+    );
+
     testWidgets(
       'Email',
       (tester) => _capturar(
@@ -200,6 +213,25 @@ void main() {
           await _escrever(tester, '481');
           // O PNG mostra «0:42».
           await tester.pump(const Duration(seconds: 12));
+        },
+      ),
+    );
+
+    // O código errado dos exemplos, depois dos 60 s: «Mandar outro código».
+    testWidgets(
+      'Codigo_errado',
+      (tester) => _capturar(
+        tester,
+        Rotas.email,
+        'Codigo_errado',
+        perfil: null,
+        preparar: (tester) async {
+          await _escrever(tester, 'ana.macuacua@gmail.com');
+          await tester.pump();
+          await _tocar(tester, 'Mandar código');
+          await tester.pump(const Duration(seconds: 61));
+          await _escrever(tester, RepositorioContaFalso.codigoErrado);
+          await tester.pump();
         },
       ),
     );

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show listEquals;
+
 import '../../../core/nivel_trilha.dart';
 import '../../caminho/domain/passo.dart';
 import '../../mundo/domain/lugar.dart';
@@ -159,4 +161,35 @@ final class FonteLugar extends FonteRonda {
 
   @override
   int get hashCode => Object.hash(FonteLugar, lugar.id);
+}
+
+/// Um passo que a pessoa já passou: a disciplina (`mat`), o nível e o
+/// número (1–5).
+typedef PassoPassado = ({String disciplina, NivelTrilha nivel, int numero});
+
+/// O Sozinho (`11-sozinho`): [quantidade] perguntas dos [passos] já
+/// passados, misturadas. Não conta para os passos.
+final class FonteSozinho extends FonteRonda {
+  const FonteSozinho({
+    required this.disciplina,
+    required this.passos,
+    required this.quantidade,
+  });
+
+  /// A disciplina escolhida, ou [FonteMistura.id] em «Tudo misturado».
+  @override
+  final String disciplina;
+  final List<PassoPassado> passos;
+  final int quantidade;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FonteSozinho &&
+      other.disciplina == disciplina &&
+      other.quantidade == quantidade &&
+      listEquals(other.passos, passos);
+
+  @override
+  int get hashCode =>
+      Object.hash(FonteSozinho, disciplina, quantidade, Object.hashAll(passos));
 }

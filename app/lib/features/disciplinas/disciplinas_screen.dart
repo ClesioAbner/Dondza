@@ -95,8 +95,8 @@ class _Lista extends ConsumerWidget {
                   titulo: caderno.nome,
                   icone: Imagem(
                     caderno.disciplina.capa,
-                    largura: ListaDondza.tamanhoIcone,
-                    altura: ListaDondza.tamanhoIcone,
+                    largura: ListaDondza.tamanhoIconeOmissao,
+                    altura: ListaDondza.tamanhoIconeOmissao,
                   ),
                   direita: _direita(
                     caderno,
@@ -154,8 +154,8 @@ class _Esqueleto extends StatelessWidget {
                   children: [
                     SizedBox(width: 14),
                     Esqueleto(
-                      largura: ListaDondza.tamanhoIcone,
-                      altura: ListaDondza.tamanhoIcone,
+                      largura: ListaDondza.tamanhoIconeOmissao,
+                      altura: ListaDondza.tamanhoIconeOmissao,
                       raio: 10,
                     ),
                     SizedBox(width: 14),

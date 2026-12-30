@@ -4,15 +4,19 @@ library;
 import '../../disciplinas/domain/fonte_ronda.dart';
 import '../../jogar/domain/duelo.dart';
 
-/// O jogo de uma sala: a disciplina, quantas perguntas e o tempo de cada
-/// uma. Por omissão, o que o quadro das imagens mostra: «10 perguntas
-/// misturadas».
+/// O jogo de uma sala: as perguntas misturadas (dos passos que todos já
+/// passaram) ou as bandeiras, quantas e o tempo de cada uma. Por omissão,
+/// «10 perguntas misturadas».
 class ConfigSala {
   const ConfigSala({
     this.disciplina = FonteMistura.id,
     this.perguntas = 10,
     this.segundos = 15,
+    this.bandeiras = false,
   });
+
+  /// «Com amigos» nas Bandeiras: a sala já em «10 bandeiras».
+  const ConfigSala.bandeiras() : this(bandeiras: true);
 
   static const opcoesPerguntas = [5, 10, 20];
   static const opcoesSegundos = [10, 15, 30];
@@ -28,34 +32,48 @@ class ConfigSala {
   final int perguntas;
   final int segundos;
 
+  /// As bandeiras em vez das perguntas.
+  final bool bandeiras;
+
   bool get misturadas => disciplina == FonteMistura.id;
 
   /// «Português», ou «Misturadas».
-  String get nomeDisciplina =>
-      misturadas ? disciplinas.first.texto : RegrasDuelo.nomeDe(disciplina);
+  String get nomeDisciplina => bandeiras
+      ? 'Bandeiras'
+      : misturadas
+      ? disciplinas.first.texto
+      : RegrasDuelo.nomeDe(disciplina);
 
   /// O que o quadro diz: «10 perguntas misturadas», «5 perguntas de
   /// Português».
-  String get resumo => misturadas
+  String get resumo => bandeiras
+      ? '$perguntas bandeiras'
+      : misturadas
       ? '$perguntas perguntas misturadas'
       : '$perguntas perguntas de $nomeDisciplina';
 
-  ConfigSala copyWith({String? disciplina, int? perguntas, int? segundos}) =>
-      ConfigSala(
-        disciplina: disciplina ?? this.disciplina,
-        perguntas: perguntas ?? this.perguntas,
-        segundos: segundos ?? this.segundos,
-      );
+  ConfigSala copyWith({
+    String? disciplina,
+    int? perguntas,
+    int? segundos,
+    bool? bandeiras,
+  }) => ConfigSala(
+    disciplina: disciplina ?? this.disciplina,
+    perguntas: perguntas ?? this.perguntas,
+    segundos: segundos ?? this.segundos,
+    bandeiras: bandeiras ?? this.bandeiras,
+  );
 
   @override
   bool operator ==(Object other) =>
       other is ConfigSala &&
       other.disciplina == disciplina &&
       other.perguntas == perguntas &&
-      other.segundos == segundos;
+      other.segundos == segundos &&
+      other.bandeiras == bandeiras;
 
   @override
-  int get hashCode => Object.hash(disciplina, perguntas, segundos);
+  int get hashCode => Object.hash(disciplina, perguntas, segundos, bandeiras);
 }
 
 /// Uma sala de espera: o código, o jogo, os lugares e quem já se sentou.
@@ -107,7 +125,10 @@ class Sala {
   /// «482 915».
   String get textoCodigo => formatarCodigo(codigo);
 
-  /// A mensagem de «Chamar mais».
+  /// Faltam pessoas para encher a sala.
+  int get faltam => livres < 0 ? 0 : livres;
+
+  /// A mensagem de «Convidar».
   String get convite =>
       'Joga comigo no Dondza: ${config.resumo}. '
       'Entra na sala com o código $textoCodigo.';

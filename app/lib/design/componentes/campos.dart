@@ -12,6 +12,9 @@ import '../medidas.dart';
 /// - [CampoEmail]: o email, numa caixa de 60 com contorno verde (Email).
 /// - [CampoNome]: o nome, na mesma caixa (Nome).
 /// - [CampoCodigo]: as 6 casas do código enviado por email (Codigo).
+///
+/// Os três da conta não têm rótulo à vista: o título do painel diz o que
+/// escrever, e o leitor de ecrã lê o rótulo.
 
 /// O rótulo por cima de um campo: 13, peso 700.
 class _Rotulo extends StatelessWidget {
@@ -116,6 +119,7 @@ class CampoEmail extends StatelessWidget {
     this.onChanged,
     this.onEnviar,
     this.autofocus = true,
+    this.errado = false,
   });
 
   final TextEditingController controller;
@@ -124,6 +128,9 @@ class CampoEmail extends StatelessWidget {
   /// O «Enviar» do teclado.
   final VoidCallback? onEnviar;
   final bool autofocus;
+
+  /// Contorno vermelho; o aviso por baixo diz o que falhou.
+  final bool errado;
 
   static const rotulo = 'Email';
 
@@ -136,6 +143,7 @@ class CampoEmail extends StatelessWidget {
       onChanged: onChanged,
       onEnviar: onEnviar,
       autofocus: autofocus,
+      errado: errado,
       teclado: TextInputType.emailAddress,
       accao: TextInputAction.send,
       preencher: AutofillHints.email,
@@ -184,7 +192,13 @@ class CampoNome extends StatelessWidget {
       preencher: AutofillHints.name,
       maiusculas: TextCapitalization.words,
       corrigir: false,
-      filtros: [LengthLimitingTextInputFormatter(maximo)],
+      filtros: [
+        // Letras (com acentos), espaços, apóstrofo e hífen: «Zé-Maria», «N'Kosi».
+        FilteringTextInputFormatter.allow(
+          RegExp(r"[\p{L}\p{M} '’-]", unicode: true),
+        ),
+        LengthLimitingTextInputFormatter(maximo),
+      ],
     );
   }
 }
@@ -198,6 +212,7 @@ class _CaixaGrande extends StatelessWidget {
     required this.onChanged,
     required this.onEnviar,
     required this.autofocus,
+    this.errado = false,
     required this.teclado,
     required this.accao,
     required this.preencher,
@@ -212,6 +227,7 @@ class _CaixaGrande extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final VoidCallback? onEnviar;
   final bool autofocus;
+  final bool errado;
   final TextInputType teclado;
   final TextInputAction accao;
   final String preencher;
@@ -222,41 +238,34 @@ class _CaixaGrande extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final onEnviar = this.onEnviar;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _Rotulo(rotulo),
-        const SizedBox(height: 8),
-        Container(
-          height: 60,
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          alignment: Alignment.centerLeft,
-          decoration: BoxDecoration(
-            color: CorExtra.branco,
-            borderRadius: BorderRadius.circular(Raio.botao),
-            border: Border.all(color: Cor.verde, width: 2),
-          ),
-          child: Semantics(
-            label: rotulo,
-            child: TextField(
-              controller: controller,
-              autofocus: autofocus,
-              onChanged: onChanged,
-              onSubmitted: onEnviar == null ? null : (_) => onEnviar(),
-              keyboardType: teclado,
-              textInputAction: accao,
-              textCapitalization: maiusculas,
-              autofillHints: [preencher],
-              autocorrect: corrigir,
-              enableSuggestions: corrigir,
-              inputFormatters: filtros,
-              style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
-              cursorColor: Cor.verde,
-              decoration: InputDecoration.collapsed(hintText: dica),
-            ),
-          ),
+    return Container(
+      height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 18),
+      alignment: Alignment.centerLeft,
+      decoration: BoxDecoration(
+        color: CorExtra.branco,
+        borderRadius: BorderRadius.circular(Raio.botao),
+        border: Border.all(color: errado ? Cor.perigo : Cor.verde, width: 2),
+      ),
+      child: Semantics(
+        label: rotulo,
+        child: TextField(
+          controller: controller,
+          autofocus: autofocus,
+          onChanged: onChanged,
+          onSubmitted: onEnviar == null ? null : (_) => onEnviar(),
+          keyboardType: teclado,
+          textInputAction: accao,
+          textCapitalization: maiusculas,
+          autofillHints: [preencher],
+          autocorrect: corrigir,
+          enableSuggestions: corrigir,
+          inputFormatters: filtros,
+          style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
+          cursorColor: Cor.verde,
+          decoration: InputDecoration.collapsed(hintText: dica),
         ),
-      ],
+      ),
     );
   }
 }
@@ -274,6 +283,7 @@ class CampoCodigo extends StatefulWidget {
     this.onCompleto,
     this.autofocus = true,
     this.sobreFoto = false,
+    this.errado = false,
     this.rotulo,
   });
 
@@ -282,6 +292,10 @@ class CampoCodigo extends StatefulWidget {
   final ValueChanged<String>? onCompleto;
   final bool autofocus;
   final bool sobreFoto;
+
+  /// Código errado: as casas ficam com contorno vermelho (o aviso por
+  /// baixo diz o que falhou).
+  final bool errado;
 
   /// O que o leitor de ecrã diz; por omissão, «Código de 6 dígitos».
   final String? rotulo;
@@ -356,6 +370,7 @@ class _EstadoCampoCodigo extends State<CampoCodigo> {
                       digito: i < codigo.length ? codigo[i] : null,
                       seguinte: i == codigo.length,
                       sobreFoto: widget.sobreFoto,
+                      errado: widget.errado,
                     ),
                   ),
               ],
@@ -374,11 +389,13 @@ class _Casa extends StatelessWidget {
     required this.digito,
     required this.seguinte,
     required this.sobreFoto,
+    required this.errado,
   });
 
   final String? digito;
   final bool seguinte;
   final bool sobreFoto;
+  final bool errado;
 
   @override
   Widget build(BuildContext context) {
@@ -415,8 +432,10 @@ class _Casa extends StatelessWidget {
       foregroundDecoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Raio.casaCodigo),
         border: Border.all(
-          color: seguinte ? Cor.verde : CorExtra.contorno,
-          width: seguinte ? 2 : 1.5,
+          color: errado
+              ? Cor.perigo
+              : (seguinte ? Cor.verde : CorExtra.contorno),
+          width: errado || seguinte ? 2 : 1.5,
         ),
       ),
       child: Text(

@@ -55,8 +55,11 @@ void main() {
     await abrirFolha(tester);
     for (final texto in ['Termos', 'Política de privacidade']) {
       expect(find.bySemanticsLabel(texto), findsOneWidget, reason: texto);
+      // A caixa mais perto do texto: a área de toque da ligação.
       final caixa = tester.getSize(
-        find.ancestor(of: find.text(texto), matching: find.byType(SizedBox)),
+        find
+            .ancestor(of: find.text(texto), matching: find.byType(SizedBox))
+            .first,
       );
       expect(caixa.height, greaterThanOrEqualTo(48), reason: texto);
     }

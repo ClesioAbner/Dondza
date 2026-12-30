@@ -11,6 +11,7 @@ import 'package:dondza/features/estudo/data/repositorio_estudo.dart';
 import 'package:dondza/features/estudo/domain/documento.dart';
 import 'package:dondza/features/estudo/domain/estudo.dart';
 import 'package:dondza/features/estudo/domain/sessao_estudo.dart';
+import 'package:dondza/features/estudo/widgets/excerto_documento.dart';
 import 'package:dondza/features/estudo/widgets/regua.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -422,17 +423,79 @@ void main() {
       expect(Regua.numeros(30), [5, 10, 15, 20, 25, 30]);
     });
 
-    test('o tempo do FimEstudo', () {
-      ResultadoEstudo com(Duration tempo) => ResultadoEstudo(
-        documento: 'd',
-        certas: 0,
-        total: 0,
-        xp: 0,
-        tempo: tempo,
-        temErros: false,
+    test('o resultado: o tempo e «Marrar as 2 que falhei»', () {
+      ResultadoEstudo com(Duration tempo) =>
+          ResultadoEstudo(documento: 'd', marcas: const [], tempo: tempo);
+      expect(com(const Duration(seconds: 20)).textoTempo, '1 minuto');
+      expect(
+        com(const Duration(minutes: 6, seconds: 10)).textoTempo,
+        '6 minutos',
       );
-      expect(com(const Duration(seconds: 20)).textoTempo, '1 min');
-      expect(com(const Duration(minutes: 6, seconds: 10)).textoTempo, '6 min');
+      expect(resultadoPng.textoMarrar, 'Marrar as 2 que falhei');
+      expect((resultadoPng.certas, resultadoPng.total), (8, 10));
+      expect(resultadoPng.falhadas.first.detalhe, 'Pergunta 3, página 3');
+    });
+
+    test('as ideias: os títulos da comparação', () {
+      CorrecaoAberta com(List<bool> ditas) => CorrecaoAberta(
+        certa: ditas.every((d) => d),
+        respostaModelo: 'm',
+        ideias: [for (final d in ditas) (texto: 'i', dita: d)],
+      );
+      expect(com([true, true]).titulo, 'Disseste as duas ideias.');
+      expect(com([true, false]).titulo, 'Faltou uma ideia.');
+      expect(com([false, false]).titulo, 'Ainda não é isto.');
+      expect(com([true, false, false]).titulo, 'Faltaram 2 ideias.');
+      expect(com([false, true]).aceite().certa, isTrue);
+    });
+
+    test('o gerador local: ideias ditas por palavras importantes', () async {
+      final gerador = GeradorLocal();
+      expect(
+        await gerador.ideiasDitas(
+          pergunta: membrana.enunciado,
+          ideias: membrana.ideias,
+          resposta: respostaMembrana,
+        ),
+        [true, true],
+      );
+      expect(
+        await gerador.ideiasDitas(
+          pergunta: membrana.enunciado,
+          ideias: membrana.ideias,
+          resposta: 'Separa a célula do exterior.',
+        ),
+        [true, false],
+      );
+    });
+
+    test('o excerto: os destaques sublinhados, sem se sobreporem', () {
+      final partes = partesSublinhadas(
+        const ExcertoDocumento(
+          texto: textoMembrana,
+          destaques: ['separa a célula do meio exterior', 'regula as trocas'],
+        ),
+      );
+      expect(partes.map((p) => p.text).join(), textoMembrana);
+      expect(
+        [
+          for (final p in partes)
+            if (p.style != null) p.text,
+        ],
+        ['separa a célula do meio exterior', 'regula as trocas'],
+      );
+    });
+
+    test('a figura: só com 600 píxeis e o círculo só com a posição', () {
+      expect(figuraCelula.mostrar, isTrue);
+      expect(figuraCelula.temCirculo, isTrue);
+      expect(
+        const FiguraPergunta(url: 'u', largura: 599, altura: 400).mostrar,
+        isFalse,
+      );
+      final lida = FiguraPergunta.deJson(figuraCelula.toJson())!;
+      expect((lida.x, lida.raio), (figuraCelula.x, figuraCelula.raio));
+      expect(FiguraPergunta.deJson({'url': 'u', 'largura': 900}), isNull);
     });
 
     test('a sessão: escolher, escrever, corrigir e saltar', () {
@@ -440,7 +503,7 @@ void main() {
       var sessao = SessaoEstudo(
         documento: doc,
         perguntas: doc.porResponder,
-        antes: doc.respondidas,
+        marcasAntes: const [true, true, true],
       );
       expect((sessao.numero, sessao.total), (4, 10));
       expect(sessao.atual.aberta, isTrue);
@@ -452,17 +515,75 @@ void main() {
       sessao = sessao.corrigirAberta(
         const CorrecaoAberta(certa: true, respostaModelo: 'm'),
       );
-      expect((sessao.certas, sessao.respondidas), (1, 1));
+      expect(sessao.resultados, [true]);
+      expect(sessao.marcas, [true, true, true, true]);
       expect(sessao.escrever('outra'), same(sessao));
+      // «É ofensiva»: a 5.ª sai e o total desce.
       sessao = sessao.seguinte().saltar();
-      expect(sessao.numero, 6);
+      expect((sessao.numero, sessao.total), (5, 9));
       sessao = sessao.escolher(2);
-      expect(sessao.escolhida, isNull, reason: 'a 6.ª é aberta');
-      final escolha = SessaoEstudo(
+      expect(sessao.escolhida, isNull, reason: 'a seguinte é aberta');
+    });
+
+    test('a que falhou volta uma vez no fim e não muda a nota', () {
+      final doc = documentoQuizDoc().paraCliente();
+      var sessao = SessaoEstudo(
         documento: doc,
-        perguntas: [doc.perguntas.first],
-      ).escolher(1).corrigir(const Correcao(escolhida: 1, indiceCerto: 0));
-      expect((escolha.certas, escolha.respondidas), (0, 1));
+        perguntas: doc.porResponder.take(2).toList(),
+      );
+      final primeira = sessao.atual;
+      sessao = sessao
+          .escolher(3)
+          .corrigir(
+            const CorrecaoEstudo(
+              correcao: Correcao(escolhida: 3, indiceCerto: 1),
+            ),
+          );
+      expect(sessao.perguntas, hasLength(3));
+      expect(sessao.perguntas.last, same(primeira));
+      expect(sessao.falhadas.single.numero, 1);
+      sessao = sessao
+          .seguinte()
+          .escolher(0)
+          .corrigir(
+            const CorrecaoEstudo(
+              correcao: Correcao(escolhida: 0, indiceCerto: 0),
+            ),
+          );
+      sessao = sessao.seguinte();
+      expect(sessao.repeticao, isTrue);
+      expect(sessao.numero, 2, reason: 'a contagem fica na última');
+      // Errar outra vez não a faz voltar nem muda a nota.
+      sessao = sessao
+          .escolher(3)
+          .corrigir(
+            const CorrecaoEstudo(
+              correcao: Correcao(escolhida: 3, indiceCerto: 1),
+            ),
+          );
+      expect(sessao.perguntas, hasLength(3));
+      expect(sessao.resultados, [false, true]);
+      expect(sessao.seguinte().terminada, isTrue);
+    });
+
+    test('«Não concordo»: conta como certa e já não volta', () {
+      final doc = documentoAberta().paraCliente();
+      var sessao = SessaoEstudo(
+        documento: doc,
+        perguntas: doc.porResponder.take(1).toList(),
+      );
+      sessao = sessao
+          .escrever('nada')
+          .corrigirAberta(
+            const CorrecaoAberta(certa: false, respostaModelo: 'm'),
+          );
+      expect(sessao.perguntas, hasLength(2));
+      sessao = sessao.discordar();
+      expect(sessao.correcaoAberta!.certa, isTrue);
+      expect(sessao.resultados, [true]);
+      expect(sessao.falhadas, isEmpty);
+      expect(sessao.perguntas, hasLength(1));
+      expect(sessao.seguinte().terminada, isTrue);
     });
   });
 }

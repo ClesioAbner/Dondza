@@ -22,17 +22,21 @@ Future<T?> abrirFolha<T>(
 
 /// Como [abrirFolha], mas quem chama desenha a [Folha]: serve quando o
 /// título muda com a folha aberta (Cria a tua conta ↔ Entra na tua conta).
+///
+/// [veu] escurece o que fica por trás; a folha da conta usa um mais leve,
+/// para a fotografia da Capa se ver.
 Future<T?> abrirFolhaCom<T>(
   BuildContext context,
-  Widget Function(BuildContext) folha,
-) {
+  Widget Function(BuildContext) folha, {
+  Color veu = CorExtra.veuFolha,
+}) {
   return showModalBottomSheet<T>(
     context: context,
     // Por cima de tudo, também da barra das abas (Consentimento, Enviar).
     useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Cor.fundo,
-    barrierColor: CorExtra.veuFolha,
+    barrierColor: veu,
     barrierLabel: 'Fechar',
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(Raio.folha)),

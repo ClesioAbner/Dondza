@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/dados_jogar.dart';
+import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
 /// A aba Jogar e as batalhas 1 contra 1 (etapa 6): a sequência de dias, a
@@ -62,23 +63,28 @@ void main() {
     const partida = PartidaDuelo(
       id: 'd',
       disciplina: 'mat',
-      adversario: Jogador(id: 'ad', nome: 'Adélia', iniciais: 'AD'),
+      adversario: Jogador(id: 'ne', nome: 'Nelson', iniciais: 'NE'),
       perguntas: [pergunta, pergunta],
     );
 
-    test('escolher → corrigir → seguinte soma os pontos dos dois', () {
-      final escolhida = partida.escolher(1);
-      expect(escolhida.escolhida, 1);
-      final corrigida = escolhida.corrigir(
+    test('tocar envia; à espera; corrigir soma e guarda os traços', () {
+      final enviada = partida.escolher(1);
+      expect(enviada.escolhida, 1);
+      expect(enviada.aEsperar, isTrue);
+      // Depois de enviar já não se troca.
+      expect(enviada.escolher(0).escolhida, 1);
+      final corrigida = enviada.corrigir(
         const RespostaDuelo(
           escolhida: 1,
           indiceCerto: 1,
           adversarioCerta: true,
         ),
       );
+      expect(corrigida.aEsperar, isFalse);
       expect((corrigida.pontosTu, corrigida.pontosAdversario), (1, 1));
-      // Depois de responder não se troca a escolha.
-      expect(corrigida.escolher(0).escolhida, 1);
+      expect(corrigida.marcasTu, [true]);
+      expect(corrigida.marcasAdversario, [true]);
+      expect(corrigida.erradas, isEmpty);
 
       final seguinte = corrigida.seguinte();
       expect(seguinte.indice, 1);
@@ -87,11 +93,11 @@ void main() {
       expect(seguinte.ultima, isTrue);
     });
 
-    test('sem responder não avança', () {
+    test('sem resposta corrigida não avança', () {
       expect(partida.escolher(0).seguinte().indice, 0);
     });
 
-    test('o tempo acabou conta como errada', () {
+    test('o tempo acabou conta como errada e entra no rever', () {
       final esgotada = partida.corrigir(
         const RespostaDuelo(
           escolhida: null,
@@ -101,62 +107,55 @@ void main() {
       );
       expect(esgotada.esgotada, isTrue);
       expect(esgotada.pontosTu, 0);
+      expect(esgotada.erradas.single.correcao.indiceCerto, 0);
     });
 
-    test('resultado e XP', () {
+    test('sem rede, as que faltam contam como erradas', () {
+      final acabada = partida.semRede();
+      expect(acabada.terminada, isTrue);
+      expect(acabada.marcasTu, [false, false]);
+    });
+
+    test('empate é empate', () {
       expect(ResultadoDuelo.de(6, 4), ResultadoDuelo.vitoria);
       expect(ResultadoDuelo.de(3, 5), ResultadoDuelo.derrota);
       expect(ResultadoDuelo.de(2, 2), ResultadoDuelo.empate);
-      expect(partidaPng(tu: 6, adversario: 4).xp, 60);
     });
   });
 
   group('TextosFimDuelo', () {
-    test('vitória, derrota e empate', () {
-      final vitoria = TextosFimDuelo.de(partidaPng(tu: 6, adversario: 4));
+    test('ganhaste, perdeste e empate, sem artigo no nome', () {
+      final vitoria = TextosFimDuelo.de(partidaPng(tu: 7, adversario: 5));
       expect(
-        (vitoria.titulo, vitoria.subtitulo, vitoria.mascote),
-        ('Ganhaste!', 'Por duas respostas. Boa batalha.', 'masc_festa.png'),
+        (vitoria.subtitulo, vitoria.titulo, vitoria.corpo, vitoria.principal),
+        ('Batalha com Nelson', 'Ganhaste!', '7 contra 5', 'Jogar outra vez'),
       );
-      final derrota = TextosFimDuelo.de(partidaPng(tu: 3, adversario: 4));
+      expect(vitoria.rever, isNull);
+      final derrota = TextosFimDuelo.de(partidaPng(tu: 5, adversario: 7));
       expect(
-        (derrota.titulo, derrota.subtitulo, derrota.mascote),
-        ('Perdeste', 'Por uma resposta. Pede a desforra.', 'masc_pensa.png'),
+        (derrota.titulo, derrota.corpo, derrota.principal),
+        ('Nelson ganhou', '5 contra 7', 'Quero desforra'),
       );
-      final empate = TextosFimDuelo.de(partidaPng(tu: 4, adversario: 4));
+      final empate = TextosFimDuelo.de(partidaPng(tu: 6, adversario: 6));
       expect(
-        (empate.titulo, empate.subtitulo, empate.mascote),
-        ('Empate!', 'Os dois com 4 certas. Joga a desforra.', 'masc_boa.png'),
-      );
-      expect(
-        TextosFimDuelo.de(partidaPng(tu: 7, adversario: 2)).subtitulo,
-        'Por 5 respostas. Boa batalha.',
+        (empate.titulo, empate.corpo, empate.principal),
+        ('Empate!', '6 contra 6', 'Desempatar'),
       );
     });
 
     test('contra o Dondo diz sempre que foi treino', () {
-      PartidaDuelo comDondo(int tu, int dondo) => PartidaDuelo(
-        id: 'd',
-        disciplina: FonteMistura.id,
-        adversario: Jogador.dondo,
-        perguntas: const [],
-        pontosTu: tu,
-        pontosAdversario: dondo,
-      );
-      final vitoria = TextosFimDuelo.de(comDondo(6, 4));
-      expect(
-        (vitoria.titulo, vitoria.subtitulo),
-        ('Ganhaste ao Dondo!', 'Foi um treino: não conta para a liga.'),
-      );
+      PartidaDuelo comDondo(int tu, int dondo) =>
+          partidaPng(tu: tu, adversario: dondo, contra: Jogador.dondo);
+      expect(TextosFimDuelo.de(comDondo(6, 4)).subtitulo, 'Treino com o Dondo');
       expect(TextosFimDuelo.de(comDondo(2, 5)).titulo, 'O Dondo ganhou');
-      expect(TextosFimDuelo.de(comDondo(3, 3)).titulo, 'Empate com o Dondo');
+      expect(TextosFimDuelo.de(comDondo(3, 3)).titulo, 'Empate!');
     });
   });
 
   group('RepositorioDuelosFalso', () {
     test('as perguntas chegam misturadas e sem a resposta certa', () async {
       final repo = duelosTeste();
-      final duelo = (await repo.comecar(encontroAdelia))!;
+      final duelo = (await repo.comecar(encontroMercia))!;
       expect(duelo.perguntas, hasLength(RegrasDuelo.perguntas));
       // PerguntaQuiz só tem enunciado e opções: a certa vem na resposta.
       final resposta = await repo.responder(
@@ -170,7 +169,7 @@ void main() {
 
     test('não aceita a mesma pergunta duas vezes', () async {
       final repo = duelosTeste();
-      final duelo = (await repo.comecar(encontroAdelia))!;
+      final duelo = (await repo.comecar(encontroMercia))!;
       final id = duelo.perguntas.first.id;
       await repo.responder(duelo.id, id, 0);
       expect(() => repo.responder(duelo.id, id, 1), throwsStateError);
@@ -192,13 +191,15 @@ void main() {
 
     test('a desforra é contra a mesma pessoa', () async {
       final repo = duelosTeste();
-      expect((await repo.procurar(contra: 'mk')).adversario.nome, 'Mário');
+      expect((await repo.procurar(contra: 'nl')).adversario.nome, 'Nelson');
+      // A desforra de um treino é outra vez com o Dondo.
+      expect((await repo.procurar(contra: 'dondo')).treino, isTrue);
     });
 
     test('se o adversário sai, começar dá nada (só uma vez)', () async {
       final repo = duelosTeste(adversarioSai: true);
-      expect(await repo.comecar(encontroAdelia), isNull);
-      expect(await repo.comecar(encontroAdelia), isNotNull);
+      expect(await repo.comecar(encontroMercia), isNull);
+      expect(await repo.comecar(encontroMercia), isNotNull);
     });
 
     test('o Dondo nunca sai e diz que é treino', () async {
@@ -229,12 +230,15 @@ void main() {
   });
 
   group('ControladorDuelo', () {
-    ProviderContainer container({double acerto = 0}) {
+    ProviderContainer container({
+      double acerto = 0,
+      RepositorioDuelos? duelos,
+    }) {
       final c = ProviderContainer(
         overrides: [
           relogioProvider.overrideWithValue(() => agoraTeste),
           repositorioDuelosProvider.overrideWithValue(
-            duelosTeste(acerto: acerto),
+            duelos ?? duelosTeste(acerto: acerto),
           ),
           repositorioRegistoProvider.overrideWithValue(
             RepositorioRegistoMemoria(const []),
@@ -248,11 +252,10 @@ void main() {
     test('uma batalha inteira conta as respostas do dia', () async {
       final c = container(acerto: 1);
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(encontroAdelia);
+      await controlador.comecar(encontroMercia);
       for (var i = 0; i < RegrasDuelo.perguntas; i++) {
-        // «x = 4» é a certa das perguntas do PNG.
-        controlador.escolher(i.isEven ? 1 : 0);
-        await controlador.verificar();
+        // «x = 4» é a certa das perguntas do PNG. Sem esperar 1,5 s.
+        await controlador.responder(i.isEven ? 1 : 0);
         controlador.seguinte();
       }
       final partida = c.read(controladorDueloProvider)!;
@@ -266,32 +269,85 @@ void main() {
       expect(partida.resultado, ResultadoDuelo.derrota);
     });
 
-    test('sem escolha, «Verificar» não manda nada', () async {
+    test('um segundo toque não manda outra resposta', () async {
       final c = container();
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(encontroAdelia);
-      await controlador.verificar();
-      expect(c.read(controladorDueloProvider)!.respondida, isFalse);
+      await controlador.comecar(encontroMercia);
+      final primeira = controlador.responder(1);
+      await controlador.responder(0);
+      await primeira;
+      final partida = c.read(controladorDueloProvider)!;
+      expect(partida.resposta!.escolhida, 1);
+      expect(partida.marcasTu, hasLength(1));
+    });
+
+    // Num testWidgets, para o relógio ser falso.
+    testWidgets('depois de 1,5 s segue sozinho para a seguinte', (
+      tester,
+    ) async {
+      final c = container();
+      final controlador = c.read(controladorDueloProvider.notifier);
+      await controlador.comecar(encontroMercia);
+      await controlador.responder(1);
+      expect(c.read(controladorDueloProvider)!.respondida, isTrue);
+      await tester.pump(const Duration(milliseconds: 1400));
+      expect(c.read(controladorDueloProvider)!.indice, 0);
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(c.read(controladorDueloProvider)!.indice, 1);
     });
 
     test('o tempo a acabar conta como errada', () async {
       final c = container();
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(encontroAdelia);
-      controlador.escolher(1);
+      await controlador.comecar(encontroMercia);
       await controlador.esgotar();
       final partida = c.read(controladorDueloProvider)!;
       expect(partida.esgotada, isTrue);
       expect(partida.pontosTu, 0);
     });
 
-    test('sair a meio esquece a batalha', () async {
-      final c = container();
+    test('sair a meio conta como derrota e esquece a batalha', () async {
+      final duelos = duelosTeste();
+      final c = container(duelos: duelos);
       final controlador = c.read(controladorDueloProvider.notifier);
-      await controlador.comecar(encontroAdelia);
+      await controlador.comecar(encontroMercia);
       controlador.sair();
+      await Future<void>.delayed(Duration.zero);
       expect(c.read(controladorDueloProvider), isNull);
       expect(c.read(registoProvider), isEmpty);
+      expect(duelos.desistencias, 1);
+    });
+
+    testWidgets('sem rede, tenta 15 s e depois as que faltam contam erradas', (
+      tester,
+    ) async {
+      final duelos = _DuelosSemRede();
+      final c = container(duelos: duelos);
+      final controlador = c.read(controladorDueloProvider.notifier);
+      await controlador.comecar(encontroMercia);
+      final resposta = controlador.responder(1);
+      await tester.pump(const Duration(seconds: 14));
+      expect(c.read(controladorDueloProvider)!.terminada, isFalse);
+      await tester.pump(const Duration(seconds: 2));
+      await resposta;
+      final partida = c.read(controladorDueloProvider)!;
+      expect(partida.terminada, isTrue);
+      expect(partida.pontosTu, 0);
+      // A primeira tentativa e mais cinco, de 3 em 3 segundos.
+      expect(duelos.tentativas, 6);
     });
   });
+}
+
+/// Começa bem e depois a rede cai: todas as respostas falham.
+class _DuelosSemRede extends RepositorioDuelosFalso {
+  _DuelosSemRede() : super(quiz: RepositorioQuizPng(), espera: Duration.zero);
+
+  var tentativas = 0;
+
+  @override
+  Future<RespostaDuelo> responder(String d, String p, int? e) async {
+    tentativas++;
+    throw Exception('sem rede');
+  }
 }

@@ -149,6 +149,13 @@ class _GeradorLento implements GeradorPerguntas {
     required String modelo,
     required String resposta,
   }) async => true;
+
+  @override
+  Future<List<bool>> ideiasDitas({
+    required String pergunta,
+    required List<String> ideias,
+    required String resposta,
+  }) async => [for (final _ in ideias) true];
 }
 
 /// Um repositório que diz o progresso, como fará o servidor.

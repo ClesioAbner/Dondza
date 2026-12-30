@@ -13,7 +13,10 @@ import 'domain/sala.dart';
 /// («Mudar o jogo»). Enquanto a sala abre, a roda; se falhar, o erro e
 /// «Tentar outra vez».
 class EcraCriarSala extends ConsumerStatefulWidget {
-  const EcraCriarSala({super.key});
+  const EcraCriarSala({super.key, this.config = const ConfigSala()});
+
+  /// O jogo da sala nova (das Bandeiras, já «10 bandeiras»).
+  final ConfigSala config;
 
   @override
   ConsumerState<EcraCriarSala> createState() => _EstadoCriarSala();
@@ -33,7 +36,7 @@ class _EstadoCriarSala extends ConsumerState<EcraCriarSala> {
     try {
       final sala = await ref
           .read(repositorioSalasProvider)
-          .criar(const ConfigSala());
+          .criar(widget.config);
       // Voltar da Sala leva a quem a abriu (Jogar ou Início), não aqui.
       if (mounted) context.pushReplacement(Rotas.sala(sala.codigo));
     } on Object {

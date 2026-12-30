@@ -20,7 +20,8 @@ class PainelCorreccao extends StatelessWidget {
     required this.texto,
     required this.botao,
     required this.onBotao,
-    required this.onErro,
+    this.onErro,
+    this.anexo,
   });
 
   /// Pinta o [titulo] de verde (certa) ou de vermelho (errada).
@@ -36,8 +37,15 @@ class PainelCorreccao extends StatelessWidget {
   final String botao;
   final VoidCallback onBotao;
 
-  /// A bandeirinha: abre «O que se passa com esta pergunta?».
-  final VoidCallback onErro;
+  /// A bandeirinha: abre «O que se passa com esta pergunta?». Sem ela
+  /// (as Bandeiras), não aparece.
+  final VoidCallback? onErro;
+
+  /// Por baixo do texto: na sessão de estudo, o pedaço do documento.
+  final Widget? anexo;
+
+  /// O painel nunca passa de 3/4 do ecrã.
+  static const _alturaMaxima = 0.75;
 
   static const _titulo = TextStyle(
     fontFamily: Letra.familia,
@@ -69,50 +77,71 @@ class PainelCorreccao extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 24, Margem.ecra, 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Semantics(
-                      liveRegion: true,
-                      header: true,
-                      child: Text(
-                        titulo,
-                        style: _titulo.copyWith(
-                          color: certa ? Cor.verde : Cor.perigo,
+          // Com a letra grande, o texto desliza e o botão fica à vista.
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * _alturaMaxima,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Semantics(
+                                liveRegion: true,
+                                header: true,
+                                child: Text(
+                                  titulo,
+                                  style: _titulo.copyWith(
+                                    color: certa ? Cor.verde : Cor.perigo,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            // O alvo de 48 sai da linha do título, sem a fazer
+                            // crescer.
+                            if (onErro case final onErro?)
+                              SizedBox(
+                                width: Altura.toque - 12,
+                                height: 32,
+                                child: OverflowBox(
+                                  maxWidth: Altura.toque,
+                                  maxHeight: Altura.toque,
+                                  alignment: Alignment.centerLeft,
+                                  child: BotaoIcone(
+                                    icone: Icones.bandeira,
+                                    rotulo: 'Há um erro nesta pergunta',
+                                    cor: Cor.textoSecundario,
+                                    onTap: onErro,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
-                      ),
+                        if (texto.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(texto, style: _texto),
+                        ],
+                        if (anexo case final anexo?) ...[
+                          const SizedBox(height: 18),
+                          anexo,
+                        ],
+                      ],
                     ),
                   ),
-                  // O alvo de 48 sai da linha do título, sem a fazer
-                  // crescer.
-                  SizedBox(
-                    width: Altura.toque - 12,
-                    height: 32,
-                    child: OverflowBox(
-                      maxWidth: Altura.toque,
-                      maxHeight: Altura.toque,
-                      alignment: Alignment.centerLeft,
-                      child: BotaoIcone(
-                        icone: Icones.bandeira,
-                        rotulo: 'Há um erro nesta pergunta',
-                        cor: Cor.textoSecundario,
-                        onTap: onErro,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              if (texto.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(texto, style: _texto),
+                ),
+                const SizedBox(height: 22),
+                Botao(botao, onTap: onBotao),
               ],
-              const SizedBox(height: 22),
-              Botao(botao, onTap: onBotao),
-            ],
+            ),
           ),
         ),
       ),

@@ -16,6 +16,7 @@ class Tocavel extends StatefulWidget {
     required this.onTap,
     this.rotulo,
     this.escolhido,
+    this.onLongPress,
   });
 
   final Widget child;
@@ -29,6 +30,9 @@ class Tocavel extends StatefulWidget {
 
   /// Para opções e abas que podem estar escolhidas.
   final bool? escolhido;
+
+  /// Carregar demoradamente (as opções de um amigo).
+  final VoidCallback? onLongPress;
 
   /// Se o dedo está em cima do [Tocavel] mais próximo (para escurecer).
   static bool premido(BuildContext context) =>
@@ -67,9 +71,11 @@ class _EstadoTocavel extends State<Tocavel> {
       // Com [rotulo], o que está dentro (o GestureDetector incluído) sai da
       // semântica: o toque do leitor de ecrã tem de vir daqui.
       onTap: ativo ? _tocar : null,
+      onLongPress: widget.onLongPress,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: ativo ? _tocar : null,
+        onLongPress: widget.onLongPress,
         onTapDown: ativo ? (_) => _premir(true) : null,
         onTapUp: ativo ? (_) => _premir(false) : null,
         onTapCancel: () => _premir(false),

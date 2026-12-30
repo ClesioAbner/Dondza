@@ -17,15 +17,29 @@ extension AcoesConta on WidgetRef {
   /// Início; sem ela, o nome vem da rede social e segue para o Nome, onde
   /// se confirma.
   Future<void> entrarComRede(BuildContext context, RedeSocial rede) async {
+    final perfil = await perguntarRede(rede);
+    if (context.mounted) seguirRede(context, rede, perfil);
+  }
+
+  /// A primeira metade de [entrarComRede], com a folha ainda aberta: pergunta
+  /// à rede quem é a pessoa. Devolve o perfil se já tem conta; se não tem,
+  /// guarda o nome da rede no rascunho e devolve `null`.
+  Future<Perfil?> perguntarRede(RedeSocial rede) async {
     final perfil = await _repositorio.procurarPorRede(rede);
-    if (!context.mounted) return;
-    if (perfil != null) {
-      entrar(context, perfil, rede.forma);
-      return;
-    }
+    if (perfil != null) return perfil;
     final social = await _repositorio.perfilDaRede(rede);
     read(rascunhoContaProvider.notifier).comRedeSocial(social, rede.forma);
-    if (context.mounted) context.push(Rotas.nome).ignore();
+    return null;
+  }
+
+  /// A segunda metade: com [perfil] entra no Início; sem ele, segue para
+  /// o Nome.
+  void seguirRede(BuildContext context, RedeSocial rede, Perfil? perfil) {
+    if (perfil != null) {
+      entrar(context, perfil, rede.forma);
+    } else {
+      context.push(Rotas.nome).ignore();
+    }
   }
 
   /// Entra com uma conta que já existia, pela [forma] escolhida agora.

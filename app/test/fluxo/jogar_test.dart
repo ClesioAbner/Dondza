@@ -1,6 +1,4 @@
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/features/disciplinas/domain/fonte_ronda.dart';
-import 'package:dondza/features/disciplinas/quiz_screen.dart';
 import 'package:dondza/features/jogar/amigo_screen.dart';
 import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/domain/duelo.dart';
@@ -9,6 +7,7 @@ import 'package:dondza/features/jogar/encontramos_screen.dart';
 import 'package:dondza/features/jogar/fim_duelo_screen.dart';
 import 'package:dondza/features/jogar/jogar_screen.dart';
 import 'package:dondza/features/jogar/procurar_screen.dart';
+import 'package:dondza/features/salas/entrar_sala_screen.dart';
 import 'package:dondza/features/salas/jogo_grupo_screen.dart';
 import 'package:dondza/features/salas/sala_screen.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -75,11 +74,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
   }
 
-  /// Responde à pergunta do Duelo com [opcao] e continua.
+  /// Toca em [opcao] (vai logo) e espera os 1,5 s da certa à vista.
   Future<void> responder(WidgetTester tester, String opcao) async {
     await tocar(tester, opcao);
-    await tocar(tester, 'Verificar');
-    await tocar(tester, 'Continuar');
+    await tester.pump(RegrasDuelo.mostrarCerta);
+    await esperar(tester);
   }
 
   group('Batalha rápida', () {
@@ -98,28 +97,27 @@ void main() {
 
         await contagem(tester);
         expect(find.byType(EcraDuelo), findsOneWidget);
-        expect(find.text('15 s'), findsOneWidget);
-
-        // Sem escolha, «Verificar» não faz nada.
-        await tocar(tester, 'Verificar');
-        expect(find.text('Continuar'), findsNothing);
+        expect(find.bySemanticsLabel('15 segundos'), findsOneWidget);
+        expect(find.text('Pergunta 1 de 10'), findsOneWidget);
+        // Não há «Confirmar» nem «Verificar»: tocar envia.
+        expect(find.text('Verificar'), findsNothing);
 
         await tocar(tester, 'x = 2');
-        await tocar(tester, 'Verificar');
-        expect(
-          find.bySemanticsLabel(RegExp('x = 4, resposta certa')),
-          findsOneWidget,
-        );
-        await tocar(tester, 'Continuar');
+        expect(find.bySemanticsLabel(RegExp('x = 4, certa')), findsOneWidget);
+        expect(find.bySemanticsLabel(RegExp('x = 2, errada')), findsOneWidget);
+        // A certa fica 1,5 s à vista e segue sozinho.
+        await tester.pump(RegrasDuelo.mostrarCerta);
+        await esperar(tester);
+        expect(find.text('Pergunta 2 de 10'), findsOneWidget);
         for (var i = 1; i < RegrasDuelo.perguntas; i++) {
           await responder(tester, 'x = 4');
         }
 
         expect(find.byType(EcraFimDuelo), findsOneWidget);
+        expect(find.text('Batalha com Mércia'), findsOneWidget);
         expect(find.text('Ganhaste!'), findsOneWidget);
-        expect(find.text('Por 9 respostas. Boa batalha.'), findsOneWidget);
-        expect(find.text('+90'), findsOneWidget);
-        expect(find.text('Desforra'), findsOneWidget);
+        expect(find.text('9 contra 0'), findsOneWidget);
+        expect(find.text('Jogar outra vez'), findsOneWidget);
 
         await tocar(tester, 'Voltar a Jogar');
         expect(find.byType(EcraJogar), findsOneWidget);
@@ -148,11 +146,12 @@ void main() {
 
       // Ninguém apareceu: o Dondo, sempre dito como treino.
       expect(find.byType(EcraEncontramos), findsOneWidget);
-      expect(find.text('Jogas comigo!'), findsOneWidget);
+      expect(find.text('Jogas com o Dondo'), findsOneWidget);
       expect(find.text('Só para treinar'), findsOneWidget);
+      expect(find.text('Treino'), findsOneWidget);
       await contagem(tester);
       expect(find.byType(EcraDuelo), findsOneWidget);
-      expect(find.text('DO'), findsOneWidget);
+      expect(find.text('Dondo'), findsOneWidget);
     });
 
     testWidgets('Cancelar sai da fila e volta a Jogar', (tester) async {
@@ -191,7 +190,7 @@ void main() {
         espera: const Duration(seconds: 2),
         adversarioSai: true,
       );
-      await encontrar(tester, encontroAdelia, duelos: duelos);
+      await encontrar(tester, encontroMercia, duelos: duelos);
       await esperar(tester);
       expect(find.byType(EcraProcurar), findsOneWidget);
       expect(find.text('A pessoa saiu. Vamos procurar outra.'), findsOneWidget);
@@ -203,28 +202,61 @@ void main() {
       expect(find.byType(EcraDuelo), findsOneWidget);
     });
 
-    testWidgets('o tempo acaba: conta como errada', (tester) async {
-      await encontrar(tester, encontroAdelia);
+    testWidgets('o tempo acaba: conta como errada e segue', (tester) async {
+      await encontrar(tester, encontroMercia);
       await contagem(tester);
       await tester.pump(const Duration(seconds: RegrasDuelo.segundos));
-      await esperar(tester);
+      await tester.pump();
+      await tester.pump();
       expect(find.text('O tempo acabou.'), findsOneWidget);
-      expect(find.text('Continuar'), findsOneWidget);
-      // O relógio pára.
-      await tester.pump(const Duration(seconds: 5));
-      expect(find.text('0 s'), findsOneWidget);
+      await tester.pump(RegrasDuelo.mostrarCerta);
+      await esperar(tester);
+      expect(find.text('Pergunta 2 de 10'), findsOneWidget);
     });
 
-    testWidgets('× a meio volta a Jogar', (tester) async {
-      await encontrar(tester, encontroAdelia);
+    testWidgets('à espera do adversário: «À espera de Mércia...»', (
+      tester,
+    ) async {
+      await encontrar(
+        tester,
+        encontroMercia,
+        duelos: duelosTeste(esperaAdversario: const Duration(seconds: 3)),
+      );
+      await contagem(tester);
+      await tester.tap(find.text('x = 4'));
+      await tester.pump();
+      expect(find.text('À espera de Mércia...'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('x = 4, escolhida')), findsOneWidget);
+      // Outro toque já não muda nada.
+      await tester.tap(find.text('x = 2'));
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pump();
+      expect(find.text('À espera de Mércia...'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp('x = 4, certa')), findsOneWidget);
+    });
+
+    testWidgets('voltar a meio pergunta; «Sair» perde e volta a Jogar', (
+      tester,
+    ) async {
+      final duelos = duelosTeste();
+      await encontrar(tester, encontroMercia, duelos: duelos);
       await contagem(tester);
       await responder(tester, 'x = 4');
-      await tester.tap(find.bySemanticsLabel('Sair'));
+      await tester.binding.handlePopRoute();
       await esperar(tester);
+      expect(find.text('Queres sair da batalha?'), findsOneWidget);
+      expect(find.text('Se saíres agora, Mércia ganha.'), findsOneWidget);
+      // «Continuar a jogar» fica na batalha.
+      await tocar(tester, 'Continuar a jogar');
+      expect(find.byType(EcraDuelo), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await esperar(tester);
+      await tocar(tester, 'Sair');
       expect(find.byType(EcraJogar), findsOneWidget);
+      expect(duelos.desistencias, 1);
     });
 
-    testWidgets('a VitoriaB pede a desforra contra a mesma pessoa', (
+    testWidgets('perdeste: «Quero desforra» chama a mesma pessoa', (
       tester,
     ) async {
       await abrir(
@@ -235,13 +267,45 @@ void main() {
           ...comPartida(partidaPng(tu: 2, adversario: 3)),
         ],
       );
-      expect(find.text('Perdeste'), findsOneWidget);
-      await tocar(tester, 'Desforra');
+      expect(find.text('Nelson ganhou'), findsOneWidget);
+      expect(find.text('2 contra 3'), findsOneWidget);
+      await tocar(tester, 'Quero desforra');
       expect(find.byType(EcraEncontramos), findsOneWidget);
-      expect(find.text('Adélia'), findsOneWidget);
+      expect(find.text('Nelson'), findsOneWidget);
       await contagem(tester);
       expect(find.byType(EcraDuelo), findsOneWidget);
-      expect(find.text('AD'), findsOneWidget);
+      expect(find.text('Nelson'), findsOneWidget);
+    });
+
+    testWidgets('perdeste: «Rever as que falhei» mostra a certa', (
+      tester,
+    ) async {
+      await encontrar(tester, encontroMercia, duelos: duelosTeste(acerto: 1));
+      await contagem(tester);
+      for (var i = 0; i < RegrasDuelo.perguntas; i++) {
+        await responder(tester, i < 2 ? 'x = 2' : 'x = 4');
+      }
+      expect(find.text('Mércia ganhou'), findsOneWidget);
+      await tocar(tester, 'Rever as 2 que falhei');
+      expect(find.text('1 de 2'), findsOneWidget);
+      expect(find.text('Era x = 4.'), findsOneWidget);
+      await tocar(tester, 'Próxima');
+      await tocar(tester, 'Voltar ao resultado');
+      expect(find.byType(EcraFimDuelo), findsOneWidget);
+    });
+
+    testWidgets('empate: «Desempatar»', (tester) async {
+      await abrir(
+        tester,
+        Rotas.fimDuelo,
+        extra: [
+          ...comDuelos(DuelosParados()),
+          ...comPartida(partidaPng(tu: 6, adversario: 6)),
+        ],
+      );
+      expect(find.text('Empate!'), findsOneWidget);
+      expect(find.text('Desempatar'), findsOneWidget);
+      expect(find.text('Voltar a Jogar'), findsOneWidget);
     });
 
     testWidgets('contra o Dondo: treino e «Jogar outra vez»', (tester) async {
@@ -251,23 +315,12 @@ void main() {
         extra: [
           ...comDuelos(DuelosParados()),
           ...comPartida(
-            const PartidaDuelo(
-              id: 'treino',
-              disciplina: FonteMistura.id,
-              adversario: Jogador.dondo,
-              perguntas: [],
-              pontosTu: 6,
-              pontosAdversario: 4,
-            ),
+            partidaPng(tu: 6, adversario: 4, contra: Jogador.dondo),
           ),
         ],
       );
-      expect(find.text('Ganhaste ao Dondo!'), findsOneWidget);
-      expect(
-        find.text('Foi um treino: não conta para a liga.'),
-        findsOneWidget,
-      );
-      expect(find.text('Desforra'), findsNothing);
+      expect(find.text('Treino com o Dondo'), findsOneWidget);
+      expect(find.text('Ganhaste!'), findsOneWidget);
       await tocar(tester, 'Jogar outra vez');
       expect(find.byType(EcraProcurar), findsOneWidget);
     });
@@ -289,40 +342,6 @@ void main() {
       await tocar(tester, 'Com um amigo');
       await settleImages(tester);
       expect(find.byType(EcraDesafiarAmigo), findsOneWidget);
-    });
-
-    testWidgets('Sozinho → 5 de Português → «Treino guardado»', (tester) async {
-      await abrir(tester, Rotas.jogar, extra: comDuelos(duelosTeste()));
-      await tocar(tester, 'Sozinho');
-      expect(find.text('Treino rápido'), findsOneWidget);
-      await tocar(tester, 'Português');
-      await tocar(tester, '5');
-      await tocar(tester, 'Começar treino');
-      await settleImages(tester);
-      expect(find.byType(EcraQuiz), findsOneWidget);
-
-      for (var i = 0; i < 5; i++) {
-        await tocar(tester, '1962');
-        await tocar(tester, 'Verificar');
-        await tocar(tester, 'Continuar');
-      }
-      expect(find.text('Ronda concluída!'), findsOneWidget);
-      await tocar(tester, 'Voltar');
-
-      expect(find.byType(EcraJogar), findsOneWidget);
-      expect(find.text('Treino guardado: +50 XP'), findsOneWidget);
-      // O aviso sai sozinho (3 s).
-      await settleImages(tester);
-      expect(find.text('Treino guardado: +50 XP'), findsNothing);
-    });
-
-    testWidgets('fechar a folha do treino não começa nada', (tester) async {
-      await abrir(tester, Rotas.jogar);
-      await tocar(tester, 'Sozinho');
-      await tester.tap(find.bySemanticsLabel('Fechar').last);
-      await esperar(tester);
-      expect(find.text('Treino rápido'), findsNothing);
-      expect(find.byType(EcraQuiz), findsNothing);
     });
 
     testWidgets('«Tirar dúvidas» ainda não abre', (tester) async {
@@ -347,11 +366,10 @@ void main() {
         extra: comSalas(salasTeste(abertas: true)),
       );
       await tocar(tester, 'Entrar numa sala');
-      expect(find.byType(EditableText), findsOneWidget);
+      expect(find.byType(EcraEntrarSala), findsOneWidget);
+      // Entra sozinho ao 6.º algarismo.
       await tester.enterText(find.byType(EditableText), codigoPng);
-      // O botão só se activa no frame seguinte.
-      await tester.pump();
-      await tocar(tester, 'Entrar');
+      await esperar(tester);
       // Quem criou a sala começa: o jogo abre sozinho.
       await esperar(tester);
       await esperar(tester);
@@ -374,13 +392,6 @@ void main() {
           .clearTextScaleFactorTestValue,
     );
 
-    testWidgets('a folha do treino', (tester) async {
-      await abrir(tester, Rotas.jogar);
-      await tocar(tester, 'Sozinho');
-      expect(find.text('Começar treino'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
     testWidgets('À procura', (tester) async {
       await abrir(tester, Rotas.procurar(), extra: comDuelos(DuelosParados()));
       expect(find.text('Cancelar'), findsOneWidget);
@@ -389,7 +400,7 @@ void main() {
 
     testWidgets('Encontrámos, com o Dondo', (tester) async {
       await encontrar(tester, encontroDondo, duelos: DuelosParados());
-      expect(find.text('Jogas comigo!'), findsOneWidget);
+      expect(find.text('Jogas com o Dondo'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

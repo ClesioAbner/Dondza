@@ -3,31 +3,64 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/relogio.dart';
 import '../domain/amigo.dart';
+import '../domain/desafio.dart';
 import '../domain/jogador.dart';
 
-/// Os amigos e os desafios. Sem servidor por agora: [RepositorioAmigosFalso].
+/// Os amigos, os desafios e o que se faz a uma pessoa (tirar, bloquear,
+/// denunciar). Sem servidor por agora: [RepositorioAmigosFalso].
+///
+/// Só há duas formas de fazer amigos, e nenhuma tem pedidos por aprovar:
+/// abrir o link de «Convidar» e jogar na mesma sala. Quem se cruzou numa
+/// batalha rápida não fica.
 abstract interface class RepositorioAmigos {
   /// Os amigos, com a última batalha de cada um.
   Future<List<Amigo>> amigos();
 
   /// Manda o desafio com a [frase] (uma das frases prontas). O servidor
-  /// manda a notificação; se o amigo não estiver ligado, o desafio espera
-  /// [esperaDesafio]. Devolve se o amigo está ligado agora.
-  Future<bool> desafiar(Amigo amigo, String frase);
+  /// manda a notificação. Se o amigo não estiver ligado, o desafio espera
+  /// [RegrasDesafio.espera] e quem mandou joga já as 10 perguntas.
+  Future<Desafio> desafiar(Amigo amigo, String frase);
+
+  /// Os desafios por responder, o mais antigo primeiro.
+  Future<List<Desafio>> recebidos();
+
+  /// «Agora não»: recusa sem avisar o outro.
+  Future<void> recusar(String desafio);
+
+  /// «Tirar dos amigos»: vale para os dois lados e impede novos desafios.
+  Future<void> tirar(String pessoa);
+
+  /// «Bloquear»: essa pessoa deixa de te encontrar, desafiar e entrar nas
+  /// tuas salas.
+  Future<void> bloquear(String pessoa);
+
+  /// «Denunciar nome ou fotografia»: o caso vai para o painel do admin.
+  Future<void> denunciar(String pessoa);
 }
 
-/// Quanto tempo um desafio espera por um amigo que não está ligado.
-const esperaDesafio = Duration(hours: 24);
-
-/// Sem servidor: quatro amigos de exemplo.
+/// Sem servidor: quatro amigos de exemplo e nenhum ligado.
 class RepositorioAmigosFalso implements RepositorioAmigos {
-  RepositorioAmigosFalso({List<Amigo>? amigos}) : _amigos = amigos ?? exemplo;
+  RepositorioAmigosFalso({
+    List<Amigo>? amigos,
+    List<Desafio> recebidos = const [],
+    DateTime Function()? relogio,
+  }) : _amigos = [...(amigos ?? exemplo)],
+       _recebidos = [...recebidos],
+       _relogio = relogio ?? DateTime.now;
 
   final List<Amigo> _amigos;
+  final List<Desafio> _recebidos;
+  final DateTime Function() _relogio;
 
-  /// Os desafios mandados (para os testes).
+  /// O que se mandou e fez (para os testes).
   final enviados = <({String amigo, String frase})>[];
+  final recusados = <String>[];
+  final bloqueados = <String>[];
+  final denunciados = <String>[];
+
+  var _contador = 0;
 
   static const exemplo = [
     Amigo(
@@ -48,18 +81,79 @@ class RepositorioAmigosFalso implements RepositorioAmigos {
   ];
 
   @override
-  Future<List<Amigo>> amigos() async => _amigos;
+  Future<List<Amigo>> amigos() async => List.unmodifiable(_amigos);
 
   @override
-  Future<bool> desafiar(Amigo amigo, String frase) async {
+  Future<Desafio> desafiar(Amigo amigo, String frase) async {
     enviados.add((amigo: amigo.jogador.id, frase: frase));
     // Sem servidor, ninguém está ligado: o desafio fica à espera.
-    return false;
+    return Desafio(
+      id: 'desafio-${++_contador}',
+      amigo: amigo.jogador,
+      frase: frase,
+      prazo: _relogio().add(RegrasDesafio.espera),
+    );
   }
+
+  @override
+  Future<List<Desafio>> recebidos() async => List.unmodifiable(_recebidos);
+
+  @override
+  Future<void> recusar(String desafio) async {
+    recusados.add(desafio);
+    _recebidos.removeWhere((d) => d.id == desafio);
+  }
+
+  @override
+  Future<void> tirar(String pessoa) async =>
+      _amigos.removeWhere((a) => a.jogador.id == pessoa);
+
+  @override
+  Future<void> bloquear(String pessoa) async {
+    bloqueados.add(pessoa);
+    await tirar(pessoa);
+    _recebidos.removeWhere((d) => d.amigo.id == pessoa);
+  }
+
+  @override
+  Future<void> denunciar(String pessoa) async => denunciados.add(pessoa);
 }
 
 final repositorioAmigosProvider = Provider<RepositorioAmigos>(
-  (_) => RepositorioAmigosFalso(),
+  (ref) => RepositorioAmigosFalso(relogio: ref.watch(relogioProvider)),
+);
+
+/// Os desafios por responder: o primeiro abre por cima de Jogar.
+final desafiosRecebidosProvider = FutureProvider.autoDispose<List<Desafio>>(
+  (ref) => ref.watch(repositorioAmigosProvider).recebidos(),
+  retry: (_, _) => null,
+);
+
+/// Os desafios recebidos que já se abriram por cima de Jogar: o × fecha
+/// sem recusar, e o mesmo desafio não volta a abrir sozinho.
+class ControladorDesafiosVistos extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+
+  void ver(String desafio) => state = {...state, desafio};
+}
+
+final desafiosVistosProvider =
+    NotifierProvider<ControladorDesafiosVistos, Set<String>>(
+      ControladorDesafiosVistos.new,
+    );
+
+/// As pessoas que denunciaste: a fotografia delas fica logo escondida
+/// para ti.
+class ControladorEscondidas extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+
+  void esconder(String pessoa) => state = {...state, pessoa};
+}
+
+final escondidasProvider = NotifierProvider<ControladorEscondidas, Set<String>>(
+  ControladorEscondidas.new,
 );
 
 /// Os amigos, já com quem te ganhou primeiro.

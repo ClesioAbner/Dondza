@@ -3,10 +3,11 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../bandeiras/data/banco_bandeiras.dart';
+import '../../bandeiras/domain/bandeiras.dart';
 import '../../disciplinas/data/repositorio_quiz.dart';
 import '../../disciplinas/domain/fonte_ronda.dart';
 import '../../disciplinas/domain/pergunta_quiz.dart';
-import '../../jogar/data/repositorio_duelos.dart';
 import '../../jogar/domain/jogador.dart';
 import '../domain/cultura.dart';
 import '../domain/jogo_grupo.dart';
@@ -81,8 +82,10 @@ class RepositorioSalasFalso implements RepositorioSalas {
     List<Sala>? abertas,
     this._novoCodigo,
     RepositorioBandeiras? bandeiras,
+    BancoBandeiras? bancoBandeiras,
   }) : _sorte = sorte ?? Random(),
-       _bandeiras = bandeiras ?? RepositorioBandeirasLocal(sorte: sorte) {
+       _bandeiras = bandeiras ?? RepositorioBandeirasLocal(sorte: sorte),
+       _bancoBandeiras = bancoBandeiras ?? BancoBandeirasLocal() {
     // Por omissão, a sala do PNG do Codigo_Sala: a Adélia à espera, com o
     // Mário.
     for (final sala in abertas ?? [exemplo]) {
@@ -91,6 +94,10 @@ class RepositorioSalasFalso implements RepositorioSalas {
   }
 
   final RepositorioQuiz _quiz;
+  final BancoBandeiras _bancoBandeiras;
+
+  /// A certa de cada bandeira da sala em jogo (do lado do «servidor»).
+  final _chaveBandeiras = <String, int>{};
   final RepositorioBandeiras _bandeiras;
   final Random _sorte;
   final Duration chegada;
@@ -100,7 +107,30 @@ class RepositorioSalasFalso implements RepositorioSalas {
   /// acaso.
   final String Function()? _novoCodigo;
 
-  static const _adversarios = RepositorioDuelosFalso.adversarios;
+  /// Os colegas de exemplo das salas (os da batalha são outros).
+  static const adversarios = [
+    Jogador(
+      id: 'ad',
+      nome: 'Adélia',
+      iniciais: 'AD',
+      nivel: 'Iniciante',
+      vitorias: 9,
+    ),
+    Jogador(
+      id: 'mk',
+      nome: 'Mário',
+      iniciais: 'MK',
+      nivel: 'Iniciante',
+      vitorias: 14,
+    ),
+    Jogador(
+      id: 'ne',
+      nome: 'Neusa',
+      iniciais: 'NE',
+      nivel: 'Médio',
+      vitorias: 21,
+    ),
+  ];
 
   /// Os colegas que entram nas salas que crias, por esta ordem (os nomes
   /// das imagens).
@@ -120,8 +150,8 @@ class RepositorioSalasFalso implements RepositorioSalas {
   static final exemplo = Sala(
     codigo: '482915',
     config: const ConfigSala(),
-    anfitriao: _adversarios[0],
-    jogadores: [_adversarios[0], _adversarios[1]],
+    anfitriao: adversarios[0],
+    jogadores: [adversarios[0], adversarios[1]],
   );
 
   final _salas = <String, _SalaViva>{};
@@ -246,23 +276,26 @@ class RepositorioSalasFalso implements RepositorioSalas {
     final (jogadores, perguntas) = switch (origem) {
       JogoDaSala(:final codigo, :final config) => (
         _jogadoresDaSala(codigo),
-        await _quiz.novaRonda(
-          config.misturadas
-              ? FonteMistura(config.perguntas)
-              : FonteTreino(
-                  disciplina: config.disciplina,
-                  quantidade: config.perguntas,
-                ),
-        ),
+        config.bandeiras
+            ? await _rondaBandeiras(config.perguntas)
+            : await _quiz.novaRonda(
+                config.misturadas
+                    ? FonteMistura(config.perguntas)
+                    : FonteTreino(
+                        disciplina: config.disciplina,
+                        quantidade: config.perguntas,
+                      ),
+              ),
       ),
       DueloBandeiras() => (
-        [Jogador.tu, ..._adversarios],
+        [Jogador.tu, ...adversarios],
         await _bandeiras.ronda(DueloBandeiras.rondas),
       ),
     };
     final id = 'grupo-${++_contador}';
     _jogo = _Jogo(
       id: id,
+      // Só o Duelo de bandeiras (fase 2) tem a pergunta de cultura.
       bandeiras: origem is DueloBandeiras,
       outros: [
         for (final j in jogadores)
@@ -271,6 +304,27 @@ class RepositorioSalasFalso implements RepositorioSalas {
       perguntas: [for (final p in perguntas) p.id],
     );
     return JogoNovo(id: id, jogadores: jogadores, perguntas: perguntas);
+  }
+
+  /// As bandeiras de uma sala (secção 6.1): os dois tipos de pergunta,
+  /// misturados. O servidor usará o grupo mais baixo de quem joga; aqui,
+  /// sem saber o dos outros, o primeiro.
+  Future<List<PerguntaQuiz>> _rondaBandeiras(int quantidade) async {
+    final paises = await _bancoBandeiras.paises();
+    final perguntas = perguntasDasBandeiras(
+      escolherBandeiras(
+        paises,
+        const ConhecidasBandeiras(),
+        _sorte,
+        grupo: 1,
+      ).take(quantidade).toList(),
+      paises,
+      _sorte,
+    );
+    _chaveBandeiras
+      ..clear()
+      ..addAll({for (final p in perguntas) p.pergunta.id: p.certa});
+    return [for (final p in perguntas) p.pergunta];
   }
 
   /// Tu primeiro, e a sala volta a esperar (para «Jogar de novo»).
@@ -298,7 +352,10 @@ class RepositorioSalasFalso implements RepositorioSalas {
       throw StateError('A pergunta $pergunta não está em jogo.');
     }
     // A chave fica no banco: pede-se a correcção como o servidor faria.
-    final correcao = atual.bandeiras
+    final certaBandeira = _chaveBandeiras[pergunta];
+    final correcao = certaBandeira != null
+        ? RespostaBandeira(indiceCerto: certaBandeira)
+        : atual.bandeiras
         ? await _bandeiras.verificar(pergunta, escolhida)
         : RespostaBandeira(
             indiceCerto: (await _quiz.verificar(

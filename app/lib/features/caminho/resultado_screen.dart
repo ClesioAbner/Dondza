@@ -12,7 +12,6 @@ import 'domain/caminho.dart';
 import 'domain/passo.dart';
 import 'domain/textos_fim.dart';
 import 'widgets/bolinhas_passos.dart';
-import 'widgets/cabeca_resultado.dart';
 import 'widgets/marcas_certas.dart';
 import 'widgets/niveis_resultado.dart';
 import 'widgets/pecas_fim.dart';

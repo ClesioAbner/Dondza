@@ -7,21 +7,25 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
+import '../bandeiras/widgets/corpo_bandeira.dart';
 import '../disciplinas/widgets/corpo_pergunta.dart';
 import '../disciplinas/widgets/linha_correcao.dart';
 import '../estudo/widgets/redirecionar.dart';
+import '../jogar/domain/duelo.dart';
 import '../jogar/widgets/relogio_pergunta.dart';
+import '../jogar/widgets/topo_batalha.dart';
 import 'controlador_cultura.dart';
 import 'controlador_jogo_grupo.dart';
 import 'domain/jogo_grupo.dart';
 import 'widgets/corpo_cultura.dart';
 import 'widgets/fim_cultura.dart';
 import 'widgets/pergunta_bandeira.dart';
-import 'widgets/placar_grupo.dart';
 
-/// O jogo a quatro (Duelo4, e o jogo de uma sala): a barra das perguntas,
-/// os pontos dos quatro e a pergunta. Escolher → Verificar → Continuar; no
-/// fim, o Pódio.
+/// O jogo de uma sala (e o Duelo de bandeiras a quatro), como a batalha:
+/// à esquerda estás tu com o teu lugar («Tu, 2.º»), à direita quem vai em
+/// 1.º (se fores tu, o 2.º), e o anel dos segundos. Tocar numa resposta
+/// envia-a logo; a certa fica à vista 1,5 s e segue sozinho. No fim, a
+/// classificação. Sair pede confirmação; na sala, sais da classificação.
 ///
 /// No Duelo de bandeiras, quem acerta a bandeira passa à pergunta de
 /// cultura e depois ao fim dela (Carimbado), antes da bandeira seguinte.
@@ -45,6 +49,15 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
 
   /// A pedir a pergunta de cultura: outro toque em «Continuar» espera.
   var _aAbrirCultura = false;
+
+  /// A certa à vista, antes de seguir.
+  Timer? _seguir;
+
+  @override
+  void dispose() {
+    _seguir?.cancel();
+    super.dispose();
+  }
 
   ControladorJogoGrupo get _controlador =>
       ref.read(controladorJogoGrupoProvider.notifier);
@@ -125,18 +138,51 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
   void _seguinte(PartidaGrupo partida) {
     _cultura.fechar();
     _controlador.seguinte();
-    if (partida.ultima) context.go(Rotas.podio);
+    if (partida.ultima) context.go(Rotas.classificacao);
   }
 
   void _sair() {
+    _seguir?.cancel();
     pararRelogio();
     _cultura.fechar();
     _controlador.sair();
     context.voltarOuIr(Rotas.jogar);
   }
 
+  /// Voltar a meio: pergunta primeiro.
+  Future<void> _querSair(PartidaGrupo partida) async {
+    final sala = partida.origem is JogoDaSala;
+    final sai = await confirmarNaFolha(
+      context,
+      titulo: 'Queres sair do jogo?',
+      texto: sala
+          ? 'Se saíres agora, ficas fora da classificação.'
+          : 'Se saíres agora, este jogo não conta.',
+      ficar: 'Continuar a jogar',
+      sair: 'Sair',
+      sairApaga: true,
+    );
+    if (sai && mounted) _sair();
+  }
+
+  /// Tocar numa resposta: vai logo, sem «Verificar».
+  void _escolher(int opcao) {
+    _controlador.escolher(opcao);
+    unawaited(_responder(_controlador.verificar));
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(controladorJogoGrupoProvider, (antes, depois) {
+      if (depois != null &&
+          depois.respondida &&
+          !(antes?.respondida ?? false)) {
+        _seguir?.cancel();
+        _seguir = Timer(RegrasDuelo.mostrarCerta, () {
+          if (mounted) unawaited(_continuar(depois));
+        });
+      }
+    });
     final partida = ref.watch(controladorJogoGrupoProvider);
     final cultura = ref.watch(controladorCulturaProvider);
     final origem = widget.aComecar;
@@ -167,59 +213,88 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
       );
     }
     final perguntaCultura = cultura?.pergunta;
-    return _Moldura(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(
-              left: Margem.ecra - _recuoSair,
-              right: Margem.ecra,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (saiu, _) {
+        if (!saiu) unawaited(_querSair(partida));
+      },
+      child: _Moldura(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 2, 20, 0),
+              child: _topo(partida, segundos),
             ),
-            child: TopoJogo(
-              progresso: partida.progresso,
-              numero: partida.indice + 1,
-              total: partida.total,
-              segundos: segundos == null ? null : restantes,
-              onSair: _sair,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Margem.ecra,
+                18,
+                Margem.ecra,
+                4,
+              ),
+              child: Text(
+                '${partida.origem.bandeiras ? 'Bandeira' : 'Pergunta'} '
+                '${partida.indice + 1} de ${partida.total}',
+                style: Letra.corpo.copyWith(
+                  fontSize: 17,
+                  color: Cor.textoSecundario,
+                ),
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(Margem.ecra, 0, Margem.ecra, 6),
-            child: PlacarGrupo(partida: partida),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              child: perguntaCultura != null
-                  ? CorpoCultura(
-                      pergunta: perguntaCultura,
-                      estadoDe: cultura!.estadoDe,
-                      onEscolher: cultura.respondida ? null : _cultura.escolher,
-                    )
-                  : Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: Margem.ecra,
+            Expanded(
+              child: SingleChildScrollView(
+                child: perguntaCultura != null
+                    ? CorpoCultura(
+                        pergunta: perguntaCultura,
+                        estadoDe: cultura!.estadoDe,
+                        onEscolher: cultura.respondida
+                            ? null
+                            : _cultura.escolher,
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Margem.ecra,
+                        ),
+                        child: _corpo(partida),
                       ),
-                      child: _corpo(partida),
-                    ),
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
-            child: cultura != null && perguntaCultura != null
-                ? _RodapeCultura(
-                    cultura: cultura,
-                    onVerificar: () =>
-                        _responder(() => _cultura.verificar(partida.id)),
-                    onContinuar: _cultura.verFim,
-                  )
-                : _RodapeJogo(
-                    partida: partida,
-                    onVerificar: () => _responder(_controlador.verificar),
-                    onContinuar: () => _continuar(partida),
-                  ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
+              child: cultura != null && perguntaCultura != null
+                  ? _RodapeCultura(
+                      cultura: cultura,
+                      onVerificar: () =>
+                          _responder(() => _cultura.verificar(partida.id)),
+                      onContinuar: _cultura.verFim,
+                    )
+                  : _RodapeJogo(partida: partida),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Tu e o teu lugar à esquerda; à direita quem vai em 1.º, ou o 2.º se
+  /// o 1.º fores tu.
+  Widget _topo(PartidaGrupo partida, int? segundos) {
+    final lista = partida.classificacao;
+    final tu = lista.firstWhere((c) => c.jogador.souEu);
+    final outro = lista.firstWhere((c) => !c.jogador.souEu);
+    return TopoBatalha(
+      segundos: segundos == null ? null : restantes,
+      total: segundos ?? RegrasDuelo.segundos,
+      esquerda: (
+        jogador: tu.jogador,
+        pontos: tu.pontos,
+        legenda: 'Tu, ${tu.lugar}.º',
+      ),
+      direita: (
+        jogador: outro.jogador,
+        pontos: outro.pontos,
+        legenda: '${outro.jogador.nome}, ${outro.lugar}.º',
       ),
     );
   }
@@ -228,8 +303,25 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
   /// grelha; as outras (e a ronda de Moçambique), como no quiz.
   Widget _corpo(PartidaGrupo partida) {
     final pergunta = partida.atual;
-    final onEscolher = partida.respondida ? null : _controlador.escolher;
-    if (partida.origem is DueloBandeiras && pergunta.cultura == null) {
+    final onEscolher = partida.respondida || partida.escolhida != null
+        ? null
+        : _escolher;
+    // As bandeiras de uma sala (secção 6.1): como contra o Dondo.
+    if (partida.origem case JogoDaSala(:final config) when config.bandeiras) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TituloBandeira(pergunta),
+          const SizedBox(height: 20),
+          CorpoBandeira(
+            pergunta: pergunta,
+            estadoDe: partida.estadoDe,
+            onEscolher: onEscolher,
+          ),
+        ],
+      );
+    }
+    if (partida.origem.bandeiras && pergunta.cultura == null) {
       return PerguntaBandeira(
         pergunta: pergunta,
         estadoDe: partida.estadoDe,
@@ -242,50 +334,33 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
       onEscolher: onEscolher,
     );
   }
-
-  /// O × tem `margin-left: -12px`.
-  static const _recuoSair = 12.0;
 }
 
-/// A correcção e o botão de uma pergunta do jogo.
+/// Por baixo da pergunta do jogo: só «O tempo acabou.», quando acaba.
 class _RodapeJogo extends StatelessWidget {
-  const _RodapeJogo({
-    required this.partida,
-    required this.onVerificar,
-    required this.onContinuar,
-  });
+  const _RodapeJogo({required this.partida});
 
   final PartidaGrupo partida;
-  final VoidCallback onVerificar;
-  final VoidCallback onContinuar;
 
   @override
   Widget build(BuildContext context) {
-    final resposta = partida.resposta;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (partida.esgotada)
-          LinhaCorrecao(
-            texto:
-                'O tempo acabou. A certa é: '
-                '${partida.atual.opcoes[resposta!.indiceCerto]}',
-            certa: false,
-          )
-        else
-          LinhaCorrecao.de(
-            opcoes: partida.atual.opcoes,
-            indiceCerto: resposta?.indiceCerto,
-            certa: resposta?.certa ?? false,
-          ),
-        if (partida.respondida)
-          Botao('Continuar', onTap: onContinuar)
-        else
-          Botao(
-            'Verificar',
-            onTap: partida.escolhida == null ? null : onVerificar,
-          ),
-      ],
+    return SizedBox(
+      height: Altura.botao,
+      child: partida.esgotada
+          ? Center(
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  'O tempo acabou.',
+                  style: Letra.corpo.copyWith(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: Cor.perigo,
+                  ),
+                ),
+              ),
+            )
+          : null,
     );
   }
 }
