@@ -36,7 +36,8 @@ abstract final class Rotas {
   static String jogoGeo(String modo) =>
       '$disciplinas/geo/$jogoSegmento/$modo'; // GeoBandeira, GeoEscolhe…
 
-  // Volta ao mundo (secção 9): entrada → lugar → 5 perguntas → Carimbado.
+  // Volta ao mundo (secção 9): capa → entrada → lugar → 6 perguntas →
+  // Faltam, Lugar feito ou Carimbado.
   // Fica por cima das abas, como a Liga.
   static const mundo = '/mundo'; // 1-entrada
   static const lugarSegmento = 'lugar/:id';
@@ -44,9 +45,12 @@ abstract final class Rotas {
   static const perguntasSegmento = 'perguntas';
   static String perguntasLugar(String id) =>
       '${lugar(id)}/$perguntasSegmento'; // 3-pergunta, 4, 5-carimbado
-  static const listaSegmento = 'lista/:etapa';
-  static String listaMundo(String etapa) =>
-      '$mundo/lista/$etapa'; // 6-mocambique, 7-mundo
+  static const listaSegmento = 'lista/:zona';
+
+  /// A lista de uma zona (`maputo`, `africa`), ou de uma secção
+  /// (`mocambique`, `mundo`), que abre na zona do lugar a seguir.
+  static String listaMundo(String zona) =>
+      '$mundo/lista/$zona'; // 6-mocambique, 7-mundo
   static const mapaSegmento = 'mapa';
   static const mapaMundo = '$mundo/$mapaSegmento'; // 8-mapa
   static const passaporteSegmento = 'passaporte';

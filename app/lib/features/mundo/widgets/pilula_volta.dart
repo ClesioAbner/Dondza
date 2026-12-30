@@ -2,26 +2,30 @@ import 'package:flutter/widgets.dart';
 
 import '../../../design/design.dart';
 
-/// O passaporte no canto da Volta ao mundo: a capa verde com o globo e o
-/// total de carimbos. Abre o passaporte.
-class PilulaPassaporte extends StatelessWidget {
-  const PilulaPassaporte({
+/// A pílula branca da Volta ao mundo: «Mapa» no canto do topo, ou
+/// «Passaporte» com a capa ao lado de «Resto do mundo».
+class PilulaVolta extends StatelessWidget {
+  const PilulaVolta(
+    this.texto, {
     super.key,
-    required this.carimbos,
     required this.onTap,
+    this.passaporte = false,
   });
 
-  final int carimbos;
+  final String texto;
   final VoidCallback onTap;
+
+  /// Com a capa do passaporte à esquerda e o texto escuro.
+  final bool passaporte;
 
   @override
   Widget build(BuildContext context) {
     return Tocavel(
       onTap: onTap,
-      rotulo: 'Passaporte, $carimbos carimbos',
+      rotulo: texto,
       child: Container(
-        height: Altura.toque,
-        padding: const EdgeInsets.fromLTRB(10, 0, 14, 0),
+        constraints: const BoxConstraints(minHeight: Altura.toque),
+        padding: EdgeInsets.fromLTRB(passaporte ? 10 : 18, 6, 18, 6),
         decoration: BoxDecoration(
           color: CorExtra.branco,
           borderRadius: BorderRadius.circular(Raio.cartao),
@@ -30,9 +34,17 @@ class PilulaPassaporte extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CapaPassaporte(),
-            const SizedBox(width: 10),
-            Text('$carimbos', style: Letra.destaque.copyWith(fontSize: 18)),
+            if (passaporte) ...[
+              const CapaPassaporte(lado: 26),
+              const SizedBox(width: 10),
+            ],
+            Text(
+              texto,
+              style: Letra.destaque.copyWith(
+                fontSize: 17,
+                color: passaporte ? Cor.texto : Cor.verde,
+              ),
+            ),
           ],
         ),
       ),

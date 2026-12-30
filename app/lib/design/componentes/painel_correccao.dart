@@ -22,6 +22,7 @@ class PainelCorreccao extends StatelessWidget {
     required this.onBotao,
     this.onErro,
     this.anexo,
+    this.destaque,
   });
 
   /// Pinta o [titulo] de verde (certa) ou de vermelho (errada).
@@ -32,6 +33,9 @@ class PainelCorreccao extends StatelessWidget {
 
   /// A explicação (e « Esta volta a aparecer.» quando errou).
   final String texto;
+
+  /// Uma palavra a negro antes do [texto]: «Sabias?» (Volta ao mundo).
+  final String? destaque;
 
   /// «Próxima» ou «Percebi, próxima».
   final String botao;
@@ -128,7 +132,21 @@ class PainelCorreccao extends StatelessWidget {
                         ),
                         if (texto.isNotEmpty) ...[
                           const SizedBox(height: 4),
-                          Text(texto, style: _texto),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                if (destaque case final destaque?)
+                                  TextSpan(
+                                    text: '$destaque ',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                TextSpan(text: texto),
+                              ],
+                            ),
+                            style: _texto,
+                          ),
                         ],
                         if (anexo case final anexo?) ...[
                           const SizedBox(height: 18),

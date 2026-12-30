@@ -5,7 +5,6 @@ import 'package:dondza/features/bandeiras/widgets/corpo_bandeira.dart';
 import 'package:dondza/features/jogar/data/repositorio_duelos.dart';
 import 'package:dondza/features/jogar/domain/duelo.dart';
 import 'package:dondza/features/jogar/jogar_screen.dart';
-import 'package:dondza/features/mundo/controlador_mundo.dart';
 import 'package:dondza/features/salas/classificacao_screen.dart';
 import 'package:dondza/features/salas/controlador_cultura.dart';
 import 'package:dondza/features/salas/criar_sala_screen.dart';
@@ -515,8 +514,6 @@ void main() {
         find.text('Também se fala no norte de Cabo Delgado.'),
         findsOneWidget,
       );
-      final container = containerDe(tester);
-      expect(container.read(voltaProvider).value!.temCarimbo('ke'), isTrue);
       await tocar(tester, 'Próxima bandeira');
 
       // Moçambique: sem «De que país é?», logo a pergunta de cultura. Não
@@ -530,7 +527,6 @@ void main() {
       await bandeira(tester, 'A paz');
       expect(find.text('Quase!'), findsOneWidget);
       expect(find.textContaining('O preto representa'), findsOneWidget);
-      expect(container.read(voltaProvider).value!.temCarimbo('mz'), isFalse);
       await tocar(tester, 'Próxima bandeira');
 
       // Brasil: a bandeira certa, a cultura errada. Vê a curiosidade, sem
@@ -542,7 +538,6 @@ void main() {
         find.text('Moçambique e o Brasil falam a mesma língua oficial.'),
         findsOneWidget,
       );
-      expect(container.read(voltaProvider).value!.temCarimbo('br'), isFalse);
       await tocar(tester, 'Próxima bandeira');
 
       // Angola não tem pergunta de cultura: segue logo para a bandeira
@@ -603,11 +598,6 @@ void main() {
       await sair(tester);
       expect(find.byType(EcraJogoGrupo), findsNothing);
       expect(container.read(controladorCulturaProvider), isNull);
-      // Nem se chegou a pedir o carimbo.
-      expect(
-        container.read(voltaProvider).value?.temCarimbo('ke'),
-        isNot(true),
-      );
     });
 
     testWidgets('a classificação volta ao Jogar', (tester) async {

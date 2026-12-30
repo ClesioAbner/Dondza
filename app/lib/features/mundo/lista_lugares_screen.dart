@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,46 +10,47 @@ import '../../design/design.dart';
 import 'controlador_mundo.dart';
 import 'domain/lugar.dart';
 import 'domain/volta.dart';
+import 'widgets/anel_zona.dart';
 import 'widgets/cartao_lugar.dart';
+import 'widgets/pilula_volta.dart';
 
-/// As listas de lugares, um só ecrã com quatro separadores:
+/// As listas de lugares, um só ecrã com os separadores das zonas:
 /// `6-mocambique-…` (Maputo, Sul, Centro, Norte, com o botão «Mapa») e
-/// `7-mundo-…` (os quatro continentes). Abre no separador do lugar a
-/// seguir. O botão de baixo abre o primeiro por fazer do separador.
+/// `7-mundo-…` (os quatro continentes). Por cima, o anel da zona e quanto
+/// falta para o carimbo. O botão de baixo abre o primeiro por fazer.
 class EcraListaLugares extends ConsumerStatefulWidget {
-  const EcraListaLugares({super.key, required this.etapa});
+  const EcraListaLugares({super.key, required this.zona});
 
-  final Etapa etapa;
+  /// O id da zona (`maputo`, `africa`), ou da secção (`mocambique`,
+  /// `mundo`): aí abre na zona do lugar a seguir.
+  final String zona;
 
   @override
   ConsumerState<EcraListaLugares> createState() => _EstadoLista();
 }
 
 class _EstadoLista extends ConsumerState<EcraListaLugares> {
-  /// O separador escolhido; `null` até se saber qual é o do lugar a seguir.
+  /// A altura da cabeça da zona (anel e margens) com a letra normal: o
+  /// mosaico usa o resto para caber no ecrã.
+  static const _alturaCabeca = 18.0 + 64 + 14;
+  static const _folgaFundo = 12.0;
+
+  /// O separador escolhido; `null` até se saber qual é o inicial.
   int? _separador;
 
-  bool get _mocambique => widget.etapa == Etapa.mocambique;
+  bool get _mocambique => switch (widget.zona) {
+    'mocambique' => true,
+    'mundo' => false,
+    // As zonas do mundo têm o id do continente.
+    final id => Etapa.deId(id) == null,
+  };
 
-  List<String> get _nomes => _mocambique
-      ? Etapa.zonasMocambique
-      : [for (final etapa in Etapa.mundo) etapa.nome];
-
-  List<Lugar> _doSeparador(VoltaAoMundo volta, int i) => _mocambique
-      ? [
-          for (final lugar in volta.daEtapa(Etapa.mocambique))
-            if (lugar.zona == Etapa.zonasMocambique[i]) lugar,
-        ]
-      : volta.daEtapa(Etapa.mundo[i]);
-
-  /// O separador do primeiro lugar por fazer; no mundo, o continente
-  /// pedido.
-  int _inicial(VoltaAoMundo volta) {
-    if (!_mocambique) return Etapa.mundo.indexOf(widget.etapa);
-    for (var i = 0; i < _nomes.length; i++) {
-      if (_doSeparador(volta, i).any((l) => !volta.feito(l))) return i;
-    }
-    return 0;
+  /// A zona pedida; numa secção, a do primeiro lugar por fazer.
+  int _inicial(VoltaAoMundo volta, List<Zona> zonas) {
+    final pedida = zonas.indexWhere((z) => z.id == widget.zona);
+    if (pedida >= 0) return pedida;
+    final porFazer = zonas.indexWhere((z) => volta.aSeguirNa(z) != null);
+    return porFazer < 0 ? 0 : porFazer;
   }
 
   @override
@@ -101,52 +104,42 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
           ),
         ),
         if (_mocambique)
-          Tocavel(
-            onTap: () => context.push(Rotas.mapaMundo),
-            rotulo: 'Mapa',
-            child: Container(
-              height: Altura.toque,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: CorExtra.branco,
-                borderRadius: BorderRadius.circular(Raio.cartao),
-                boxShadow: Sombra.suave,
-              ),
-              child: Text(
-                'Mapa',
-                style: Letra.botao.copyWith(color: Cor.verde),
-              ),
-            ),
-          ),
+          PilulaVolta('Mapa', onTap: () => context.push(Rotas.mapaMundo)),
       ],
     ),
   );
 
   Widget _conteudo(VoltaAoMundo volta) {
-    final separador = _separador ??= _inicial(volta);
-    final lugares = _doSeparador(volta, separador);
-    final aSeguir = volta.aSeguir;
-    final porFazer = lugares.where((l) => !volta.feito(l)).firstOrNull;
-    // Em Moçambique a viagem já começou com o primeiro lugar feito; no
-    // mundo, conta cada continente.
-    final algumFeito = _mocambique
-        ? volta.feitosEm(Etapa.mocambique) > 0
-        : lugares.any(volta.feito);
+    final zonas = volta.zonasEm(mocambique: _mocambique);
+    if (zonas.isEmpty) {
+      return Column(
+        children: [
+          _topo(context),
+          const Expanded(child: SizedBox.shrink()),
+        ],
+      );
+    }
+    final separador = (_separador ??= _inicial(
+      volta,
+      zonas,
+    )).clamp(0, zonas.length - 1);
+    final zona = zonas[separador];
+    final lugares = volta.lugaresDa(zona);
+    final porFazer = volta.aSeguirNa(zona);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _topo(context),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Margem.ecra, 4, Margem.ecra, 12),
+          padding: const EdgeInsets.fromLTRB(Margem.ecra, 4, Margem.ecra, 0),
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Raio.botao),
               boxShadow: Sombra.suave,
             ),
             child: Segmentos(
-              opcoes: [for (final nome in _nomes) Segmento(nome)],
+              opcoes: [for (final z in zonas) Segmento(z.nome)],
               escolhida: separador,
               tamanhoLetra: 16,
               onEscolher: (i) => setState(() => _separador = i),
@@ -154,14 +147,30 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
           ),
         ),
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              Margem.ecra - 6,
-              0,
-              Margem.ecra - 6,
-              12,
+          child: LayoutBuilder(
+            builder: (context, limites) => SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                Margem.ecra - 6,
+                0,
+                Margem.ecra - 6,
+                _folgaFundo,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(6, 18, 6, 14),
+                    child: CabecaZona(volta: volta, zona: zona),
+                  ),
+                  _Mosaico(
+                    lugares: lugares,
+                    aSeguir: volta.aSeguir,
+                    volta: volta,
+                    espaco: limites.maxHeight - _alturaCabeca - _folgaFundo,
+                  ),
+                ],
+              ),
             ),
-            child: _Mosaico(lugares: lugares, aSeguir: aSeguir, volta: volta),
           ),
         ),
         Padding(
@@ -172,7 +181,7 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
                   onTap: () => context.push(Rotas.passaporte),
                 )
               : Botao(
-                  algumFeito ? 'Continuar' : 'Começar',
+                  volta.certasNa(zona) > 0 ? 'Continuar' : 'Começar',
                   onTap: () => context.push(Rotas.lugar(porFazer.id)),
                 ),
         ),
@@ -181,23 +190,81 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
   }
 }
 
-/// O mosaico dos lugares: o primeiro em largo, depois um alto à esquerda
-/// com dois por baixo um do outro à direita; o que sobra vai em largo ou
-/// lado a lado.
+/// O anel da zona e quanto falta para o carimbo.
+class CabecaZona extends StatelessWidget {
+  const CabecaZona({super.key, required this.volta, required this.zona});
+
+  final VoltaAoMundo volta;
+  final Zona zona;
+
+  @override
+  Widget build(BuildContext context) {
+    final lugares = volta.lugaresDa(zona).length;
+    final feitos = volta.feitosNa(zona);
+    final faltam = lugares - feitos;
+    final certas = volta.certasNa(zona);
+    final perguntas = volta.perguntasDa(zona);
+    final titulo = switch (faltam) {
+      0 => 'Já conheces ${zona.nome}.',
+      _ when feitos == 0 => '$lugares lugares, um carimbo',
+      1 => 'Falta 1 lugar para o carimbo',
+      _ => 'Faltam $faltam lugares para o carimbo',
+    };
+    return MergeSemantics(
+      child: Row(
+        children: [
+          AnelZona(zona: zona.id, lugares: lugares, feitos: feitos),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  titulo,
+                  style: Letra.destaque.copyWith(fontSize: 19, height: 1.2),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '$certas de $perguntas perguntas certas',
+                  style: Letra.corpo.copyWith(
+                    fontSize: 16.5,
+                    color: Cor.textoSecundario,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// O mosaico dos lugares: o primeiro em largo; depois, dois a dois, ou
+/// três (dois um por cima do outro e um alto à direita) quando sobra um
+/// número ímpar. As linhas dividem o [espaco] entre si, para o mosaico
+/// caber no ecrã; num ecrã pequeno ou com letra grande, desliza.
 class _Mosaico extends StatelessWidget {
   const _Mosaico({
     required this.lugares,
     required this.aSeguir,
     required this.volta,
+    required this.espaco,
   });
 
   final List<Lugar> lugares;
   final Lugar? aSeguir;
   final VoltaAoMundo volta;
+  final double espaco;
 
-  static const _largo = 212.0;
-  static const _alto = 354.0;
-  static const _baixo = 171.0;
+  /// A altura de uma linha (fotografia e margem) fica entre estes dois
+  /// valores.
+  static const _minimo = 150.0;
+  static const _maximo = 212.0;
+
+  /// Quantas alturas de linha ocupa o mosaico: o largo, cada par e cada
+  /// lugar sozinho valem uma; o grupo de três vale duas.
+  int get _linhas => lugares.isEmpty ? 0 : 1 + lugares.length ~/ 2;
 
   Widget _cartao(BuildContext context, Lugar lugar, double altura) =>
       CartaoLugar(
@@ -210,41 +277,53 @@ class _Mosaico extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Com letra grande, os cartões crescem e o mosaico desliza.
+    final minimo = MediaQuery.textScalerOf(context).scale(_minimo);
+    final linha = _linhas == 0
+        ? _maximo
+        : (espaco / _linhas).clamp(minimo, math.max(minimo, _maximo));
+    // As fotografias: uma linha, ou duas no alto do grupo de três.
+    final foto = linha - CartaoLugar.margem;
+    final fotoAlta = 2 * linha - CartaoLugar.margem;
     final linhas = <Widget>[];
     var i = 0;
     if (lugares.isNotEmpty) {
-      linhas.add(_cartao(context, lugares[i++], _largo));
+      linhas.add(_cartao(context, lugares[i++], foto));
     }
-    while (lugares.length - i >= 3) {
-      final [alto, cima, baixo] = lugares.sublist(i, i + 3);
-      i += 3;
-      linhas.add(
-        Row(
-          children: [
-            Expanded(child: _cartao(context, alto, _alto)),
-            Expanded(
-              child: Column(
-                children: [
-                  _cartao(context, cima, _baixo),
-                  _cartao(context, baixo, _baixo),
-                ],
+    while (i < lugares.length) {
+      final resto = lugares.length - i;
+      if (resto == 1) {
+        linhas.add(_cartao(context, lugares[i++], foto));
+      } else if (resto.isOdd) {
+        // Três: dois um por cima do outro e um alto à direita.
+        final [cima, comprido, deBaixo] = lugares.sublist(i, i + 3);
+        i += 3;
+        linhas.add(
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    _cartao(context, cima, foto),
+                    _cartao(context, deBaixo, foto),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
-      );
-    }
-    if (lugares.length - i == 2) {
-      linhas.add(
-        Row(
-          children: [
-            Expanded(child: _cartao(context, lugares[i], _baixo)),
-            Expanded(child: _cartao(context, lugares[i + 1], _baixo)),
-          ],
-        ),
-      );
-    } else if (lugares.length - i == 1) {
-      linhas.add(_cartao(context, lugares[i], _largo));
+              Expanded(child: _cartao(context, comprido, fotoAlta)),
+            ],
+          ),
+        );
+      } else {
+        linhas.add(
+          Row(
+            children: [
+              Expanded(child: _cartao(context, lugares[i], foto)),
+              Expanded(child: _cartao(context, lugares[i + 1], foto)),
+            ],
+          ),
+        );
+        i += 2;
+      }
     }
     return Column(children: linhas);
   }

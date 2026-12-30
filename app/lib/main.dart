@@ -43,6 +43,7 @@ Future<void> main() async {
         RepositorioEstudoLocal.chaveDicas,
         RepositorioMundoLocal.chave,
         RepositorioMundoLocal.chaveDicas,
+        RepositorioMundoLocal.chaveEmbarque,
         RepositorioContaFalso.chave,
         RepositorioDefinicoesLocal.chave,
       },

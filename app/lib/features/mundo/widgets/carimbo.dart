@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../design/design.dart';
 import '../../progresso/data/repositorio_mapa.dart';
 import '../domain/lugar.dart';
+import 'anel_zona.dart';
 
 /// Um carimbo do passaporte: um círculo branco com dois aros laranja, o
 /// nome em arco por cima e por baixo, e ao meio o contorno da província
@@ -58,7 +59,7 @@ class Carimbo extends ConsumerWidget {
           ? SizedBox.square(dimension: meio)
           : CustomPaint(
               size: Size.square(meio),
-              painter: _Contorno(
+              painter: PintorContorno(
                 contorno,
                 cor: cor,
                 // A cidade de Maputo usa o contorno de Maputo com um ponto.
@@ -126,11 +127,19 @@ class Carimbo extends ConsumerWidget {
 
 /// Os dois aros e os nomes em arco.
 class _Aros extends CustomPainter {
-  _Aros({required this.cima, required this.baixo, required this.cor});
+  _Aros({
+    required this.cima,
+    required this.baixo,
+    required this.cor,
+    this.data,
+  });
 
   final String cima;
   final String baixo;
   final Color cor;
+
+  /// O dia, por dentro do aro de baixo («30 DEZ 2026»).
+  final String? data;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -152,6 +161,10 @@ class _Aros extends CustomPainter {
     );
     _arco(canvas, centro, raio * 0.73, cima, letra, emCima: true);
     _arco(canvas, centro, raio * 0.73, baixo, letra, emCima: false);
+    if (data case final data?) {
+      final pequena = letra.copyWith(fontSize: raio * 0.11);
+      _arco(canvas, centro, raio * 0.47, data, pequena, emCima: false);
+    }
   }
 
   /// Escreve [texto] centrado no arco de cima (a ler da esquerda para a
@@ -199,79 +212,162 @@ class _Aros extends CustomPainter {
 
   @override
   bool shouldRepaint(_Aros antigo) =>
-      antigo.cima != cima || antigo.baixo != baixo || antigo.cor != cor;
+      antigo.cima != cima ||
+      antigo.baixo != baixo ||
+      antigo.cor != cor ||
+      antigo.data != data;
 }
 
-/// O contorno da província, ajustado ao quadrado e cheio de laranja.
-class _Contorno extends CustomPainter {
-  _Contorno(this.caminho, {required this.cor, required this.ponto});
+/// O carimbo de uma zona (`5-carimbado`, `9-passaporte`): o nome em arco
+/// por cima, o contorno da zona ao meio, o dia e «Moçambique» ou «Volta ao
+/// mundo» por baixo. Sem [dia], está por ganhar: um círculo tracejado com o
+/// contorno bege e o nome.
+class CarimboZona extends StatelessWidget {
+  const CarimboZona({
+    super.key,
+    required this.zona,
+    this.dia,
+    this.lado = 172,
+    this.fundo = true,
+    this.cor = Cor.laranja,
+  });
 
-  final Path caminho;
+  final Zona zona;
+
+  /// O dia em que foi ganho; `null`, por ganhar.
+  final DateTime? dia;
+  final double lado;
+
+  /// O disco claro com sombra (Carimbado); sem ele, a tinta fica no papel.
+  final bool fundo;
   final Color cor;
 
-  /// Um ponto branco ao meio: a cidade de Maputo.
-  final bool ponto;
+  @override
+  Widget build(BuildContext context) {
+    final dia = this.dia;
+    if (dia == null) return _PorGanhar(zona: zona, lado: lado);
+    return Semantics(
+      image: true,
+      label: 'Carimbo de ${zona.nome}',
+      child: ExcludeSemantics(
+        child: Container(
+          width: lado,
+          height: lado,
+          decoration: fundo
+              ? const BoxDecoration(
+                  color: CorExtra.papelPassaporte,
+                  shape: BoxShape.circle,
+                  boxShadow: Sombra.flutuante,
+                )
+              : null,
+          child: CustomPaint(
+            painter: _Aros(
+              cima: zona.nome.toUpperCase(),
+              baixo: zona.baixo.toUpperCase(),
+              data: diaDoCarimbo(dia),
+              cor: cor,
+            ),
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.only(bottom: lado * 0.05),
+                child: ContornoZona(zona.id, cor: cor, lado: lado * 0.3),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «30 DEZ 2026».
+String diaDoCarimbo(DateTime dia) =>
+    '${dia.day} ${_meses[dia.month - 1]} ${dia.year}';
+
+const _meses = [
+  'JAN',
+  'FEV',
+  'MAR',
+  'ABR',
+  'MAI',
+  'JUN',
+  'JUL',
+  'AGO',
+  'SET',
+  'OUT',
+  'NOV',
+  'DEZ',
+];
+
+/// O lugar de um carimbo por ganhar: o círculo tracejado, o contorno bege
+/// e o nome da zona.
+class _PorGanhar extends StatelessWidget {
+  const _PorGanhar({required this.zona, required this.lado});
+
+  final Zona zona;
+  final double lado;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Carimbo de ${zona.nome}, por ganhar',
+      child: ExcludeSemantics(
+        child: SizedBox.square(
+          dimension: lado,
+          child: CustomPaint(
+            painter: const Tracejado(),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ContornoZona(
+                  zona.id,
+                  cor: CorExtra.arcoPassaporte,
+                  lado: lado * 0.38,
+                ),
+                SizedBox(height: lado * 0.02),
+                Text(
+                  zona.nome,
+                  maxLines: 1,
+                  style: Letra.opcao.copyWith(
+                    fontSize: (lado * 0.12).clamp(12, 17),
+                    color: Cor.textoSecundario,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// O círculo tracejado de um carimbo por ganhar.
+class Tracejado extends CustomPainter {
+  const Tracejado();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final caixa = caminho.getBounds();
-    final escala = math.min(
-      size.width / caixa.width,
-      size.height / caixa.height,
-    );
-    final deslocar = Offset(
-      (size.width - caixa.width * escala) / 2,
-      (size.height - caixa.height * escala) / 2,
-    );
-    canvas
-      ..save()
-      ..translate(deslocar.dx, deslocar.dy)
-      ..scale(escala)
-      ..translate(-caixa.left, -caixa.top)
-      ..drawPath(caminho, Paint()..color = cor)
-      ..restore();
-    if (ponto) {
-      canvas
-        ..drawCircle(
-          size.center(Offset.zero),
-          size.shortestSide * 0.09,
-          Paint()..color = CorExtra.branco,
-        )
-        ..drawCircle(
-          size.center(Offset.zero),
-          size.shortestSide * 0.05,
-          Paint()..color = cor,
-        );
+    final raio = size.shortestSide / 2 * 0.92;
+    final centro = size.center(Offset.zero);
+    final traco = Paint()
+      ..color = CorExtra.vaga
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    const tracos = 30;
+    const passo = 2 * math.pi / tracos;
+    for (var i = 0; i < tracos; i++) {
+      canvas.drawArc(
+        Rect.fromCircle(center: centro, radius: raio),
+        i * passo,
+        passo * 0.55,
+        false,
+        traco,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(_Contorno antigo) =>
-      antigo.caminho != caminho || antigo.cor != cor || antigo.ponto != ponto;
-}
-
-/// O carimbo que [lugar] dá: a província e «Moçambique», ou o país e
-/// «Cultura», como os do Duelo de bandeiras.
-class CarimboDoLugar extends StatelessWidget {
-  const CarimboDoLugar(
-    this.lugar, {
-    super.key,
-    this.lado = 172,
-    this.ganho = true,
-  });
-
-  final Lugar lugar;
-  final double lado;
-  final bool ganho;
-
-  @override
-  Widget build(BuildContext context) {
-    return Carimbo(
-      carimbo: lugar.carimbo,
-      nome: lugar.onde,
-      baixo: lugar.emMocambique ? Etapa.mocambique.nome : Carimbo.mundo,
-      lado: lado,
-      ganho: ganho,
-    );
-  }
+  bool shouldRepaint(Tracejado antigo) => false;
 }

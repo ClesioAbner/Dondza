@@ -119,7 +119,9 @@ void main() {
       return c;
     }
 
-    test('acertar dá o carimbo; o fim mostra a curiosidade', () async {
+    // O carimbo do país ficou para a fase 2: a Volta ao mundo só dá os das
+    // zonas.
+    test('acertar mostra a curiosidade no fim', () async {
       final c = container();
       await c.read(voltaProvider.future);
       final jogo = c.read(controladorJogoGrupoProvider.notifier);
@@ -135,8 +137,6 @@ void main() {
       cultura.escolher(indice(pergunta, 'Olá'));
       await cultura.verificar(partida.id);
       expect(c.read(controladorCulturaProvider)!.certa, isTrue);
-      await Future<void>.delayed(Duration.zero);
-      expect(c.read(voltaProvider).value!.temCarimbo('ke'), isTrue);
 
       cultura.verFim();
       final fim = c.read(controladorCulturaProvider)!.fim!;
@@ -147,7 +147,7 @@ void main() {
       expect(c.read(controladorCulturaProvider), isNull);
     });
 
-    test('errar não dá o carimbo, mas mostra o fim', () async {
+    test('errar também mostra o fim', () async {
       final c = container();
       await c.read(voltaProvider.future);
       final jogo = c.read(controladorJogoGrupoProvider.notifier);
@@ -164,7 +164,6 @@ void main() {
       await cultura.verificar(partida.id);
       cultura.verFim();
       expect(c.read(controladorCulturaProvider)!.fim!.ganhou, isFalse);
-      expect(c.read(voltaProvider).value!.temCarimbo('ke'), isFalse);
     });
   });
 
@@ -211,7 +210,10 @@ void main() {
     final mundo = RepositorioMundoLocal(null, null, true);
     expect(await mundo.lugares(), isEmpty);
     final creditos = await mundo.creditos();
-    expect(creditos, hasLength(34));
+    // As fotografias dos 34 lugares e as das perguntas, cada autor uma
+    // vez por lugar.
+    expect(creditos.map((c) => c.lugar).toSet(), hasLength(34));
+    expect(creditos.toSet(), hasLength(creditos.length));
     expect(
       creditos,
       contains((

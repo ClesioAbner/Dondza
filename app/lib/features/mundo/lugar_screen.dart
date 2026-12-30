@@ -8,10 +8,12 @@ import '../../app/rotas.dart';
 import '../../design/design.dart';
 import 'controlador_mundo.dart';
 import 'domain/lugar.dart';
+import 'domain/volta.dart';
 
 /// Um lugar da Volta ao mundo (`9-volta-ao-mundo/2-lugar`), o mesmo ecrã
 /// para os 34: a fotografia inteira, a província ou o país, o nome, três
-/// factos, o crédito da foto e «Responder a 5 perguntas».
+/// factos, o crédito da foto (só quando a licença o pede) e «Responder a
+/// 6 perguntas», ou «Faltam N perguntas» se já acertou algumas.
 class EcraLugar extends ConsumerWidget {
   const EcraLugar({super.key, required this.id});
 
@@ -23,7 +25,7 @@ class EcraLugar extends ConsumerWidget {
     void voltar() => context.voltarOuIr(Rotas.mundo);
     return switch (volta) {
       AsyncValue(:final value?) => switch (value.lugar(id)) {
-        final lugar? => _Lugar(lugar),
+        final lugar? => _Lugar(lugar, faltam: _faltam(value, lugar)),
         // Um lugar que já não existe (ou por rever): volta à entrada.
         null => _Simples(child: ErroCarregar(onTentar: voltar)),
       },
@@ -33,6 +35,13 @@ class EcraLugar extends ConsumerWidget {
       _ => const _Simples(child: ACarregar()),
     };
   }
+}
+
+/// As que faltam; com o lugar feito (ou por começar), todas: responde-se
+/// outra vez às 6.
+int _faltam(VoltaAoMundo volta, Lugar lugar) {
+  final faltam = volta.faltamDe(lugar).length;
+  return faltam == 0 ? lugar.perguntas.length : faltam;
 }
 
 class _Simples extends StatelessWidget {
@@ -60,9 +69,16 @@ class _Simples extends StatelessWidget {
 }
 
 class _Lugar extends StatelessWidget {
-  const _Lugar(this.lugar);
+  const _Lugar(this.lugar, {required this.faltam});
 
   final Lugar lugar;
+  final int faltam;
+
+  String get _botao => switch (faltam) {
+    _ when faltam == lugar.perguntas.length => 'Responder a $faltam perguntas',
+    1 => 'Falta 1 pergunta',
+    _ => 'Faltam $faltam perguntas',
+  };
 
   /// A folha começa a 452 do cimo do ecrã; a foto vai por baixo dos cantos.
   static const _alturaFoto = 452.0;
@@ -115,7 +131,7 @@ class _Lugar extends StatelessWidget {
                     0,
                   ),
                   child: Botao(
-                    'Responder a ${lugar.perguntas.length} perguntas',
+                    _botao,
                     onTap: () => context.push(Rotas.perguntasLugar(lugar.id)),
                   ),
                 ),
@@ -136,7 +152,7 @@ class _Cabeca extends StatelessWidget {
   final double cimo;
 
   static final _nome = Letra.tituloAba.copyWith(
-    fontSize: 38,
+    fontSize: 34,
     height: 1.05,
     letterSpacing: -1.2,
     color: CorExtra.branco,
@@ -226,11 +242,13 @@ class _Folha extends StatelessWidget {
               if (i > 0) const Divider(height: 1, color: Cor.linha),
               _LinhaFacto(facto),
             ],
-            const SizedBox(height: 16),
-            Text(
-              'Foto: ${lugar.credito}',
-              style: Letra.apoio.copyWith(color: Cor.textoSecundario),
-            ),
+            if (lugar.mostraCredito) ...[
+              const SizedBox(height: 16),
+              Text(
+                'Foto: ${lugar.credito}',
+                style: Letra.apoio.copyWith(color: Cor.textoSecundario),
+              ),
+            ],
           ],
         ),
       ),

@@ -27,6 +27,9 @@ class CartaoLugar extends StatelessWidget {
   static const _contorno = 3.0;
   static const _folga = 3.0;
 
+  /// O que o cartão ocupa a mais do que a fotografia, em cada direcção.
+  static const margem = 2 * (_contorno + _folga);
+
   @override
   Widget build(BuildContext context) {
     final estado = [if (aSeguir) 'a seguir', if (feito) 'feito'].join(', ');
@@ -38,7 +41,7 @@ class CartaoLugar extends StatelessWidget {
       child: Stack(
         children: [
           if (aSeguir)
-            const Align(alignment: Alignment.topLeft, child: _ASeguir()),
+            const Align(alignment: Alignment.topLeft, child: SeloASeguir()),
           if (feito) const Align(alignment: Alignment.topRight, child: _Selo()),
           Align(
             alignment: Alignment.bottomLeft,
@@ -94,8 +97,9 @@ class CartaoLugar extends StatelessWidget {
   }
 }
 
-class _ASeguir extends StatelessWidget {
-  const _ASeguir();
+/// A etiqueta laranja «A seguir».
+class SeloASeguir extends StatelessWidget {
+  const SeloASeguir({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +117,7 @@ class _ASeguir extends StatelessWidget {
   }
 }
 
-/// O selo dos lugares feitos: um círculo branco com o visto laranja.
+/// O selo dos lugares feitos: um círculo branco com o visto verde.
 class _Selo extends StatelessWidget {
   const _Selo();
 
@@ -122,13 +126,13 @@ class _Selo extends StatelessWidget {
     return Container(
       width: 34,
       height: 34,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: CorExtra.branco,
         shape: BoxShape.circle,
-        border: Border.all(color: Cor.laranja, width: 2),
+        boxShadow: Sombra.suave,
       ),
       child: const Center(
-        child: Icone(Icones.certo, cor: Cor.laranja, tamanho: 18, espessura: 3),
+        child: Icone(Icones.certo, cor: Cor.verde, tamanho: 18, espessura: 3),
       ),
     );
   }

@@ -8,14 +8,15 @@ import '../support/captura.dart';
 import '../support/captura_fluxo.dart';
 import '../support/dados_mundo.dart';
 import '../support/dados_perfil.dart';
+import '../support/responder_lugar.dart';
 
 void main() {
   setUpAll(loadAppFonts);
 
-  // Como nos JPG: 14 lugares feitos, a seguir a Ilha de Moçambique.
-  // Um repositório novo em cada teste: o Carimbado guarda progresso.
-  List<Override> volta() =>
-      comVolta(feitos: catorzeFeitos, carimbos: carimbosCatorze);
+  // Como nos JPG: os 4 primeiros de Maputo feitos, a seguir a Fortaleza.
+  // Um repositório novo em cada teste: responder guarda progresso.
+  List<Override> volta({Set<String>? feitos}) =>
+      comVolta(feitos: feitos ?? quatroFeitos);
 
   Future<void> tocar(WidgetTester tester, String texto) async {
     final alvo = find.text(texto).last;
@@ -24,40 +25,118 @@ void main() {
     await settleImages(tester);
   }
 
-  for (final (rota, nome) in [
-    (Rotas.mundo, 'Mundo_Entrada'),
-    (Rotas.lugar('ilha'), 'Mundo_Lugar'),
-    (Rotas.listaMundo('mocambique'), 'Mundo_Lista'),
-    (Rotas.listaMundo('asia'), 'Mundo_ListaAsia'),
-    (Rotas.mapaMundo, 'Mundo_Mapa'),
-    (Rotas.passaporte, 'Mundo_Passaporte'),
-  ]) {
-    testWidgets(
-      nome,
-      (tester) =>
-          capturarFluxo(tester, rota, nome, perfil: ayrton, extra: volta()),
-    );
+  /// Responde bem às [quantas] primeiras de [lugar].
+  Future<void> antes(WidgetTester tester, String lugar, int quantas) async {
+    for (var i = 0; i < quantas; i++) {
+      await responderLugar(tester, lugar, certa: true);
+    }
   }
 
   testWidgets(
-    'Mundo_Pergunta',
+    'Mundo_Capa',
     (tester) => capturarFluxo(
       tester,
-      Rotas.perguntasLugar('ilha'),
-      'Mundo_Pergunta',
-      extra: volta(),
+      Rotas.mundo,
+      'Mundo_Capa',
+      extra: comVolta(capa: CapaTeste.primeira),
     ),
   );
+
+  for (final (rota, nome, feitos) in [
+    (Rotas.mundo, 'Mundo_Entrada', null),
+    (Rotas.lugar('fortaleza'), 'Mundo_Lugar', null),
+    (Rotas.listaMundo('mocambique'), 'Mundo_Lista', null),
+    (Rotas.listaMundo('africa'), 'Mundo_ListaAfrica', null),
+    (Rotas.mapaMundo, 'Mundo_Mapa', null),
+    (Rotas.passaporte, 'Mundo_Passaporte', lugaresDaZona('maputo').toSet()),
+  ]) {
+    testWidgets(
+      nome,
+      (tester) => capturarFluxo(
+        tester,
+        rota,
+        nome,
+        perfil: ayrton,
+        extra: volta(feitos: feitos),
+      ),
+    );
+  }
+
+  // As perguntas, uma de cada tipo, com uma resposta escolhida.
+  for (final (nome, lugar, antesDela, escolha) in [
+    ('Mundo_PerguntaPerto', 'catedral', 0, 1),
+    ('Mundo_PerguntaEscolhe', 'catedral', 1, 2),
+    ('Mundo_PerguntaCompara', 'estacao', 1, 0),
+    ('Mundo_PerguntaFoto', 'estacao', 2, 1),
+    ('Mundo_PerguntaMapa', 'gorongosa', 2, 0),
+    ('Mundo_PerguntaBandeiras', 'coliseu', 2, 0),
+  ]) {
+    testWidgets(
+      nome,
+      (tester) => capturarFluxo(
+        tester,
+        Rotas.perguntasLugar(lugar),
+        nome,
+        extra: volta(),
+        preparar: (tester) async {
+          await antes(tester, lugar, antesDela);
+          await escolherNoLugar(tester, lugar, escolha);
+        },
+      ),
+    );
+  }
 
   testWidgets(
     'Mundo_PerguntaDica',
     (tester) => capturarFluxo(
       tester,
-      Rotas.perguntasLugar('ilha'),
+      Rotas.perguntasLugar('catedral'),
       'Mundo_PerguntaDica',
       extra: volta(),
-      preparar: (tester) =>
-          tester.tap(find.bySemanticsLabel('Dica, faltam 3 hoje')),
+      preparar: (tester) async {
+        await antes(tester, 'catedral', 3);
+        await tester.tap(find.bySemanticsLabel('Dica, faltam 3 hoje'));
+      },
+    ),
+  );
+
+  testWidgets(
+    'Mundo_Certa',
+    (tester) => capturarFluxo(
+      tester,
+      Rotas.perguntasLugar('fortaleza'),
+      'Mundo_Certa',
+      extra: volta(feitos: const {}),
+      preparar: (tester) async {
+        await antes(tester, 'fortaleza', 2);
+        await responderLugar(tester, 'fortaleza', certa: true, seguir: false);
+      },
+    ),
+  );
+
+  testWidgets(
+    'Mundo_Faltam',
+    (tester) => capturarFluxo(
+      tester,
+      Rotas.perguntasLugar('fortaleza'),
+      'Mundo_Faltam',
+      extra: volta(),
+      preparar: (tester) async {
+        for (var i = 0; i < 6; i++) {
+          await responderLugar(tester, 'fortaleza', certa: i != 3 && i != 4);
+        }
+      },
+    ),
+  );
+
+  testWidgets(
+    'Mundo_LugarFeito',
+    (tester) => capturarFluxo(
+      tester,
+      Rotas.perguntasLugar('casa_ferro'),
+      'Mundo_LugarFeito',
+      extra: volta(feitos: lugaresDaZona('maputo').take(3).toSet()),
+      preparar: (tester) => antes(tester, 'casa_ferro', 6),
     ),
   );
 
@@ -65,16 +144,10 @@ void main() {
     'Mundo_Carimbado',
     (tester) => capturarFluxo(
       tester,
-      Rotas.perguntasLugar('ilha'),
+      Rotas.perguntasLugar('fortaleza'),
       'Mundo_Carimbado',
       extra: volta(),
-      preparar: (tester) async {
-        for (final (i, r) in respostas('ilha').indexed) {
-          await tocar(tester, i < 4 ? r.certa : r.errada);
-          await tocar(tester, 'Verificar');
-          await tocar(tester, 'Continuar');
-        }
-      },
+      preparar: (tester) => antes(tester, 'fortaleza', 6),
     ),
   );
 
@@ -97,18 +170,6 @@ void main() {
       'Mundo_MapaHistoria',
       extra: volta(),
       preparar: (tester) => tocar(tester, 'História'),
-    ),
-  );
-
-  testWidgets(
-    'Mundo_PassaporteMundo',
-    (tester) => capturarFluxo(
-      tester,
-      Rotas.passaporte,
-      'Mundo_PassaporteMundo',
-      perfil: ayrton,
-      extra: volta(),
-      preparar: (tester) => tocar(tester, 'Mundo'),
     ),
   );
 }

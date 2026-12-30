@@ -45,7 +45,11 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const _Topo(),
+            _Topo(
+              contagem: _vista == _Vista.lugares
+                  ? _contagem(volta.value)
+                  : null,
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 Margem.ecra,
@@ -135,7 +139,7 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
               marcas: marcas,
               escolhida: escolhida,
               onEscolher: escolher,
-              caminho: _vista == _Vista.lugares,
+              comNomes: _vista != _Vista.lugares,
               rotulo: (i) => [
                 marcas[i].nome,
                 if (_vista == _Vista.lugares)
@@ -151,6 +155,12 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
       ],
     );
   }
+
+  /// «4 de 18 lugares», no separador dos lugares.
+  static String? _contagem(VoltaAoMundo? volta) => volta == null
+      ? null
+      : '${volta.feitosEm(Etapa.mocambique)} de '
+            '${volta.daEtapa(Etapa.mocambique).length} lugares';
 
   /// Começa numa língua com «obrigado» confirmado, se houver.
   static int _primeiraComPalavra(List<Lingua> linguas) {
@@ -173,6 +183,9 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
             nome: g.nome,
             ponto: g.ponto,
             feita: g.lugares.every(volta.feito),
+            foto: g.lugares.any(volta.feito) ? g.lugares.first.foto : null,
+            contagem: g.lugares.where(volta.feito).length,
+            aSeguir: g.lugares.any((l) => l.id == aSeguir?.id),
           ),
       ],
       inicial < 0 ? 0 : inicial,
@@ -223,8 +236,12 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
   static const _prefixos = ['Ilha do ', 'Praia do ', 'Parque da ', 'Chá do '];
 }
 
+/// A seta, «Moçambique» e, à direita, quantos lugares estão feitos (nos
+/// lugares) ou a bandeira.
 class _Topo extends StatelessWidget {
-  const _Topo();
+  const _Topo({required this.contagem});
+
+  final String? contagem;
 
   @override
   Widget build(BuildContext context) {
@@ -240,8 +257,7 @@ class _Topo extends StatelessWidget {
           BotaoIcone(
             icone: Icones.voltar,
             rotulo: 'Voltar',
-            onTap: () =>
-                context.voltarOuIr(Rotas.listaMundo(Etapa.mocambique.name)),
+            onTap: () => context.voltarOuIr(Rotas.mundo),
           ),
           const SizedBox(width: 6),
           Expanded(
@@ -255,7 +271,16 @@ class _Topo extends StatelessWidget {
               ),
             ),
           ),
-          const Bandeira('mz', largura: 44, altura: 30),
+          if (contagem case final contagem?)
+            Text(
+              contagem,
+              style: Letra.tituloCartao.copyWith(
+                fontWeight: FontWeight.w800,
+                color: Cor.textoSecundario,
+              ),
+            )
+          else
+            const Bandeira('mz', largura: 44, altura: 30),
         ],
       ),
     );

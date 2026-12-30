@@ -14,6 +14,7 @@ class Imagem extends StatelessWidget {
     this.altura,
     this.ajuste = BoxFit.contain,
     this.reduzir = false,
+    this.alinhamento = Alignment.center,
   });
 
   final String ficheiro;
@@ -24,6 +25,9 @@ class Imagem extends StatelessWidget {
   /// Descodifica a imagem só ao tamanho em que aparece (`cacheWidth`), para
   /// as imagens grandes (as poses 3D, as capas) não gastarem memória.
   final bool reduzir;
+
+  /// O sítio da imagem que fica à vista quando é cortada (`BoxFit.cover`).
+  final Alignment alinhamento;
 
   static String caminho(String ficheiro) => 'assets/img/$ficheiro';
 
@@ -37,12 +41,14 @@ class Imagem extends StatelessWidget {
               width: largura,
               height: altura,
               fit: ajuste,
+              alignment: alinhamento,
             )
           : Image.asset(
               caminho,
               width: largura,
               height: altura,
               fit: ajuste,
+              alignment: alinhamento,
               cacheWidth: _larguraCache(context),
             ),
     );

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../disciplinas/domain/pergunta_quiz.dart';
-import '../mundo/controlador_mundo.dart';
 import 'data/repositorio_salas.dart';
 import 'domain/cultura.dart';
 import 'domain/jogo_grupo.dart';
@@ -91,14 +90,6 @@ class ControladorCultura extends Notifier<CulturaDuelo?> {
         escolhida: escolhida,
         resposta: resposta,
       );
-      final curiosidade = resposta.curiosidade;
-      if (escolhida == resposta.indiceCerto &&
-          curiosidade != null &&
-          curiosidade.daCarimbo) {
-        unawaited(
-          ref.read(voltaProvider.notifier).carimbar(curiosidade.codigo),
-        );
-      }
     } finally {
       _aResponder = false;
     }

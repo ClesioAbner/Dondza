@@ -8,6 +8,7 @@ import 'package:dondza/features/mundo/mapa_screen.dart';
 import 'package:dondza/features/mundo/passaporte_screen.dart';
 import 'package:dondza/features/mundo/perguntas_lugar_screen.dart';
 import 'package:dondza/features/mundo/volta_screen.dart';
+import 'package:dondza/features/mundo/widgets/capa_volta.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,10 +16,12 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/dados_mundo.dart';
+import '../support/responder_lugar.dart';
 import '../support/sessao.dart';
 
-/// Volta ao mundo (secção 9): entrada → lugar → 5 perguntas → Carimbado,
-/// as dicas, as listas, o mapa e o passaporte.
+/// Volta ao mundo (secção 9): capa → entrada → lugar → 6 perguntas →
+/// «Faltam», lugar feito ou Carimbado; as dicas, as listas, o mapa e o
+/// passaporte.
 void main() {
   setUpAll(loadAppFonts);
 
@@ -26,18 +29,27 @@ void main() {
     WidgetTester tester,
     String rota, {
     Set<String> feitos = const {},
-    Set<String> carimbos = const {},
+    Set<String> certas = const {},
     DicasDoDia? dicas,
+    CapaTeste capa = CapaTeste.vista,
+    RepositorioMundoLocal? repositorio,
+    bool esperar = true,
   }) async {
     await pumpDondza(
       tester,
       rota,
       overrides: [
         ...sessao(),
-        ...comVolta(feitos: feitos, carimbos: carimbos, dicas: dicas),
+        ...comVolta(
+          feitos: feitos,
+          certas: certas,
+          dicas: dicas,
+          capa: capa,
+          repositorio: repositorio,
+        ),
       ],
     );
-    await settleImages(tester);
+    if (esperar) await settleImages(tester);
   }
 
   Future<void> tocar(WidgetTester tester, String texto) async {
@@ -47,140 +59,181 @@ void main() {
     await settleImages(tester);
   }
 
-  /// Responde às 5 perguntas de [id]: as primeiras [certas] bem, o resto
-  /// mal.
-  Future<void> responder(WidgetTester tester, String id, int certas) async {
-    for (final (i, r) in respostas(id).indexed) {
-      expect(find.text(r.pergunta), findsOneWidget);
-      await tocar(tester, i < certas ? r.certa : r.errada);
-      await tocar(tester, 'Verificar');
-      await tocar(tester, 'Continuar');
-    }
-  }
-
   ProviderContainer contentor(WidgetTester tester) =>
       ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
 
-  testWidgets('primeiro lugar: Volta ao mundo → Ponte', (tester) async {
-    // Nas Disciplinas, a entrada só volta na fase 2.
-    await abrir(tester, Rotas.mundo);
-    expect(find.byType(EcraVoltaAoMundo), findsOneWidget);
-    expect(find.text('0 de 18 lugares'), findsOneWidget);
-    expect(find.text('A seguir: Ponte Maputo-Katembe'), findsOneWidget);
+  Future<void> responder(
+    WidgetTester tester,
+    String lugar, {
+    required bool certa,
+  }) => responderLugar(tester, lugar, certa: certa);
 
+  group('capa', () {
+    testWidgets('a primeira vez fica até «Embarcar»', (tester) async {
+      final repo = RepositorioMundoLocal(null, null, false);
+      await abrir(
+        tester,
+        Rotas.mundo,
+        capa: CapaTeste.primeira,
+        repositorio: repo,
+      );
+      expect(find.byType(CapaVolta), findsOneWidget);
+      expect(find.text('Vamos juntos nessa viagem, bro.'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.byType(CapaVolta), findsOneWidget);
+
+      await tocar(tester, 'Embarcar');
+      expect(find.byType(CapaVolta), findsNothing);
+      expect(repo.embarcou, isTrue);
+      expect(find.text('0 de 18 lugares'), findsOneWidget);
+      expect(find.text('A seguir: Ponte Maputo-Katembe'), findsOneWidget);
+      expect(find.text('Mapa'), findsOneWidget);
+      expect(find.text('Passaporte'), findsOneWidget);
+    });
+
+    testWidgets('depois, segue sozinha em 900 ms; um toque salta-a', (
+      tester,
+    ) async {
+      await abrir(tester, Rotas.mundo, capa: CapaTeste.depois, esperar: false);
+      expect(find.byType(CapaVolta), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 950));
+      await settleImages(tester);
+      expect(find.byType(CapaVolta), findsNothing);
+      expect(find.byType(EcraVoltaAoMundo), findsOneWidget);
+    });
+
+    testWidgets('um toque na capa salta-a', (tester) async {
+      await abrir(tester, Rotas.mundo, capa: CapaTeste.depois, esperar: false);
+      await tester.tap(find.text('Vamos juntos nessa viagem, bro.'));
+      await settleImages(tester);
+      expect(find.byType(CapaVolta), findsNothing);
+    });
+  });
+
+  testWidgets('primeiro lugar: Volta ao mundo → Ponte → 6 perguntas', (
+    tester,
+  ) async {
+    await abrir(tester, Rotas.mundo);
     await tocar(tester, 'Continuar');
     expect(find.byType(EcraLugar), findsOneWidget);
     expect(find.text('Ponte Maputo-Katembe'), findsOneWidget);
+    // A licença pede o crédito.
+    expect(find.text('Foto: Jcornelius, CC BY-SA 4.0'), findsOneWidget);
 
-    await tocar(tester, 'Responder a 5 perguntas');
+    await tocar(tester, 'Responder a 6 perguntas');
     expect(find.byType(EcraPerguntasLugar), findsOneWidget);
-    // A primeira é sempre «Que lugar é este?», sem o nome no título.
     expect(find.text('Que lugar é este?'), findsOneWidget);
-    expect(find.bySemanticsLabel('Pergunta 1 de 5'), findsOneWidget);
+    expect(find.bySemanticsLabel('Pergunta 1 de 6'), findsOneWidget);
+    // Na «perto», a fotografia não diz o nome do lugar.
+    expect(find.bySemanticsLabel('Um bocado de uma fotografia'), findsOne);
+    expect(
+      find.bySemanticsLabel('Fotografia de Ponte Maputo-Katembe'),
+      findsNothing,
+    );
   });
 
-  testWidgets('3 certas: Carimbado e «Continuar» abre o seguinte', (
+  testWidgets('sem licença que o peça, a fotografia não leva crédito', (
+    tester,
+  ) async {
+    await abrir(tester, Rotas.lugar('catedral'));
+    expect(find.textContaining('Foto:'), findsNothing);
+  });
+
+  testWidgets('6 certas: lugar feito e «Continuar» abre o seguinte', (
     tester,
   ) async {
     await abrir(tester, Rotas.perguntasLugar('ponte'));
-    await responder(tester, 'ponte', 3);
+    for (var i = 0; i < 6; i++) {
+      await responder(tester, 'ponte', certa: true);
+    }
+    expect(find.text('6 de 6 certas'), findsOneWidget);
+    expect(
+      find.text('Faltam 4 lugares para o carimbo de Maputo.'),
+      findsOneWidget,
+    );
+    expect(find.text('Catedral de Maputo'), findsOneWidget);
+    final volta = contentor(tester).read(voltaProvider).value!;
+    expect(volta.feito(volta.lugar('ponte')!), isTrue);
+    expect(volta.carimbos, isEmpty);
 
+    await tocar(tester, 'Continuar');
+    expect(find.byType(EcraLugar), findsOneWidget);
+    expect(find.text('Catedral de Maputo'), findsOneWidget);
+  });
+
+  testWidgets('2 erradas: «Faltam 2.» e voltam até estarem certas', (
+    tester,
+  ) async {
+    await abrir(tester, Rotas.perguntasLugar('ponte'));
+    for (var i = 0; i < 6; i++) {
+      await responder(tester, 'ponte', certa: i != 1 && i != 3);
+    }
+    expect(find.text('Faltam 2.'), findsOneWidget);
+    expect(
+      find.text('Acertaste 4 de 6.\nEstas duas voltam agora.'),
+      findsOneWidget,
+    );
+    expect(find.text('4 de 30 certas'), findsOneWidget);
+    expect(find.text('Com as 30, vem o carimbo.'), findsOneWidget);
+
+    await tocar(tester, 'Tentar outra vez');
+    expect(find.bySemanticsLabel('Pergunta 1 de 2'), findsOneWidget);
+    await responder(tester, 'ponte', certa: false);
+    await responder(tester, 'ponte', certa: true);
+    expect(find.text('Falta 1.'), findsOneWidget);
+    expect(find.text('Acertaste 1 de 2.\nEsta volta agora.'), findsOneWidget);
+
+    await tocar(tester, 'Tentar outra vez');
+    await responder(tester, 'ponte', certa: true);
+    expect(find.text('6 de 6 certas'), findsOneWidget);
+  });
+
+  testWidgets('a última de Maputo: Carimbado e o passaporte', (tester) async {
+    await abrir(
+      tester,
+      Rotas.perguntasLugar('fortaleza'),
+      feitos: quatroFeitos,
+    );
+    for (var i = 0; i < 6; i++) {
+      await responder(tester, 'fortaleza', certa: true);
+    }
     expect(find.text('Carimbado!'), findsOneWidget);
+    expect(find.bySemanticsLabel('Carimbo de Maputo'), findsOneWidget);
+    expect(find.text('Já conheces Maputo.'), findsOneWidget);
+    expect(find.text('5 lugares, 30 perguntas certas.'), findsOneWidget);
     expect(
       find.text(
-        'Acertaste 3 de 5. O carimbo de Maputo Cidade já está no teu '
-        'passaporte.',
+        'Agora o Sul: Ponta do Ouro, Praia do Bilene, Praia do Tofo e '
+        'Bazaruto.',
       ),
       findsOneWidget,
     );
-    expect(find.text('1 de 18'), findsOneWidget);
-    expect(find.text('Catedral de Maputo'), findsOneWidget);
-    final volta = contentor(tester).read(voltaProvider).value!;
-    expect(volta.feitos, {'ponte'});
-    expect(volta.carimbos, {'mz:Maputo Cidade'});
+    expect(contentor(tester).read(voltaProvider).value!.carimbos.keys, [
+      'maputo',
+    ]);
 
-    await tocar(tester, 'Continuar');
-    expect(find.byType(EcraLugar), findsOneWidget);
-    expect(find.text('Catedral de Maputo'), findsOneWidget);
-  });
-
-  testWidgets('2 certas: sem carimbo, «Ver o lugar outra vez»', (tester) async {
-    await abrir(tester, Rotas.perguntasLugar('ponte'));
-    await responder(tester, 'ponte', 2);
-
-    expect(find.text('Quase!'), findsOneWidget);
-    expect(find.textContaining('Acertaste 2 de 5.'), findsOneWidget);
-    final volta = contentor(tester).read(voltaProvider).value!;
-    expect(volta.feitos, isEmpty);
-    expect(volta.carimbos, isEmpty);
-
-    await tocar(tester, 'Ver o lugar outra vez');
-    expect(find.byType(EcraLugar), findsOneWidget);
-    expect(find.text('Ponte Maputo-Katembe'), findsOneWidget);
-  });
-
-  testWidgets('último de Moçambique: a seguir vem África', (tester) async {
-    await abrir(
-      tester,
-      Rotas.perguntasLugar('meponda'),
-      feitos: lugaresMocambique.take(17).toSet(),
-    );
-    await responder(tester, 'meponda', 5);
-    expect(find.text('Carimbado!'), findsOneWidget);
-    expect(find.text('18 de 18'), findsOneWidget);
-    expect(find.text('Montanha da Mesa'), findsOneWidget);
-  });
-
-  testWidgets('todos feitos: a volta acaba no passaporte', (tester) async {
-    final todos = {
-      ...lugaresMocambique,
-      'mesa', 'zanzibar', 'gize', 'tsavo', //
-      'coliseu', 'eiffel', 'belem', 'bigben', //
-      'fuji', 'muralha', 'petra', 'taj', //
-      'machu', 'cristo', 'liberdade', 'chichen',
-    };
-    await abrir(tester, Rotas.mundo, feitos: todos);
-    expect(find.text('Deste a volta ao mundo!'), findsOneWidget);
     await tocar(tester, 'Ver o passaporte');
     expect(find.byType(EcraPassaporte), findsOneWidget);
+    expect(find.text('1 de 8 carimbos'), findsOneWidget);
   });
 
-  testWidgets('em Disciplinas, com tudo feito: «Já conheces os 34 lugares»', (
+  testWidgets('sair a meio guarda as certas; o lugar diz quantas faltam', (
     tester,
   ) async {
-    final todos = {
-      ...lugaresMocambique,
-      'mesa', 'zanzibar', 'gize', 'tsavo', //
-      'coliseu', 'eiffel', 'belem', 'bigben', //
-      'fuji', 'muralha', 'petra', 'taj', //
-      'machu', 'cristo', 'liberdade', 'chichen',
-    };
-    await abrir(tester, Rotas.disciplinas, feitos: todos);
-    expect(find.text('Já conheces os 34 lugares'), findsOneWidget);
-    await tocar(tester, 'Volta ao mundo');
-    expect(find.text('Deste a volta ao mundo!'), findsOneWidget);
-  });
-
-  testWidgets('sair a meio e voltar recomeça as perguntas', (tester) async {
     await abrir(tester, Rotas.lugar('ponte'));
-    await tocar(tester, 'Responder a 5 perguntas');
-    final r = respostas('ponte');
-    for (final resposta in r.take(2)) {
-      await tocar(tester, resposta.certa);
-      await tocar(tester, 'Verificar');
-      await tocar(tester, 'Continuar');
-    }
-    expect(find.text(r[2].pergunta), findsOneWidget);
+    await tocar(tester, 'Responder a 6 perguntas');
+    await responder(tester, 'ponte', certa: true);
+    await responder(tester, 'ponte', certa: false);
+    await responder(tester, 'ponte', certa: true);
 
     await tester.tap(find.bySemanticsLabel('Sair'));
     await settleImages(tester);
     expect(find.byType(EcraLugar), findsOneWidget);
+    expect(find.text('Faltam 4 perguntas'), findsOneWidget);
 
-    await tocar(tester, 'Responder a 5 perguntas');
-    expect(find.text(r.first.pergunta), findsOneWidget);
-    expect(find.bySemanticsLabel('Pergunta 1 de 5'), findsOneWidget);
-    // Nada ficou guardado a meio.
-    expect(contentor(tester).read(voltaProvider).value!.feitos, isEmpty);
+    await tocar(tester, 'Faltam 4 perguntas');
+    expect(find.bySemanticsLabel('Pergunta 1 de 4'), findsOneWidget);
+    expect(find.text(perguntasDe('ponte')[1].pergunta), findsOneWidget);
   });
 
   group('dicas', () {
@@ -188,7 +241,7 @@ void main() {
       tester,
     ) async {
       await abrir(tester, Rotas.perguntasLugar('ponte'));
-      final dica = respostas('ponte').first.dica;
+      final dica = perguntasDe('ponte').first.dica;
       expect(find.text(dica), findsNothing);
 
       await tester.tap(find.bySemanticsLabel('Dica, faltam 3 hoje'));
@@ -214,37 +267,67 @@ void main() {
       expect(find.text('Amanhã há mais'), findsOneWidget);
       await tester.tap(find.text('Amanhã há mais'));
       await settleImages(tester);
-      expect(find.text(respostas('ponte').first.dica), findsNothing);
+      expect(find.text(perguntasDe('ponte').first.dica), findsNothing);
+    });
+  });
+
+  group('o cartão nas Disciplinas', () {
+    testWidgets('conta nova: «Começa em Moçambique»', (tester) async {
+      await abrir(tester, Rotas.disciplinas);
+      expect(find.text('Começa em Moçambique'), findsOneWidget);
+      await tocar(tester, 'Volta ao mundo');
+      expect(find.byType(EcraVoltaAoMundo), findsOneWidget);
+    });
+
+    testWidgets('a meio: «A seguir: …»', (tester) async {
+      await abrir(tester, Rotas.disciplinas, feitos: {'ponte'});
+      expect(find.text('A seguir: Catedral de Maputo'), findsOneWidget);
+    });
+
+    testWidgets('tudo feito: «Já conheces os 34 lugares»', (tester) async {
+      await abrir(tester, Rotas.disciplinas, feitos: todosOsLugares.toSet());
+      expect(find.text('Já conheces os 34 lugares'), findsOneWidget);
     });
   });
 
   group('listas, mapa e passaporte', () {
-    testWidgets('a lista de Moçambique abre no separador do lugar a seguir', (
-      tester,
-    ) async {
-      await abrir(
-        tester,
-        Rotas.listaMundo('mocambique'),
-        feitos: catorzeFeitos,
-      );
+    testWidgets('Moçambique abre na zona do lugar a seguir', (tester) async {
+      await abrir(tester, Rotas.listaMundo('mocambique'), feitos: quatroFeitos);
       expect(find.byType(EcraListaLugares), findsOneWidget);
+      expect(find.text('Falta 1 lugar para o carimbo'), findsOneWidget);
+      expect(find.text('24 de 30 perguntas certas'), findsOneWidget);
       expect(
-        find.bySemanticsLabel('Ilha de Moçambique, Nampula, a seguir'),
+        find.bySemanticsLabel('Fortaleza de Maputo, Maputo Cidade, a seguir'),
         findsOneWidget,
       );
-      expect(find.text('Meponda'), findsOneWidget);
-
-      await tocar(tester, 'Maputo');
       expect(
         find.bySemanticsLabel('Ponte Maputo-Katembe, Maputo Cidade, feito'),
         findsOneWidget,
       );
+      expect(find.text('Continuar'), findsOneWidget);
+
+      await tocar(tester, 'Sul');
+      expect(find.text('4 lugares, um carimbo'), findsOneWidget);
+      expect(find.text('0 de 24 perguntas certas'), findsOneWidget);
+      expect(find.text('Começar'), findsOneWidget);
 
       await tocar(tester, 'Mapa');
       expect(find.byType(EcraMapa), findsOneWidget);
-      // Os cinco lugares da cidade de Maputo são um só ponto.
-      expect(find.bySemanticsLabel('Maputo, feito'), findsOneWidget);
+      expect(find.text('4 de 18 lugares'), findsOneWidget);
       expect(find.text('A seguir'), findsOneWidget);
+      expect(find.text('Fortaleza de Maputo'), findsOneWidget);
+    });
+
+    testWidgets('um continente: «Resto do mundo» com as suas zonas', (
+      tester,
+    ) async {
+      await abrir(tester, Rotas.listaMundo('asia'));
+      expect(find.text('Resto do mundo'), findsOneWidget);
+      expect(find.text('Monte Fuji'), findsOneWidget);
+      expect(find.text('4 lugares, um carimbo'), findsOneWidget);
+      await tocar(tester, 'Começar');
+      expect(find.byType(EcraLugar), findsOneWidget);
+      expect(find.text('Monte Fuji'), findsOneWidget);
     });
 
     testWidgets('no mapa, as línguas sem palavra mostram só o nome', (
@@ -252,6 +335,7 @@ void main() {
     ) async {
       await abrir(tester, Rotas.mapaMundo);
       await tocar(tester, 'Línguas');
+      expect(find.text('4 de 18 lugares'), findsNothing);
       expect(find.text('Obrigado, em Xichangana'), findsOneWidget);
       expect(find.text('Khanimambo'), findsOneWidget);
 
@@ -260,45 +344,42 @@ void main() {
       expect(find.text('Ciyao'), findsNWidgets(2));
     });
 
-    testWidgets('passaporte vazio', (tester) async {
+    testWidgets('passaporte vazio: 8 por ganhar', (tester) async {
       await abrir(tester, Rotas.passaporte);
-      expect(find.text('0 de 11 províncias'), findsOneWidget);
+      expect(find.text('0 de 8 carimbos'), findsOneWidget);
       expect(
-        find.bySemanticsLabel('Carimbo de Niassa, por ganhar'),
+        find.bySemanticsLabel('Carimbo de Norte, por ganhar'),
         findsOneWidget,
       );
-      await tocar(tester, 'Mundo');
-      expect(find.textContaining(RegExp(r'^0 de \d+ países$')), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Carimbo de América, por ganhar'),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('passaporte com carimbos (cada um conta uma vez)', (
-      tester,
-    ) async {
+    testWidgets('passaporte com Maputo; tocar abre a zona', (tester) async {
       await abrir(
         tester,
         Rotas.passaporte,
-        feitos: catorzeFeitos,
-        carimbos: carimbosCatorze,
+        feitos: lugaresDaZona('maputo').toSet(),
       );
-      expect(find.text('8 de 11 províncias'), findsOneWidget);
-      expect(find.bySemanticsLabel('Carimbo de Gaza'), findsOneWidget);
-      await tocar(tester, 'Mundo');
-      expect(find.textContaining(RegExp(r'^7 de \d+ países$')), findsOneWidget);
-      expect(find.bySemanticsLabel('Carimbo de Quénia'), findsOneWidget);
+      expect(find.text('1 de 8 carimbos'), findsOneWidget);
+      expect(find.bySemanticsLabel('Carimbo de Maputo'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Carimbo de Sul, por ganhar'));
+      await settleImages(tester);
+      expect(find.byType(EcraListaLugares), findsOneWidget);
+      expect(find.text('4 lugares, um carimbo'), findsOneWidget);
     });
   });
 
   testWidgets('Volta ao mundo sem lugares revistos', (tester) async {
-    await pumpDondza(
+    // Em produção só se mostram as zonas revistas: ainda não há nenhuma.
+    await abrir(
       tester,
       Rotas.mundo,
-      overrides: [
-        ...sessao(),
-        // Em produção só se mostram os revistos: ainda não há nenhum.
-        ...comVolta(repositorio: RepositorioMundoLocal(null, null, true)),
-      ],
+      repositorio: RepositorioMundoLocal(null, null, true),
     );
-    await settleImages(tester);
     expect(find.text('Os lugares vêm a caminho'), findsOneWidget);
   });
 }

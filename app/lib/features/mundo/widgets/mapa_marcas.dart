@@ -13,6 +13,9 @@ class MarcaMapa {
     required this.nome,
     required this.ponto,
     this.feita = false,
+    this.foto,
+    this.contagem = 0,
+    this.aSeguir = false,
   });
 
   final String nome;
@@ -22,6 +25,17 @@ class MarcaMapa {
 
   /// Um lugar feito: ponto laranja (os outros são verdes).
   final bool feita;
+
+  /// Sem nomes (`8-mapa-lugares`): a fotografia redonda de um lugar já
+  /// feito; sem ela, um ponto branco.
+  final String? foto;
+
+  /// Quantos estão feitos, num ponto que junta vários (a cidade de
+  /// Maputo); com mais de um lugar, aparece no canto da fotografia.
+  final int contagem;
+
+  /// O lugar a seguir: a fotografia com o contorno laranja.
+  final bool aSeguir;
 }
 
 /// O mapa de Moçambique só a verde (`8-mapa-…`), com os pontos e os
@@ -36,6 +50,7 @@ class MapaMarcas extends StatelessWidget {
     required this.escolhida,
     required this.onEscolher,
     this.caminho = false,
+    this.comNomes = true,
     this.rotulo,
   });
 
@@ -44,6 +59,9 @@ class MapaMarcas extends StatelessWidget {
   final int? escolhida;
   final ValueChanged<int> onEscolher;
   final bool caminho;
+
+  /// Sem nomes, os lugares são fotografias redondas ou pontos brancos.
+  final bool comNomes;
 
   /// O que o leitor de ecrã diz de cada marca, se não for só o nome.
   final String Function(int indice)? rotulo;
@@ -107,24 +125,44 @@ class MapaMarcas extends StatelessWidget {
                     marcas: marcas,
                     escolhida: escolhida,
                     caminho: caminho,
+                    comNomes: comNomes,
                   ),
                 ),
               ),
             ),
-            for (final (i, marca) in marcas.indexed)
-              // O alvo de toque tem 48 de altura, centrado na etiqueta.
-              Positioned(
-                left: nomes[i].left,
-                width: nomes[i].width,
-                top: nomes[i].center.dy - Altura.toque / 2,
-                height: Altura.toque,
-                child: _Etiqueta(
-                  nome: marca.nome,
-                  escolhida: i == escolhida,
-                  rotulo: rotulo?.call(i) ?? marca.nome,
-                  onTap: () => onEscolher(i),
+            if (!comNomes)
+              for (final (i, marca) in marcas.indexed)
+                Positioned(
+                  left: pontos[i].dx + _desvio(marca).dx - Altura.toque / 2,
+                  top: pontos[i].dy + _desvio(marca).dy - Altura.toque / 2,
+                  width: Altura.toque,
+                  height: Altura.toque,
+                  child: Tocavel(
+                    onTap: () => onEscolher(i),
+                    rotulo: rotulo?.call(i) ?? marca.nome,
+                    escolhido: i == escolhida,
+                    child: Center(
+                      child: marca.foto == null
+                          ? const SizedBox.shrink()
+                          : _FotoMarca(marca),
+                    ),
+                  ),
                 ),
-              ),
+            if (comNomes)
+              for (final (i, marca) in marcas.indexed)
+                // O alvo de toque tem 48 de altura, centrado na etiqueta.
+                Positioned(
+                  left: nomes[i].left,
+                  width: nomes[i].width,
+                  top: nomes[i].center.dy - Altura.toque / 2,
+                  height: Altura.toque,
+                  child: _Etiqueta(
+                    nome: marca.nome,
+                    escolhida: i == escolhida,
+                    rotulo: rotulo?.call(i) ?? marca.nome,
+                    onTap: () => onEscolher(i),
+                  ),
+                ),
           ],
         );
       },
@@ -132,6 +170,73 @@ class MapaMarcas extends StatelessWidget {
   }
 
   static const _espessura = 8.0;
+
+  /// A fotografia fica um pouco à esquerda do ponto, ligada por um traço.
+  static Offset _desvio(MarcaMapa marca) =>
+      marca.foto == null ? Offset.zero : const Offset(-34, -6);
+}
+
+/// A fotografia redonda de um lugar feito: contorno laranja no lugar a
+/// seguir, branco nos outros, e o número de feitos quando junta vários.
+class _FotoMarca extends StatelessWidget {
+  const _FotoMarca(this.marca);
+
+  final MarcaMapa marca;
+
+  static const _lado = 42.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: _lado,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: marca.aSeguir ? Cor.laranja : CorExtra.branco,
+                width: 3,
+              ),
+              boxShadow: Sombra.suave,
+            ),
+            child: ClipOval(
+              child: Imagem(
+                marca.foto!,
+                largura: _lado,
+                altura: _lado,
+                ajuste: BoxFit.cover,
+                reduzir: true,
+              ),
+            ),
+          ),
+          if (marca.contagem > 1)
+            Positioned(
+              left: -8,
+              top: -8,
+              child: Container(
+                width: 22,
+                height: 22,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Cor.texto,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: CorExtra.branco, width: 1.5),
+                ),
+                child: Text(
+                  '${marca.contagem}',
+                  style: Letra.botao.copyWith(
+                    fontSize: 12,
+                    color: CorExtra.branco,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Etiqueta extends StatelessWidget {
@@ -177,6 +282,7 @@ class _Pintor extends CustomPainter {
     required this.marcas,
     required this.escolhida,
     required this.caminho,
+    required this.comNomes,
   });
 
   final MapaMocambique mapa;
@@ -186,6 +292,7 @@ class _Pintor extends CustomPainter {
   final List<MarcaMapa> marcas;
   final int? escolhida;
   final bool caminho;
+  final bool comNomes;
 
   static const EstiloProvincia _verde = (
     face: CorExtra.verdeTopo,
@@ -207,6 +314,10 @@ class _Pintor extends CustomPainter {
     );
     canvas.restore();
     if (caminho) _caminho(canvas);
+    if (!comNomes) {
+      _lugares(canvas);
+      return;
+    }
     for (final (i, ponto) in pontos.indexed) {
       final laranja = marcas[i].feita || i == escolhida;
       canvas
@@ -216,6 +327,34 @@ class _Pintor extends CustomPainter {
           5.5,
           Paint()..color = laranja ? Cor.laranja : Cor.verde,
         );
+    }
+  }
+
+  /// Sem nomes: um ponto branco nos lugares por fazer; nos feitos, o traço
+  /// até à fotografia e um ponto pequeno.
+  void _lugares(Canvas canvas) {
+    final anel = Paint()
+      ..color = CorExtra.branco
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.6;
+    for (final (i, ponto) in pontos.indexed) {
+      final marca = marcas[i];
+      if (marca.foto == null) {
+        canvas
+          ..drawCircle(ponto, 6.5, Paint()..color = _verde.face)
+          ..drawCircle(ponto, 6.5, anel);
+        continue;
+      }
+      final cor = marca.aSeguir ? Cor.laranja : CorExtra.branco;
+      canvas
+        ..drawLine(
+          ponto + MapaMarcas._desvio(marca),
+          ponto,
+          Paint()
+            ..color = cor
+            ..strokeWidth = 3,
+        )
+        ..drawCircle(ponto, 4, Paint()..color = cor);
     }
   }
 
@@ -261,5 +400,6 @@ class _Pintor extends CustomPainter {
       antigo.origem != origem ||
       antigo.escolhida != escolhida ||
       antigo.marcas != marcas ||
-      antigo.caminho != caminho;
+      antigo.caminho != caminho ||
+      antigo.comNomes != comNomes;
 }

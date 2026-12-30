@@ -6,34 +6,38 @@ import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
 import 'controlador_mundo.dart';
+import 'data/repositorio_mundo.dart';
 import 'domain/lugar.dart';
 import 'domain/volta.dart';
+import 'widgets/capa_volta.dart';
 import 'widgets/foto_com_veu.dart';
-import 'widgets/pilula_passaporte.dart';
+import 'widgets/pilula_volta.dart';
 
-/// Volta ao mundo (`9-volta-ao-mundo/1-entrada`): o cartão grande da etapa
-/// em curso, com «A seguir» e «Continuar», e os quatro continentes por
+/// Volta ao mundo (`9-volta-ao-mundo/1-entrada`): o cartão grande de
+/// Moçambique, com «A seguir» e «Continuar», e os quatro continentes por
 /// baixo. Nada fica bloqueado: qualquer cartão abre a sua lista.
+///
+/// Por cima, uma vez por sessão, a capa (`0-capa`).
 class EcraVoltaAoMundo extends ConsumerWidget {
   const EcraVoltaAoMundo({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final volta = ref.watch(voltaProvider);
-    return Scaffold(
+    final ecra = Scaffold(
       backgroundColor: Cor.fundo,
       body: SafeArea(
         child: switch (volta) {
           AsyncValue(:final value?) when value.lugares.isEmpty => const Column(
             children: [
-              _Topo(carimbos: null),
+              _Topo(mapa: false),
               Expanded(child: _SemLugares()),
             ],
           ),
           AsyncValue(:final value?) => _Conteudo(value),
           AsyncError() => Column(
             children: [
-              const _Topo(carimbos: null),
+              const _Topo(mapa: false),
               Expanded(
                 child: ErroCarregar(
                   onTentar: () => ref.invalidate(voltaProvider),
@@ -45,19 +49,42 @@ class EcraVoltaAoMundo extends ConsumerWidget {
         },
       ),
     );
+    if (ref.watch(capaVistaProvider)) return ecra;
+    final repositorio = ref.read(repositorioMundoProvider);
+    return Stack(
+      children: [
+        ecra,
+        Positioned.fill(
+          // Material: dá à capa o estilo de texto (sem ele, o texto sai
+          // sublinhado a amarelo).
+          child: Material(
+            color: Cor.fundo,
+            child: CapaVolta(
+              primeiraVez: !repositorio.embarcou,
+              onSeguir: () {
+                if (!repositorio.embarcou) {
+                  repositorio.marcarEmbarque().ignore();
+                }
+                ref.read(capaVistaProvider.notifier).vista();
+              },
+              onFechar: () => context.voltarOuIr(Rotas.disciplinas),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 
-/// A seta, o título e o passaporte.
+/// A seta, o título e o «Mapa».
 class _Topo extends StatelessWidget {
-  const _Topo({required this.carimbos});
+  const _Topo({required this.mapa});
 
-  /// `null` enquanto não se sabe (sem o passaporte).
-  final int? carimbos;
+  /// Sem lugares (ou com erro), não há mapa.
+  final bool mapa;
 
   @override
   Widget build(BuildContext context) {
-    final carimbos = this.carimbos;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         Margem.abas - Topo.recuo,
@@ -84,11 +111,8 @@ class _Topo extends StatelessWidget {
               ),
             ),
           ),
-          if (carimbos != null)
-            PilulaPassaporte(
-              carimbos: carimbos,
-              onTap: () => context.push(Rotas.passaporte),
-            ),
+          if (mapa)
+            PilulaVolta('Mapa', onTap: () => context.push(Rotas.mapaMundo)),
         ],
       ),
     );
@@ -105,7 +129,7 @@ class _Conteudo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Topo(carimbos: volta.carimbos.length),
+        const _Topo(mapa: true),
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(Margem.abas, 8, Margem.abas, 24),
@@ -114,12 +138,23 @@ class _Conteudo extends StatelessWidget {
               children: [
                 _CartaoEtapa(volta).entrar(context),
                 const SizedBox(height: 28),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    'Resto do mundo',
-                    style: Letra.tituloAba.copyWith(fontSize: 22),
-                  ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          'Resto do mundo',
+                          style: Letra.tituloAba.copyWith(fontSize: 22),
+                        ),
+                      ),
+                    ),
+                    PilulaVolta(
+                      'Passaporte',
+                      passaporte: true,
+                      onTap: () => context.push(Rotas.passaporte),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 14),
                 _Continentes(volta),
@@ -132,9 +167,8 @@ class _Conteudo extends StatelessWidget {
   }
 }
 
-/// O cartão grande: a etapa em curso (Moçambique, até estarem feitos os
-/// 18), com a fotografia do lugar a seguir. Tocar na fotografia abre a
-/// lista; «Continuar» abre o lugar.
+/// O cartão grande de Moçambique, com a fotografia do lugar a seguir lá.
+/// Tocar na fotografia abre a lista; «Continuar» abre o lugar.
 class _CartaoEtapa extends StatelessWidget {
   const _CartaoEtapa(this.volta);
 
@@ -155,14 +189,15 @@ class _CartaoEtapa extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final etapa = volta.etapaAtual;
-    final seguinte = volta.aSeguir;
-    final total = volta.daEtapa(etapa).length;
+    const etapa = Etapa.mocambique;
+    final lugares = volta.daEtapa(etapa);
+    final seguinte = lugares.where((l) => !volta.feito(l)).firstOrNull;
     final feitos = volta.feitosEm(etapa);
     void abrirLista() => context.push(Rotas.listaMundo(etapa.name));
 
     return FotoComVeu(
-      foto: seguinte?.foto ?? etapa.capa,
+      // A fotografia do primeiro lugar (a Ponte), como na referência.
+      foto: lugares.firstOrNull?.foto ?? etapa.capa,
       altura: _altura,
       veuEmCima: true,
       padding: const EdgeInsets.fromLTRB(20, 20, 16, 16),
@@ -172,17 +207,19 @@ class _CartaoEtapa extends StatelessWidget {
           Expanded(
             child: Tocavel(
               onTap: abrirLista,
-              rotulo: '${etapa.nome}, $feitos de $total lugares. Ver a lista',
+              rotulo:
+                  '${etapa.nome}, $feitos de ${lugares.length} lugares. '
+                  'Ver a lista',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(etapa.nome, style: _nome, maxLines: 1),
                   const SizedBox(height: 4),
-                  Text('$feitos de $total lugares', style: _branco),
+                  Text('$feitos de ${lugares.length} lugares', style: _branco),
                   const Spacer(),
                   Text(
                     seguinte == null
-                        ? 'Deste a volta ao mundo!'
+                        ? 'Já conheces Moçambique.'
                         : 'A seguir: ${seguinte.nome}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,

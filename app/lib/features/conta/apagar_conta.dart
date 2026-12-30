@@ -46,7 +46,7 @@ final List<ProviderOrFamily> _estadosGuardados = [
   voltaProvider,
   progressoBandeirasProvider,
   dicasProvider,
-  passaporteProvider,
+  capaVistaProvider,
 ];
 
 extension ApagarConta on WidgetRef {

@@ -1,57 +1,71 @@
+import 'dart:ui';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/relogio.dart';
+import '../progresso/data/repositorio_mapa.dart';
+import '../progresso/domain/mapa_mocambique.dart';
 import 'data/repositorio_mundo.dart';
 import 'domain/dicas.dart';
 import 'domain/lugar.dart';
 import 'domain/marcas.dart';
-import 'domain/passaporte.dart';
 import 'domain/volta.dart';
 
-/// A Volta ao mundo de quem está na sessão: lê os lugares e o progresso, e
-/// guarda cada lugar feito e cada carimbo ganho.
+/// A Volta ao mundo de quem está na sessão: lê os lugares, as zonas e o
+/// progresso, e guarda cada pergunta acertada (as certas ficam, mesmo que
+/// saia a meio) e cada carimbo ganho.
 class ControladorVolta extends AsyncNotifier<VoltaAoMundo> {
   RepositorioMundo get _repositorio => ref.read(repositorioMundoProvider);
 
   @override
   Future<VoltaAoMundo> build() async {
     final repositorio = ref.watch(repositorioMundoProvider);
-    final lugares = await repositorio.lugares();
+    final (lugares, zonas) = await (
+      repositorio.lugares(),
+      repositorio.zonas(),
+    ).wait;
     final progresso = repositorio.progresso();
     return VoltaAoMundo(
       lugares: lugares,
-      feitos: progresso.feitos,
+      zonas: zonas,
+      certas: progresso.certas,
       carimbos: progresso.carimbos,
     );
   }
 
-  /// O fim das perguntas de [lugar]: com 3 certas ou mais, fica feito e
-  /// ganha o carimbo. Devolve a volta como ficou.
-  Future<VoltaAoMundo?> registar(Lugar lugar, int certas) async {
+  /// [pergunta] ficou certa. Devolve a zona, se com ela vier o carimbo
+  /// (só uma vez por zona).
+  Future<Zona?> acertar(PerguntaLugar pergunta) async {
     final volta = await future;
-    return _guardar(volta.comResultado(lugar, certas));
-  }
-
-  /// Um carimbo ganho noutro sítio (o país do Duelo de bandeiras).
-  Future<void> carimbar(String carimbo) async {
-    final volta = await future;
-    if (volta.temCarimbo(carimbo)) return;
-    await _guardar(volta.comCarimbo(carimbo));
-  }
-
-  Future<VoltaAoMundo> _guardar(VoltaAoMundo nova) async {
-    state = AsyncData(nova);
-    await _repositorio.guardarProgresso(
-      feitos: nova.feitos,
-      carimbos: nova.carimbos,
+    final (volta: nova, :carimbo) = volta.comCerta(
+      pergunta.id,
+      ref.read(relogioProvider)(),
     );
-    return nova;
+    if (identical(nova, volta)) return null;
+    state = AsyncData(nova);
+    await _repositorio.guardarProgresso((
+      certas: nova.certas,
+      carimbos: nova.carimbos,
+    ));
+    return carimbo;
   }
 }
 
 final voltaProvider = AsyncNotifierProvider<ControladorVolta, VoltaAoMundo>(
   ControladorVolta.new,
   retry: (_, _) => null,
+);
+
+/// A capa (`0-capa`) aparece uma vez por sessão da app.
+class ControladorCapa extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void vista() => state = true;
+}
+
+final capaVistaProvider = NotifierProvider<ControladorCapa, bool>(
+  ControladorCapa.new,
 );
 
 /// As 3 dicas do dia. O dia é o de Maputo, pelo relógio da app: à
@@ -100,9 +114,35 @@ final creditosProvider = FutureProvider<List<CreditoFoto>>(
   retry: (_, _) => null,
 );
 
-/// O passaporte: os carimbos da volta e os países das bandeiras da app.
-final passaporteProvider = FutureProvider<Passaporte>((ref) async {
-  final paises = await ref.watch(repositorioMundoProvider).paises();
-  final volta = await ref.watch(voltaProvider.future);
-  return Passaporte(carimbos: volta.carimbos, paises: paises);
+/// O contorno de cada zona, pelo id: as de Moçambique juntam as províncias
+/// dos seus lugares (do mapa); as do mundo são o continente. Cada caminho
+/// está no seu próprio desenho: quem pinta ajusta-o pelos limites.
+final contornosZonasProvider = FutureProvider<Map<String, Path>>((ref) async {
+  final repositorio = ref.watch(repositorioMundoProvider);
+  final (mapa, lugares, zonas, continentes) = await (
+    ref.watch(mapaMocambiqueProvider.future),
+    repositorio.lugares(),
+    repositorio.zonas(),
+    repositorio.continentes(),
+  ).wait;
+  final porId = {for (final lugar in lugares) lugar.id: lugar};
+  return {
+    for (final zona in zonas)
+      zona.id: zona.emMocambique
+          ? _juntar([
+              for (final provincia in {
+                for (final id in zona.lugares) ?porId[id]?.contorno,
+              })
+                ?mapa.provincias[provincia],
+            ])
+          : MapaMocambique.caminho(continentes[zona.id] ?? ''),
+  };
 }, retry: (_, _) => null);
+
+Path _juntar(List<Path> caminhos) {
+  final junto = Path();
+  for (final caminho in caminhos) {
+    junto.addPath(caminho, Offset.zero);
+  }
+  return junto;
+}

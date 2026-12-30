@@ -1,23 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
-import '../disciplinas/controlador_ronda.dart';
-import '../disciplinas/domain/fonte_ronda.dart';
-import '../disciplinas/domain/ronda.dart';
-import '../disciplinas/widgets/accoes_ronda.dart';
-import '../disciplinas/widgets/corpo_pergunta.dart';
-import '../disciplinas/widgets/painel_resposta.dart';
+import 'controlador_lugar.dart';
 import 'controlador_mundo.dart';
-import 'domain/lugar.dart';
+import 'domain/sessao_lugar.dart';
+import 'domain/volta.dart';
 import 'widgets/botao_dica.dart';
-import 'widgets/carimbado.dart';
+import 'widgets/fim_lugar.dart';
+import 'widgets/pergunta_lugar.dart';
 
-/// As 5 perguntas de um lugar (`9-volta-ao-mundo/3-pergunta` e
-/// `4-pergunta-com-dica`): o motor de quiz de sempre, com a fotografia e o
-/// botão «Dica». No fim, o Carimbado.
+/// As perguntas de um lugar (`3-pergunta-…`, `4-certa`,
+/// `4-pergunta-com-dica`) e o que vem no fim: «Faltam 2.» (as erradas
+/// voltam), o lugar feito ou, com a última pergunta da zona, o carimbo.
+///
+/// Só aparecem as que faltam; cada certa fica guardada logo, mesmo que saia
+/// a meio.
 class EcraPerguntasLugar extends ConsumerWidget {
   const EcraPerguntasLugar({super.key, required this.id});
 
@@ -25,102 +26,93 @@ class EcraPerguntasLugar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lugar = ref.watch(voltaProvider).value?.lugar(id);
-    if (lugar == null) {
-      return const Scaffold(
-        backgroundColor: Cor.fundo,
-        body: SafeArea(child: ACarregar()),
-      );
-    }
-    return _Jogo(lugar);
-  }
-}
+    final estado = ref.watch(controladorLugarProvider(id));
+    final controlador = ref.read(controladorLugarProvider(id).notifier);
+    void sair() => context.voltarOuIr(Rotas.lugar(id));
 
-class _Jogo extends ConsumerWidget {
-  const _Jogo(this.lugar);
-
-  final Lugar lugar;
-
-  FonteLugar get _fonte => FonteLugar(lugar);
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final fonte = _fonte;
-    // Ao acabar a ronda, guarda o resultado uma só vez.
-    ref.listen(controladorRondaProvider(fonte), (antes, depois) {
-      final acabou = depois.value?.terminada ?? false;
-      final jaAcabara = antes?.value?.terminada ?? false;
-      if (acabou && !jaAcabara) {
-        ref
-            .read(voltaProvider.notifier)
-            .registar(lugar, depois.value!.acertos)
-            .ignore();
-      }
-    });
-    final ronda = ref.watch(controladorRondaProvider(fonte));
-    void sair() => context.voltarOuIr(Rotas.lugar(lugar.id));
-
-    return switch (ronda) {
-      AsyncData(:final value) when value.terminada => _Fim(
-        lugar: lugar,
-        ronda: value,
-      ),
-      AsyncData(:final value) => Scaffold(
-        backgroundColor: Cor.fundo,
-        body: SafeArea(
-          child: _Pergunta(lugar: lugar, ronda: value, onSair: sair),
+    return switch (estado) {
+      AsyncData(:final value) => switch (value.sessao.fase) {
+        FaseLugar.pergunta => _Pergunta(
+          sessao: value.sessao,
+          controlador: controlador,
+          onSair: sair,
         ),
-      ),
-      AsyncError() => Scaffold(
-        backgroundColor: Cor.fundo,
-        body: SafeArea(
-          child: ErroCarregar(
-            onTentar: () => ref.invalidate(controladorRondaProvider(fonte)),
+        FaseLugar.faltam => _Fim(
+          (volta) => FaltamLugar(
+            lugar: value.sessao.lugar,
+            erradas: value.sessao.erradas,
+            certas: value.sessao.total - value.sessao.erradas.length,
+            total: value.sessao.total,
+            volta: volta,
+            onSair: sair,
+            onOutraVez: controlador.outraVez,
           ),
         ),
+        FaseLugar.feito => _Fim(
+          (volta) => switch (value.carimbo) {
+            final zona? => CarimbadoZona(
+              zona: zona,
+              volta: volta,
+              onPassaporte: () => context.go(Rotas.passaporte),
+            ),
+            null => LugarFeito(
+              lugar: value.sessao.lugar,
+              volta: volta,
+              onSair: () => context.go(Rotas.mundo),
+              onSeguinte: (seguinte) => context.go(
+                seguinte == null ? Rotas.mundo : Rotas.lugar(seguinte.id),
+              ),
+            ),
+          },
+        ),
+      },
+      AsyncError() => _Simples(
+        child: ErroCarregar(
+          onTentar: () => ref.invalidate(controladorLugarProvider(id)),
+        ),
       ),
-      _ => const Scaffold(
-        backgroundColor: Cor.fundo,
-        body: SafeArea(child: ACarregar()),
-      ),
+      _ => const _Simples(child: ACarregar()),
     };
   }
 }
 
-/// O Carimbado, com a volta já guardada.
-class _Fim extends ConsumerWidget {
-  const _Fim({required this.lugar, required this.ronda});
+class _Simples extends StatelessWidget {
+  const _Simples({required this.child});
 
-  final Lugar lugar;
-  final Ronda ronda;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Cor.fundo,
+      body: SafeArea(child: child),
+    );
+  }
+}
+
+/// Um ecrã do fim, com a volta já guardada.
+class _Fim extends ConsumerWidget {
+  const _Fim(this.ecra);
+
+  final Widget Function(VoltaAoMundo volta) ecra;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final volta = ref.watch(voltaProvider).value;
-    if (volta == null) {
-      return const Scaffold(
-        backgroundColor: Cor.fundo,
-        body: SafeArea(child: ACarregar()),
-      );
-    }
-    return Carimbado(
-      lugar: lugar,
-      certas: ronda.acertos,
-      total: ronda.total,
-      volta: volta,
-    );
+    if (volta == null) return const _Simples(child: ACarregar());
+    return ecra(volta);
   }
 }
 
 class _Pergunta extends ConsumerStatefulWidget {
   const _Pergunta({
-    required this.lugar,
-    required this.ronda,
+    required this.sessao,
+    required this.controlador,
     required this.onSair,
   });
 
-  final Lugar lugar;
-  final Ronda ronda;
+  final SessaoLugar sessao;
+  final ControladorLugar controlador;
   final VoidCallback onSair;
 
   @override
@@ -128,117 +120,127 @@ class _Pergunta extends ConsumerStatefulWidget {
 }
 
 class _EstadoPergunta extends ConsumerState<_Pergunta> {
-  /// As perguntas em que se pediu a dica, nesta ronda: só essas a mostram.
+  /// As perguntas em que se pediu a dica, nesta ida: só essas a mostram.
   final _comDica = <String>{};
 
   /// O × tem `margin-left: -12px`.
   static const _recuoSair = 12.0;
 
   void _pedirDica() {
-    final pergunta = widget.ronda.atual;
-    final texto = pergunta.dica;
-    if (texto == null) return;
-    final dada = ref.read(dicasProvider.notifier).pedir(pergunta.id, texto);
+    final pergunta = widget.sessao.atual;
+    final dada = ref
+        .read(dicasProvider.notifier)
+        .pedir(pergunta.id, pergunta.dica);
     if (dada != null) setState(() => _comDica.add(pergunta.id));
   }
 
   @override
   Widget build(BuildContext context) {
-    final ronda = widget.ronda;
-    final pergunta = ronda.atual;
-    final fonte = FonteLugar(widget.lugar);
-    final controlador = ref.read(controladorRondaProvider(fonte).notifier);
+    final sessao = widget.sessao;
+    final pergunta = sessao.atual;
+    final controlador = widget.controlador;
     final dicas = ref.watch(dicasProvider);
-    final dica = _comDica.contains(pergunta.id) ? pergunta.dica : null;
+    final comDica = _comDica.contains(pergunta.id);
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Margem.ecra - _recuoSair,
-              8,
-              Margem.ecra,
-              0,
-            ),
-            child: Row(
-              children: [
-                BotaoIcone(
-                  icone: Icones.fechar,
-                  rotulo: 'Sair',
-                  onTap: widget.onSair,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: _Tracos(
-                    feitas: ronda.respostas.length,
-                    total: ronda.total,
-                    numero: ronda.indice + 1,
+    return Scaffold(
+      backgroundColor: Cor.fundo,
+      body: SafeArea(
+        bottom: !sessao.verificada,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Margem.ecra - _recuoSair,
+                8,
+                Margem.ecra,
+                0,
+              ),
+              child: Row(
+                children: [
+                  BotaoIcone(
+                    icone: Icones.fechar,
+                    rotulo: 'Sair',
+                    onTap: widget.onSair,
                   ),
-                ),
-                const SizedBox(width: 12),
-                if (pergunta.dica != null)
-                  BotaoDica(
-                    restantes: dicas.restantes,
-                    ativo: dicas.podePedir(pergunta.id),
-                    onTap: _pedirDica,
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _Tracos(
+                      total: sessao.total,
+                      atual: sessao.indice,
+                      verificada: sessao.verificada,
+                    ),
                   ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
-              child: CorpoPergunta(
-                pergunta: pergunta,
-                estadoDe: ronda.estadoDe,
-                onEscolher: ronda.verificada ? null : controlador.escolher,
-                depoisDaImagem: dica == null ? null : _Dica(dica),
+                  const SizedBox(width: 12),
+                  if (pergunta.dica.isNotEmpty)
+                    BotaoDica(
+                      restantes: dicas.restantes,
+                      ativo: dicas.podePedir(pergunta.id),
+                      onTap: _pedirDica,
+                    ),
+                ],
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PainelResposta(ronda: ronda),
-                if (ronda.verificada)
-                  Botao('Continuar', onTap: controlador.seguinte)
-                else
-                  Botao(
-                    'Verificar',
-                    onTap: ronda.escolhida == null
-                        ? null
-                        : () => verificarComAviso(context, controlador),
-                  ),
-              ],
+            Expanded(
+              child: CorpoPerguntaLugar(
+                // Uma pergunta nova recomeça as animações (o afastar).
+                key: ValueKey('${pergunta.id}-${sessao.indice}'),
+                sessao: sessao,
+                onEscolher: controlador.escolher,
+                onProvincia: controlador.escolherProvincia,
+                dica: comDica ? _Dica(pergunta.dica) : null,
+              ),
             ),
-          ),
-        ],
+            if (sessao.verificada)
+              PainelCorreccao(
+                certa: sessao.certa,
+                titulo: sessao.certa
+                    ? 'Certa.'
+                    : 'Era ${pergunta.nomeDaCerta}.',
+                destaque: pergunta.sabias == null ? null : 'Sabias?',
+                texto: pergunta.sabias ?? '',
+                botao: 'Próxima',
+                onBotao: controlador.seguinte,
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Margem.ecra,
+                  0,
+                  Margem.ecra,
+                  16,
+                ),
+                child: Botao(
+                  'Confirmar',
+                  onTap: sessao.podeConfirmar
+                      ? () => controlador.confirmar().ignore()
+                      : null,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Um traço por pergunta, laranja nas já respondidas.
+/// Um traço por pergunta: verde as respondidas, laranja a de agora,
+/// cinzento as que faltam.
 class _Tracos extends StatelessWidget {
   const _Tracos({
-    required this.feitas,
     required this.total,
-    required this.numero,
+    required this.atual,
+    required this.verificada,
   });
 
-  final int feitas;
   final int total;
-  final int numero;
+  final int atual;
+  final bool verificada;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Pergunta $numero de $total',
+      label: 'Pergunta ${atual + 1} de $total',
       excludeSemantics: true,
       child: Row(
         children: [
@@ -251,7 +253,11 @@ class _Tracos extends StatelessWidget {
                     : Movimento.transicao,
                 height: 7,
                 decoration: BoxDecoration(
-                  color: i < feitas ? Cor.laranja : Cor.linha,
+                  color: switch (i) {
+                    _ when i < atual || (i == atual && verificada) => Cor.verde,
+                    _ when i == atual => Cor.laranja,
+                    _ => Cor.linha,
+                  },
                   borderRadius: BorderRadius.circular(Raio.pilula),
                 ),
               ),
@@ -269,12 +275,12 @@ class _Dica extends StatelessWidget {
 
   final String texto;
 
-  static const _dondo = 112.0;
+  static const _dondo = 104.0;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.only(top: 12),
       child: Row(
         children: [
           const DondoReaccao(

@@ -5,93 +5,106 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dondza/features/mundo/controlador_mundo.dart';
 import 'package:dondza/features/mundo/data/repositorio_mundo.dart';
 import 'package:dondza/features/mundo/domain/dicas.dart';
+import 'package:dondza/features/mundo/domain/lugar.dart';
 import 'package:flutter_riverpod/misc.dart';
 
 import 'quiz_png.dart';
+import 'sessao.dart';
 
-/// Os 18 de Moçambique, pela ordem da viagem.
-const lugaresMocambique = [
-  'ponte',
-  'catedral',
-  'estacao',
-  'casa_ferro',
-  'fortaleza',
-  'ponta_ouro',
-  'bilene',
-  'tofo',
-  'bazaruto',
-  'macuti',
-  'chimanimani',
-  'gorongosa',
-  'cahora_bassa',
-  'gurue',
-  'ilha',
-  'embondeiro',
-  'ibo',
-  'meponda',
+/// O ficheiro dos lugares, lido uma vez.
+final _json = jsonDecode(
+  File(RepositorioMundoLocal.ficheiro).readAsStringSync(),
+) as Map<String, Object?>;
+
+/// Todos os lugares do ficheiro.
+final lugaresTeste = [
+  for (final l in _json['lugares']! as List)
+    Lugar.fromJson(l as Map<String, Object?>),
 ];
 
-/// Os 14 primeiros feitos: a seguir vem a Ilha de Moçambique (os PNG).
-final catorzeFeitos = lugaresMocambique.take(14).toSet();
+/// As 8 zonas do ficheiro.
+final zonasTeste = [
+  for (final z in _json['zonas']! as List)
+    Zona.fromJson(z as Map<String, Object?>),
+];
 
-/// Os carimbos desses 14: 8 províncias e 7 países do Duelo de bandeiras.
-const carimbosCatorze = {
-  'mz:Maputo Cidade',
-  'mz:Maputo Província',
-  'mz:Gaza',
-  'mz:Inhambane',
-  'mz:Sofala',
-  'mz:Manica',
-  'mz:Tete',
-  'mz:Zambézia',
-  'ke',
-  'br',
-  'za',
-  'jp',
-  'ao',
-  'eg',
-  'pt',
+/// Os ids dos lugares de [zona], pela ordem.
+List<String> lugaresDaZona(String zona) =>
+    zonasTeste.firstWhere((z) => z.id == zona).lugares;
+
+/// Os 18 de Moçambique, pela ordem da viagem.
+final lugaresMocambique = [
+  for (final z in zonasTeste)
+    if (z.emMocambique) ...z.lugares,
+];
+
+/// Todos os 34.
+final todosOsLugares = [for (final z in zonasTeste) ...z.lugares];
+
+/// Os 4 primeiros feitos (como nas referências): a seguir vem a Fortaleza.
+final quatroFeitos = lugaresDaZona('maputo').take(4).toSet();
+
+/// As perguntas de um lugar, como estão no ficheiro.
+List<PerguntaLugar> perguntasDe(String lugar) =>
+    lugaresTeste.firstWhere((l) => l.id == lugar).perguntas;
+
+/// Os ids das perguntas de [lugares].
+Set<String> certasDe(Iterable<String> lugares) => {
+  for (final l in lugares)
+    for (final p in perguntasDe(l)) p.id,
 };
 
+/// Os carimbos das zonas com todos os lugares em [feitos], no dia dos
+/// testes.
+Map<String, DateTime> carimbosDe(Set<String> feitos) => {
+  for (final z in zonasTeste)
+    if (z.lugares.every(feitos.contains)) z.id: agoraTeste,
+};
+
+/// Como está a capa (`0-capa`) ao abrir a Volta.
+enum CapaTeste {
+  /// Nunca tocou em «Embarcar»: a capa fica até lá.
+  primeira,
+
+  /// Já embarcou noutro dia: a capa aparece 900 ms e segue.
+  depois,
+
+  /// Já foi vista nesta sessão: não aparece.
+  vista,
+}
+
+class _CapaVista extends ControladorCapa {
+  @override
+  bool build() => true;
+}
+
 /// Um repositório em memória com este progresso, e as rondas fixas do
-/// quiz (as opções baralham-se sempre da mesma maneira).
+/// quiz. [feitos] são lugares com as 6 certas; [certas], perguntas soltas.
+/// Sem [carimbos], ganham-se os das zonas completas em [feitos].
 List<Override> comVolta({
   Set<String> feitos = const {},
-  Set<String> carimbos = const {},
+  Set<String> certas = const {},
+  Map<String, DateTime>? carimbos,
   DicasDoDia? dicas,
   RepositorioMundoLocal? repositorio,
+  CapaTeste capa = CapaTeste.vista,
 }) {
   final repo = repositorio ?? RepositorioMundoLocal(null, null, false);
   // Em memória, guardar acaba logo.
-  unawaited(repo.guardarProgresso(feitos: feitos, carimbos: carimbos));
+  unawaited(
+    repo.guardarProgresso((
+      certas: {...certas, ...certasDe(feitos)},
+      carimbos: carimbos ?? carimbosDe(feitos),
+    )),
+  );
   if (dicas != null) unawaited(repo.guardarDicas(dicas));
-  return [repositorioMundoProvider.overrideWithValue(repo), ...quizPng()];
-}
-
-/// As perguntas de um lugar, como estão no ficheiro: o enunciado, a certa
-/// e uma errada, para os testes responderem.
-List<({String pergunta, String certa, String errada, String dica})> respostas(
-  String id,
-) {
-  final json = jsonDecode(
-    File(RepositorioMundoLocal.ficheiro).readAsStringSync(),
-  ) as Map<String, Object?>;
-  final lugar = (json['lugares']! as List)
-      .cast<Map<String, Object?>>()
-      .firstWhere((l) => l['id'] == id);
+  if (capa != CapaTeste.primeira) unawaited(repo.marcarEmbarque());
   return [
-    for (final p in (lugar['perguntas']! as List).cast<Map<String, Object?>>())
-      () {
-        final opcoes = (p['opcoes']! as List).cast<String>();
-        final certa = p['certa']! as int;
-        return (
-          pergunta: p['pergunta']! as String,
-          certa: opcoes[certa],
-          errada: opcoes[(certa + 1) % opcoes.length],
-          dica: p['dica']! as String,
-        );
-      }(),
+    repositorioMundoProvider.overrideWithValue(repo),
+    if (capa == CapaTeste.vista) capaVistaProvider.overrideWith(_CapaVista.new),
+    ...quizPng(),
   ];
 }

@@ -23,7 +23,7 @@ class CartaoVolta extends ConsumerWidget {
     final seguinte = volta?.aSeguir;
     final texto = switch (volta) {
       null => 'Começa em Moçambique',
-      _ when volta.feitos.isEmpty => 'Começa em Moçambique',
+      _ when volta.certas.isEmpty => 'Começa em Moçambique',
       // O número vem dos dados: conta-se, não se escreve.
       _ when seguinte == null =>
         'Já conheces os ${volta.lugares.length} lugares',

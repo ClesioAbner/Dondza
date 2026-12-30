@@ -124,7 +124,6 @@ class RepositorioQuizLocal implements RepositorioQuiz {
         quantidade,
         lugar: await _lugarDeMocambique(),
       ),
-      FonteLugar(:final lugar) => _rondaLugar(lugar),
     };
   }
 
@@ -218,10 +217,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
         ),
     ];
     if (lugar != null) {
-      perguntas.insert(
-        _sorte.nextInt(perguntas.length + 1),
-        _perguntaDoLugar(lugar, 0),
-      );
+      perguntas.insert(_sorte.nextInt(perguntas.length + 1), _queLugarE(lugar));
     }
     return perguntas;
   }
@@ -240,7 +236,7 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     }
     final deCa = [
       for (final lugar in todos)
-        if (lugar.emMocambique && lugar.perguntas.isNotEmpty) lugar,
+        if (lugar.emMocambique && _primeira(lugar) != null) lugar,
     ];
     return deCa.isEmpty ? null : deCa[_sorte.nextInt(deCa.length)];
   }
@@ -401,17 +397,16 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     );
   }
 
-  /// As cinco perguntas do lugar, pela ordem (a primeira é sempre «Que
-  /// lugar é este?»), todas com a fotografia.
-  List<PerguntaQuiz> _rondaLugar(Lugar lugar) => [
-    for (var i = 0; i < lugar.perguntas.length; i++) _perguntaDoLugar(lugar, i),
-  ];
+  /// A «Que lugar é este?» de [lugar] (a primeira com respostas escritas).
+  static PerguntaLugar? _primeira(Lugar lugar) => lugar.perguntas
+      .where((p) => p.tipo == TipoPerguntaLugar.perto && p.opcoes.isNotEmpty)
+      .firstOrNull;
 
-  /// A pergunta [i] de [lugar], com a fotografia.
-  PerguntaQuiz _perguntaDoLugar(Lugar lugar, int i) {
-    final p = lugar.perguntas[i];
+  /// «Que lugar é este?», com a fotografia inteira do lugar.
+  PerguntaQuiz _queLugarE(Lugar lugar) {
+    final p = _primeira(lugar)!;
     return _pergunta(
-      id: lugar.idPergunta(i),
+      id: p.id,
       enunciado: p.pergunta,
       certa: p.opcoes[p.certa],
       erradas: [

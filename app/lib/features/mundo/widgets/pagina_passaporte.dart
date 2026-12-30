@@ -6,41 +6,38 @@ import '../../../core/conta/perfil.dart';
 import '../../../design/design.dart';
 import '../../perfil/widgets/foto_perfil.dart';
 import '../domain/lugar.dart';
-import '../domain/passaporte.dart';
+import '../domain/volta.dart';
 import 'carimbo.dart';
 
 /// A página do passaporte: a capa verde à volta, o papel com arcos, a
-/// fotografia e o nome de quem viaja, e os carimbos três a três. Os que
-/// faltam são um círculo tracejado.
+/// fotografia e o nome de quem viaja, e os 8 carimbos das zonas em duas
+/// colunas (Moçambique e Mundo). Os que faltam são um círculo tracejado com
+/// o contorno da zona.
 class PaginaPassaporte extends StatelessWidget {
   const PaginaPassaporte({
     super.key,
     required this.perfil,
-    required this.carimbos,
-    required this.mocambique,
+    required this.volta,
+    required this.onZona,
   });
 
   final Perfil perfil;
+  final VoltaAoMundo volta;
 
-  /// Os 11 de Moçambique (ganhos ou não), ou os países ganhos.
-  final List<CarimboPassaporte> carimbos;
-  final bool mocambique;
+  /// Tocar num carimbo (ganho ou não) abre a lista da zona.
+  final ValueChanged<Zona> onZona;
 
   static const _capa = 8.0;
-  static const _porLinha = 3;
 
   @override
   Widget build(BuildContext context) {
-    // No Mundo, os vazios só acabam a última linha (pelo menos uma).
-    final vazios = mocambique
-        ? 0
-        : carimbos.isEmpty
-        ? _porLinha
-        : (_porLinha - carimbos.length % _porLinha) % _porLinha;
-    final casas = [
-      for (final (i, c) in carimbos.indexed) _Casa(carimbo: c, indice: i),
-      for (var i = 0; i < vazios; i++) const _Casa(),
+    final colunas = [
+      ('Moçambique', volta.zonasEm(mocambique: true)),
+      ('Mundo', volta.zonasEm(mocambique: false)),
     ];
+    final linhas = colunas
+        .map((c) => c.$2.length)
+        .fold(0, (a, b) => a > b ? a : b);
     return Container(
       padding: const EdgeInsets.all(_capa),
       decoration: BoxDecoration(
@@ -57,17 +54,46 @@ class PaginaPassaporte extends StatelessWidget {
             children: [
               _Titular(perfil),
               Container(height: 1.5, color: CorExtra.arcoPassaporte),
+              ColoredBox(
+                color: CorExtra.arcoPassaporte.withValues(alpha: 0.35),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(
+                    children: [
+                      for (final (nome, _) in colunas)
+                        Expanded(
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              nome,
+                              textAlign: TextAlign.center,
+                              style: Letra.destaque.copyWith(
+                                fontSize: 17,
+                                color: Cor.textoApagado,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(10, 16, 10, 16),
+                padding: const EdgeInsets.fromLTRB(10, 6, 10, 12),
                 child: Column(
                   children: [
-                    for (var i = 0; i < casas.length; i += _porLinha)
+                    for (var i = 0; i < linhas; i++)
                       Row(
                         children: [
-                          for (var j = i; j < i + _porLinha; j++)
+                          for (final (_, zonas) in colunas)
                             Expanded(
-                              child: j < casas.length
-                                  ? casas[j]
+                              child: i < zonas.length
+                                  ? _Casa(
+                                      zona: zonas[i],
+                                      dia: volta.carimbos[zonas[i].id],
+                                      indice: volta.zonas.indexOf(zonas[i]),
+                                      onTap: () => onZona(zonas[i]),
+                                    )
                                   : const SizedBox.shrink(),
                             ),
                         ],
@@ -140,100 +166,49 @@ class _Titular extends StatelessWidget {
   }
 }
 
-/// Uma casa da grelha: o carimbo, o círculo tracejado com o nome (por
-/// ganhar), ou só o círculo (um lugar vazio do Mundo).
+/// Uma casa da grelha: o carimbo ganho (um pouco torto, como à mão) ou
+/// por ganhar.
 class _Casa extends StatelessWidget {
-  const _Casa({this.carimbo, this.indice = 0});
+  const _Casa({
+    required this.zona,
+    required this.dia,
+    required this.indice,
+    required this.onTap,
+  });
 
-  final CarimboPassaporte? carimbo;
+  final Zona zona;
+  final DateTime? dia;
   final int indice;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final carimbo = this.carimbo;
     return AspectRatio(
       aspectRatio: 1,
       child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: LayoutBuilder(
-          builder: (context, limites) {
-            final lado = limites.biggest.shortestSide;
-            if (carimbo != null && carimbo.ganho) {
-              final mz = Carimbos.deMocambique(carimbo.id);
-              return Transform.rotate(
-                // Carimbados à mão: cada um um pouco torto.
-                angle: ((indice * 7) % 5 - 2) * 0.03,
-                child: Carimbo(
-                  carimbo: carimbo.id,
-                  nome: carimbo.nome,
-                  baixo: mz ? Etapa.mocambique.nome : Carimbo.mundo,
-                  lado: lado,
-                  fundo: false,
-                  cor: CorExtra.tintas[indice % CorExtra.tintas.length],
-                ),
+        padding: const EdgeInsets.all(6),
+        child: Tocavel(
+          onTap: onTap,
+          child: LayoutBuilder(
+            builder: (context, limites) {
+              final carimbo = CarimboZona(
+                zona: zona,
+                dia: dia,
+                lado: limites.biggest.shortestSide,
+                fundo: false,
+                cor: CorExtra.tintas[indice % CorExtra.tintas.length],
               );
-            }
-            return Semantics(
-              label: carimbo == null
-                  ? 'Carimbo por ganhar'
-                  : 'Carimbo de ${carimbo.nome}, por ganhar',
-              child: CustomPaint(
-                painter: const _Tracejado(),
-                child: Center(
-                  child: carimbo == null
-                      ? null
-                      : Padding(
-                          padding: EdgeInsets.all(lado * 0.14),
-                          child: ExcludeSemantics(
-                            child: Text(
-                              carimbo.nome,
-                              textAlign: TextAlign.center,
-                              maxLines: 3,
-                              style: Letra.opcao.copyWith(
-                                fontSize: 16,
-                                color: Cor.textoSecundario,
-                              ),
-                            ),
-                          ),
-                        ),
-                ),
-              ),
-            );
-          },
+              if (dia == null) return carimbo;
+              return Transform.rotate(
+                angle: ((indice * 7) % 5 - 2) * 0.03,
+                child: carimbo,
+              );
+            },
+          ),
         ),
       ),
     );
   }
-}
-
-/// O círculo tracejado de um carimbo por ganhar.
-class _Tracejado extends CustomPainter {
-  const _Tracejado();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final raio = size.shortestSide / 2 * 0.86;
-    final centro = size.center(Offset.zero);
-    final traco = Paint()
-      ..color = CorExtra.vaga
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
-    const tracos = 28;
-    const passo = 2 * math.pi / tracos;
-    for (var i = 0; i < tracos; i++) {
-      canvas.drawArc(
-        Rect.fromCircle(center: centro, radius: raio),
-        i * passo,
-        passo * 0.55,
-        false,
-        traco,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Tracejado antigo) => false;
 }
 
 /// O papel do passaporte: fiadas de arcos finos, como nos passaportes.
