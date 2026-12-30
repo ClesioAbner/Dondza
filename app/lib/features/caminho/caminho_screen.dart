@@ -14,6 +14,7 @@ import 'controlador_caminho.dart';
 import 'data/repositorio_passos.dart';
 import 'domain/caminho.dart';
 import 'domain/passo.dart';
+import 'passo_em_curso.dart';
 import 'widgets/esqueleto_caminho.dart';
 import 'widgets/geometria_caminho.dart';
 import 'widgets/mapa_caminho.dart';
@@ -286,8 +287,9 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
     _aviso = null;
   }
 
-  /// O passo em curso: primeiro o quadro (Percebe).
-  void _abrirAtual() => context.push(Rotas.percebe(widget.disciplina));
+  /// O passo em curso: primeiro o quadro (Percebe), ou a Marra na mesma
+  /// pergunta se ficou a meio.
+  void _abrirAtual() => context.push(ref.passoEmCurso(widget.disciplina));
 
   /// Repetir um passo feito: a Marra dele. Repetir nunca fecha nada.
   void _repetir(NivelTrilha nivel, int no) =>

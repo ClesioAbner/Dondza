@@ -1,4 +1,5 @@
 import '../../../core/nivel_trilha.dart';
+import '../../caminho/domain/passo.dart';
 import '../../mundo/domain/lugar.dart';
 
 /// De onde vêm as perguntas de uma ronda.
@@ -69,11 +70,13 @@ final class FonteGeo extends FonteRonda {
 }
 
 /// A Marra de um passo do caminho: as perguntas desse passo (secção 17).
+/// Com [anterior], é uma repetição: primeiro as que falhou.
 final class FonteLicao extends FonteRonda {
   const FonteLicao({
     required this.disciplina,
     required this.nivel,
     required this.passo,
+    this.anterior,
   });
 
   @override
@@ -83,15 +86,22 @@ final class FonteLicao extends FonteRonda {
   /// De 1 a 5.
   final int passo;
 
-  @override
-  bool operator ==(Object other) =>
-      other is FonteLicao &&
-      other.disciplina == disciplina &&
-      other.nivel == nivel &&
-      other.passo == passo;
+  /// A última Marra deste passo, se já o jogou.
+  final TentativaPasso? anterior;
+
+  /// O mesmo passo, sem olhar para a tentativa anterior.
+  bool mesmoPasso(FonteLicao outra) =>
+      outra.disciplina == disciplina &&
+      outra.nivel == nivel &&
+      outra.passo == passo;
 
   @override
-  int get hashCode => Object.hash(FonteLicao, disciplina, nivel, passo);
+  bool operator ==(Object other) =>
+      other is FonteLicao && mesmoPasso(other) && other.anterior == anterior;
+
+  @override
+  int get hashCode =>
+      Object.hash(FonteLicao, disciplina, nivel, passo, anterior);
 }
 
 /// Um treino (Praticar) ou as perguntas de uma batalha: até [quantidade]

@@ -5,7 +5,11 @@
 library;
 
 import '../../../core/nivel_trilha.dart';
+import '../../disciplinas/domain/ronda.dart';
+import 'fim_passo.dart';
 import 'passo.dart';
+
+export 'fim_passo.dart';
 
 abstract final class RegrasCaminho {
   /// Os passos 1 a 5 de cada nível.
@@ -87,6 +91,7 @@ class ResultadoLicao {
     required this.certas,
     required this.total,
     required this.tempo,
+    this.tentativa = const TentativaPasso(),
   });
 
   /// O passo jogado: 0–4 (o passo 1 é o 0).
@@ -96,6 +101,12 @@ class ResultadoLicao {
   final int certas;
   final int total;
   final Duration tempo;
+
+  /// As perguntas que vieram e as que falhou, para repetir.
+  final TentativaPasso tentativa;
+
+  /// Quantas falhou na primeira resposta.
+  int get falhadas => total - certas;
 
   /// O passo de 1 a 5.
   int get numero => no + 1;
@@ -118,6 +129,7 @@ class ProgressoCaminho {
     this.passados = const {},
     this.melhores = const {},
     this.resumos = const {},
+    this.tentativas = const {},
   });
 
   factory ProgressoCaminho.fromJson(Map<String, Object?> json) {
@@ -146,6 +158,12 @@ class ProgressoCaminho {
           key: value! as int,
       },
       resumos: resumos,
+      tentativas: {
+        for (final MapEntry(:key, :value)
+            in (json['tentativas'] as Map<String, Object?>? ?? const {})
+                .entries)
+          key: TentativaPasso.fromJson(value! as Map<String, Object?>),
+      },
     );
   }
 
@@ -168,6 +186,12 @@ class ProgressoCaminho {
 
   /// O melhor número de certas de cada passo jogado.
   final Map<String, int> melhores;
+
+  /// A última Marra de cada passo jogado ([chave]), para repetir.
+  final Map<String, TentativaPasso> tentativas;
+
+  TentativaPasso? tentativa(NivelTrilha nivel, int numero) =>
+      tentativas[chave(nivel, numero)];
 
   final Map<NivelTrilha, ResumoNivel> resumos;
 
@@ -247,6 +271,7 @@ class ProgressoCaminho {
       resumos: passaAgora
           ? {...resumos, nivel: resumo(nivel).mais(resultado)}
           : resumos,
+      tentativas: {...tentativas, k: resultado.tentativa},
     );
   }
 
@@ -257,10 +282,14 @@ class ProgressoCaminho {
       for (final MapEntry(:key, :value) in resumos.entries)
         key.name: value.toJson(),
     },
+    'tentativas': {
+      for (final MapEntry(:key, :value) in tentativas.entries)
+        key: value.toJson(),
+    },
   };
 }
 
-/// O fim de uma Marra, para o Resultado e o Subiu.
+/// O fim de uma Marra, para o resultado (`13-quiz-e-passos`).
 class FimLicao {
   const FimLicao({
     required this.disciplina,
@@ -269,7 +298,9 @@ class FimLicao {
     required this.resultado,
     required this.avancou,
     required this.resumo,
-    this.acabouNivel = false,
+    required this.tipo,
+    this.erradas = const [],
+    this.repeticao = (falhadas: 0, novas: 0, certas: 0),
   });
 
   /// O id da disciplina (`mat`).
@@ -288,9 +319,12 @@ class FimLicao {
   /// Os números do [nivel] já com esta Marra.
   final ResumoNivel resumo;
 
-  /// Passou o 5.º passo do nível.
-  final bool acabouNivel;
+  /// Qual dos 7 resultados se mostra.
+  final TipoFim tipo;
 
-  /// Acabou o nível: mostra-se o Subiu.
-  bool get subiu => avancou && acabouNivel;
+  /// As que falhou, com a resposta certa: «Rever as 2 que falhei».
+  final List<RespostaDada> erradas;
+
+  /// De onde vêm as perguntas se tentar outra vez.
+  final ContaRepeticao repeticao;
 }

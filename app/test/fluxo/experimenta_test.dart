@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/aprender/data/repositorio_aulas.dart';
 import 'package:dondza/features/aprender/domain/aula.dart';
 import 'package:dondza/features/aprender/domain/tentativa.dart';
@@ -10,10 +11,7 @@ import 'package:dondza/features/aprender/percebe_screen.dart';
 import 'package:dondza/features/aprender/widgets/lacuna.dart';
 import 'package:dondza/features/aprender/widgets/miolo_aquecimento.dart';
 import 'package:dondza/features/caminho/caminho_screen.dart';
-import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
-import 'package:dondza/features/caminho/domain/caminho.dart';
 import 'package:dondza/features/caminho/licao_screen.dart';
-import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,12 +19,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
+import '../support/passos_ficheiro.dart';
 import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
-/// Experimenta (design → 4-pergunta): a pergunta de
-/// aquecimento das 12 disciplinas, certa e errada, e o percurso inteiro
-/// Escolhe → Percebe → Experimenta → Pratica.
+/// Experimenta (design → 4-pergunta): a pergunta de aquecimento de um
+/// passo, nas 13 disciplinas, certa e errada, e o percurso inteiro
+/// Caminho → Percebe → Experimenta → Marra.
 void main() {
   setUpAll(loadAppFonts);
 
@@ -37,13 +36,10 @@ void main() {
     ) as List)
       Aula.deJson(item as Map<String, dynamic>),
   ];
-  final idCurto = {
-    for (final MapEntry(:key, :value) in Disciplina.idsFluxo.entries)
-      value: key,
-  };
   Aula aula(String idFluxo) => aulas.firstWhere((a) => a.idFluxo == idFluxo);
 
   const quase = 'Quase! Olha outra vez para o quadro.';
+  const regra = '10 perguntas. Passas com 7 certas.';
 
   Future<void> abrir(
     WidgetTester tester,
@@ -57,6 +53,13 @@ void main() {
     );
     await settleImages(tester);
   }
+
+  /// O Experimenta do passo com imagem de [idFluxo], com o caminho lá.
+  Future<void> abrirPasso(
+    WidgetTester tester,
+    PassoAberto passo, {
+    List<Override> mais = const [],
+  }) => abrir(tester, passo.experimenta, mais: [...passo.caminho, ...mais]);
 
   Future<void> tocar(WidgetTester tester, String texto) async {
     final alvo = find.text(texto).last;
@@ -129,11 +132,15 @@ void main() {
     for (final aula in aulas) {
       testWidgets('${aula.nome}: a pergunta e as opções', (tester) async {
         final semantica = tester.ensureSemantics();
-        await abrir(tester, Rotas.experimenta(idCurto[aula.idFluxo]!));
+        final passo = PassoAberto.comImagem(aula.idFluxo);
+        await abrirPasso(tester, passo);
         final pergunta = aula.aquecimentos.first;
         expect(find.byType(EcraExperimenta), findsOneWidget);
         expect(find.text(aula.nome), findsOneWidget);
-        expect(find.text('Iniciante'), findsOneWidget);
+        expect(
+          find.text('Iniciante, passo ${passo.numero} de 5'),
+          findsOneWidget,
+        );
         expect(find.bySemanticsLabel('Experimenta, passo 2 de 3'), findsOne);
         expect(
           find.bySemanticsLabel(const Lacuna().lido(pergunta.texto)),
@@ -142,7 +149,8 @@ void main() {
         for (final opcao in pergunta.opcoes) {
           expect(find.bySemanticsLabel(opcao), findsOneWidget, reason: opcao);
         }
-        expect(find.text('Começar a praticar'), findsOneWidget);
+        expect(find.text(regra, findRichText: true), findsOneWidget);
+        expect(find.text('Continuar a marrar'), findsOneWidget);
         expect(tester.takeException(), isNull);
         semantica.dispose();
       });
@@ -154,7 +162,7 @@ void main() {
       final semantica = tester.ensureSemantics();
       final pergunta = aula('matematica').aquecimentos.single;
       final errada = pergunta.opcoes[(pergunta.certa + 1) % 4];
-      await abrir(tester, Rotas.experimenta('mat'));
+      await abrirPasso(tester, PassoAberto.comImagem('matematica'));
       await tocar(tester, errada);
       expect(find.text(quase), findsOneWidget);
       expect(find.bySemanticsLabel('$errada, resposta errada'), findsOne);
@@ -166,13 +174,13 @@ void main() {
       expect(find.text(quase), findsNothing);
       expect(find.text(pergunta.explicacao), findsOneWidget);
       expect(find.bySemanticsLabel('$certa, resposta certa'), findsOne);
-      expect(find.text('Boa! Continuar a praticar'), findsOneWidget);
+      expect(find.text('Boa! Continuar a marrar'), findsOneWidget);
       semantica.dispose();
     });
 
     testWidgets('depois de acertar, as opções já não mudam', (tester) async {
       final pergunta = aula('quimica').aquecimentos.single;
-      await abrir(tester, Rotas.experimenta('qui'));
+      await abrirPasso(tester, PassoAberto.comImagem('quimica'));
       await tocar(tester, pergunta.opcoes[pergunta.certa]);
       await tocar(tester, pergunta.opcoes[(pergunta.certa + 1) % 4]);
       expect(find.text(quase), findsNothing);
@@ -183,7 +191,7 @@ void main() {
       tester,
     ) async {
       final temas = aula('portugues').aquecimentos;
-      await abrir(tester, Rotas.experimenta('por'));
+      await abrirPasso(tester, PassoAberto.comImagem('portugues'));
       expect(find.text(temas[0].opcoes.first), findsOneWidget);
 
       // Erra no primeiro tema e passa ao segundo: começa do zero.
@@ -200,47 +208,48 @@ void main() {
       expect(find.text(quase), findsOneWidget);
     });
 
-    testWidgets('a seta volta ao quadro', (tester) async {
-      await abrir(tester, Rotas.experimenta('fis'));
+    testWidgets('a seta volta ao quadro do passo', (tester) async {
+      final passo = PassoAberto.comImagem('fisica');
+      await abrirPasso(tester, passo);
       await tester.tap(find.bySemanticsLabel('Voltar'));
       await settleImages(tester);
-      expect(find.byType(EcraPercebe), findsOneWidget);
+      final ecra = tester.widget<EcraPercebe>(find.byType(EcraPercebe));
+      expect((ecra.id, ecra.no), (passo.id, passo.no));
     });
 
-    testWidgets('a fila das lições abre o Caminho', (tester) async {
-      await abrir(tester, Rotas.experimenta('fis'));
-      await tester.tap(find.bySemanticsLabel(RegExp('O teu caminho')));
-      await settleImages(tester);
-      expect(find.byType(EcraCaminho), findsOneWidget);
-    });
-
-    testWidgets('uma disciplina começada: o nível, a lição e «Continuar»', (
+    testWidgets('um passo sem visual: o papel quadriculado com o texto', (
       tester,
     ) async {
       final semantica = tester.ensureSemantics();
-      await abrir(
-        tester,
-        Rotas.experimenta('mat'),
-        mais: [
-          repositorioCaminhoProvider.overrideWithValue(
-            RepositorioCaminhoMemoria(const {
-              'mat': ProgressoCaminho(passados: {'iniciante-1', 'iniciante-2'}),
-            }),
-          ),
-        ],
+      final passo = passosDe('matematica').passo(NivelTrilha.iniciante, 4)!;
+      final pergunta = passo.aquecimento!;
+      await abrirPasso(tester, PassoAberto('mat', 4));
+      final miolo = tester.widget<MioloAquecimento>(
+        find.byType(MioloAquecimento),
       );
-      expect(find.text('Iniciante, 3 de 5'), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp('lição 3 de 5')), findsOneWidget);
-      expect(find.text('Continuar a praticar'), findsOneWidget);
+      expect(Visual.deNome(miolo.aula.visual), Visual.papelQuadriculado);
+      expect(find.text('Iniciante, passo 4 de 5'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(const Lacuna().lido(pergunta.texto)),
+        findsOneWidget,
+      );
+      await tocar(tester, pergunta.opcoes[pergunta.certa]);
+      expect(find.text(pergunta.explicacao), findsOneWidget);
       semantica.dispose();
+    });
+
+    testWidgets('um passo fechado não abre por link', (tester) async {
+      await abrir(tester, PassoAberto('mat', 3).experimenta);
+      expect(find.byType(EcraExperimenta), findsNothing);
+      expect(find.byType(EcraCaminho), findsOneWidget);
     });
 
     testWidgets('é só aquecimento: não mexe no registo', (tester) async {
       final registo = RepositorioRegistoMemoria();
       final pergunta = aula('ingles').aquecimentos.single;
-      await abrir(
+      await abrirPasso(
         tester,
-        Rotas.experimenta('ing'),
+        PassoAberto.comImagem('ingles'),
         mais: [repositorioRegistoProvider.overrideWithValue(registo)],
       );
       await tocar(tester, pergunta.opcoes[(pergunta.certa + 1) % 4]);
@@ -248,58 +257,68 @@ void main() {
       expect(registo.ler(), isEmpty);
     });
 
-    testWidgets('na Geografia, praticar abre a Marra do passo', (tester) async {
-      await abrir(tester, Rotas.experimenta(Disciplina.geografia));
-      await tocar(tester, 'Começar a praticar');
-      expect(find.byType(EcraLicao), findsOneWidget);
+    testWidgets('«Continuar a marrar» abre a Marra deste passo', (
+      tester,
+    ) async {
+      final passo = PassoAberto.comImagem('geografia');
+      await abrirPasso(tester, passo);
+      await tocar(tester, 'Continuar a marrar');
+      final ecra = tester.widget<EcraLicao>(find.byType(EcraLicao));
+      expect((ecra.disciplina, ecra.no), (passo.id, passo.no));
     });
 
-    for (final id in ['por', 'art', 'inf']) {
-      testWidgets('$id a 360×640 com letra a 130 %', (tester) async {
-        await abrir(tester, Rotas.experimenta(id));
+    for (final passo in [
+      PassoAberto.comImagem('portugues'),
+      PassoAberto.comImagem('artistas_mocambique'),
+      PassoAberto.comImagem('informatica'),
+      PassoAberto('his', 1),
+    ]) {
+      testWidgets('${passo.id} ${passo.numero} a 360×640 com letra a 130 %', (
+        tester,
+      ) async {
+        await abrirPasso(tester, passo);
         tester.view.physicalSize = const Size(360, 640) * 3;
         tester.view.devicePixelRatio = 3;
         tester.platformDispatcher.textScaleFactorTestValue = 1.3;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await settleImages(tester);
         expect(tester.takeException(), isNull);
-        final botao = tester.getRect(find.text('Começar a praticar'));
+        final botao = tester.getRect(find.text('Continuar a marrar'));
         expect(botao.bottom, lessThanOrEqualTo(640));
       });
     }
   });
 
-  testWidgets(
-    'percurso: escolher, perceber, errar, voltar, acertar, praticar',
-    (tester) async {
-      final pergunta = aula('fisica').aquecimentos.single;
-      final certa = pergunta.opcoes[pergunta.certa];
-      final errada = pergunta.opcoes[(pergunta.certa + 1) % 4];
-      await abrir(tester, Rotas.disciplinas);
+  testWidgets('percurso: caminho, perceber, errar, voltar, acertar, marrar', (
+    tester,
+  ) async {
+    final pergunta = aula('fisica').aquecimentos.single;
+    final certa = pergunta.opcoes[pergunta.certa];
+    final errada = pergunta.opcoes[(pergunta.certa + 1) % 4];
+    await abrir(tester, Rotas.disciplinas);
 
-      // Escolhe: Física abre o caminho, e o passo em curso o quadro.
-      await tocar(tester, 'Física');
-      expect(find.byType(EcraCaminho), findsOneWidget);
-      await tocar(tester, 'Começar o passo 1');
-      expect(find.byType(EcraPercebe), findsOneWidget);
+    // Escolhe: Física abre o caminho, e o passo em curso o quadro.
+    await tocar(tester, 'Física');
+    expect(find.byType(EcraCaminho), findsOneWidget);
+    await tocar(tester, 'Começar o passo 1');
+    expect(find.byType(EcraPercebe), findsOneWidget);
 
-      // Percebe → Experimenta.
-      await tocar(tester, 'Percebi, quero experimentar');
-      expect(find.byType(EcraExperimenta), findsOneWidget);
+    // Percebe → Experimenta.
+    await tocar(tester, 'Percebi, quero experimentar');
+    expect(find.byType(EcraExperimenta), findsOneWidget);
 
-      // Erra e volta ao quadro.
-      await tocar(tester, errada);
-      expect(find.text(quase), findsOneWidget);
-      await tocar(tester, 'Voltar ao quadro');
-      expect(find.byType(EcraPercebe), findsOneWidget);
+    // Erra e volta ao quadro.
+    await tocar(tester, errada);
+    expect(find.text(quase), findsOneWidget);
+    await tocar(tester, 'Voltar ao quadro');
+    expect(find.byType(EcraPercebe), findsOneWidget);
 
-      // Volta a experimentar, acerta e vai praticar.
-      await tocar(tester, 'Percebi, quero experimentar');
-      expect(find.text(quase), findsNothing);
-      await tocar(tester, certa);
-      expect(find.text(pergunta.explicacao), findsOneWidget);
-      await tocar(tester, 'Boa! Continuar a praticar');
-      expect(find.byType(EcraLicao), findsOneWidget);
-    },
-  );
+    // Volta a experimentar, acerta e vai praticar.
+    await tocar(tester, 'Percebi, quero experimentar');
+    expect(find.text(quase), findsNothing);
+    await tocar(tester, certa);
+    expect(find.text(pergunta.explicacao), findsOneWidget);
+    await tocar(tester, 'Boa! Continuar a marrar');
+    expect(find.byType(EcraLicao), findsOneWidget);
+  });
 }

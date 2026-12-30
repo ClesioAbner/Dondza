@@ -4,33 +4,74 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
+import '../../core/nivel_trilha.dart';
 import '../../design/design.dart';
+import '../caminho/data/repositorio_passos.dart';
 import 'data/repositorio_aulas.dart';
 import 'domain/aula.dart';
+import 'guarda_passo.dart';
+import 'widgets/quadro_texto.dart';
 
-/// Percebe (design → 3-explicacao): o tema explicado no
-/// quadro de giz, com o Dondo a comentar num balão. Segundo passo de
-/// Escolhe → Percebe → Experimenta → Pratica.
-class EcraPercebe extends ConsumerWidget {
-  const EcraPercebe({super.key, required this.id});
+/// Percebe (design → 3-explicacao): o assunto de um passo explicado no
+/// quadro de giz, com o Dondo a comentar num balão. Depois vem o
+/// Experimenta e a Marra do passo.
+///
+/// O quadro é uma imagem (`quadro`) ou linhas escritas a giz
+/// (`quadro_linhas`, [QuadroTexto]). «Já sei isto» abre logo a Marra
+/// deste passo.
+class EcraPercebe extends ConsumerStatefulWidget {
+  const EcraPercebe({
+    super.key,
+    required this.id,
+    required this.nivel,
+    required this.no,
+  });
 
   /// O id curto da disciplina (`mat`).
   final String id;
+  final NivelTrilha nivel;
+
+  /// O passo, de 0 a 4 (o passo 1 é o 0).
+  final int no;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final aula = ref.watch(aulaProvider(id));
-    // Voltar em Percebe leva ao caminho; se veio do Início, ao Início.
-    void voltar() => context.voltarOuIr(Rotas.caminho(id));
+  ConsumerState<EcraPercebe> createState() => _EstadoPercebe();
+}
+
+class _EstadoPercebe extends ConsumerState<EcraPercebe>
+    with GuardaPasso<EcraPercebe> {
+  @override
+  String get disciplina => widget.id;
+  @override
+  NivelTrilha get nivel => widget.nivel;
+  @override
+  int get no => widget.no;
+
+  /// Voltar leva ao caminho; se veio do Início, ao Início.
+  void _voltar() => context.voltarOuIr(Rotas.caminho(disciplina));
+
+  /// A Marra deste passo, sem o Experimenta. Nunca outro passo.
+  void _marrar() => context.push(Rotas.licao(disciplina, nivel, no));
+
+  void _percebi(Aula aula) => aula.aquecimentos.isEmpty
+      ? _marrar()
+      : context.push(Rotas.experimenta(disciplina, nivel, no));
+
+  @override
+  Widget build(BuildContext context) {
+    if (!aberto) return const Scaffold(backgroundColor: Cor.fundo);
+    final aula = ref.watch(aulaDoPassoProvider(qual));
     return Scaffold(
       backgroundColor: Cor.fundo,
       body: SafeArea(
         child: switch (aula) {
           AsyncValue(:final value?) => _Conteudo(
             aula: value,
-            onVoltar: voltar,
-            onPercebi: () => context.push(Rotas.experimenta(id)),
+            onVoltar: _voltar,
+            onJaSei: _marrar,
+            onPercebi: () => _percebi(value),
           ),
+          AsyncValue(hasValue: true) => _porEscrever(),
           AsyncValue(isLoading: true) => const ACarregar(),
           _ => Column(
             children: [
@@ -38,12 +79,14 @@ class EcraPercebe extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
                 child: TopoDisciplina(
                   passo: PassoDisciplina.percebe,
-                  onVoltar: voltar,
+                  onVoltar: _voltar,
                 ),
               ),
               Expanded(
                 child: ErroCarregar(
-                  onTentar: () => ref.invalidate(repositorioAulasProvider),
+                  onTentar: () => ref
+                    ..invalidate(repositorioAulasProvider)
+                    ..invalidate(conteudoProvider(disciplina)),
                 ),
               ),
             ],
@@ -52,17 +95,25 @@ class EcraPercebe extends ConsumerWidget {
       ),
     );
   }
+
+  /// Um passo que ainda não está escrito não abre: volta ao caminho.
+  Widget _porEscrever() {
+    irParaCaminho();
+    return const ACarregar();
+  }
 }
 
 class _Conteudo extends StatelessWidget {
   const _Conteudo({
     required this.aula,
     required this.onVoltar,
+    required this.onJaSei,
     required this.onPercebi,
   });
 
   final Aula aula;
   final VoidCallback onVoltar;
+  final VoidCallback onJaSei;
   final VoidCallback onPercebi;
 
   /// A calha do quadro fica 8 dentro do ecrã (a moldura, 16).
@@ -103,6 +154,8 @@ class _Conteudo extends StatelessWidget {
                       TopoDisciplina(
                         passo: PassoDisciplina.percebe,
                         onVoltar: onVoltar,
+                        atalho: 'Já sei isto',
+                        onAtalho: onJaSei,
                       ),
                       const SizedBox(height: 3),
                       Text(aula.nome, style: _disciplina),
@@ -123,7 +176,10 @@ class _Conteudo extends StatelessWidget {
                   child: QuadroEscola(
                     escrever: true,
                     descricao: explicacao.descricaoQuadro,
-                    desenho: Imagem(explicacao.quadro, reduzir: true),
+                    desenho: switch (explicacao.quadro) {
+                      final quadro? => Imagem(quadro, reduzir: true),
+                      null => QuadroTexto(explicacao.linhas),
+                    },
                   ),
                 ),
                 const SizedBox(height: 46),
@@ -141,7 +197,7 @@ class _Conteudo extends StatelessWidget {
   }
 }
 
-/// O Dondo à esquerda, na pose do JSON, e o balão com a fala à direita.
+/// O Dondo à esquerda, na pose do passo, e o balão com a fala à direita.
 /// O balão só aparece depois de o quadro estar escrito.
 class _DondoEFala extends StatelessWidget {
   const _DondoEFala(this.explicacao);

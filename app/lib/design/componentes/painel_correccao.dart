@@ -1,0 +1,130 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../cores.dart';
+import '../icones.dart';
+import '../letra.dart';
+import '../medidas.dart';
+import '../movimento.dart';
+import 'botao.dart';
+import 'topo.dart';
+
+/// O painel que sobe depois de confirmar (`2-certa`, `3-errada`): «Certa.»
+/// a verde ou «Era 144.» a vermelho, a explicação, a bandeirinha de «Há um
+/// erro nesta pergunta» e o botão para a seguinte. Sobe em 220 ms; sem
+/// movimento, aparece logo.
+class PainelCorreccao extends StatelessWidget {
+  const PainelCorreccao({
+    super.key,
+    required this.certa,
+    required this.titulo,
+    required this.texto,
+    required this.botao,
+    required this.onBotao,
+    required this.onErro,
+  });
+
+  /// Pinta o [titulo] de verde (certa) ou de vermelho (errada).
+  final bool certa;
+
+  /// «Certa.» ou «Era 144.».
+  final String titulo;
+
+  /// A explicação (e « Esta volta a aparecer.» quando errou).
+  final String texto;
+
+  /// «Próxima» ou «Percebi, próxima».
+  final String botao;
+  final VoidCallback onBotao;
+
+  /// A bandeirinha: abre «O que se passa com esta pergunta?».
+  final VoidCallback onErro;
+
+  static const _titulo = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 28,
+    fontWeight: FontWeight.w800,
+    height: 1.15,
+    letterSpacing: -1,
+  );
+
+  static const _texto = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 17,
+    fontWeight: FontWeight.w400,
+    height: 1.4,
+    color: Cor.texto,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final painel = DecoratedBox(
+      decoration: const BoxDecoration(
+        color: CorExtra.branco,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(Raio.folha)),
+        boxShadow: [
+          BoxShadow(color: Color(0x141F2A22), blurRadius: 32, spreadRadius: 4),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(Margem.ecra, 24, Margem.ecra, 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      liveRegion: true,
+                      header: true,
+                      child: Text(
+                        titulo,
+                        style: _titulo.copyWith(
+                          color: certa ? Cor.verde : Cor.perigo,
+                        ),
+                      ),
+                    ),
+                  ),
+                  // O alvo de 48 sai da linha do título, sem a fazer
+                  // crescer.
+                  SizedBox(
+                    width: Altura.toque - 12,
+                    height: 32,
+                    child: OverflowBox(
+                      maxWidth: Altura.toque,
+                      maxHeight: Altura.toque,
+                      alignment: Alignment.centerLeft,
+                      child: BotaoIcone(
+                        icone: Icones.bandeira,
+                        rotulo: 'Há um erro nesta pergunta',
+                        cor: Cor.textoSecundario,
+                        onTap: onErro,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (texto.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(texto, style: _texto),
+              ],
+              const SizedBox(height: 22),
+              Botao(botao, onTap: onBotao),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (context.semMovimento) return painel;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 1, end: 0),
+      duration: Movimento.painel,
+      curve: Curves.easeOutCubic,
+      builder: (_, desce, filho) =>
+          FractionalTranslation(translation: Offset(0, desce), child: filho),
+      child: painel,
+    );
+  }
+}

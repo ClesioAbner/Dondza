@@ -1,4 +1,5 @@
 import '../core/nivel_trilha.dart';
+import '../features/caminho/domain/caminho.dart';
 import '../features/disciplinas/domain/disciplina.dart';
 
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã no
@@ -21,16 +22,6 @@ abstract final class Rotas {
 
   // Disciplinas (fluxo 3): Outras → D_xxx → Q_xxx; D_geo → Geo…
   static const disciplinas = '/disciplinas'; // Outras
-
-  // Escolhe → Percebe → Experimenta → Pratica (do design). O
-  // Percebe fica logo a seguir às Disciplinas: voltar leva a elas.
-  static const percebeSegmento = 'percebe/:id';
-  static String percebe(String id) => '$disciplinas/percebe/$id'; // Percebe
-
-  /// Experimenta: a pergunta de aquecimento, por cima do quadro.
-  static const experimentaSegmento = 'experimenta';
-  static String experimenta(String id) =>
-      '${percebe(id)}/$experimentaSegmento'; // Experimenta
 
   /// Pratica: o quiz da disciplina, ou os quatro modos da Geografia.
   static String praticar(String id) =>
@@ -65,14 +56,43 @@ abstract final class Rotas {
   static const caminhoSegmento = '/caminho/:id';
   static String caminho(String id, {bool andou = false}) =>
       '/caminho/$id${andou ? '?andou=1' : ''}'; // T1, T2, T3
+
+  // Cada passo: Percebe → Experimenta → Marra. [no] vai de 0 a 4 (o passo
+  // 1 é o 0), como na Marra. Voltar no Percebe leva ao caminho.
+  static const percebeSegmento = 'percebe/:nivel/:no';
+  static String percebe(String id, NivelTrilha nivel, int no) =>
+      '/caminho/$id/percebe/${nivel.name}/$no'; // Percebe
+
+  /// Experimenta: a pergunta de aquecimento, depois do quadro.
+  static const experimentaSegmento = 'experimenta';
+  static String experimenta(String id, NivelTrilha nivel, int no) =>
+      '${percebe(id, nivel, no)}/$experimentaSegmento'; // Experimenta
+
+  /// O passo em curso do [progresso]: primeiro o quadro dele, ou a Marra
+  /// se ficou [aMeio]. Com o caminho acabado, o caminho (para repetir um
+  /// passo).
+  static String passoEmCurso(
+    String id,
+    ProgressoCaminho progresso, {
+    bool aMeio = false,
+  }) {
+    if (progresso.terminado) return caminho(id);
+    return aMeio
+        ? licao(id, progresso.nivel, progresso.passo)
+        : percebe(id, progresso.nivel, progresso.passo);
+  }
+
   static const licaoSegmento = ':nivel/:no';
   static String licao(String id, NivelTrilha nivel, int no) =>
       '/caminho/$id/${nivel.name}/$no'; // Pergunta
   static const resultadoSegmento = 'resultado';
   static String resultadoLicao(String id) =>
-      '/caminho/$id/$resultadoSegmento'; // Resultado, Permissoes
-  static const subiuSegmento = 'subiu';
-  static String subiu(String id) => '/caminho/$id/$subiuSegmento'; // Subiu
+      '/caminho/$id/$resultadoSegmento'; // Resultado (5 a 9), Permissoes
+
+  /// «Rever as que falhei»: por cima do resultado, e volta a ele.
+  static const reverSegmento = 'rever';
+  static String rever(String id) =>
+      '${resultadoLicao(id)}/$reverSegmento'; // Rever
 
   /// SemPermissao. «Continuar sem lembretes» vai para [depois].
   static const lembretes = '/lembretes';

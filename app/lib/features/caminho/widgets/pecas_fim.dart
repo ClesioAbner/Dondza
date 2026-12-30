@@ -8,35 +8,10 @@ import '../controlador_caminho.dart';
 import '../domain/caminho.dart';
 
 /// A última lição acabada, se é da [disciplina]; `null` se não há (a app
-/// reabriu no Resultado ou no Subiu).
+/// reabriu no resultado).
 FimLicao? fimDe(WidgetRef ref, String disciplina) {
   final fim = ref.watch(fimLicaoProvider);
   return fim != null && fim.disciplina == disciplina ? fim : null;
-}
-
-/// Os dois botões dos fins (Resultado, Subiu): o principal e «Voltar ao
-/// início».
-class BotoesFim extends StatelessWidget {
-  const BotoesFim({
-    super.key,
-    required this.principal,
-    required this.onPrincipal,
-  });
-
-  final String principal;
-  final VoidCallback onPrincipal;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Botao(principal, onTap: onPrincipal),
-        const SizedBox(height: 8),
-        Botao.texto('Voltar ao início', onTap: () => context.go(Rotas.inicio)),
-      ],
-    );
-  }
 }
 
 /// Sem lição acabada: volta ao Caminho da disciplina.

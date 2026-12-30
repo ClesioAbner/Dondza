@@ -4,6 +4,7 @@ import '../cores.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
+import 'tocavel.dart';
 import 'topo.dart';
 
 /// Os passos de uma disciplina: Escolhe → Percebe → Experimenta → Pratica.
@@ -77,16 +78,31 @@ class PassosDisciplina extends StatelessWidget {
 }
 
 /// O topo de Percebe e de Experimenta: a seta e, logo a seguir, os
-/// [PassosDisciplina].
+/// [PassosDisciplina]. Com [atalho], um texto à direita (Percebe: «Já sei
+/// isto»).
 class TopoDisciplina extends StatelessWidget {
   const TopoDisciplina({
     super.key,
     required this.passo,
     required this.onVoltar,
+    this.atalho,
+    this.onAtalho,
   });
 
   final PassoDisciplina passo;
   final VoidCallback onVoltar;
+  final String? atalho;
+  final VoidCallback? onAtalho;
+
+  /// A área do atalho sai 12 da margem, para o texto acabar nela.
+  static const _folgaAtalho = 12.0;
+  static const _atalho = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    height: Letra.alturaNormal,
+    color: Cor.verdeEscuro,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -98,9 +114,34 @@ class TopoDisciplina extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: Altura.toque - Topo.recuo),
+            padding: EdgeInsets.only(
+              left: Altura.toque - Topo.recuo,
+              right: atalho == null ? 0 : 96,
+            ),
             child: PassosDisciplina(passo),
           ),
+          if (atalho case final atalho?)
+            Positioned(
+              right: -_folgaAtalho,
+              child: Tocavel(
+                onTap: onAtalho,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: Altura.toque,
+                    minWidth: Altura.toque,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: _folgaAtalho,
+                    ),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(atalho, style: _atalho),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           Positioned(
             left: -Topo.recuo,
             child: BotaoIcone(

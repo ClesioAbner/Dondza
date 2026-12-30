@@ -55,6 +55,9 @@ abstract final class Movimento {
   /// A aba do menu desliza para o separador escolhido.
   static const menu = Duration(milliseconds: 220);
 
+  /// O painel da correcção sobe em 220 ms (Marra, secção 14).
+  static const painel = Duration(milliseconds: 220);
+
   /// O Dondo troca de pose em 220 ms (`DondoReaccao`).
   static const pose = Duration(milliseconds: 220);
 

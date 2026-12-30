@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/rotas.dart';
 import '../../core/conta/controlador_conta.dart';
 import '../../design/design.dart';
+import '../caminho/passo_em_curso.dart';
 import '../disciplinas/data/repositorio_quiz.dart';
 import '../disciplinas/domain/caderno.dart';
 import '../disciplinas/widgets/pilha_cadernos.dart';
@@ -46,7 +47,7 @@ class EcraInicio extends ConsumerWidget {
   }
 }
 
-class _Conteudo extends StatelessWidget {
+class _Conteudo extends ConsumerWidget {
   const _Conteudo({required this.resumo, required this.cabecalho});
 
   final ResumoInicio resumo;
@@ -61,12 +62,16 @@ class _Conteudo extends StatelessWidget {
       context.push(Rotas.caminho(caderno.id));
 
   /// «Continuar» (ou «Começar») salta o caminho e vai directo ao passo em
-  /// curso: primeiro o quadro (Percebe). Voltar leva de novo ao Início.
-  static void _continuar(BuildContext context, Caderno caderno) =>
-      context.push(Rotas.percebe(caderno.id));
+  /// curso: o quadro (Percebe), ou a Marra se ficou a meio. Voltar leva de
+  /// novo ao Início.
+  static void _continuar(
+    BuildContext context,
+    WidgetRef ref,
+    Caderno caderno,
+  ) => context.push(ref.passoEmCurso(caderno.id));
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(Margem.abas, 9, Margem.abas, 16),
       child: Column(
@@ -76,7 +81,7 @@ class _Conteudo extends StatelessWidget {
           const SizedBox(height: 27),
           CartaoContinuar(
             caderno: resumo.atual,
-            onContinuar: () => _continuar(context, resumo.atual),
+            onContinuar: () => _continuar(context, ref, resumo.atual),
           ).entrar(context, atraso: _atrasoCartao),
           // O título tem 48 de altura por causa do toque em «Ver todas».
           const SizedBox(height: 12),

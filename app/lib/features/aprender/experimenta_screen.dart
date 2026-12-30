@@ -6,67 +6,77 @@ import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/nivel_trilha.dart';
 import '../../design/design.dart';
-import '../caminho/controlador_caminho.dart';
-import '../disciplinas/controlador_cadernos.dart';
-import '../disciplinas/domain/caderno.dart';
+import '../caminho/data/repositorio_passos.dart';
+import '../caminho/domain/passo.dart';
 import 'data/repositorio_aulas.dart';
 import 'domain/aula.dart';
 import 'domain/tentativa.dart';
-import 'widgets/caminho_licoes.dart';
+import 'guarda_passo.dart';
 import 'widgets/cartao_aquecimento.dart';
 import 'widgets/lacuna.dart';
 import 'widgets/miolo_aquecimento.dart';
 
-/// Experimenta (design → 4-pergunta): uma pergunta de
-/// aquecimento antes do quiz, com o desenho escolhido pelo `visual`.
-/// Terceiro passo de Escolhe → Percebe → Experimenta → Pratica.
+/// Experimenta (design → 4-pergunta): a pergunta de aquecimento de um
+/// passo, entre o quadro (Percebe) e a Marra, com o desenho escolhido pelo
+/// `visual` (sem ele, o papel quadriculado).
 ///
-/// É só aquecimento: não dá XP nem mexe no progresso.
+/// É só aquecimento: não dá XP nem conta para passar.
 class EcraExperimenta extends ConsumerStatefulWidget {
-  const EcraExperimenta({super.key, required this.id});
+  const EcraExperimenta({
+    super.key,
+    required this.id,
+    required this.nivel,
+    required this.no,
+  });
 
   /// O id curto da disciplina (`mat`).
   final String id;
+  final NivelTrilha nivel;
+
+  /// O passo, de 0 a 4 (o passo 1 é o 0).
+  final int no;
 
   @override
   ConsumerState<EcraExperimenta> createState() => _EcraExperimentaState();
 }
 
-class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
+class _EcraExperimentaState extends ConsumerState<EcraExperimenta>
+    with GuardaPasso<EcraExperimenta> {
+  @override
+  String get disciplina => widget.id;
+  @override
+  NivelTrilha get nivel => widget.nivel;
+  @override
+  int get no => widget.no;
+
   /// O tema escolhido nos separadores (Português).
   int _tema = 0;
 
   /// Uma tentativa por tema; criadas quando a aula chega.
   List<Tentativa>? _tentativas;
 
-  String get _id => widget.id;
+  /// Voltar em Experimenta leva ao quadro do passo.
+  void _voltarAoQuadro() =>
+      context.voltarOuIr(Rotas.percebe(disciplina, nivel, no));
 
-  /// Voltar em Experimenta leva ao quadro.
-  void _voltarAoQuadro() => context.voltarOuIr(Rotas.percebe(_id));
-
-  /// A Marra do passo em curso no caminho; com o caminho acabado, o
-  /// caminho (para repetir um passo).
-  void _praticar() {
-    final caminho = ref.read(caminhoProvider(_id));
-    context.push(
-      caminho.terminado
-          ? Rotas.caminho(_id)
-          : Rotas.licao(_id, caminho.nivel, caminho.passo),
-    );
-  }
+  /// A Marra deste passo.
+  void _marrar() => context.push(Rotas.licao(disciplina, nivel, no));
 
   @override
   Widget build(BuildContext context) {
-    final aula = ref.watch(aulaProvider(_id));
-    final cadernos = ref.watch(cadernosProvider);
+    if (!aberto) return const Scaffold(backgroundColor: Cor.fundo);
+    final aula = ref.watch(aulaDoPassoProvider(qual));
+    // As regras só mudam números; enquanto não chegam, as de sempre.
+    final regras =
+        ref.watch(regrasPassosProvider).value ?? const RegrasPassos();
     return Scaffold(
       backgroundColor: Cor.fundo,
       body: SafeArea(
-        child: switch ((aula, cadernos)) {
-          (AsyncValue(value: final aula?), AsyncValue(hasValue: true)) =>
-            _conteudo(aula, _caderno(cadernos.value!)),
-          (AsyncValue(isLoading: true), _) ||
-          (_, AsyncValue(isLoading: true)) => const ACarregar(),
+        child: switch (aula) {
+          AsyncValue(value: final aula?) when aula.aquecimentos.isNotEmpty =>
+            _conteudo(aula, regras),
+          AsyncValue(hasValue: true) => _porEscrever(),
+          AsyncValue(isLoading: true) => const ACarregar(),
           _ => Column(
             children: [
               Padding(
@@ -80,7 +90,7 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
                 child: ErroCarregar(
                   onTentar: () => ref
                     ..invalidate(repositorioAulasProvider)
-                    ..invalidate(cadernosProvider),
+                    ..invalidate(conteudoProvider(disciplina)),
                 ),
               ),
             ],
@@ -90,21 +100,19 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
     );
   }
 
-  Caderno? _caderno(List<Caderno> cadernos) {
-    for (final caderno in cadernos) {
-      if (caderno.id == _id) return caderno;
-    }
-    return null;
+  /// Um passo por escrever (ou sem aquecimento) não abre aqui.
+  Widget _porEscrever() {
+    irParaCaminho();
+    return const ACarregar();
   }
 
-  Widget _conteudo(Aula aula, Caderno? caderno) {
+  Widget _conteudo(Aula aula, RegrasPassos regras) {
     final tentativas = _tentativas ??= [
       for (final pergunta in aula.aquecimentos) Tentativa(pergunta),
     ];
     final tema = _tema.clamp(0, tentativas.length - 1);
     final tentativa = tentativas[tema];
     final visual = Visual.deNome(aula.visual);
-    final comecado = caderno?.comecado ?? false;
 
     final cartao = CartaoAquecimento(
       visual: visual,
@@ -126,9 +134,8 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
 
     final (texto, accao) = switch (tentativa) {
       Tentativa(errou: true) => ('Voltar ao quadro', _voltarAoQuadro),
-      Tentativa(acertou: true) => ('Boa! Continuar a praticar', _praticar),
-      _ when comecado => ('Continuar a praticar', _praticar),
-      _ => ('Começar a praticar', _praticar),
+      Tentativa(acertou: true) => ('Boa! Continuar a marrar', _marrar),
+      _ => ('Continuar a marrar', _marrar),
     };
 
     return Column(
@@ -142,7 +149,9 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
               final cabe = limites.maxHeight >= _Corpo.alturaParaEsticar;
               final corpo = _Corpo(
                 aula: aula,
-                subtitulo: _subtitulo(caderno),
+                subtitulo:
+                    '${nivel.texto}, passo ${no + 1} de '
+                    '${regras.passosPorNivel}',
                 dondo: _dondo(aula, tentativa),
                 esticar: cabe,
                 cartao: cartao,
@@ -156,12 +165,8 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 10, Margem.ecra, 8),
           child: Column(
             children: [
-              CaminhoLicoes(
-                feitas: caderno?.feitas ?? 0,
-                actual: caderno?.licao ?? 1,
-                onTap: () => context.push(Rotas.caminho(_id)),
-              ),
-              const SizedBox(height: 10),
+              _Regra(regras),
+              const SizedBox(height: 14),
               Botao(texto, onTap: accao),
             ],
           ),
@@ -169,13 +174,6 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta> {
       ],
     );
   }
-
-  /// «Iniciante, 3 de 5»; numa disciplina por começar, só «Iniciante».
-  String _subtitulo(Caderno? caderno) => switch (caderno) {
-    final caderno? when caderno.comecado => caderno.textoNivel,
-    final caderno? => caderno.caminho.nivel.texto,
-    null => NivelTrilha.iniciante.texto,
-  };
 
   /// O Dondo espera na pose da referência; festeja quando acerta, anima na
   /// primeira vez que erra e vai ajudar ao quadro nas seguintes.
@@ -304,6 +302,42 @@ class _Corpo extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Por cima do botão: «10 perguntas. Passas com 7 certas.» Os números vêm
+/// das regras dos passos.
+class _Regra extends StatelessWidget {
+  const _Regra(this.regras);
+
+  final RegrasPassos regras;
+
+  static const _estilo = TextStyle(
+    fontFamily: Letra.familia,
+    fontSize: 15,
+    fontWeight: FontWeight.w400,
+    height: Letra.alturaNormal,
+    color: Cor.textoSecundario,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: '${regras.perguntasPorPasso} perguntas. '),
+          TextSpan(
+            text: 'Passas com ${regras.certasParaPassar} certas.',
+            style: const TextStyle(
+              fontWeight: FontWeight.w700,
+              color: Cor.texto,
+            ),
+          ),
+        ],
+      ),
+      style: _estilo,
+      textAlign: TextAlign.center,
     );
   }
 }

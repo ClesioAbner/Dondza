@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../caminho/data/repositorio_marra.dart';
 import '../jogar/aviso_jogar.dart';
 import '../progresso/controlador_registo.dart';
 import 'data/repositorio_quiz.dart';
@@ -11,6 +12,9 @@ import 'domain/ronda.dart';
 /// Uma ronda em jogo: sorteia as perguntas, guarda a escolha, pede a
 /// correcção ao repositório e avança. Cada resposta corrigida conta no
 /// registo do dia (Progresso). «Jogar outra vez» sorteia de novo.
+///
+/// Uma Marra (passo do caminho) fica guardada no telemóvel a cada resposta:
+/// se parar a meio, continua na mesma pergunta quando voltar.
 class ControladorRonda extends AsyncNotifier<Ronda> {
   ControladorRonda(this.fonte);
 
@@ -22,8 +26,23 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
   RepositorioQuiz get _repositorio => ref.read(repositorioQuizProvider);
 
   @override
-  Future<Ronda> build() async =>
-      Ronda(perguntas: await _repositorio.novaRonda(fonte));
+  Future<Ronda> build() async {
+    if (fonte case final FonteLicao licao) {
+      final guardada = ref.read(marrasAMeioProvider)[licao.disciplina];
+      if (guardada != null && guardada.em(licao.nivel, licao.passo)) {
+        try {
+          await _repositorio.retomar(licao, guardada.perguntas);
+          return guardada.ronda;
+        } on Object {
+          // O passo mudou desde que parou: começa uma Marra nova.
+          unawaited(_marras.apagar(licao.disciplina));
+        }
+      }
+    }
+    return Ronda(perguntas: await _repositorio.novaRonda(fonte));
+  }
+
+  ControladorMarras get _marras => ref.read(marrasAMeioProvider.notifier);
 
   Ronda? get _ronda => state.value;
 
@@ -43,7 +62,16 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     try {
       final correcao = await _repositorio.verificar(ronda.atual.id, escolhida);
       if (!ref.mounted) return;
-      state = AsyncData(ronda.corrigir(correcao));
+      final corrigida = ronda.corrigir(correcao);
+      state = AsyncData(corrigida);
+      if (fonte case final FonteLicao licao) {
+        unawaited(
+          _marras.guardar(
+            licao.disciplina,
+            MarraAMeio.daRonda(licao.nivel, licao.passo, corrigida),
+          ),
+        );
+      }
       unawaited(
         ref
             .read(registoProvider.notifier)
@@ -60,6 +88,13 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
     final depois = ronda.seguinte();
     state = AsyncData(depois);
     if (depois.terminada && !ronda.terminada) _registarFim(depois);
+  }
+
+  /// A Marra acabou e já contou: deixa de estar a meio.
+  Future<void> esquecer() async {
+    if (fonte case final FonteLicao licao) {
+      await _marras.apagar(licao.disciplina);
+    }
   }
 
   /// A ronda acabou: num treino, deixa o aviso do JogarOk. As lições contam

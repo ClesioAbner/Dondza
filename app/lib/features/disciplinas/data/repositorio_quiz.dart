@@ -29,6 +29,13 @@ abstract interface class RepositorioQuiz {
 
   /// Corrige a opção [escolhida] da pergunta [idPergunta] da última ronda.
   Future<Correcao> verificar(String idPergunta, int escolhida);
+
+  /// Volta a uma Marra parada a meio, com as [perguntas] guardadas no
+  /// telemóvel (as opções pela mesma ordem): [verificar] passa a corrigi-las.
+  Future<void> retomar(FonteLicao fonte, List<PerguntaQuiz> perguntas);
+
+  /// Não volta a mostrar a pergunta [idPergunta] (reportada como ofensiva).
+  void esconder(String idPergunta);
 }
 
 /// O banco local, com a chave das respostas guardada só aqui.
@@ -51,6 +58,9 @@ class RepositorioQuizLocal implements RepositorioQuiz {
 
   /// Os passos do caminho, com as perguntas de cada Marra.
   final RepositorioPassos _passos;
+
+  /// As perguntas reportadas como ofensivas: não voltam.
+  final _escondidas = <String>{};
 
   /// Índice da opção certa de cada pergunta sorteada.
   final _chave = <String, int>{};
@@ -128,6 +138,33 @@ class RepositorioQuizLocal implements RepositorioQuiz {
       explicacao: _explicacoes[idPergunta],
     );
   }
+
+  @override
+  Future<void> retomar(FonteLicao fonte, List<PerguntaQuiz> perguntas) async {
+    final idFluxo = Disciplina.idsFluxo[fonte.disciplina] ?? fonte.disciplina;
+    final conteudo = await _passos.disciplina(idFluxo);
+    final porId = {
+      for (final p
+          in conteudo.passo(fonte.nivel, fonte.passo)?.perguntas ??
+              const <PerguntaPasso>[])
+        p.id: p,
+    };
+    _chave.clear();
+    _explicacoes.clear();
+    for (final pergunta in perguntas) {
+      final original = porId[pergunta.id];
+      if (original == null) {
+        throw StateError('A pergunta ${pergunta.id} já não está no passo.');
+      }
+      _chave[pergunta.id] = pergunta.opcoes.indexOf(
+        original.opcoes[original.certa],
+      );
+      _explicacoes[pergunta.id] = original.explicacao;
+    }
+  }
+
+  @override
+  void esconder(String idPergunta) => _escondidas.add(idPergunta);
 
   /// Sorteia até 10 perguntas (ou [quantidade], num treino ou numa
   /// batalha) e ordena-as por nível (regras do fluxo).
@@ -216,12 +253,21 @@ class RepositorioQuizLocal implements RepositorioQuiz {
     _explicacoes.clear();
     final passo = conteudo.passo(fonte.nivel, fonte.passo);
     if (passo == null) return const [];
+    final visiveis = [
+      for (final p in passo.visiveis(regras))
+        if (!_escondidas.contains(p.id)) p,
+    ];
+    final anterior = fonte.anterior;
+    final escolhidas = anterior == null
+        ? escolherMarra(visiveis, regras.perguntasPorPasso, _sorte)
+        : repetirMarra(
+            visiveis,
+            regras.perguntasPorPasso,
+            anterior,
+            _sorte,
+          ).perguntas;
     return [
-      for (final p in escolherMarra(
-        passo.visiveis(regras),
-        regras.perguntasPorPasso,
-        _sorte,
-      ))
+      for (final p in escolhidas)
         _pergunta(
           id: p.id,
           enunciado: p.pergunta,

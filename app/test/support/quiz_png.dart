@@ -29,6 +29,7 @@ class RepositorioQuizPng implements RepositorioQuiz {
     'geo-mapa-map_2': 2,
     'geo-cultura-mk_torre': 2,
     'mat-png': 1,
+    'marra-png': 3,
   };
 
   /// As explicações, iguais às do banco (his-006 e mat-006).
@@ -37,6 +38,7 @@ class RepositorioQuizPng implements RepositorioQuiz {
     'mat-png':
         'Tira 5 aos dois lados: 3x = 12. Divide por 3: x = 4. Confirma: '
         '3 × 4 + 5 = 17.',
+    'marra-png': '12 × 12 = 144.',
   };
 
   @override
@@ -91,16 +93,23 @@ class RepositorioQuizPng implements RepositorioQuiz {
     );
   }
 
-  /// A Marra do PNG da Pergunta: 10 perguntas; a 3.ª é a do ecrã e as
-  /// outras têm as mesmas opções.
+  @override
+  Future<void> retomar(FonteLicao fonte, List<PerguntaQuiz> perguntas) async {}
+
+  /// As perguntas reportadas como ofensivas.
+  final escondidas = <String>[];
+
+  @override
+  void esconder(String idPergunta) => escondidas.add(idPergunta);
+
+  /// A Marra do PNG (13-quiz-e-passos/1-pergunta): 10 perguntas; a 3.ª é
+  /// a do ecrã e as outras têm as mesmas opções. A certa é sempre a D.
   static final _licao = [
     for (var i = 1; i <= 10; i++)
       PerguntaQuiz(
-        id: 'mat-png-$i',
-        enunciado: i == 3
-            ? 'Quanto vale x em 3x\u00a0+\u00a05\u00a0=\u00a017?'
-            : 'Quanto vale x? ($i)',
-        opcoes: const ['x = 2', 'x = 4', 'x = 6', 'x = 8'],
+        id: 'marra-png-$i',
+        enunciado: i == 3 ? 'Quanto é 12²?' : 'Quanto é 12²? ($i)',
+        opcoes: const ['24', '124', '122', '144'],
         nivel: NivelTrilha.iniciante,
       ),
   ];

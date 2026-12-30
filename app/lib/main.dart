@@ -8,6 +8,7 @@ import 'app/app.dart';
 import 'core/conta/repositorio_conta.dart';
 import 'core/definicoes/repositorio_definicoes.dart';
 import 'features/caminho/data/repositorio_caminho.dart';
+import 'features/caminho/data/repositorio_marra.dart';
 import 'features/conta/apagar_conta.dart';
 import 'features/estudo/data/gerador_perguntas.dart';
 import 'features/estudo/data/repositorio_estudo.dart';
@@ -24,13 +25,14 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const ['flag-icons'], texto);
   });
 
-  // O perfil, as definições, o Caminho, o registo, os documentos de estudo
-  // e a Volta ao mundo são lidos antes do primeiro ecrã.
+  // O perfil, as definições, o Caminho (e a Marra a meio), o registo, os
+  // documentos de estudo e a Volta ao mundo são lidos antes do primeiro ecrã.
   final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(
       allowList: {
         RepositorioCaminhoLocal.chave,
         RepositorioCaminhoLocal.chaveAntiga,
+        RepositorioMarraLocal.chave,
         RepositorioRegistoLocal.chave,
         RepositorioLembretesLocal.chave,
         RepositorioEstudoLocal.chave,
@@ -55,6 +57,9 @@ Future<void> main() async {
         ),
         repositorioCaminhoProvider.overrideWithValue(
           RepositorioCaminhoLocal(prefs),
+        ),
+        repositorioMarraProvider.overrideWithValue(
+          RepositorioMarraLocal(prefs),
         ),
         repositorioRegistoProvider.overrideWithValue(
           RepositorioRegistoLocal(prefs),

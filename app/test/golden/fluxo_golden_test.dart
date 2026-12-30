@@ -16,6 +16,7 @@ import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/captura_fluxo.dart';
 import '../support/dados_caminho.dart';
+import '../support/passos_ficheiro.dart';
 import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
@@ -37,51 +38,89 @@ Future<void> _tocar(WidgetTester tester, String texto) async {
 /// Uma lição de Matemática com as perguntas do PNG ([quizPng]).
 final _licaoPng = Rotas.licao('mat', NivelTrilha.iniciante, 2);
 
-/// Responde às duas primeiras perguntas da Marra: o PNG mostra a 3.ª.
-Future<void> _ateAPergunta3(WidgetTester tester) async {
+/// Responde certo às duas primeiras perguntas da Marra e escolhe [escolha]
+/// na 3.ª: o PNG mostra a 3.ª.
+Future<void> _naPergunta3(
+  WidgetTester tester, {
+  String? escolha = '144',
+}) async {
   for (var i = 0; i < 2; i++) {
-    await _tocar(tester, 'x = 4');
-    await _tocar(tester, 'Verificar');
-    await _tocar(tester, 'Continuar');
+    await _tocar(tester, '144');
+    await _tocar(tester, 'Confirmar');
+    await _tocar(tester, 'Próxima');
   }
+  if (escolha != null) await _tocar(tester, escolha);
 }
+
+/// `13-quiz-e-passos`: a Marra do passo 3 de Matemática na 3.ª pergunta.
+Future<void> _capturarMarra(
+  WidgetTester tester,
+  String nome, {
+  String? escolha = '144',
+  Future<void> Function(WidgetTester)? depois,
+}) => _capturar(
+  tester,
+  _licaoPng,
+  nome,
+  extra: [...quizPng(), ...caminhoMat(progressoAte(NivelTrilha.iniciante, 2))],
+  preparar: (tester) async {
+    await _naPergunta3(tester, escolha: escolha);
+    await depois?.call(tester);
+  },
+);
 
 void main() {
   setUpAll(loadAppFonts);
 
   group('etapa 1', () {
     testWidgets('Home', (tester) => _capturar(tester, Rotas.inicio, 'Home'));
+  });
+
+  group('passo 4: Marra', () {
+    testWidgets('Marra', (tester) => _capturarMarra(tester, 'Marra'));
 
     testWidgets(
-      'Pergunta',
-      (tester) => _capturar(
+      'Marra_certa',
+      (tester) => _capturarMarra(
         tester,
-        _licaoPng,
-        'Pergunta',
-        extra: [
-          ...quizPng(),
-          ...caminhoMat(progressoAte(NivelTrilha.iniciante, 2)),
-        ],
-        preparar: _ateAPergunta3,
+        'Marra_certa',
+        depois: (tester) => _tocar(tester, 'Confirmar'),
       ),
     );
 
-    // Os HTML não desenham a opção certa nem a errada: esta captura guarda o
-    // que a app mostra depois de «Verificar» com a resposta errada.
     testWidgets(
-      'Pergunta depois de verificar',
-      (tester) => _capturar(
+      'Marra_errada',
+      (tester) => _capturarMarra(
         tester,
-        _licaoPng,
-        'Pergunta_verificada',
-        extra: [
-          ...quizPng(),
-          ...caminhoMat(progressoAte(NivelTrilha.iniciante, 2)),
-        ],
-        preparar: (tester) async {
-          await _ateAPergunta3(tester);
-          await _tocar(tester, 'x = 6');
-          await _tocar(tester, 'Verificar');
+        'Marra_errada',
+        escolha: '24',
+        depois: (tester) => _tocar(tester, 'Confirmar'),
+      ),
+    );
+
+    testWidgets(
+      'Marra_erro',
+      (tester) => _capturarMarra(
+        tester,
+        'Marra_erro',
+        escolha: '24',
+        depois: (tester) async {
+          await _tocar(tester, 'Confirmar');
+          await tester.tap(find.bySemanticsLabel('Há um erro nesta pergunta'));
+          await esperar(tester);
+        },
+      ),
+    );
+
+    testWidgets(
+      'Marra_parar',
+      (tester) => _capturarMarra(
+        tester,
+        'Marra_parar',
+        escolha: null,
+        depois: (tester) async {
+          await tester.tap(find.bySemanticsLabel('Parar'));
+          await esperar(tester);
         },
       ),
     );
@@ -211,39 +250,90 @@ void main() {
       (tester) => capturar(tester, Rotas.disciplinas, 'Outras'),
     );
 
-    testWidgets(
-      'Percebe_mat',
-      (tester) => capturar(tester, Rotas.percebe('mat'), 'Percebe_mat'),
+    /// Percebe e Experimenta de um passo, com o caminho lá.
+    Future<void> capturarPasso(
+      WidgetTester tester,
+      PassoAberto passo,
+      String nome, {
+      bool experimenta = false,
+      Future<void> Function(WidgetTester tester)? preparar,
+    }) => _capturar(
+      tester,
+      experimenta ? passo.experimenta : passo.percebe,
+      nome,
+      extra: [...quizPng(), ...passo.caminho],
+      preparar: preparar,
     );
 
-    testWidgets(
-      'Percebe_art',
-      (tester) => capturar(tester, Rotas.percebe('art'), 'Percebe_art'),
-    );
-
-    for (final id in Disciplina.idsFluxo.keys) {
+    // O passo com o quadro em imagem (3-explicacao, 4-pergunta).
+    for (final (idFluxo, id) in [
+      ('matematica', 'mat'),
+      ('artistas_mocambique', 'art'),
+    ]) {
       testWidgets(
-        'Experimenta_$id',
-        (tester) => capturar(tester, Rotas.experimenta(id), 'Experimenta_$id'),
+        'Percebe_$id',
+        (tester) => capturarPasso(
+          tester,
+          PassoAberto.comImagem(idFluxo),
+          'Percebe_$id',
+        ),
       );
     }
 
+    // O quadro escrito a giz (3-explicacao/passos).
+    for (final (id, numero) in [('mat', 4), ('por', 1), ('por', 4)]) {
+      testWidgets(
+        'Percebe_$id$numero',
+        (tester) => capturarPasso(
+          tester,
+          PassoAberto(id, numero),
+          'Percebe_$id$numero',
+        ),
+      );
+    }
+
+    for (final MapEntry(key: id, value: idFluxo)
+        in Disciplina.idsFluxo.entries) {
+      testWidgets(
+        'Experimenta_$id',
+        (tester) => capturarPasso(
+          tester,
+          PassoAberto.comImagem(idFluxo),
+          'Experimenta_$id',
+          experimenta: true,
+        ),
+      );
+    }
+
+    // Um passo sem visual: o papel quadriculado, só com texto.
+    testWidgets(
+      'Experimenta_mat4',
+      (tester) => capturarPasso(
+        tester,
+        PassoAberto('mat', 4),
+        'Experimenta_mat4',
+        experimenta: true,
+      ),
+    );
+
     testWidgets(
       'Experimenta_certa',
-      (tester) => capturar(
+      (tester) => capturarPasso(
         tester,
-        Rotas.experimenta('mat'),
+        PassoAberto.comImagem('matematica'),
         'Experimenta_certa',
+        experimenta: true,
         preparar: (tester) => tester.tap(find.text('25')),
       ),
     );
 
     testWidgets(
       'Experimenta_errada',
-      (tester) => capturar(
+      (tester) => capturarPasso(
         tester,
-        Rotas.experimenta('mat'),
+        PassoAberto.comImagem('matematica'),
         'Experimenta_errada',
+        experimenta: true,
         preparar: (tester) => tester.tap(find.text('12')),
       ),
     );

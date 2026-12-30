@@ -1,16 +1,25 @@
-/// O que se aprende antes de praticar numa disciplina
-/// (`assets/data/aprender`): a explicação no quadro
+/// O que se aprende antes da Marra de um passo: a explicação no quadro
 /// (Percebe) e a pergunta de aquecimento (Experimenta).
+///
+/// Vem do passo (`assets/data/passos`); de `assets/data/aprender` vêm o
+/// nome da disciplina e os três temas do Português.
 library;
 
-/// A explicação do tema, desenhada no quadro de giz.
+import '../../caminho/domain/passo.dart';
+import 'aquecimento.dart';
+
+export 'aquecimento.dart';
+
+/// A explicação do tema, no quadro de giz: uma imagem ([quadro]) ou
+/// linhas escritas pela app ([linhas]).
 class Explicacao {
   const Explicacao({
     required this.assunto,
-    required this.quadro,
     required this.descricaoQuadro,
     required this.pose,
     required this.fala,
+    this.quadro,
+    this.linhas = const [],
   });
 
   factory Explicacao.deJson(Map<String, dynamic> json) => Explicacao(
@@ -24,10 +33,14 @@ class Explicacao {
   /// O título do tema («Ao quadrado»).
   final String assunto;
 
-  /// O desenho, transparente, em `assets/img/quadros/`.
-  final String quadro;
+  /// O desenho, transparente, em `assets/img/quadros/`; `null` quando o
+  /// quadro é escrito a giz ([linhas]).
+  final String? quadro;
 
-  /// O que o desenho mostra, para o leitor de ecrã.
+  /// As linhas do quadro escrito a giz (`quadro_linhas`).
+  final List<LinhaQuadro> linhas;
+
+  /// O que o quadro mostra, para o leitor de ecrã.
   final String descricaoQuadro;
 
   /// A pose do Dondo ao lado do quadro (`boa`, `ola`, `pensa`…), o
@@ -38,39 +51,7 @@ class Explicacao {
   final String fala;
 }
 
-/// Uma pergunta de aquecimento. [texto] tem `{r}` no sítio da resposta.
-/// É só para treinar: não dá XP nem mexe no progresso.
-class Aquecimento {
-  const Aquecimento({
-    required this.texto,
-    required this.opcoes,
-    required this.certa,
-    required this.explicacao,
-    this.tema,
-  });
-
-  factory Aquecimento.deJson(Map<String, dynamic> json) => Aquecimento(
-    tema: json['nome'] as String?,
-    texto: json['texto'] as String,
-    opcoes: List<String>.unmodifiable(json['opcoes'] as List),
-    certa: json['certa'] as int,
-    explicacao: json['explicacao'] as String,
-  );
-
-  /// A marca do sítio da resposta em [texto].
-  static const marca = '{r}';
-
-  /// O tema, nas disciplinas com vários (Português: «Gramática»…).
-  final String? tema;
-  final String texto;
-  final List<String> opcoes;
-  final int certa;
-  final String explicacao;
-
-  bool acertou(int escolhida) => escolhida == certa;
-}
-
-/// Tudo o que uma disciplina ensina antes do quiz.
+/// Tudo o que um passo ensina antes da Marra.
 class Aula {
   const Aula({
     required this.idFluxo,
@@ -98,6 +79,42 @@ class Aula {
     );
   }
 
+  /// A aula do [passo] da [disciplina]. O passo com o mesmo quadro da
+  /// disciplina usa os aquecimentos dela (o Português tem três temas).
+  factory Aula.doPasso(Aula disciplina, Passo passo) {
+    final quadro = switch (passo.quadro) {
+      final nome? => 'quadros/$nome',
+      null => null,
+    };
+    final mesmoQuadro =
+        quadro != null && quadro == disciplina.explicacao.quadro;
+    return Aula(
+      idFluxo: disciplina.idFluxo,
+      nome: disciplina.nome,
+      visual: passo.visual ?? visualOmissao,
+      explicacao: Explicacao(
+        assunto: passo.assunto,
+        quadro: quadro,
+        linhas: passo.linhasQuadro,
+        descricaoQuadro: passo.descricaoQuadro ?? lerLinhas(passo.linhasQuadro),
+        pose: passo.dondo,
+        fala: passo.fala,
+      ),
+      aquecimentos: mesmoQuadro
+          ? disciplina.aquecimentos
+          : List.unmodifiable([?passo.aquecimento]),
+    );
+  }
+
+  /// Um passo sem `visual` usa o papel quadriculado, só com texto.
+  static const visualOmissao = 'papel_quadriculado';
+
+  /// O quadro escrito a giz, para o leitor de ecrã: as linhas, por ordem.
+  static String lerLinhas(List<LinhaQuadro> linhas) => [
+    for (final linha in linhas)
+      if (!linha.separador && linha.texto.isNotEmpty) linha.texto,
+  ].join('. ');
+
   /// O id longo do fluxo (`matematica`), igual a `Disciplina.idFluxo`.
   final String idFluxo;
   final String nome;
@@ -106,6 +123,7 @@ class Aula {
   final String visual;
   final Explicacao explicacao;
 
-  /// Uma pergunta, ou uma por tema (Português).
+  /// Uma pergunta, ou uma por tema (Português). Pode estar vazia: então o
+  /// Percebe vai directo à Marra.
   final List<Aquecimento> aquecimentos;
 }

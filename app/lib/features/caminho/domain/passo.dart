@@ -8,6 +8,7 @@ library;
 import 'dart:math';
 
 import '../../../core/nivel_trilha.dart';
+import '../../aprender/domain/aquecimento.dart';
 
 /// As regras de passar, num só sítio (`regras.json`). Podem mudar.
 class RegrasPassos {
@@ -73,35 +74,6 @@ class LinhaQuadro {
 
   /// Um traço tracejado, sem texto.
   final bool separador;
-}
-
-/// A pergunta de aquecimento (Experimenta). `{r}` marca o sítio da resposta.
-class Aquecimento {
-  const Aquecimento({
-    required this.texto,
-    required this.opcoes,
-    required this.certa,
-    required this.explicacao,
-    this.nome,
-  });
-
-  factory Aquecimento.fromJson(Map<String, Object?> json) => Aquecimento(
-    texto: json['texto']! as String,
-    opcoes: (json['opcoes']! as List).cast<String>(),
-    certa: json['certa']! as int,
-    explicacao: json['explicacao'] as String? ?? '',
-    nome: json['nome'] as String?,
-  );
-
-  final String texto;
-  final List<String> opcoes;
-
-  /// A posição da certa em [opcoes].
-  final int certa;
-  final String explicacao;
-
-  /// O tema, nos passos de Português («Gramática»).
-  final String? nome;
 }
 
 /// Uma pergunta da Marra, com a resposta certa (só o repositório a vê).
@@ -186,7 +158,7 @@ class Passo {
           LinhaQuadro.fromJson(linha as Map<String, Object?>),
       ],
       aquecimento: switch (json['experimenta']) {
-        final Map<String, Object?> a => Aquecimento.fromJson(a),
+        final Map<String, Object?> a => Aquecimento.deJson(a),
         _ => null,
       },
       visual: json['visual'] as String?,
@@ -312,4 +284,94 @@ List<PerguntaPasso> escolherMarra(
     }
   }
   return [for (var d = 1; d <= 3; d++) ...grupos[d]!.take(tira[d]!)];
+}
+
+/// A última Marra de um passo: as perguntas que vieram e as que falhou na
+/// primeira resposta. Serve para repetir («Voltam as 5 que falhaste…»).
+class TentativaPasso {
+  const TentativaPasso({this.vistas = const [], this.falhadas = const {}});
+
+  factory TentativaPasso.fromJson(Map<String, Object?> json) => TentativaPasso(
+    vistas: (json['vistas'] as List? ?? const []).cast<String>(),
+    falhadas: {...(json['falhadas'] as List? ?? const []).cast<String>()},
+  );
+
+  /// Os ids das perguntas, pela ordem em que vieram.
+  final List<String> vistas;
+  final Set<String> falhadas;
+
+  Map<String, Object?> toJson() => {
+    'vistas': vistas,
+    'falhadas': [...falhadas]..sort(),
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is TentativaPasso &&
+      _mesmaLista(other.vistas, vistas) &&
+      other.falhadas.length == falhadas.length &&
+      other.falhadas.containsAll(falhadas);
+
+  @override
+  int get hashCode =>
+      Object.hash(Object.hashAll(vistas), Object.hashAllUnordered(falhadas));
+
+  static bool _mesmaLista(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+}
+
+/// Uma Marra repetida: as perguntas e de onde vêm.
+typedef RepeticaoMarra = ({
+  List<PerguntaPasso> perguntas,
+  int falhadas,
+  int novas,
+  int certas,
+});
+
+/// Repetir um passo (secção 14): primeiro as que falhou, depois perguntas
+/// novas do passo até fazer [quantas]; se não chegam, as que acertou.
+/// Tudo da mais fácil para a mais difícil. Nunca repete perguntas.
+RepeticaoMarra repetirMarra(
+  List<PerguntaPasso> perguntas,
+  int quantas,
+  TentativaPasso anterior,
+  Random sorte,
+) {
+  final vistas = anterior.vistas.toSet();
+  final falhadas = [
+    for (final p in perguntas)
+      if (anterior.falhadas.contains(p.id)) p,
+  ].take(quantas).toList();
+  final novas = [
+    for (final p in perguntas)
+      if (!vistas.contains(p.id)) p,
+  ]..shuffle(sorte);
+  final certas = [
+    for (final p in perguntas)
+      if (vistas.contains(p.id) && !anterior.falhadas.contains(p.id)) p,
+  ]..shuffle(sorte);
+  final tiraNovas = min(quantas - falhadas.length, novas.length);
+  final tiraCertas = min(quantas - falhadas.length - tiraNovas, certas.length);
+  final todas = [
+    ...falhadas,
+    ...novas.take(tiraNovas),
+    ...certas.take(tiraCertas),
+  ];
+  // Ordem estável: dentro da mesma dificuldade, fica a ordem de cima.
+  final ordenadas = [
+    for (var d = 1; d <= 3; d++)
+      for (final p in todas)
+        if (p.dificuldade == d) p,
+  ];
+  return (
+    perguntas: ordenadas,
+    falhadas: falhadas.length,
+    novas: tiraNovas,
+    certas: tiraCertas,
+  );
 }

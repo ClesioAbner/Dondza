@@ -118,8 +118,14 @@ void main() {
 
     test('o tempo do Resultado em minutos e segundos', () {
       expect(_marra(1).textoTempo, '1:10');
-      expect(fimResultado.resultado.textoTempo, '1:52');
-      expect(fimResultado.resultado.xp, 40);
+      const resultado = ResultadoLicao(
+        no: 1,
+        certas: 4,
+        total: 5,
+        tempo: Duration(minutes: 1, seconds: 52),
+      );
+      expect(resultado.textoTempo, '1:52');
+      expect(resultado.xp, 40);
     });
   });
 

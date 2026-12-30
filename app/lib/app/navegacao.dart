@@ -9,7 +9,7 @@ import '../features/caminho/caminho_screen.dart';
 import '../features/caminho/domain/caminho.dart';
 import '../features/caminho/licao_screen.dart';
 import '../features/caminho/resultado_screen.dart';
-import '../features/caminho/subiu_screen.dart';
+import '../features/caminho/rever_screen.dart';
 import '../features/conta/codigo_screen.dart';
 import '../features/conta/email_screen.dart';
 import '../features/conta/nome_screen.dart';
@@ -111,8 +111,8 @@ List<RouteBase> _legal() => [
   ),
 ];
 
-/// Fluxo 2, o Caminho de uma disciplina: T1–T3 → Pergunta → Resultado →
-/// Subiu. Em ecrã inteiro, sem a barra das abas.
+/// O Caminho de uma disciplina: Percebe → Experimenta → Marra → Resultado
+/// → Rever. Em ecrã inteiro, sem a barra das abas.
 GoRoute _caminho() => GoRoute(
   path: Rotas.caminhoSegmento,
   pageBuilder: (_, state) => paginaSuave(
@@ -133,19 +133,47 @@ GoRoute _caminho() => GoRoute(
         state,
         EcraResultado(disciplina: state.pathParameters['id']!),
       ),
+      routes: [
+        GoRoute(
+          path: Rotas.reverSegmento,
+          pageBuilder: (_, state) => paginaSuave(
+            state,
+            EcraRever(disciplina: state.pathParameters['id']!),
+          ),
+        ),
+      ],
     ),
     GoRoute(
-      path: Rotas.subiuSegmento,
-      pageBuilder: (_, state) => paginaSuave(
-        state,
-        EcraSubiu(disciplina: state.pathParameters['id']!),
-      ),
+      path: Rotas.percebeSegmento,
+      redirect: _passoValido,
+      pageBuilder: (_, state) {
+        final (nivel, no) = _licao(state)!;
+        return paginaSuave(
+          state,
+          EcraPercebe(id: state.pathParameters['id']!, nivel: nivel, no: no),
+        );
+      },
+      routes: [
+        GoRoute(
+          path: Rotas.experimentaSegmento,
+          redirect: _passoValido,
+          pageBuilder: (_, state) {
+            final (nivel, no) = _licao(state)!;
+            return paginaSuave(
+              state,
+              EcraExperimenta(
+                id: state.pathParameters['id']!,
+                nivel: nivel,
+                no: no,
+              ),
+            );
+          },
+        ),
+      ],
     ),
     GoRoute(
       path: Rotas.licaoSegmento,
-      redirect: (_, state) => _licao(state) == null
-          ? Rotas.caminho(state.pathParameters['id']!)
-          : null,
+      redirect: _passoValido,
       pageBuilder: (_, state) {
         final (nivel, no) = _licao(state)!;
         return paginaSuave(
@@ -161,6 +189,10 @@ GoRoute _caminho() => GoRoute(
     ),
   ],
 );
+
+/// Um nível ou um passo que não existe leva ao caminho.
+String? _passoValido(BuildContext _, GoRouterState state) =>
+    _licao(state) == null ? Rotas.caminho(state.pathParameters['id']!) : null;
 
 /// O nível e o nó de `/caminho/:id/:nivel/:no`; `null` se não existem.
 (NivelTrilha, int)? _licao(GoRouterState state) {
@@ -198,21 +230,6 @@ GoRoute _disciplinas() => GoRoute(
   path: Rotas.disciplinas,
   pageBuilder: (_, state) => paginaSuave(state, const EcraDisciplinas()),
   routes: [
-    // Antes de `:id`, para «percebe» não ser lido como uma disciplina.
-    GoRoute(
-      path: Rotas.percebeSegmento,
-      pageBuilder: (_, state) =>
-          paginaSuave(state, EcraPercebe(id: state.pathParameters['id']!)),
-      routes: [
-        GoRoute(
-          path: Rotas.experimentaSegmento,
-          pageBuilder: (_, state) => paginaSuave(
-            state,
-            EcraExperimenta(id: state.pathParameters['id']!),
-          ),
-        ),
-      ],
-    ),
     GoRoute(
       path: Rotas.disciplinaSegmento,
       pageBuilder: (_, state) {

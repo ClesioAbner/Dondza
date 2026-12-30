@@ -4,9 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/nivel_trilha.dart';
+import '../disciplinas/domain/ronda.dart';
 import 'data/repositorio_caminho.dart';
 import 'data/repositorio_passos.dart';
 import 'domain/caminho.dart';
+import 'domain/passo.dart';
 
 /// O progresso do Caminho de todas as disciplinas.
 class ControladorCaminhos extends Notifier<Map<String, ProgressoCaminho>> {
@@ -21,8 +23,16 @@ class ControladorCaminhos extends Notifier<Map<String, ProgressoCaminho>> {
     required String nomeDisciplina,
     required NivelTrilha nivel,
     required ResultadoLicao resultado,
+    List<RespostaDada> erradas = const [],
   }) async {
     final regras = await ref.read(regrasPassosProvider.future);
+    final conteudo = await ref
+        .read(conteudoProvider(disciplina).future)
+        .catchError(
+          (Object _) =>
+              ConteudoDisciplina(disciplina: disciplina, passos: const []),
+        );
+    final passo = conteudo.passo(nivel, resultado.numero);
     final antes = state[disciplina] ?? const ProgressoCaminho();
     final depois = antes.registar(nivel, resultado, regras);
     final avancou = depois.passados.length > antes.passados.length;
@@ -33,7 +43,20 @@ class ControladorCaminhos extends Notifier<Map<String, ProgressoCaminho>> {
       resultado: resultado,
       avancou: avancou,
       resumo: depois.resumo(nivel),
-      acabouNivel: depois.passadosNo(nivel) >= RegrasCaminho.passosPorNivel,
+      tipo: tipoDoFim(
+        certas: resultado.certas,
+        total: resultado.total,
+        nivel: nivel,
+        numero: resultado.numero,
+        regras: regras,
+        conteudo: conteudo,
+      ),
+      erradas: erradas,
+      repeticao: contarRepeticao(
+        passo?.visiveis(regras) ?? const [],
+        regras.perguntasPorPasso,
+        resultado.tentativa,
+      ),
     );
     if (!identical(antes, depois)) {
       state = {...state, disciplina: depois};
@@ -61,7 +84,7 @@ final caminhoProvider = Provider.family<ProgressoCaminho, String>(
       ref.watch(caminhosProvider)[disciplina] ?? const ProgressoCaminho(),
 );
 
-/// A última lição acabada, que o Resultado e o Subiu mostram.
+/// A última Marra acabada, que o resultado mostra.
 class ControladorFimLicao extends Notifier<FimLicao?> {
   @override
   FimLicao? build() => null;

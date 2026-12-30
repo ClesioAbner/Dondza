@@ -197,6 +197,12 @@ abstract final class CorExtra {
   /// A folha clara da planta (Experimenta de Biologia).
   static const folhaClara = Color(0xFF7DB693);
 
+  /// O giz verde-claro das linhas pequenas do quadro escrito (Percebe).
+  static const gizVerde = Color(0xFFA8D9BA);
+
+  /// O giz laranja-claro do que se destaca no quadro escrito.
+  static const gizLaranja = Color(0xFFFFB68A);
+
   /// O número de quem perdeu a última batalha (Jogar, `6-jogar`).
   static const placarApagado = Color(0xFFB8C8BC);
 

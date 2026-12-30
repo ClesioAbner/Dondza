@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/nivel_trilha.dart';
+import '../../caminho/data/repositorio_passos.dart';
 import '../../disciplinas/domain/disciplina.dart';
 import '../domain/aula.dart';
 
@@ -54,3 +56,20 @@ final repositorioAulasProvider = Provider<RepositorioAulas>(
 final aulaProvider = FutureProvider.family<Aula?, String>(
   (ref, id) => ref.watch(repositorioAulasProvider).aula(id),
 );
+
+/// Um passo de uma disciplina: o id curto (`mat`), o nível e o número
+/// (1–5).
+typedef QualPasso = ({String id, NivelTrilha nivel, int numero});
+
+/// A aula de um passo, para o Percebe e o Experimenta; `null` se a
+/// disciplina ou o passo não estão escritos.
+final aulaDoPassoProvider = FutureProvider.family<Aula?, QualPasso>((
+  ref,
+  qual,
+) async {
+  final disciplina = await ref.watch(aulaProvider(qual.id).future);
+  final conteudo = await ref.watch(conteudoProvider(qual.id).future);
+  final passo = conteudo.passo(qual.nivel, qual.numero);
+  if (disciplina == null || passo == null) return null;
+  return Aula.doPasso(disciplina, passo);
+});

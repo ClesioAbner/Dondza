@@ -7,12 +7,12 @@ import '../../../design/design.dart';
 import '../controlador_mundo.dart';
 import 'foto_com_veu.dart';
 
-/// O cartão «Volta ao mundo» por cima dos cadernos (`2-disciplinas`): 96
-/// de altura (ou mais, com a letra grande), com fotografia. Abre a Volta ao mundo.
+/// O cartão «Volta ao mundo» por cima das disciplinas: 104 de altura (ou
+/// mais, com a letra grande), com fotografia, raio de 22 e a seta. Abre a Volta ao mundo.
 class CartaoVolta extends ConsumerWidget {
   const CartaoVolta({super.key});
 
-  static const altura = 96.0;
+  static const altura = 104.0;
 
   /// A foto do cartão: o Bazaruto visto do ar.
   static const _foto = 'lugares/v_bazaruto.jpg';
@@ -24,47 +24,54 @@ class CartaoVolta extends ConsumerWidget {
     final texto = switch (volta) {
       null => 'Começa em Moçambique',
       _ when volta.feitos.isEmpty => 'Começa em Moçambique',
-      _ when seguinte == null => 'Deste a volta ao mundo!',
+      // O número vem dos dados: conta-se, não se escreve.
+      _ when seguinte == null =>
+        'Já conheces os ${volta.lugares.length} lugares',
       _ => 'A seguir: ${seguinte.nome}',
     };
     return Tocavel(
       onTap: () => context.push(Rotas.mundo),
       rotulo: 'Volta ao mundo. $texto',
-      // 96 de altura; com a letra grande cresce.
+      // 104 de altura; com a letra grande cresce.
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: altura),
         child: FotoComVeu(
           foto: _foto,
           veuEmCima: false,
-          raio: Raio.cartaoGrande,
+          raio: Raio.lista,
           padding: const EdgeInsets.fromLTRB(20, 10, 16, 10),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Volta ao mundo',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Letra.tituloAba.copyWith(
-                    fontSize: 24,
-                    color: CorExtra.branco,
-                  ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Volta ao mundo',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Letra.tituloAba.copyWith(
+                        fontSize: 24,
+                        color: CorExtra.branco,
+                      ),
+                    ),
+                    Text(
+                      texto,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Letra.opcao.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: CorExtra.branco,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  texto,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Letra.opcao.copyWith(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: CorExtra.branco,
-                  ),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              const Icone(Icones.seguinte, cor: CorExtra.branco),
+            ],
           ),
         ),
       ),

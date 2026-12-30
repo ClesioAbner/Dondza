@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
 import '../support/dados_caminho.dart';
+import '../support/passos_ficheiro.dart';
 import '../support/sessao.dart';
 
 /// O Início da actualização do fluxo (design → 1-inicio).
@@ -322,7 +323,8 @@ void main() {
       await settleImages(tester);
       expect(find.byType(EcraPercebe), findsOneWidget);
       expect(find.text('Matemática'), findsOneWidget);
-      expect(find.text('Ao quadrado'), findsOneWidget);
+      final passo = passosDe('matematica').doNivel(NivelTrilha.iniciante).first;
+      expect(find.text(passo.assunto), findsOneWidget);
     });
   });
 }

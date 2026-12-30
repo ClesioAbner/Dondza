@@ -136,41 +136,64 @@ void main() {
       ),
     );
 
-    testWidgets(
-      'Resultado',
-      (tester) => capturarFluxo(
-        tester,
-        Rotas.resultadoLicao('mat'),
-        'Resultado',
-        extra: comFim(fimResultado),
-      ),
-    );
+    // `13-quiz-e-passos`, 5 a 9: os 7 resultados de uma Marra.
+    const nomes = {
+      '5-passaste': 'Resultado_passaste',
+      '5-passaste-tudo-certo': 'Resultado_tudo_certo',
+      '6-ainda-nao': 'Resultado_ainda_nao',
+      '7-passaste-de-nivel': 'Resultado_nivel',
+      '8-acabaste-a-disciplina': 'Resultado_acabaste',
+      '9-acabaste-o-nivel-mas-nao-ha-mais': 'Resultado_nivel_sem_mais',
+      '9-passaste-mas-nao-ha-mais': 'Resultado_sem_mais',
+    };
+    for (final MapEntry(key: referencia, value: nome) in nomes.entries) {
+      final (fim, progresso) = finsReferencia[referencia]!;
+      testWidgets(
+        nome,
+        (tester) => capturarFluxo(
+          tester,
+          Rotas.resultadoLicao(fim.disciplina),
+          nome,
+          extra: [
+            ...quizPng(),
+            ...comFim(fim),
+            ...caminhoDe(fim.disciplina, progresso),
+          ],
+        ),
+      );
+    }
 
-    // O lembrete às 18h de uma conta nova (Plano).
-    testWidgets(
-      'Permissoes',
-      (tester) => capturarFluxo(
+    // «Rever as 2 que falhei»: a primeira das que falhou.
+    testWidgets('Rever', (tester) {
+      final (fim, progresso) = finsReferencia['5-passaste']!;
+      return capturarFluxo(
+        tester,
+        Rotas.rever('mat'),
+        'Rever',
+        extra: [...quizPng(), ...comFim(fim), ...caminhoMat(progresso)],
+      );
+    });
+
+    // O lembrete às 18h, da primeira vez que passa um passo.
+    testWidgets('Permissoes', (tester) {
+      final (fim, progresso) = finsReferencia['5-passaste']!;
+      return capturarFluxo(
         tester,
         Rotas.resultadoLicao('mat'),
         'Permissoes',
         perfil: RepositorioContaFalso.exemplo.copyWith(horaLembrete: 18),
-        extra: [...comFim(fimResultado), ...lembretes(ServicoLembretesFalso())],
+        extra: [
+          ...quizPng(),
+          ...comFim(fim),
+          ...caminhoMat(progresso),
+          ...lembretes(ServicoLembretesFalso()),
+        ],
         preparar: (tester) async {
-          await tester.tap(find.text('Próximo passo'));
+          await tester.tap(find.text('Ir para o passo 4'));
           await esperar(tester);
         },
-      ),
-    );
-
-    testWidgets(
-      'Subiu',
-      (tester) => capturarFluxo(
-        tester,
-        Rotas.subiu('mat'),
-        'Subiu',
-        extra: comFim(fimExame),
-      ),
-    );
+      );
+    });
 
     testWidgets(
       'SemPermissao',

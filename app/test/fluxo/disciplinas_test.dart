@@ -1,4 +1,5 @@
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/design/design.dart' show Imagem;
 import 'package:dondza/features/aprender/percebe_screen.dart';
 import 'package:dondza/features/caminho/caminho_screen.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/abrir_app.dart';
 import '../support/captura.dart';
+import '../support/passos_ficheiro.dart';
 import '../support/quiz_png.dart';
 import '../support/sessao.dart';
 
@@ -48,12 +50,16 @@ void main() {
     expect(find.byType(EcraCaminho), findsOneWidget);
     await tocar(tester, 'Começar o passo 1');
     expect(find.byType(EcraPercebe), findsOneWidget);
-    expect(find.text('Até à Independência'), findsOneWidget);
+    // O quadro do passo 1, do ficheiro.
+    final passo = passosDe('historia_mocambique')
+        .doNivel(NivelTrilha.iniciante)
+        .first;
+    expect(find.text(passo.assunto), findsOneWidget);
 
     await tocar(tester, 'Percebi, quero experimentar');
-    await tocar(tester, 'Começar a praticar');
+    await tocar(tester, 'Continuar a marrar');
     expect(find.byType(EcraLicao), findsOneWidget);
-    expect(find.text('1/10'), findsOneWidget);
+    expect(find.text('1 de 10'), findsOneWidget);
   });
 
   testWidgets('uma disciplina do Início abre o caminho dela', (tester) async {

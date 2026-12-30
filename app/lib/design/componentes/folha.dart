@@ -11,11 +11,12 @@ import 'topo.dart';
 Future<T?> abrirFolha<T>(
   BuildContext context, {
   String? titulo,
+  bool pega = true,
   required Widget Function(BuildContext) conteudo,
 }) {
   return abrirFolhaCom<T>(
     context,
-    (context) => Folha(titulo: titulo, child: conteudo(context)),
+    (context) => Folha(titulo: titulo, pega: pega, child: conteudo(context)),
   );
 }
 
@@ -42,11 +43,15 @@ Future<T?> abrirFolhaCom<T>(
 
 /// O conteúdo de uma folha de baixo, com o topo dos HTML.
 class Folha extends StatelessWidget {
-  const Folha({super.key, this.titulo, required this.child});
+  const Folha({super.key, this.titulo, this.pega = true, required this.child});
 
   /// Sem título, a folha só tem a pega: o conteúdo traz o seu título e o
   /// seu «Cancelar» (Enviar).
   final String? titulo;
+
+  /// Sem pega, o conteúdo começa mais acima (`3-ha-um-erro`,
+  /// `4-parar-a-meio`).
+  final bool pega;
   final Widget child;
 
   @override
@@ -56,22 +61,29 @@ class Folha extends StatelessWidget {
       child: Semantics(
         explicitChildNodes: true,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Margem.ecra, 12, Margem.ecra, 0),
+          padding: EdgeInsets.fromLTRB(
+            Margem.ecra,
+            pega ? 12 : 30,
+            Margem.ecra,
+            0,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: CorExtra.contorno,
-                    borderRadius: BorderRadius.circular(2),
+              if (pega) ...[
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: CorExtra.contorno,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 14),
+                const SizedBox(height: 14),
+              ],
               if (titulo case final titulo?)
                 Row(
                   children: [

@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/fases.dart';
 import '../../design/design.dart';
 import '../caminho/data/repositorio_passos.dart';
 import '../mundo/widgets/cartao_volta.dart';
@@ -85,8 +84,10 @@ class _Lista extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // A Volta ao mundo volta na fase 2.
-          if (fase2) ...const [CartaoVolta(), SizedBox(height: 14)],
+          // Pedido do utilizador: a Volta ao mundo fica por cima das
+          // disciplinas, mesmo antes da fase 2.
+          const CartaoVolta(),
+          const SizedBox(height: 14),
           ListaDondza(
             linhas: [
               for (final caderno in cadernos)

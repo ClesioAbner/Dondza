@@ -145,6 +145,22 @@ void main() {
     expect(find.byType(EcraPassaporte), findsOneWidget);
   });
 
+  testWidgets('em Disciplinas, com tudo feito: «Já conheces os 34 lugares»', (
+    tester,
+  ) async {
+    final todos = {
+      ...lugaresMocambique,
+      'mesa', 'zanzibar', 'gize', 'tsavo', //
+      'coliseu', 'eiffel', 'belem', 'bigben', //
+      'fuji', 'muralha', 'petra', 'taj', //
+      'machu', 'cristo', 'liberdade', 'chichen',
+    };
+    await abrir(tester, Rotas.disciplinas, feitos: todos);
+    expect(find.text('Já conheces os 34 lugares'), findsOneWidget);
+    await tocar(tester, 'Volta ao mundo');
+    expect(find.text('Deste a volta ao mundo!'), findsOneWidget);
+  });
+
   testWidgets('sair a meio e voltar recomeça as perguntas', (tester) async {
     await abrir(tester, Rotas.lugar('ponte'));
     await tocar(tester, 'Responder a 5 perguntas');

@@ -6,6 +6,8 @@ import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/features/caminho/controlador_caminho.dart';
 import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
 import 'package:dondza/features/caminho/domain/caminho.dart';
+import 'package:dondza/features/disciplinas/domain/pergunta_quiz.dart';
+import 'package:dondza/features/disciplinas/domain/ronda.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
 import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/domain/numeros_perfil.dart';
@@ -28,13 +30,17 @@ ProgressoCaminho progressoAte(NivelTrilha nivel, int passados) =>
     );
 
 /// O Caminho de Matemática em [progresso].
-List<Override> caminhoMat(ProgressoCaminho progresso) => [
+List<Override> caminhoMat(ProgressoCaminho progresso) =>
+    caminhoDe('mat', progresso);
+
+/// O Caminho da disciplina [id] em [progresso].
+List<Override> caminhoDe(String id, ProgressoCaminho progresso) => [
   repositorioCaminhoProvider.overrideWithValue(
-    RepositorioCaminhoMemoria({'mat': progresso}),
+    RepositorioCaminhoMemoria({id: progresso}),
   ),
 ];
 
-/// A última lição acabada é [fim] (Resultado, Subiu).
+/// A última Marra acabada é [fim] (o resultado).
 List<Override> comFim(FimLicao fim) => [
   fimLicaoProvider.overrideWith(() => _FimFixo(fim)),
 ];
@@ -48,36 +54,97 @@ class _FimFixo extends ControladorFimLicao {
   FimLicao? build() => _fim;
 }
 
-/// O Resultado do PNG: «4/5 certas», «+40 XP», «1:52».
-const fimResultado = FimLicao(
-  disciplina: 'mat',
-  nomeDisciplina: 'Matemática',
-  nivel: NivelTrilha.iniciante,
-  resultado: ResultadoLicao(
-    no: 1,
-    certas: 4,
-    total: 5,
-    tempo: Duration(minutes: 1, seconds: 52),
-  ),
-  avancou: true,
-  resumo: ResumoNivel(licoes: 2, xp: 80, certas: 8, respondidas: 10),
-);
+/// O fim de uma Marra para os resultados de `13-quiz-e-passos`: [certas]
+/// em 10 no passo [no] (0–4). As que falhou são as primeiras perguntas da
+/// Marra do PNG ([RepositorioQuizPng]), respondidas com «24».
+FimLicao fimMarra(
+  TipoFim tipo, {
+  int no = 2,
+  int certas = 8,
+  NivelTrilha nivel = NivelTrilha.iniciante,
+  String disciplina = 'mat',
+  String nome = 'Matemática',
+  ContaRepeticao repeticao = (falhadas: 0, novas: 0, certas: 0),
+}) {
+  final falhadas = 10 - certas;
+  return FimLicao(
+    disciplina: disciplina,
+    nomeDisciplina: nome,
+    nivel: nivel,
+    resultado: ResultadoLicao(
+      no: no,
+      certas: certas,
+      total: 10,
+      tempo: const Duration(minutes: 2),
+    ),
+    avancou: tipo.passou,
+    resumo: const ResumoNivel(),
+    tipo: tipo,
+    repeticao: repeticao,
+    erradas: [
+      for (var i = 1; i <= falhadas; i++)
+        RespostaDada(
+          pergunta: PerguntaQuiz(
+            id: 'marra-png-$i',
+            enunciado: i == 1 ? 'Quanto é 12²?' : 'Quanto é 12²? ($i)',
+            opcoes: const ['24', '124', '122', '144'],
+            nivel: nivel,
+          ),
+          correcao: const Correcao(
+            escolhida: 0,
+            indiceCerto: 3,
+            explicacao: '12 × 12 = 144.',
+          ),
+        ),
+    ],
+  );
+}
 
-/// O Subiu do PNG: «5/5 lições», «200 XP», «80%»: passou o passo 5.
-const fimExame = FimLicao(
-  disciplina: 'mat',
-  nomeDisciplina: 'Matemática',
-  nivel: NivelTrilha.iniciante,
-  resultado: ResultadoLicao(
-    no: 4,
-    certas: 8,
-    total: 10,
-    tempo: Duration(minutes: 2),
+/// Os 7 resultados das referências, com o caminho que cada uma mostra.
+final finsReferencia = <String, (FimLicao, ProgressoCaminho)>{
+  '5-passaste': (
+    fimMarra(TipoFim.passaste),
+    progressoAte(NivelTrilha.iniciante, 3),
   ),
-  avancou: true,
-  acabouNivel: true,
-  resumo: ResumoNivel(licoes: 5, xp: 200, certas: 24, respondidas: 30),
-);
+  '5-passaste-tudo-certo': (
+    fimMarra(TipoFim.tudoCerto, certas: 10),
+    progressoAte(NivelTrilha.iniciante, 3),
+  ),
+  '6-ainda-nao': (
+    fimMarra(
+      TipoFim.aindaNao,
+      certas: 5,
+      repeticao: (falhadas: 5, novas: 5, certas: 0),
+    ),
+    progressoAte(NivelTrilha.iniciante, 2),
+  ),
+  '7-passaste-de-nivel': (
+    fimMarra(TipoFim.passasteNivel, no: 4, certas: 9),
+    progressoAte(NivelTrilha.medio, 0),
+  ),
+  '8-acabaste-a-disciplina': (
+    fimMarra(
+      TipoFim.acabasteDisciplina,
+      no: 4,
+      certas: 9,
+      nivel: NivelTrilha.dificil,
+    ),
+    progressoAte(NivelTrilha.dificil, 5),
+  ),
+  '9-acabaste-o-nivel-mas-nao-ha-mais': (
+    fimMarra(TipoFim.acabasteNivelSemMais, no: 4, certas: 9),
+    progressoAte(NivelTrilha.medio, 0),
+  ),
+  '9-passaste-mas-nao-ha-mais': (
+    fimMarra(
+      TipoFim.passasteSemMais,
+      no: 0,
+      disciplina: 'bio',
+      nome: 'Biologia',
+    ),
+    progressoAte(NivelTrilha.iniciante, 1),
+  ),
+};
 
 /// As respostas de 30 dias até [testNow] (domingo): a semana do PNG do
 /// Prog7, com a mesma forma das barras (S T Q Q S S D), e 3 semanas antes.

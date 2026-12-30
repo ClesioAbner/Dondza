@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/rotas.dart';
 import '../../core/relogio.dart';
 import '../../design/design.dart';
+import '../caminho/passo_em_curso.dart';
 import '../disciplinas/data/repositorio_quiz.dart';
 import '../disciplinas/domain/disciplina.dart';
 import '../inicio/domain/resumo_inicio.dart';
@@ -268,14 +268,14 @@ class _EstadoProgresso extends ConsumerState<_Progresso> {
 
 /// Conta nova: o mapa por pintar, «A viagem começa em Maputo» e «Partir»,
 /// sempre à vista por baixo.
-class _Comecar extends StatelessWidget {
+class _Comecar extends ConsumerWidget {
   const _Comecar({required this.mapa, required this.viagem});
 
   final MapaMocambique mapa;
   final Viagem viagem;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -331,7 +331,7 @@ class _Comecar extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 12, Margem.ecra, 16),
           child: Botao(
             'Partir',
-            onTap: () => context.go(Rotas.percebe(ResumoInicio.primeira)),
+            onTap: () => context.go(ref.passoEmCurso(ResumoInicio.primeira)),
           ),
         ),
       ],
@@ -388,7 +388,8 @@ class _BoletimEDondo extends ConsumerWidget {
                     const SizedBox(height: 12),
                     Botao(
                       'Marrar $nome',
-                      onTap: () => context.go(Rotas.percebe(fraca.disciplina)),
+                      onTap: () =>
+                          context.go(ref.passoEmCurso(fraca.disciplina)),
                     ),
                   ],
                 ),
