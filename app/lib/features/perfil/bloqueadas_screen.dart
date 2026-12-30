@@ -35,7 +35,7 @@ class EcraBloqueadas extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final pessoas = ref.watch(bloqueadasProvider);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -100,10 +100,10 @@ class _Desbloquear extends StatelessWidget {
           widthFactor: 1,
           child: Text(
             'Desbloquear',
-            style: Letra.botao.copyWith(
+            style: context.letra.botao.copyWith(
               fontSize: 16,
               fontWeight: FontWeight.w800,
-              color: Cor.verdeEscuro,
+              color: context.cores.verdeEscuro,
             ),
           ),
         ),
@@ -127,7 +127,7 @@ class _Vazio extends StatelessWidget {
           Text(
             EcraBloqueadas.vazio,
             textAlign: TextAlign.center,
-            style: Letra.corpo.copyWith(fontSize: 17),
+            style: context.letra.corpo.copyWith(fontSize: 17),
           ),
           const SizedBox(height: 48),
         ],

@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import 'tocavel.dart';
 
 /// Uma linha de [ListaFina]: o nome e, à direita, a seta (com [onTap]),
@@ -57,17 +56,20 @@ class ListaFina extends StatelessWidget {
               header: true,
               child: Text(
                 titulo,
-                style: Letra.apoio.copyWith(
+                style: context.letra.apoio.copyWith(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
             ),
           ),
         for (final (i, linha) in linhas.indexed) ...[
           if (i > 0)
-            const SizedBox(height: 1, child: ColoredBox(color: Cor.separador)),
+            SizedBox(
+              height: 1,
+              child: ColoredBox(color: context.cores.separador),
+            ),
           _Linha(linha),
         ],
       ],
@@ -94,19 +96,19 @@ class _Linha extends StatelessWidget {
             children: [
               Text(
                 linha.titulo,
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                   height: 1.3,
-                  color: linha.cor ?? Cor.texto,
+                  color: linha.cor ?? context.cores.texto,
                 ),
               ),
               if (linha.subtitulo case final subtitulo?)
                 Text(
                   subtitulo,
-                  style: Letra.apoio.copyWith(
+                  style: context.letra.apoio.copyWith(
                     fontSize: 14.5,
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
             ],
@@ -116,16 +118,20 @@ class _Linha extends StatelessWidget {
           const SizedBox(width: 12),
           Text(
             valor,
-            style: Letra.corpo.copyWith(
+            style: context.letra.corpo.copyWith(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Cor.texto,
+              color: context.cores.texto,
             ),
           ),
         ],
         if (linha.onTap != null && linha.fim == null) ...[
           const SizedBox(width: 8),
-          const Icone(Icones.seguinte, cor: Cor.textoSecundario, tamanho: 20),
+          Icone(
+            Icones.seguinte,
+            cor: context.cores.textoSecundario,
+            tamanho: 20,
+          ),
         ],
       ],
     );

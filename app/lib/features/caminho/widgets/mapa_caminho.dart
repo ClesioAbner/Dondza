@@ -127,7 +127,9 @@ class _EstadoMapa extends State<MapaCaminho>
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Positioned.fill(child: CustomPaint(painter: _Estrada(distancia))),
+              Positioned.fill(
+                child: CustomPaint(painter: _Estrada(distancia, context.cores)),
+              ),
               for (final (i, estado) in widget.passos.indexed) ...[
                 _nome(i, estado),
                 _no(i, estado),
@@ -171,12 +173,12 @@ class _EstadoMapa extends State<MapaCaminho>
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: esquerda ? TextAlign.left : TextAlign.right,
-            style: Letra.corpo.copyWith(
+            style: context.letra.corpo.copyWith(
               fontSize: 14.5,
               fontWeight: FontWeight.w600,
               color: estado == EstadoNo.bloqueado
-                  ? Cor.textoApagado
-                  : Cor.texto,
+                  ? context.cores.textoApagado
+                  : context.cores.texto,
             ),
           ),
         ),
@@ -254,10 +256,13 @@ class _Dondo extends StatelessWidget {
 /// A estrada: branca e larga, com o tracejado cinzento e a linha verde do
 /// que já se andou.
 class _Estrada extends CustomPainter {
-  const _Estrada(this.andado);
+  const _Estrada(this.andado, this.cores);
 
   /// Até onde vai a linha verde.
   final double andado;
+
+  /// A estrada é da cor dos cartões, com os traços do contorno.
+  final CoresDondza cores;
 
   /// Um traço de 2 a cada 14.
   static const _traco = 2.0;
@@ -273,7 +278,7 @@ class _Estrada extends CustomPainter {
     canvas.drawPath(
       estrada,
       Paint.from(redondo)
-        ..color = CorExtra.branco
+        ..color = cores.cartao
         ..strokeWidth = 30,
     );
 
@@ -285,7 +290,7 @@ class _Estrada extends CustomPainter {
     canvas.drawPath(
       tracos,
       Paint.from(redondo)
-        ..color = CorExtra.contorno
+        ..color = cores.contorno
         ..strokeWidth = 4,
     );
 
@@ -300,5 +305,6 @@ class _Estrada extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Estrada antiga) => antiga.andado != andado;
+  bool shouldRepaint(_Estrada antiga) =>
+      antiga.andado != andado || antiga.cores != cores;
 }

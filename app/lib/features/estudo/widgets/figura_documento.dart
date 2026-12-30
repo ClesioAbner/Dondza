@@ -38,7 +38,7 @@ class FiguraDocumento extends ConsumerWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: CorExtra.branco,
+            color: context.cores.cartao,
             borderRadius: BorderRadius.circular(6),
             boxShadow: Sombra.suave,
           ),
@@ -71,7 +71,7 @@ class _ComCirculo extends StatelessWidget {
       child: Image(
         image: imagem,
         fit: BoxFit.contain,
-        errorBuilder: (_, _, _) => const ColoredBox(color: CorExtra.esqueleto),
+        errorBuilder: (_, _, _) => ColoredBox(color: context.cores.esqueleto),
       ),
     );
   }
@@ -110,7 +110,7 @@ class _FiguraGrande extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CorExtra.branco,
+      backgroundColor: context.cores.cartao,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

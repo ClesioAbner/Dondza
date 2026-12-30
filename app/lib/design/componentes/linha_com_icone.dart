@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -33,7 +32,7 @@ class LinhaComIcone extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 64),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.cartao),
         boxShadow: Sombra.suave,
       ),
@@ -55,17 +54,21 @@ class LinhaComIcone extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(titulo, style: Letra.seccao),
+                Text(titulo, style: context.letra.seccao),
                 if (detalhe case final detalhe?) ...[
                   const SizedBox(height: 2),
-                  Text(detalhe, style: Letra.apoio),
+                  Text(detalhe, style: context.letra.apoio),
                 ],
               ],
             ),
           ),
           if (onTap != null) ...[
             const SizedBox(width: 12),
-            const Icone(Icones.seguinte, cor: Cor.textoSecundario, tamanho: 20),
+            Icone(
+              Icones.seguinte,
+              cor: context.cores.textoSecundario,
+              tamanho: 20,
+            ),
           ],
         ],
       ),

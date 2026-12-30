@@ -173,7 +173,7 @@ class _Quantas extends StatelessWidget {
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   textScaler: TextScaler.noScaling,
-                  style: Letra.tituloAba.copyWith(
+                  style: context.letra.tituloAba.copyWith(
                     fontSize: 132,
                     fontWeight: FontWeight.w900,
                     height: 1,
@@ -193,7 +193,7 @@ class _Quantas extends StatelessWidget {
         Text(
           RegrasEstudo.tempoPara(valor),
           textAlign: TextAlign.center,
-          style: Letra.corpo.copyWith(fontSize: 17, height: 1.3),
+          style: context.letra.corpo.copyWith(fontSize: 17, height: 1.3),
         ),
         const SizedBox(height: 18),
         Regua(valor: valor, maximo: maximo, onMudar: onMudar),
@@ -229,11 +229,16 @@ class _BotaoPasso extends StatelessWidget {
           height: _lado,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: CorExtra.branco,
+            color: context.cores.cartao,
             borderRadius: BorderRadius.circular(Raio.cartao),
             boxShadow: Sombra.cartao,
           ),
-          child: Icone(icone, cor: Cor.texto, tamanho: 26, espessura: 3),
+          child: Icone(
+            icone,
+            cor: context.cores.texto,
+            tamanho: 26,
+            espessura: 3,
+          ),
         ),
       ),
     );
@@ -257,10 +262,10 @@ class _Trocar extends StatelessWidget {
           widthFactor: 1,
           child: Text(
             'Trocar',
-            style: Letra.botao.copyWith(
+            style: context.letra.botao.copyWith(
               fontSize: 17,
               fontWeight: FontWeight.w800,
-              color: Cor.verdeEscuro,
+              color: context.cores.verdeEscuro,
             ),
           ),
         ),
@@ -282,7 +287,7 @@ class _Titulo extends StatelessWidget {
       header: true,
       child: Text(
         texto,
-        style: Letra.titulo.copyWith(
+        style: context.letra.titulo.copyWith(
           fontSize: tamanho,
           fontWeight: FontWeight.w900,
           letterSpacing: -0.9,

@@ -59,7 +59,7 @@ class NoCaminho extends StatelessWidget {
     // A estrela do fim acende quando o nível fica feito.
     final (fundo, frente) = switch (estado) {
       EstadoNo.feito when numero != null => (Cor.verde, CorExtra.branco),
-      EstadoNo.bloqueado => (CorExtra.noBloqueado, CorExtra.textoNoBloqueado),
+      EstadoNo.bloqueado => (context.cores.apagado, context.cores.textoApagado),
       _ => (Cor.laranja, CorExtra.branco),
     };
     final bola = Tocavel(
@@ -69,7 +69,7 @@ class NoCaminho extends StatelessWidget {
         painter: _Bola(fundo),
         child: SizedBox.square(
           dimension: GeometriaCaminho.diametroNo,
-          child: Center(child: _simbolo(frente)),
+          child: Center(child: _simbolo(context, frente)),
         ),
       ),
     );
@@ -89,7 +89,10 @@ class NoCaminho extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: Cor.texto, width: _larguraAnel),
+                  border: Border.all(
+                    color: context.cores.texto,
+                    width: _larguraAnel,
+                  ),
                 ),
               ),
             ),
@@ -100,7 +103,7 @@ class NoCaminho extends StatelessWidget {
   }
 
   /// O que vai dentro, um pouco acima do centro por causa da borda.
-  Widget _simbolo(Color cor) {
+  Widget _simbolo(BuildContext context, Color cor) {
     final numero = this.numero;
     final simbolo = switch (estado) {
       _ when numero == null => Icone(
@@ -117,7 +120,7 @@ class NoCaminho extends StatelessWidget {
       ),
       _ => Text(
         '$numero',
-        style: Letra.destaque.copyWith(
+        style: context.letra.destaque.copyWith(
           fontSize: 22,
           fontWeight: FontWeight.w800,
           color: cor,

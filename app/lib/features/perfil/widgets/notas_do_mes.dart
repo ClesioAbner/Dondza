@@ -21,7 +21,7 @@ class NotasDoMes extends ConsumerWidget {
     };
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.cartaoFoto),
         boxShadow: Sombra.suave,
       ),
@@ -34,7 +34,7 @@ class NotasDoMes extends ConsumerWidget {
               nota: boletim.notas.first,
               disciplina: disciplinas[boletim.notas.first.disciplina],
             ),
-            const Divider(height: 1, thickness: 1, color: Cor.linha),
+            Divider(height: 1, thickness: 1, color: context.cores.linha),
             _Linha(
               rotulo: 'A precisar de ti',
               nota: boletim.maisFraca,
@@ -94,16 +94,16 @@ class _Linha extends StatelessWidget {
                   children: [
                     Text(
                       rotulo,
-                      style: Letra.corpo.copyWith(
+                      style: context.letra.corpo.copyWith(
                         fontSize: 14.5,
-                        color: Cor.textoSecundario,
+                        color: context.cores.textoSecundario,
                       ),
                     ),
                     Text(
                       nome,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: Letra.tituloCartao.copyWith(fontSize: 17),
+                      style: context.letra.tituloCartao.copyWith(fontSize: 17),
                     ),
                   ],
                 ),
@@ -112,10 +112,10 @@ class _Linha extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               '${nota.nota}',
-              style: Letra.tituloAba.copyWith(
+              style: context.letra.tituloAba.copyWith(
                 fontSize: 28,
                 letterSpacing: -1.5,
-                color: nota.positiva ? Cor.verde : Cor.erro,
+                color: nota.positiva ? context.cores.verde : context.cores.erro,
               ),
             ),
           ],

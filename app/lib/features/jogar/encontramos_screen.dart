@@ -115,7 +115,9 @@ class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
     final encontro = ref.watch(encontroProvider);
     if (encontro == null) return const Redirecionar(Rotas.jogar);
     final outro = encontro.adversario;
-    final branco = Letra.corpo.copyWith(color: CorExtra.textoSobreVerde);
+    final branco = context.letra.corpo.copyWith(
+      color: CorExtra.textoSobreVerde,
+    );
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (saiu, _) {
@@ -147,7 +149,7 @@ class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
                                   ? 'Jogas com o Dondo'
                                   : 'Encontrámos!',
                               textAlign: TextAlign.center,
-                              style: Letra.pergunta.copyWith(
+                              style: context.letra.pergunta.copyWith(
                                 fontSize: 36,
                                 letterSpacing: -1.2,
                                 color: CorExtra.branco,
@@ -215,7 +217,7 @@ class _EstadoEncontramos extends ConsumerState<EcraEncontramos>
                           const SizedBox(height: 32),
                           Text(
                             'Lápis na mão!',
-                            style: Letra.botao.copyWith(
+                            style: context.letra.botao.copyWith(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
                               color: CorExtra.branco,
@@ -265,7 +267,7 @@ class _Lado extends StatelessWidget {
             nome,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: Letra.destaque.copyWith(
+            style: context.letra.destaque.copyWith(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               color: CorExtra.branco,
@@ -274,7 +276,7 @@ class _Lado extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             abaixo,
-            style: Letra.corpo.copyWith(
+            style: context.letra.corpo.copyWith(
               fontSize: 15,
               color: CorExtra.textoSobreVerde,
             ),

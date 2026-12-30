@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -68,7 +68,7 @@ class OpcaoResposta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (:borda, :fundo) = _cores;
+    final (:borda, :fundo) = _cores(context);
     return Tocavel(
       onTap: onTap,
       escolhido: estado != EstadoOpcao.normal,
@@ -96,27 +96,36 @@ class OpcaoResposta extends StatelessWidget {
                 texto,
                 textAlign: centrada ? TextAlign.center : null,
                 style: switch (_tamanho) {
-                  _Tamanho.normal => Letra.opcao,
-                  _Tamanho.estudo => Letra.opcao.copyWith(fontSize: 17),
-                  _Tamanho.compacta => Letra.opcao.copyWith(
+                  _Tamanho.normal => context.letra.opcao,
+                  _Tamanho.estudo => context.letra.opcao.copyWith(fontSize: 17),
+                  _Tamanho.compacta => context.letra.opcao.copyWith(
                     fontSize: 16,
                     height: 1.25,
                   ),
                 },
               ),
             ),
-            ?_marca,
+            ?_marca(context),
           ],
         ),
       ),
     );
   }
 
-  ({Color borda, Color fundo}) get _cores => switch (estado) {
-    EstadoOpcao.normal => (borda: Cor.linha, fundo: CorExtra.branco),
-    EstadoOpcao.escolhida => (borda: Cor.verde, fundo: Cor.superficie),
-    EstadoOpcao.certa => (borda: Cor.verde, fundo: Cor.superficie),
-    EstadoOpcao.errada => (borda: Cor.laranja, fundo: CorExtra.branco),
+  ({Color borda, Color fundo}) _cores(BuildContext context) => switch (estado) {
+    EstadoOpcao.normal => (
+      borda: context.cores.linha,
+      fundo: context.cores.cartao,
+    ),
+    EstadoOpcao.escolhida => (
+      borda: context.cores.verde,
+      fundo: context.cores.superficie,
+    ),
+    EstadoOpcao.certa => (
+      borda: context.cores.verde,
+      fundo: context.cores.superficie,
+    ),
+    EstadoOpcao.errada => (borda: Cor.laranja, fundo: context.cores.cartao),
   };
 
   String get _rotulo => switch (estado) {
@@ -126,18 +135,18 @@ class OpcaoResposta extends StatelessWidget {
   };
 
   /// O `<span style="font-size:13px">` da direita, vazio nos HTML.
-  Widget? get _marca => switch (estado) {
-    EstadoOpcao.certa => const _Marca(
+  Widget? _marca(BuildContext context) => switch (estado) {
+    EstadoOpcao.certa => _Marca(
       icone: Icones.certo,
       texto: 'Certa',
-      corIcone: Cor.verde,
-      corTexto: Cor.verde,
+      corIcone: context.cores.verde,
+      corTexto: context.cores.verde,
     ),
-    EstadoOpcao.errada => const _Marca(
+    EstadoOpcao.errada => _Marca(
       icone: Icones.fechar,
       texto: 'Errada',
       corIcone: Cor.laranja,
-      corTexto: CorExtra.laranjaTexto,
+      corTexto: context.cores.laranjaTexto,
     ),
     _ => null,
   };
@@ -163,7 +172,7 @@ class _Marca extends StatelessWidget {
       children: [
         Icone(icone, cor: corIcone, tamanho: 18),
         const SizedBox(width: 4),
-        Text(texto, style: Letra.contador.copyWith(color: corTexto)),
+        Text(texto, style: context.letra.contador.copyWith(color: corTexto)),
       ],
     );
   }

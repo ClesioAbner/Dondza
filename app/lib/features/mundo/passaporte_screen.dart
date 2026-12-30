@@ -20,7 +20,7 @@ class EcraPassaporte extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final volta = ref.watch(voltaProvider);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: switch (volta) {
           AsyncValue(:final value?) => _Conteudo(value),
@@ -73,7 +73,7 @@ class _Topo extends StatelessWidget {
                 'Passaporte',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Letra.tituloAba.copyWith(fontSize: 28),
+                style: context.letra.tituloAba.copyWith(fontSize: 28),
               ),
             ),
           ),
@@ -88,9 +88,9 @@ class _Topo extends StatelessWidget {
                 child: Text(
                   contagem,
                   maxLines: 1,
-                  style: Letra.tituloCartao.copyWith(
+                  style: context.letra.tituloCartao.copyWith(
                     fontWeight: FontWeight.w800,
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
               ),

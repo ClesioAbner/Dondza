@@ -25,7 +25,7 @@ class ImagemPergunta extends StatelessWidget {
         height: _altura,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Cor.superficie,
+          color: context.cores.superficie,
           borderRadius: BorderRadius.circular(Raio.cartaoFoto),
         ),
         child: ConstrainedBox(

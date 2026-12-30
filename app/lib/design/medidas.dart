@@ -49,20 +49,11 @@ abstract final class Altura {
   static const botao = 56.0;
   static const opcao = 62.0;
 
-  /// O menu de baixo, sem a área segura do sistema.
-  static const menu = 70.0;
-
   /// As linhas da `ListaDondza` (Disciplinas, Jogar, sala) e das `Respostas`.
   static const linha = 60.0;
 
   /// O título grande dos ecrãs com seta (Disciplinas, caminho).
   static const topoGrande = 60.0;
-}
-
-/// A aba do separador activo do menu, que sobe como a de um caderno.
-abstract final class AbaMenu {
-  static const largura = 98.0;
-  static const altura = 13.0;
 }
 
 /// Sombras.

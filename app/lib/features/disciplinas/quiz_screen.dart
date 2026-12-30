@@ -34,22 +34,22 @@ class EcraQuiz extends ConsumerWidget {
             ref.read(controladorRondaProvider(fonte).notifier).jogarOutraVez(),
       ),
       AsyncData(:final value) => Scaffold(
-        backgroundColor: CorExtra.branco,
+        backgroundColor: context.cores.cartao,
         body: SafeArea(
           child: _Pergunta(fonte: fonte, ronda: value, onSair: sair),
         ),
       ),
       AsyncError() => Scaffold(
-        backgroundColor: CorExtra.branco,
+        backgroundColor: context.cores.cartao,
         body: SafeArea(
           child: ErroCarregar(
             onTentar: () => ref.invalidate(controladorRondaProvider(fonte)),
           ),
         ),
       ),
-      _ => const Scaffold(
-        backgroundColor: CorExtra.branco,
-        body: SafeArea(child: ACarregar()),
+      _ => Scaffold(
+        backgroundColor: context.cores.cartao,
+        body: const SafeArea(child: ACarregar()),
       ),
     };
   }

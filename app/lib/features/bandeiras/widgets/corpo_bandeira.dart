@@ -10,13 +10,13 @@ class TituloBandeira extends StatelessWidget {
 
   final PerguntaQuiz pergunta;
 
-  static const _estilo = TextStyle(
+  static TextStyle _estilo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 31,
     fontWeight: FontWeight.w800,
     height: 1.12,
     letterSpacing: -1,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -28,7 +28,7 @@ class TituloBandeira extends StatelessWidget {
       header: true,
       label: pergunta.enunciado,
       excludeSemantics: true,
-      child: Text(texto, style: _estilo),
+      child: Text(texto, style: _estilo(context)),
     ).entrar(context);
   }
 }
@@ -198,13 +198,13 @@ class _Casa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (borda, largura) = switch (estado) {
-      EstadoOpcao.normal => (Cor.contornoBloco, 1.0),
-      EstadoOpcao.escolhida => (Cor.texto, 3.0),
-      EstadoOpcao.certa => (Cor.verde, 3.5),
+      EstadoOpcao.normal => (context.cores.contornoBloco, 1.0),
+      EstadoOpcao.escolhida => (context.cores.texto, 3.0),
+      EstadoOpcao.certa => (context.cores.verde, 3.5),
       EstadoOpcao.errada => (Cor.perigo, 3.5),
     };
     final marca = switch (estado) {
-      EstadoOpcao.certa => (Icones.certo, Cor.verde),
+      EstadoOpcao.certa => (Icones.certo, context.cores.verde),
       EstadoOpcao.errada => (Icones.fechar, Cor.perigo),
       _ => null,
     };
@@ -230,7 +230,7 @@ class _Casa extends StatelessWidget {
                 alignment: Alignment.center,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: CorExtra.branco,
+                  color: context.cores.cartao,
                   borderRadius: BorderRadius.circular(_raio),
                   border: Border.all(color: borda, width: largura),
                 ),

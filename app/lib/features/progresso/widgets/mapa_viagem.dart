@@ -48,6 +48,7 @@ class MapaViagem extends StatelessWidget {
                 child: RepaintBoundary(
                   child: CustomPaint(
                     painter: _PintorViagem(
+                      cores: context.cores,
                       mapa: mapa,
                       viagem: viagem,
                       escala: escala,
@@ -120,12 +121,12 @@ class _Nome extends StatelessWidget {
         child: Text(
           cidade,
           maxLines: 1,
-          style: Letra.botao.copyWith(
+          style: context.letra.botao.copyWith(
             fontSize: 14,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.2,
-            color: Cor.texto,
-            shadows: const [Shadow(color: CorExtra.branco, blurRadius: 6)],
+            color: context.cores.texto,
+            shadows: [const Shadow(color: CorExtra.branco, blurRadius: 6)],
           ),
         ),
       ),
@@ -135,10 +136,14 @@ class _Nome extends StatelessWidget {
 
 class _PintorViagem extends CustomPainter {
   _PintorViagem({
+    required this.cores,
     required this.mapa,
     required this.viagem,
     required this.escala,
   });
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   final MapaMocambique mapa;
   final Viagem viagem;
@@ -167,8 +172,8 @@ class _PintorViagem extends CustomPainter {
       return (face: Cor.laranja, lado: CorExtra.ladoLaranja, padrao: false);
     }
     return (
-      face: CorExtra.provinciaPorAbrir,
-      lado: CorExtra.ladoPorAbrir,
+      face: cores.provinciaPorAbrir,
+      lado: cores.ladoPorAbrir,
       padrao: false,
     );
   }
@@ -211,7 +216,7 @@ class _PintorViagem extends CustomPainter {
           ponto,
           6,
           Paint()
-            ..color = CorExtra.pontilhado
+            ..color = cores.pontilhado
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2.4,
         );
@@ -239,7 +244,7 @@ class _PintorViagem extends CustomPainter {
   }
 
   void _pontilhado(Canvas canvas, Path linha) {
-    final ponto = Paint()..color = CorExtra.pontilhado;
+    final ponto = Paint()..color = cores.pontilhado;
     for (final metrica in linha.computeMetrics()) {
       for (var d = 9.0; d < metrica.length - 6; d += 8) {
         final tangente = metrica.getTangentForOffset(d);
@@ -267,6 +272,7 @@ class _PintorViagem extends CustomPainter {
 
   @override
   bool shouldRepaint(_PintorViagem antigo) =>
+      antigo.cores != cores ||
       antigo.viagem.passos != viagem.passos ||
       antigo.mapa != mapa ||
       antigo.escala != escala;
@@ -274,7 +280,10 @@ class _PintorViagem extends CustomPainter {
 
 /// O mar à volta do mapa: algumas ondas desenhadas.
 class OndasMar extends CustomPainter {
-  const OndasMar();
+  const OndasMar({required this.cores});
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   /// Onde ficam as ondas, em fracções da largura e da altura.
   static const _sitios = [
@@ -288,7 +297,7 @@ class OndasMar extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = CorExtra.onda
+      ..color = cores.onda
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
@@ -306,5 +315,5 @@ class OndasMar extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(OndasMar antigo) => false;
+  bool shouldRepaint(OndasMar antigo) => antigo.cores != cores;
 }

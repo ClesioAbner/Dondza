@@ -43,7 +43,7 @@ class _EstadoEscolhaJogo extends State<_EscolhaJogo> {
           header: true,
           child: Text(
             'O que vão jogar?',
-            style: Letra.titulo.copyWith(fontSize: 24),
+            style: context.letra.titulo.copyWith(fontSize: 24),
           ),
         ),
         const SizedBox(height: 16),

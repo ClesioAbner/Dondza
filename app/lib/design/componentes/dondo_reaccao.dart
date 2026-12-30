@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../movimento.dart';
 import 'imagem.dart';
 
@@ -257,7 +258,13 @@ class _Papelinhos extends CustomPainter {
 
   final double progresso;
 
-  static const _cores = [Cor.laranja, Cor.verde, Cor.menta, Cor.verdeEscuro];
+  /// Iguais nos dois temas: papel colorido.
+  static final _cores = [
+    Cor.laranja,
+    Cor.verde,
+    CoresDondza.claro.menta,
+    Cor.verdeEscuro,
+  ];
   static const _quantos = 14;
   static const _papel = Size(7, 4);
 

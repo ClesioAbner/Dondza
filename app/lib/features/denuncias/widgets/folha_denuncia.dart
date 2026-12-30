@@ -30,13 +30,13 @@ class _EscolherMotivo extends StatefulWidget {
 class _EstadoEscolherMotivo extends State<_EscolherMotivo> {
   MotivoDenuncia? _escolhido;
 
-  static const _titulo = TextStyle(
+  static TextStyle _titulo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 26,
     fontWeight: FontWeight.w800,
     height: 1.2,
     letterSpacing: -0.8,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -48,26 +48,26 @@ class _EstadoEscolherMotivo extends State<_EscolherMotivo> {
       children: [
         Semantics(
           header: true,
-          child: const Text(
+          child: Text(
             'O que se passa com esta pergunta?',
-            style: _titulo,
+            style: _titulo(context),
           ),
         ),
         const SizedBox(height: 18),
         DecoratedBox(
           decoration: BoxDecoration(
-            color: CorExtra.branco,
+            color: context.cores.cartao,
             borderRadius: BorderRadius.circular(Raio.lista),
-            border: Border.all(color: Cor.contornoBloco),
+            border: Border.all(color: context.cores.contornoBloco),
           ),
           child: Column(
             children: [
               for (final (i, motivo) in widget.motivos.indexed) ...[
                 if (i > 0)
-                  const Divider(
+                  Divider(
                     height: 1,
                     thickness: 1,
-                    color: Cor.contornoBloco,
+                    color: context.cores.contornoBloco,
                   ),
                 _Motivo(
                   motivo.texto,
@@ -117,7 +117,7 @@ class _Motivo extends StatelessWidget {
               Expanded(
                 child: Text(
                   texto,
-                  style: Letra.tituloCartao.copyWith(
+                  style: context.letra.tituloCartao.copyWith(
                     fontSize: 17,
                     fontWeight: escolhido ? FontWeight.w700 : FontWeight.w500,
                   ),
@@ -132,9 +132,11 @@ class _Motivo extends StatelessWidget {
                 height: _circulo,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: CorExtra.branco,
+                  color: context.cores.cartao,
                   border: Border.all(
-                    color: escolhido ? Cor.verde : CorExtra.contorno,
+                    color: escolhido
+                        ? context.cores.verde
+                        : context.cores.contorno,
                     width: escolhido ? 7 : 2,
                   ),
                 ),

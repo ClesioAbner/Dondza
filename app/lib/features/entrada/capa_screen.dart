@@ -89,7 +89,7 @@ class EcraCapa extends ConsumerWidget {
                       header: true,
                       child: Text(
                         'Aprende a jogar,\num pouco por dia.',
-                        style: Letra.pergunta.copyWith(
+                        style: context.letra.pergunta.copyWith(
                           fontSize: 34,
                           height: 1.12,
                           letterSpacing: -0.85,
@@ -100,7 +100,9 @@ class EcraCapa extends ConsumerWidget {
                     const SizedBox(height: 12),
                     Text(
                       'Marra sozinho ou desafia a tua turma.',
-                      style: Letra.corpo.copyWith(color: CorExtra.brancoSuave),
+                      style: context.letra.corpo.copyWith(
+                        color: CorExtra.brancoSuave,
+                      ),
                     ).entrar(context, atraso: _atrasoFrase),
                     const SizedBox(height: 24),
                     Botao.branco(

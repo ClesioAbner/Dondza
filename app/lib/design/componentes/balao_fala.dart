@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../letra.dart';
 import '../medidas.dart';
 
@@ -11,26 +11,26 @@ class BalaoFala extends StatelessWidget {
 
   final String texto;
 
-  static const _estilo = TextStyle(
+  static TextStyle _estilo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 18,
     fontWeight: FontWeight.w600,
     height: 1.28,
     letterSpacing: -0.2,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const ShapeDecoration(
-        color: CorExtra.branco,
-        shape: _FormaBalao(),
+      decoration: ShapeDecoration(
+        color: context.cores.cartao,
+        shape: const _FormaBalao(),
         shadows: Sombra.cartao,
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(texto, style: _estilo),
+        child: Text(texto, style: _estilo(context)),
       ),
     );
   }

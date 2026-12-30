@@ -55,7 +55,7 @@ class EcraResultado extends ConsumerWidget {
         if (!saiu) fechar();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -80,7 +80,9 @@ class EcraResultado extends ConsumerWidget {
                               padding: const EdgeInsets.only(bottom: 28),
                               child: Text(
                                 fraseNivel,
-                                style: _fraseNivel.copyWith(color: cor.letra),
+                                style: _fraseNivel.copyWith(
+                                  color: cor.letra(context.cores),
+                                ),
                               ),
                             )
                           : MarcasCertas(
@@ -93,7 +95,7 @@ class EcraResultado extends ConsumerWidget {
                               apagada: tipo.passou
                                   ? CorExtra.brancoTrilho
                                   : CorExtra.branco,
-                              texto: cor.letra,
+                              texto: cor.letra(context.cores),
                             ),
                     ),
                     Padding(
@@ -109,11 +111,14 @@ class EcraResultado extends ConsumerWidget {
                           if (cabecalho != null)
                             Semantics(
                               header: true,
-                              child: Text(cabecalho, style: _cabecalho),
+                              child: Text(
+                                cabecalho,
+                                style: _cabecalho(context),
+                              ),
                             ),
                           if (texto != null) ...[
                             const SizedBox(height: 6),
-                            Text(texto, style: _texto),
+                            Text(texto, style: _texto(context)),
                           ],
                           if (tipo.deNivel)
                             NiveisResultado(
@@ -168,21 +173,21 @@ class EcraResultado extends ConsumerWidget {
     );
   }
 
-  static const _cabecalho = TextStyle(
+  static TextStyle _cabecalho(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 22,
     fontWeight: FontWeight.w800,
     height: 1.2,
     letterSpacing: -0.6,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
-  static const _texto = TextStyle(
+  static TextStyle _texto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: 1.4,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
   static const _fraseNivel = TextStyle(

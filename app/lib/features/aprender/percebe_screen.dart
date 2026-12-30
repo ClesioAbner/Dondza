@@ -59,10 +59,10 @@ class _EstadoPercebe extends ConsumerState<EcraPercebe>
 
   @override
   Widget build(BuildContext context) {
-    if (!aberto) return const Scaffold(backgroundColor: Cor.fundo);
+    if (!aberto) return Scaffold(backgroundColor: context.cores.fundo);
     final aula = ref.watch(aulaDoPassoProvider(qual));
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: switch (aula) {
           AsyncValue(:final value?) => _Conteudo(
@@ -119,21 +119,21 @@ class _Conteudo extends StatelessWidget {
   /// A calha do quadro fica 8 dentro do ecrã (a moldura, 16).
   static const _margemQuadro = 8.0;
 
-  static const _disciplina = TextStyle(
+  static TextStyle _disciplina(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 16,
     fontWeight: FontWeight.w700,
     height: 1.21,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
-  static const _assunto = TextStyle(
+  static TextStyle _assunto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 34,
     fontWeight: FontWeight.w800,
     height: 1.1,
     letterSpacing: -1.4,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -158,11 +158,11 @@ class _Conteudo extends StatelessWidget {
                         onAtalho: onJaSei,
                       ),
                       const SizedBox(height: 3),
-                      Text(aula.nome, style: _disciplina),
+                      Text(aula.nome, style: _disciplina(context)),
                       const SizedBox(height: 2),
                       TituloAjustado(
                         explicacao.assunto,
-                        estilo: _assunto,
+                        estilo: _assunto(context),
                         menor: 26,
                       ),
                     ],

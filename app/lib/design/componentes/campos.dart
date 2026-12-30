@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../letra.dart';
 import '../medidas.dart';
 
@@ -23,12 +24,12 @@ class _Rotulo extends StatelessWidget {
   final String texto;
   final bool opcional;
 
-  static const _estilo = TextStyle(
+  static TextStyle _estilo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w700,
     height: Letra.alturaNormal,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -38,16 +39,16 @@ class _Rotulo extends StatelessWidget {
         text: texto,
         children: [
           if (opcional)
-            const TextSpan(
+            TextSpan(
               text: ' (opcional)',
               style: TextStyle(
                 fontWeight: FontWeight.w400,
-                color: Cor.textoSecundario,
+                color: context.cores.textoSecundario,
               ),
             ),
         ],
       ),
-      style: _estilo,
+      style: _estilo(context),
     ),
   );
 }
@@ -66,14 +67,14 @@ class _Caixa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final contorno = activa
-        ? const BorderSide(color: Cor.verde, width: 2)
-        : const BorderSide(color: CorExtra.contorno, width: 1.5);
+        ? BorderSide(color: context.cores.verde, width: 2)
+        : BorderSide(color: context.cores.contorno, width: 1.5);
     return Container(
       height: Altura.botao,
       alignment: Alignment.centerLeft,
       padding: EdgeInsets.symmetric(horizontal: _recuo - contorno.width),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.campo),
         border: Border.fromBorderSide(contorno),
       ),
@@ -83,12 +84,12 @@ class _Caixa extends StatelessWidget {
 }
 
 /// O texto dentro da caixa: 18.
-const _textoCampo = TextStyle(
+TextStyle _textoCampo(BuildContext context) => TextStyle(
   fontFamily: Letra.familia,
   fontSize: 18,
   fontWeight: FontWeight.w500,
   height: Letra.alturaNormal,
-  color: Cor.texto,
+  color: context.cores.texto,
 );
 
 /// Campo de uma linha com rótulo por cima (EditarPerfil).
@@ -157,8 +158,8 @@ class _EstadoCampoTexto extends State<CampoTexto> {
                 textCapitalization: widget.maiusculas,
                 inputFormatters: widget.filtros,
                 onChanged: widget.onChanged,
-                style: _textoCampo,
-                cursorColor: Cor.verde,
+                style: _textoCampo(context),
+                cursorColor: context.cores.verde,
                 decoration: const InputDecoration.collapsed(hintText: null),
               ),
             ),
@@ -209,8 +210,9 @@ class CampoEscolha extends StatelessWidget {
               child: Text(
                 valor ?? dica,
                 style: valor == null
-                    ? _textoCampo.copyWith(color: Cor.textoApagado)
-                    : _textoCampo,
+                    ? _textoCampo(context)
+                          .copyWith(color: context.cores.textoApagado)
+                    : _textoCampo(context),
               ),
             ),
           ),
@@ -353,9 +355,12 @@ class _CaixaGrande extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 18),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.botao),
-        border: Border.all(color: errado ? Cor.perigo : Cor.verde, width: 2),
+        border: Border.all(
+          color: errado ? Cor.perigo : context.cores.verde,
+          width: 2,
+        ),
       ),
       child: Semantics(
         label: rotulo,
@@ -371,8 +376,8 @@ class _CaixaGrande extends StatelessWidget {
           autocorrect: corrigir,
           enableSuggestions: corrigir,
           inputFormatters: filtros,
-          style: Letra.opcao.copyWith(fontWeight: FontWeight.w600),
-          cursorColor: Cor.verde,
+          style: context.letra.opcao.copyWith(fontWeight: FontWeight.w600),
+          cursorColor: context.cores.verde,
           decoration: InputDecoration.collapsed(hintText: dica),
         ),
       ),
@@ -514,7 +519,7 @@ class _Casa extends StatelessWidget {
         height: 46,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.botaoPequeno),
         ),
         child: seguinte
@@ -525,7 +530,7 @@ class _Casa extends StatelessWidget {
               )
             : Text(
                 digito ?? '',
-                style: Letra.destaque.copyWith(
+                style: context.letra.destaque.copyWith(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
                 ),
@@ -536,7 +541,7 @@ class _Casa extends StatelessWidget {
       height: 60,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.casaCodigo),
       ),
       foregroundDecoration: BoxDecoration(
@@ -544,13 +549,13 @@ class _Casa extends StatelessWidget {
         border: Border.all(
           color: errado
               ? Cor.perigo
-              : (seguinte ? Cor.verde : CorExtra.contorno),
+              : (seguinte ? context.cores.verde : context.cores.contorno),
           width: errado || seguinte ? 2 : 1.5,
         ),
       ),
       child: Text(
         digito ?? '',
-        style: Letra.destaque.copyWith(
+        style: context.letra.destaque.copyWith(
           fontSize: 22,
           fontWeight: FontWeight.w800,
         ),

@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 
 /// Um número grande com o rótulo por baixo, num cartão branco.
@@ -35,7 +34,7 @@ class CartaoNumero extends StatelessWidget {
           horizontal: _resultado ? 8 : 0,
         ),
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(
             _resultado ? Raio.cartao : Raio.opcao,
           ),
@@ -45,12 +44,12 @@ class CartaoNumero extends StatelessWidget {
           children: [
             Text(
               valor,
-              style: Letra.destaque.copyWith(
+              style: context.letra.destaque.copyWith(
                 fontSize: _resultado ? 22 : 24,
-                color: _resultado ? Cor.texto : Cor.verde,
+                color: _resultado ? context.cores.texto : context.cores.verde,
               ),
             ),
-            Text(rotulo, style: Letra.legenda),
+            Text(rotulo, style: context.letra.legenda),
           ],
         ),
       ),

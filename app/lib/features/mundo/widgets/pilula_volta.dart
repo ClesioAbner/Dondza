@@ -27,7 +27,7 @@ class PilulaVolta extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: Altura.toque),
         padding: EdgeInsets.fromLTRB(passaporte ? 10 : 18, 6, 18, 6),
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.cartao),
           boxShadow: Sombra.suave,
         ),
@@ -40,9 +40,9 @@ class PilulaVolta extends StatelessWidget {
             ],
             Text(
               texto,
-              style: Letra.destaque.copyWith(
+              style: context.letra.destaque.copyWith(
                 fontSize: 17,
-                color: passaporte ? Cor.texto : Cor.verde,
+                color: passaporte ? context.cores.texto : context.cores.verde,
               ),
             ),
           ],

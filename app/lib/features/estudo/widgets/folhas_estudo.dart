@@ -72,7 +72,7 @@ class _Enviar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final texto = Letra.corpo.copyWith(fontSize: 16);
+    final texto = context.letra.corpo.copyWith(fontSize: 16);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -90,7 +90,7 @@ class _Enviar extends StatelessWidget {
                     header: true,
                     child: Text(
                       'Escolhe os teus apontamentos',
-                      style: Letra.tituloAba.copyWith(fontSize: 28),
+                      style: context.letra.tituloAba.copyWith(fontSize: 28),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -101,7 +101,7 @@ class _Enviar extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 32),
-        const Divider(height: 1, color: Cor.linha),
+        Divider(height: 1, color: context.cores.linha),
         const SizedBox(height: 22),
         Text('Só vemos o ficheiro que escolheres.', style: texto),
         const SizedBox(height: 12),
@@ -117,10 +117,10 @@ class _Enviar extends StatelessWidget {
                 widthFactor: 1,
                 child: Text(
                   'Como tratamos o ficheiro',
-                  style: Letra.botao.copyWith(
+                  style: context.letra.botao.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: Cor.verdeEscuro,
+                    color: context.cores.verdeEscuro,
                   ),
                 ),
               ),

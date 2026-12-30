@@ -69,7 +69,7 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
     final conteudo = ref.watch(conteudoProvider(widget.disciplina));
     final regras = ref.watch(regrasPassosProvider);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: switch ((disciplina, conteudo, regras)) {
           (
@@ -221,7 +221,7 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
       EstadoNivel.concluido => Segmento(
         nivel.texto,
         icone: Icones.certo,
-        corIcone: Cor.verde,
+        corIcone: context.cores.verde,
         espessuraIcone: 3,
         rotulo: '${nivel.texto}, feito',
       ),
@@ -316,7 +316,9 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
                 ? 'Passo ${no + 1}, feito.'
                 : '$melhor ${melhor == 1 ? 'certa' : 'certas'} em '
                       '${regras.perguntasPorPasso}',
-            style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+            style: context.letra.corpo.copyWith(
+              color: context.cores.textoSecundario,
+            ),
           ),
           const SizedBox(height: 20),
           Botao(

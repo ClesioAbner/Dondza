@@ -67,15 +67,15 @@ class CorpoCultura extends StatelessWidget {
                   nome: pais.nome,
                 ),
               ),
-              const Positioned(
+              Positioned(
                 top: _foto,
                 left: 0,
                 right: 0,
                 bottom: 0,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Cor.fundo,
-                    borderRadius: BorderRadius.vertical(
+                    color: context.cores.fundo,
+                    borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(Raio.folha),
                     ),
                   ),
@@ -103,15 +103,18 @@ class CorpoCultura extends StatelessWidget {
             children: [
               Text(
                 'Vale o carimbo',
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 16,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
               const SizedBox(height: 12),
               Semantics(
                 header: true,
-                child: Text(pergunta.enunciado, style: PerguntaBandeira.titulo),
+                child: Text(
+                  pergunta.enunciado,
+                  style: PerguntaBandeira.titulo(context),
+                ),
               ).entrar(context),
               const SizedBox(height: 20),
               GrelhaOpcoes(
@@ -180,7 +183,7 @@ class _Fotografia extends StatelessWidget {
                   credito,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.apoio.copyWith(color: CorExtra.branco),
+                  style: context.letra.apoio.copyWith(color: CorExtra.branco),
                 ),
               ),
             ),
@@ -198,7 +201,7 @@ class _Fotografia extends StatelessWidget {
                   nome,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.tituloAba.copyWith(
+                  style: context.letra.tituloAba.copyWith(
                     fontSize: 30,
                     letterSpacing: -0.9,
                     color: CorExtra.branco,

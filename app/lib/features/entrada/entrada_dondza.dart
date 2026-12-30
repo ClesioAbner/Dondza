@@ -17,8 +17,9 @@ import '../../design/design.dart';
 /// animação; a entrada só espera se ele demorar mais do que ela. Nunca fica
 /// presa: ao fim de [limite] segue e o ecrã seguinte trata do erro.
 ///
-/// Com [rapida] (quem já tem sessão), o nome aparece inteiro e o Início
-/// abre-se em cerca de meio segundo. Com as animações desligadas, salta
+/// Sem pressa, a pedido do utilizador: as letras sobem devagar, o nome fica
+/// um pouco no ecrã e só depois abre. Com [rapida] (quem já tem sessão), só
+/// a abertura é um pouco mais curta. Com as animações desligadas, salta
 /// logo para o ecrã seguinte.
 class EntradaDondza extends StatefulWidget {
   const EntradaDondza({
@@ -36,8 +37,8 @@ class EntradaDondza extends StatefulWidget {
 
   static const limite = Duration(seconds: 8);
 
-  /// Quando as letras acabam de subir (a versão completa).
-  static const letras = Duration(milliseconds: 1250);
+  /// As letras a subir e o nome parado um pouco, antes de abrir.
+  static const letras = Duration(milliseconds: 2100);
 
   @override
   State<EntradaDondza> createState() => _EstadoEntrada();
@@ -59,11 +60,11 @@ class _EstadoEntrada extends State<EntradaDondza>
   );
   late final _abre = AnimationController(
     vsync: this,
-    duration: Duration(milliseconds: widget.rapida ? 400 : 700),
+    duration: Duration(milliseconds: widget.rapida ? 950 : 1150),
   );
   late final _assenta = AnimationController(
     vsync: this,
-    duration: Duration(milliseconds: widget.rapida ? 500 : 1050),
+    duration: Duration(milliseconds: widget.rapida ? 1200 : 1500),
   );
 
   bool _comecou = false;
@@ -91,12 +92,7 @@ class _EstadoEntrada extends State<EntradaDondza>
     if (!semAnimacao) {
       await Future.wait([for (var i = 1; i <= 6; i++) _carregarLetra(i)]);
       if (!mounted) return;
-      if (widget.rapida) {
-        _entra.value = 1;
-        await Future<void>.delayed(const Duration(milliseconds: 150));
-      } else {
-        await _entra.forward().orCancel.catchError((Object _) {});
-      }
+      await _entra.forward().orCancel.catchError((Object _) {});
       if (!mounted) return;
     }
 
@@ -120,7 +116,7 @@ class _EstadoEntrada extends State<EntradaDondza>
 
     unawaited(
       Future<void>.delayed(
-        Duration(milliseconds: widget.rapida ? 100 : 200),
+        Duration(milliseconds: widget.rapida ? 150 : 250),
         () {
           if (mounted) _assenta.forward();
         },
@@ -264,11 +260,12 @@ class _EstadoEntrada extends State<EntradaDondza>
     );
   }
 
-  /// Cada letra sobe em 700 ms, 45 ms depois da anterior (dos 60 aos 985).
+  /// Cada letra sobe em 1000 ms, 90 ms depois da anterior (dos 120 aos
+  /// 1570); até aos 2100 o nome fica parado.
   Widget _letra(int i, double altura) {
-    final inicio = 60.0 + i * 45;
+    final inicio = 120.0 + i * 90;
     final ms = _entra.value * EntradaDondza.letras.inMilliseconds;
-    final t = _troco(ms, inicio, inicio + 700);
+    final t = _troco(ms, inicio, inicio + 1000);
     return Transform.translate(
       offset: Offset(0, (1 - Curves.easeOutExpo.transform(t)) * (altura + 4)),
       child: SvgPicture.asset('$_pasta/letra-${i + 1}.svg', fit: BoxFit.fill),

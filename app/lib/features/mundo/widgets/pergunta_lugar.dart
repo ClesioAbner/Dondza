@@ -41,12 +41,15 @@ class CorpoPerguntaLugar extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, limites) {
         final apertado = letraGrande || limites.maxHeight < _alturaMinima;
-        final partes = _partes(pergunta, apertado: apertado);
+        final partes = _partes(context, pergunta, apertado: apertado);
         final titulo = Semantics(
           header: true,
           child: Text(
             pergunta.pergunta,
-            style: Letra.pergunta.copyWith(fontSize: 26, letterSpacing: -0.8),
+            style: context.letra.pergunta.copyWith(
+              fontSize: 26,
+              letterSpacing: -0.8,
+            ),
           ),
         );
         if (apertado) {
@@ -88,6 +91,7 @@ class CorpoPerguntaLugar extends StatelessWidget {
 
   /// As peças do corpo; as que [enche] ficam com o espaço que sobra.
   List<({Widget widget, bool enche})> _partes(
+    BuildContext context,
     PerguntaLugar pergunta, {
     required bool apertado,
   }) {
@@ -199,7 +203,9 @@ class CorpoPerguntaLugar extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Toca na província.',
-                    style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+                    style: context.letra.corpo.copyWith(
+                      color: context.cores.textoSecundario,
+                    ),
                   ),
                 ),
               ],
@@ -326,19 +332,21 @@ class _Grelha extends StatelessWidget {
 /// As cores de uma resposta por imagem, como nas respostas escritas:
 /// escolhida a escuro, certa a verde, errada a vermelho (com o visto ou a
 /// cruz, para não ficar só na cor).
-({Color? contorno, Widget? marca}) _marcaDe(EstadoOpcao estado) =>
-    switch (estado) {
-      EstadoOpcao.escolhida => (contorno: Cor.texto, marca: null),
-      EstadoOpcao.certa => (
-        contorno: Cor.verde,
-        marca: const _Selo(Icones.certo, Cor.verde),
-      ),
-      EstadoOpcao.errada => (
-        contorno: Cor.perigo,
-        marca: const _Selo(Icones.fechar, Cor.perigo),
-      ),
-      EstadoOpcao.normal => (contorno: null, marca: null),
-    };
+({Color? contorno, Widget? marca}) _marcaDe(
+  BuildContext context,
+  EstadoOpcao estado,
+) => switch (estado) {
+  EstadoOpcao.escolhida => (contorno: context.cores.texto, marca: null),
+  EstadoOpcao.certa => (
+    contorno: context.cores.verde,
+    marca: _Selo(Icones.certo, context.cores.verde),
+  ),
+  EstadoOpcao.errada => (
+    contorno: Cor.perigo,
+    marca: const _Selo(Icones.fechar, Cor.perigo),
+  ),
+  EstadoOpcao.normal => (contorno: null, marca: null),
+};
 
 String _estadoFalado(EstadoOpcao estado) => switch (estado) {
   EstadoOpcao.escolhida => ', escolhida',
@@ -371,7 +379,7 @@ class _FotoResposta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (:contorno, :marca) = _marcaDe(estado);
+    final (:contorno, :marca) = _marcaDe(context, estado);
     final escolhida = estado == EstadoOpcao.escolhida;
     final nome = this.nome;
     return Tocavel(
@@ -423,7 +431,7 @@ class _FotoResposta extends StatelessWidget {
                     nome,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Letra.tituloAba.copyWith(
+                    style: context.letra.tituloAba.copyWith(
                       fontSize: 20,
                       height: 1.1,
                       color: CorExtra.branco,
@@ -452,14 +460,14 @@ class _Letra extends StatelessWidget {
       height: 30,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: escura ? Cor.texto : CorExtra.branco,
+        color: escura ? context.cores.texto : context.cores.cartao,
         borderRadius: BorderRadius.circular(9),
       ),
       child: Text(
         letra,
-        style: Letra.botao.copyWith(
+        style: context.letra.botao.copyWith(
           fontSize: 15,
-          color: escura ? CorExtra.branco : Cor.verde,
+          color: escura ? context.cores.sobreTexto : context.cores.verde,
         ),
       ),
     );
@@ -479,8 +487,8 @@ class _Selo extends StatelessWidget {
       width: 32,
       height: 32,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: CorExtra.branco,
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
         shape: BoxShape.circle,
       ),
       child: Icone(icone, cor: cor, tamanho: 18, espessura: 3),
@@ -505,13 +513,13 @@ class _CartaoBandeira extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fundo = switch (estado) {
-      EstadoOpcao.escolhida => Cor.texto,
+      EstadoOpcao.escolhida => context.cores.texto,
       EstadoOpcao.certa => Cor.verde,
       EstadoOpcao.errada => Cor.perigo,
-      EstadoOpcao.normal => CorExtra.branco,
+      EstadoOpcao.normal => context.cores.cartao,
     };
     final claro = estado == EstadoOpcao.normal;
-    final marca = _marcaDe(estado).marca;
+    final marca = _marcaDe(context, estado).marca;
     return Tocavel(
       onTap: onTap,
       escolhido: estado == EstadoOpcao.escolhida,
@@ -522,7 +530,7 @@ class _CartaoBandeira extends StatelessWidget {
         decoration: BoxDecoration(
           color: fundo,
           borderRadius: BorderRadius.circular(Raio.lista),
-          border: claro ? Border.all(color: Cor.contornoBloco) : null,
+          border: claro ? Border.all(color: context.cores.contornoBloco) : null,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -549,9 +557,14 @@ class _CartaoBandeira extends StatelessWidget {
               pais,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Letra.opcao.copyWith(
+              style: context.letra.opcao.copyWith(
                 fontWeight: FontWeight.w700,
-                color: claro ? Cor.texto : CorExtra.branco,
+                color: switch (estado) {
+                  EstadoOpcao.normal => context.cores.texto,
+                  // Sobre a cor do texto a letra inverte.
+                  EstadoOpcao.escolhida => context.cores.sobreTexto,
+                  _ => CorExtra.branco,
+                },
               ),
             ),
           ],
@@ -611,6 +624,7 @@ class _MapaPergunta extends ConsumerWidget {
             child: CustomPaint(
               size: Size(limites.maxWidth, limites.maxHeight),
               painter: _PintorMapa(
+                cores: context.cores,
                 mapa: mapa,
                 escala: escala,
                 origem: origem,
@@ -656,12 +670,16 @@ class _ProvinciasFaladas extends StatelessWidget {
 
 class _PintorMapa extends CustomPainter {
   _PintorMapa({
+    required this.cores,
     required this.mapa,
     required this.escala,
     required this.origem,
     required this.escolhida,
     required this.certa,
   });
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   final MapaMocambique mapa;
   final double escala;
@@ -693,7 +711,7 @@ class _PintorMapa extends CustomPainter {
                   certa != null &&
                   certa != escolhida =>
             Cor.perigo,
-          _ when provincia == escolhida => Cor.texto,
+          _ when provincia == escolhida => cores.texto,
           _ => _verde.face,
         };
         return (face: face, lado: _verde.lado, padrao: false);
@@ -704,6 +722,7 @@ class _PintorMapa extends CustomPainter {
 
   @override
   bool shouldRepaint(_PintorMapa antigo) =>
+      antigo.cores != cores ||
       antigo.escala != escala ||
       antigo.origem != origem ||
       antigo.escolhida != escolhida ||

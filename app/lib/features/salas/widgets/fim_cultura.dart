@@ -29,12 +29,13 @@ class FimDaCultura extends StatelessWidget {
   static const _disco = 208.0;
   static const _dondo = 150.0;
 
-  static final _tituloTopo = Letra.tituloAba.copyWith(
-    fontSize: 44,
-    height: 1.05,
-    letterSpacing: -1.5,
-    color: CorExtra.branco,
-  );
+  static TextStyle _tituloTopo(BuildContext context) =>
+      context.letra.tituloAba.copyWith(
+        fontSize: 44,
+        height: 1.05,
+        letterSpacing: -1.5,
+        color: CorExtra.branco,
+      );
 
   String get _titulo {
     if (!fim.ganhou) return 'Quase!';
@@ -49,7 +50,7 @@ class FimDaCultura extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -84,7 +85,7 @@ class FimDaCultura extends StatelessWidget {
                                 child: Text(
                                   _titulo,
                                   textAlign: TextAlign.center,
-                                  style: _tituloTopo,
+                                  style: _tituloTopo(context),
                                 ),
                               ).entrar(context),
                             ),
@@ -108,7 +109,7 @@ class FimDaCultura extends StatelessWidget {
                         children: [
                           Text(
                             curiosidade.titulo,
-                            style: Letra.tituloAba.copyWith(
+                            style: context.letra.tituloAba.copyWith(
                               height: 1.2,
                               letterSpacing: -0.8,
                             ),

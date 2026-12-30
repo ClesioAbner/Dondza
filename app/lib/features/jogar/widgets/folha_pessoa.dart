@@ -36,7 +36,7 @@ Future<AccaoPessoa?> abrirFolhaPessoa(
                   pessoa.nome,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.titulo.copyWith(
+                  style: context.letra.titulo.copyWith(
                     fontSize: 28,
                     letterSpacing: -0.6,
                   ),
@@ -51,7 +51,7 @@ Future<AccaoPessoa?> abrirFolhaPessoa(
             if (amigos) ...[
               LinhaLista(
                 titulo: 'Desafiar',
-                cor: Cor.verde,
+                cor: context.cores.verde,
                 seta: false,
                 onTap: () => escolher(AccaoPessoa.desafiar),
               ),

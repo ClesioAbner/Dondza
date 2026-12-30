@@ -29,7 +29,10 @@ class AvisoTermos extends StatelessWidget {
                 const SizedBox(height: 14),
                 Text(
                   texto,
-                  style: Letra.corpo.copyWith(fontSize: 15, color: Cor.texto),
+                  style: context.letra.corpo.copyWith(
+                    fontSize: 15,
+                    color: context.cores.texto,
+                  ),
                 ),
                 Tocavel(
                   onTap: onVer,
@@ -41,10 +44,10 @@ class AvisoTermos extends StatelessWidget {
                       widthFactor: 1,
                       child: Text(
                         ver,
-                        style: Letra.corpo.copyWith(
+                        style: context.letra.corpo.copyWith(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
-                          color: Cor.verde,
+                          color: context.cores.verde,
                           decoration: TextDecoration.underline,
                         ),
                       ),
@@ -57,7 +60,7 @@ class AvisoTermos extends StatelessWidget {
           BotaoIcone(
             icone: Icones.fechar,
             rotulo: 'Fechar o aviso',
-            cor: Cor.textoSecundario,
+            cor: context.cores.textoSecundario,
             onTap: onFechar,
           ),
         ],

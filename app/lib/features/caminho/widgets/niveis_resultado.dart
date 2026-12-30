@@ -38,20 +38,20 @@ class NiveisResultado extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.lista),
-        border: Border.all(color: Cor.contornoBloco),
+        border: Border.all(color: context.cores.contornoBloco),
       ),
       child: Column(
         children: [
           for (final (i, nivel) in NivelTrilha.values.indexed) ...[
             if (i > 0)
-              const Padding(
-                padding: EdgeInsets.only(left: _margem + _icone + _entre),
+              Padding(
+                padding: const EdgeInsets.only(left: _margem + _icone + _entre),
                 child: SizedBox(
                   height: 1,
                   width: double.infinity,
-                  child: ColoredBox(color: Cor.separador),
+                  child: ColoredBox(color: context.cores.separador),
                 ),
               ),
             _Nivel(
@@ -113,18 +113,20 @@ class _Nivel extends StatelessWidget {
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                       height: Letra.alturaNormal,
-                      color: fechado ? Cor.textoSecundario : Cor.texto,
+                      color: fechado
+                          ? context.cores.textoSecundario
+                          : context.cores.texto,
                     ),
                   ),
                 ),
                 Text(
                   direita,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: Letra.familia,
                     fontSize: 16,
                     fontWeight: FontWeight.w400,
                     height: Letra.alturaNormal,
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
               ],
@@ -151,8 +153,9 @@ class _Circulo extends StatelessWidget {
         shape: BoxShape.circle,
         color: switch (estado) {
           EstadoNivelFim.feito => Cor.verde,
-          EstadoNivelFim.aberto => CorExtra.branco,
-          EstadoNivelFim.emBreve || EstadoNivelFim.fechado => Cor.contornoBloco,
+          EstadoNivelFim.aberto => context.cores.cartao,
+          EstadoNivelFim.emBreve ||
+          EstadoNivelFim.fechado => context.cores.contornoBloco,
         },
         border: estado == EstadoNivelFim.aberto
             ? Border.all(color: Cor.laranja, width: 3)
@@ -166,10 +169,10 @@ class _Circulo extends StatelessWidget {
           espessura: 2.6,
         ),
         EstadoNivelFim.aberto => const _Ponto(Cor.laranja),
-        EstadoNivelFim.emBreve => const _Ponto(Cor.textoSecundario),
-        EstadoNivelFim.fechado => const Icone(
+        EstadoNivelFim.emBreve => _Ponto(context.cores.textoSecundario),
+        EstadoNivelFim.fechado => Icone(
           Icones.cadeado,
-          cor: Cor.textoSecundario,
+          cor: context.cores.textoSecundario,
           tamanho: 16,
         ),
       },

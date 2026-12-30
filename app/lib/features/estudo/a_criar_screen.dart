@@ -48,7 +48,7 @@ class EcraACriar extends ConsumerWidget {
             header: true,
             child: Text(
               'A ler os teus apontamentos',
-              style: Letra.tituloAba.copyWith(
+              style: context.letra.tituloAba.copyWith(
                 fontSize: 34,
                 fontWeight: FontWeight.w900,
                 letterSpacing: -1.4,
@@ -121,7 +121,7 @@ class _Progresso extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Divider(height: 1, color: Cor.linha),
+          Divider(height: 1, color: context.cores.linha),
           const SizedBox(height: 22),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,14 +163,14 @@ class _Numero extends StatelessWidget {
         children: [
           Text(
             numero,
-            style: Letra.tituloAba.copyWith(
+            style: context.letra.tituloAba.copyWith(
               fontSize: 30,
               fontWeight: FontWeight.w900,
               letterSpacing: -1.2,
             ),
           ),
           const SizedBox(height: 2),
-          Text(legenda, style: Letra.corpo.copyWith(fontSize: 16)),
+          Text(legenda, style: context.letra.corpo.copyWith(fontSize: 16)),
         ],
       ),
     );

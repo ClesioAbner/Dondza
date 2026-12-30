@@ -66,13 +66,13 @@ class MapaMarcas extends StatelessWidget {
   /// O que o leitor de ecrã diz de cada marca, se não for só o nome.
   final String Function(int indice)? rotulo;
 
-  static const _letra = TextStyle(
+  static TextStyle _letra(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 14,
     fontWeight: FontWeight.w800,
     height: Letra.alturaNormal,
     letterSpacing: -0.2,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
   static const _folga = EdgeInsets.symmetric(horizontal: 9, vertical: 5);
 
@@ -96,7 +96,7 @@ class MapaMarcas extends StatelessWidget {
             [
               for (final m in marcas)
                 (TextPainter(
-                  text: TextSpan(text: m.nome, style: _letra),
+                  text: TextSpan(text: m.nome, style: _letra(context)),
                   textDirection: TextDirection.ltr,
                   textScaler: escalaTexto,
                   maxLines: 1,
@@ -220,15 +220,15 @@ class _FotoMarca extends StatelessWidget {
                 height: 22,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Cor.texto,
+                  color: context.cores.texto,
                   shape: BoxShape.circle,
                   border: Border.all(color: CorExtra.branco, width: 1.5),
                 ),
                 child: Text(
                   '${marca.contagem}',
-                  style: Letra.botao.copyWith(
+                  style: context.letra.botao.copyWith(
                     fontSize: 12,
-                    color: CorExtra.branco,
+                    color: context.cores.sobreTexto,
                   ),
                 ),
               ),
@@ -262,11 +262,11 @@ class _Etiqueta extends StatelessWidget {
         child: Container(
           padding: MapaMarcas._folga,
           decoration: BoxDecoration(
-            color: escolhida ? Cor.laranja : CorExtra.branco,
+            color: escolhida ? Cor.laranja : context.cores.cartao,
             borderRadius: BorderRadius.circular(Raio.botaoPequeno),
             boxShadow: Sombra.suave,
           ),
-          child: Text(nome, maxLines: 1, style: MapaMarcas._letra),
+          child: Text(nome, maxLines: 1, style: MapaMarcas._letra(context)),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
@@ -59,21 +60,23 @@ class PainelCorreccao extends StatelessWidget {
     letterSpacing: -1,
   );
 
-  static const _texto = TextStyle(
+  static TextStyle _texto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: 1.4,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
   Widget build(BuildContext context) {
     final painel = DecoratedBox(
-      decoration: const BoxDecoration(
-        color: CorExtra.branco,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(Raio.folha)),
-        boxShadow: [
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(Raio.folha),
+        ),
+        boxShadow: const [
           BoxShadow(color: Color(0x141F2A22), blurRadius: 32, spreadRadius: 4),
         ],
       ),
@@ -105,7 +108,9 @@ class PainelCorreccao extends StatelessWidget {
                                 child: Text(
                                   titulo,
                                   style: _titulo.copyWith(
-                                    color: certa ? Cor.verde : Cor.perigo,
+                                    color: certa
+                                        ? context.cores.verde
+                                        : Cor.perigo,
                                   ),
                                 ),
                               ),
@@ -123,7 +128,7 @@ class PainelCorreccao extends StatelessWidget {
                                   child: BotaoIcone(
                                     icone: Icones.bandeira,
                                     rotulo: 'Há um erro nesta pergunta',
-                                    cor: Cor.textoSecundario,
+                                    cor: context.cores.textoSecundario,
                                     onTap: onErro,
                                   ),
                                 ),
@@ -145,7 +150,7 @@ class PainelCorreccao extends StatelessWidget {
                                 TextSpan(text: texto),
                               ],
                             ),
-                            style: _texto,
+                            style: _texto(context),
                           ),
                         ],
                         if (anexo case final anexo?) ...[

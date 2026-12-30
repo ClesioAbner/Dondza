@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -70,9 +70,9 @@ class ListaEscolha extends StatelessWidget {
       container: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.lista),
-          border: Border.all(color: Cor.contornoBloco),
+          border: Border.all(color: context.cores.contornoBloco),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(Raio.lista - 1),
@@ -82,10 +82,10 @@ class ListaEscolha extends StatelessWidget {
                 if (i > 0)
                   Padding(
                     padding: EdgeInsets.only(left: inicioTexto),
-                    child: const SizedBox(
+                    child: SizedBox(
                       height: 1,
                       width: double.infinity,
-                      child: ColoredBox(color: Cor.separador),
+                      child: ColoredBox(color: context.cores.separador),
                     ),
                   ),
                 _Linha(
@@ -129,14 +129,16 @@ class _Linha extends StatelessWidget {
   Widget build(BuildContext context) {
     final subtitulo = opcao.subtitulo;
     final direita = opcao.direita;
-    final cor = opcao.apagada ? Cor.textoApagado : Cor.texto;
+    final cor = opcao.apagada
+        ? context.cores.textoApagado
+        : context.cores.texto;
     final textos = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           opcao.titulo,
-          style: Letra.corpo.copyWith(
+          style: context.letra.corpo.copyWith(
             fontSize: tamanhoLetra,
             height: 1.25,
             fontWeight: escolhida || comIcone
@@ -149,10 +151,10 @@ class _Linha extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             subtitulo,
-            style: Letra.apoio.copyWith(
+            style: context.letra.apoio.copyWith(
               fontSize: 14,
               height: 1.3,
-              color: Cor.textoSecundario,
+              color: context.cores.textoSecundario,
             ),
           ),
         ],
@@ -188,9 +190,9 @@ class _Linha extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   direita,
-                  style: Letra.apoio.copyWith(
+                  style: context.letra.apoio.copyWith(
                     fontSize: 14,
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
               ],
@@ -222,7 +224,7 @@ class _Marca extends StatelessWidget {
         height: _tamanho,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: CorExtra.contorno, width: 2),
+          border: Border.all(color: context.cores.contorno, width: 2),
         ),
       );
     }
@@ -235,8 +237,8 @@ class _Marca extends StatelessWidget {
         MarcaEscolha.ponto => Container(
           width: 8,
           height: 8,
-          decoration: const BoxDecoration(
-            color: CorExtra.branco,
+          decoration: BoxDecoration(
+            color: context.cores.cartao,
             shape: BoxShape.circle,
           ),
         ),

@@ -23,7 +23,7 @@ class BotaoDica extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cor = ativo ? Cor.laranja : CorExtra.vaga;
+    final cor = ativo ? Cor.laranja : context.cores.vaga;
     final texto = ativo ? 'Dica' : 'Amanhã há mais';
     return Tocavel(
       onTap: ativo ? onTap : null,
@@ -34,7 +34,7 @@ class BotaoDica extends StatelessWidget {
         height: Altura.toque,
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.cartao),
           boxShadow: Sombra.suave,
         ),
@@ -45,9 +45,11 @@ class BotaoDica extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               texto,
-              style: Letra.botao.copyWith(
+              style: context.letra.botao.copyWith(
                 fontSize: 16,
-                color: ativo ? Cor.texto : Cor.textoSecundario,
+                color: ativo
+                    ? context.cores.texto
+                    : context.cores.textoSecundario,
               ),
             ),
             if (ativo) ...[
@@ -82,7 +84,7 @@ class _Ponto extends StatelessWidget {
       height: 8,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: cheio ? Cor.laranja : Cor.linha,
+        color: cheio ? Cor.laranja : context.cores.linha,
       ),
     );
   }

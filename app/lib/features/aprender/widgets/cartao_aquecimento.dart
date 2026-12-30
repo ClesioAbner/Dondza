@@ -45,13 +45,13 @@ class CartaoAquecimento extends StatelessWidget {
           _Abas(
             temas: temas,
             actual: tema,
-            fundo: visual.fundo,
+            fundo: visual.fundo(context.cores),
             onTema: onTema,
           ),
         Expanded(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: visual.fundo,
+              color: visual.fundo(context.cores),
               borderRadius: comAbas
                   ? const BorderRadius.vertical(bottom: _raio)
                   : const BorderRadius.all(_raio),
@@ -62,7 +62,7 @@ class CartaoAquecimento extends StatelessWidget {
                   ? const BorderRadius.vertical(bottom: _raio)
                   : const BorderRadius.all(_raio),
               child: CustomPaint(
-                painter: visual.padrao,
+                painter: visual.padrao(context.cores),
                 child: Padding(
                   // A folha pautada não tem margem em cima: as linhas da
                   // letra assentam nas da folha.
@@ -116,8 +116,8 @@ class _Aviso extends StatelessWidget {
     final cor = switch ((certa, escuro)) {
       (true, false) => Cor.verde,
       (true, true) => CorExtra.certoNoite,
-      (false, false) => Cor.erro,
-      (false, true) => CorExtra.perigoFundo,
+      (false, false) => context.cores.erro,
+      (false, true) => context.cores.perigoFundo,
     };
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 10),
@@ -171,7 +171,7 @@ class _Abas extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: i == actual ? fundo : Cor.menta,
+                  color: i == actual ? fundo : context.cores.menta,
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
@@ -181,9 +181,11 @@ class _Abas extends StatelessWidget {
                   child: Text(
                     temas[i],
                     maxLines: 1,
-                    style: Letra.botao.copyWith(
+                    style: context.letra.botao.copyWith(
                       fontSize: 15,
-                      color: i == actual ? Cor.texto : Cor.textoSecundario,
+                      color: i == actual
+                          ? context.cores.texto
+                          : context.cores.textoSecundario,
                     ),
                   ),
                 ),

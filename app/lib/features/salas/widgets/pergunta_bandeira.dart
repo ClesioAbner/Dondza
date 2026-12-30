@@ -22,11 +22,8 @@ class PerguntaBandeira extends StatelessWidget {
   final ValueChanged<int>? onEscolher;
 
   /// O título grande das perguntas do Duelo de bandeiras.
-  static final titulo = Letra.tituloAba.copyWith(
-    fontSize: 30,
-    height: 1.15,
-    letterSpacing: -0.9,
-  );
+  static TextStyle titulo(BuildContext context) => context.letra.tituloAba
+      .copyWith(fontSize: 30, height: 1.15, letterSpacing: -0.9);
 
   @override
   Widget build(BuildContext context) {
@@ -38,13 +35,13 @@ class PerguntaBandeira extends StatelessWidget {
         const SizedBox(height: 16),
         Semantics(
           header: true,
-          child: Text(pergunta.enunciado, style: titulo),
+          child: Text(pergunta.enunciado, style: titulo(context)),
         ).entrar(context),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
           decoration: BoxDecoration(
-            color: CorExtra.branco,
+            color: context.cores.cartao,
             borderRadius: BorderRadius.circular(Raio.cartaoGrande),
             boxShadow: Sombra.cartao,
           ),
@@ -71,7 +68,9 @@ class PerguntaBandeira extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           'Acerta e ganhas a pergunta do carimbo.',
-          style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+          style: context.letra.corpo.copyWith(
+            color: context.cores.textoSecundario,
+          ),
         ),
         const SizedBox(height: 12),
         GrelhaOpcoes(

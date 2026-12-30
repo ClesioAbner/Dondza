@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 import 'botao.dart';
 import 'dondo_reaccao.dart';
@@ -90,7 +90,7 @@ class CartaoFoco extends StatelessWidget {
                     titulo,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Letra.titulo.copyWith(
+                    style: context.letra.titulo.copyWith(
                       fontSize: 30,
                       height: 1.08,
                       color: CorExtra.branco,
@@ -103,7 +103,7 @@ class CartaoFoco extends StatelessWidget {
                     texto,
                     maxLines: progresso == null ? 3 : 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Letra.corpo.copyWith(
+                    style: context.letra.corpo.copyWith(
                       fontSize: 15,
                       color: CorExtra.branco.withValues(alpha: 0.88),
                     ),

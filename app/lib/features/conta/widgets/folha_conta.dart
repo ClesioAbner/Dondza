@@ -103,7 +103,7 @@ class _EstadoFolhaConta extends State<_FolhaConta> {
             header: true,
             child: Text(
               _jaTemConta ? 'Entra na tua conta' : 'Cria a tua conta',
-              style: EstiloConta.titulo,
+              style: EstiloConta.titulo(context),
             ),
           ),
           const SizedBox(height: 12),
@@ -111,7 +111,7 @@ class _EstadoFolhaConta extends State<_FolhaConta> {
             _jaTemConta
                 ? 'Usa a mesma forma da última vez.'
                 : 'O teu progresso fica guardado.',
-            style: EstiloConta.texto,
+            style: EstiloConta.texto(context),
           ),
           const SizedBox(height: 24),
           BotaoMetodo(
@@ -130,7 +130,7 @@ class _EstadoFolhaConta extends State<_FolhaConta> {
           const SizedBox(height: 12),
           BotaoMetodo(
             texto: 'Continuar com email',
-            simbolo: const Icone(Icones.email, cor: Cor.texto, tamanho: 22),
+            simbolo: Icone(Icones.email, cor: context.cores.texto, tamanho: 22),
             onTap: _seLivre(() => Navigator.of(context).pop(const PeloEmail())),
           ),
           if (_semRede) const AvisoErro(AvisoErro.semInternet),
@@ -157,7 +157,7 @@ class _Termos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final estilo = Letra.corpo.copyWith(fontSize: 14, height: 1.3);
+    final estilo = context.letra.corpo.copyWith(fontSize: 14, height: 1.3);
     return SizedBox(
       height: Altura.toque + _entreLinhas,
       child: Stack(
@@ -226,7 +226,7 @@ class _Linha extends StatelessWidget {
               child: Text(
                 ligacao,
                 style: estilo.copyWith(
-                  color: Cor.texto,
+                  color: context.cores.texto,
                   decoration: TextDecoration.underline,
                 ),
               ),
@@ -250,7 +250,7 @@ class _Trocar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final estilo = Letra.corpo.copyWith(fontSize: 17, height: 1.3);
+    final estilo = context.letra.corpo.copyWith(fontSize: 17, height: 1.3);
     return Tocavel(
       onTap: onTap,
       child: SizedBox(
@@ -267,9 +267,9 @@ class _Trocar extends StatelessWidget {
                 ),
                 TextSpan(
                   text: jaTemConta ? 'Criar conta' : 'Entrar',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: Cor.verdeEscuro,
+                    color: context.cores.verdeEscuro,
                   ),
                 ),
               ],

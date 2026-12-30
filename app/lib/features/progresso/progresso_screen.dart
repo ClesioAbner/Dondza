@@ -79,17 +79,19 @@ class _TopoMapa extends StatelessWidget {
     final aComecar = viagem.porComecar;
     return Container(
       height: cima + _altura,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: CorExtra.mar,
+          colors: context.cores.mar,
         ),
       ),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          const Positioned.fill(child: CustomPaint(painter: OndasMar())),
+          Positioned.fill(
+            child: CustomPaint(painter: OndasMar(cores: context.cores)),
+          ),
           Positioned(
             left: aComecar ? 34 : Margem.abas,
             top: cima + _cimaMapa,
@@ -102,7 +104,7 @@ class _TopoMapa extends StatelessWidget {
               header: true,
               child: Text(
                 'Progresso',
-                style: Letra.tituloAba.copyWith(
+                style: context.letra.tituloAba.copyWith(
                   fontSize: 32,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -1.2,
@@ -138,10 +140,10 @@ class _OndeEstas extends StatelessWidget {
         children: [
           Text(
             'Chegaste ${viagem.actual.preposicao}',
-            style: Letra.corpo.copyWith(
+            style: context.letra.corpo.copyWith(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: Cor.textoSecundario,
+              color: context.cores.textoSecundario,
             ),
           ),
           FittedBox(
@@ -149,7 +151,7 @@ class _OndeEstas extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               viagem.actual.cidade,
-              style: Letra.tituloAba.copyWith(
+              style: context.letra.tituloAba.copyWith(
                 fontSize: 44,
                 fontWeight: FontWeight.w900,
                 letterSpacing: -1.6,
@@ -163,12 +165,12 @@ class _OndeEstas extends StatelessWidget {
             rotulo: viagem.textoFalta,
             altura: 8,
             cor: Cor.laranja,
-            corFundo: CorExtra.branco,
+            corFundo: context.escuro ? context.cores.linha : CorExtra.branco,
           ),
           const SizedBox(height: 12),
           Text(
             viagem.textoFalta,
-            style: Letra.botao.copyWith(fontSize: 16, height: 1.2),
+            style: context.letra.botao.copyWith(fontSize: 16, height: 1.2),
           ),
         ],
       ),
@@ -202,7 +204,7 @@ class _EstadoProgresso extends ConsumerState<_Progresso> {
         ? '1 pergunta'
         : '${resumo.perguntas} perguntas';
     return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: EdgeInsets.only(bottom: MenuDondza.espacoFim(context)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -216,7 +218,7 @@ class _EstadoProgresso extends ConsumerState<_Progresso> {
                     header: true,
                     child: Text(
                       semana ? '$quantas esta semana' : '$quantas em 30 dias',
-                      style: Letra.titulo.copyWith(fontSize: 22),
+                      style: context.letra.titulo.copyWith(fontSize: 22),
                     ),
                   ),
                 ),
@@ -234,10 +236,10 @@ class _EstadoProgresso extends ConsumerState<_Progresso> {
                     alignment: Alignment.center,
                     child: Text(
                       semana ? '30 dias' : '7 dias',
-                      style: Letra.botao.copyWith(
+                      style: context.letra.botao.copyWith(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: Cor.verde,
+                        color: context.cores.verde,
                       ),
                     ),
                   ),
@@ -300,7 +302,7 @@ class _Comecar extends ConsumerWidget {
                           child: Text(
                             'A viagem começa ${viagem.actual.naCidade}',
                             maxLines: 1,
-                            style: Letra.tituloAba.copyWith(
+                            style: context.letra.tituloAba.copyWith(
                               fontSize: 30,
                               fontWeight: FontWeight.w900,
                               letterSpacing: -1.2,
@@ -312,9 +314,9 @@ class _Comecar extends ConsumerWidget {
                       Text(
                         'Cada ${RegrasViagem.passosPorEtapa} passos abrem '
                         'uma província, até ${viagem.rota.last.cidade}.',
-                        style: Letra.corpo.copyWith(
+                        style: context.letra.corpo.copyWith(
                           fontSize: 17,
-                          color: Cor.textoSecundario,
+                          color: context.cores.textoSecundario,
                         ),
                       ),
                     ],
@@ -325,7 +327,12 @@ class _Comecar extends ConsumerWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Margem.ecra, 12, Margem.ecra, 16),
+          padding: EdgeInsets.fromLTRB(
+            Margem.ecra,
+            12,
+            Margem.ecra,
+            MenuDondza.acima(context) + 16,
+          ),
           child: Botao(
             'Partir',
             onTap: () => context.go(ref.passoEmCurso(ResumoInicio.primeira)),
@@ -361,37 +368,51 @@ class _BoletimEDondo extends ConsumerWidget {
         children: [
           CartaoBoletim(boletim: boletim, disciplinas: disciplinas),
           const SizedBox(height: 40),
-          Row(
-            children: [
-              const ExcludeSemantics(
-                child: DondoReaccao(
-                  EstadoDondo.espera,
-                  pose: PoseDondo.le,
-                  tamanho: 112,
+          // Um cartão (`3-progresso-ao-descer`), da cor do separador activo
+          // do menu; o Dondo assenta no fundo dele.
+          Container(
+            clipBehavior: Clip.antiAlias,
+            padding: const EdgeInsets.fromLTRB(20, 14, 14, 0),
+            decoration: BoxDecoration(
+              color: CoresMenu.de(context).activoFundo,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                const ExcludeSemantics(
+                  child: DondoReaccao(
+                    EstadoDondo.espera,
+                    pose: PoseDondo.le,
+                    tamanho: 112,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      pedidoDeAjuda(fraca.disciplina, nome),
-                      style: Letra.tituloCartao.copyWith(
-                        fontSize: 19,
-                        height: 1.25,
-                      ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          pedidoDeAjuda(fraca.disciplina, nome),
+                          style: context.letra.tituloCartao.copyWith(
+                            fontSize: 19,
+                            height: 1.25,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Botao(
+                          'Marrar $nome',
+                          onTap: () =>
+                              context.go(ref.passoEmCurso(fraca.disciplina)),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    Botao(
-                      'Marrar $nome',
-                      onTap: () =>
-                          context.go(ref.passoEmCurso(fraca.disciplina)),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

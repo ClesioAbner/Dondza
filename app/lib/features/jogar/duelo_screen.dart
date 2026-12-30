@@ -32,21 +32,21 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
   ControladorDuelo get _controlador =>
       ref.read(controladorDueloProvider.notifier);
 
-  static const _contexto = TextStyle(
+  static TextStyle _contexto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: Letra.alturaNormal,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
-  static const _pergunta = TextStyle(
+  static TextStyle _pergunta(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 36,
     fontWeight: FontWeight.w800,
     height: 1.1,
     letterSpacing: -1.2,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   Future<void> _pedirSair(PartidaDuelo partida) async {
@@ -97,7 +97,7 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
         if (!saiu) _pedirSair(partida);
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -116,12 +116,15 @@ class _EstadoDuelo extends ConsumerState<EcraDuelo>
                     children: [
                       Text(
                         'Pergunta ${partida.indice + 1} de ${partida.total}',
-                        style: _contexto,
+                        style: _contexto(context),
                       ),
                       const SizedBox(height: 4),
                       Semantics(
                         header: true,
-                        child: Text(pergunta.enunciado, style: _pergunta),
+                        child: Text(
+                          pergunta.enunciado,
+                          style: _pergunta(context),
+                        ),
                       ).entrar(context),
                       // Um lugar de Moçambique, nas perguntas misturadas.
                       if (pergunta.forma == FormaPergunta.fotografia &&
@@ -178,9 +181,9 @@ class _Rodape extends StatelessWidget {
       child: Text(
         texto,
         textAlign: TextAlign.center,
-        style: Letra.corpo.copyWith(
+        style: context.letra.corpo.copyWith(
           fontSize: 18,
-          color: partida.esgotada ? Cor.perigo : Cor.textoSecundario,
+          color: partida.esgotada ? Cor.perigo : context.cores.textoSecundario,
         ),
       ),
     );

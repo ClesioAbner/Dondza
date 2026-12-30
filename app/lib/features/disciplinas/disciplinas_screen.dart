@@ -21,7 +21,7 @@ class EcraDisciplinas extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cadernos = ref.watch(cadernosProvider);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

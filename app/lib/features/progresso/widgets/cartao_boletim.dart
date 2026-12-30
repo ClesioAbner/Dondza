@@ -24,9 +24,9 @@ class CartaoBoletim extends StatelessWidget {
   Widget build(BuildContext context) {
     final carimbo = boletim.carimbo;
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: CorExtra.branco,
-        borderRadius: BorderRadius.all(Radius.circular(Raio.campo)),
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
+        borderRadius: const BorderRadius.all(Radius.circular(Raio.campo)),
         boxShadow: Sombra.cartao,
       ),
       child: ClipRRect(
@@ -51,7 +51,7 @@ class CartaoBoletim extends StatelessWidget {
                         header: true,
                         child: Text(
                           'Boletim',
-                          style: Letra.tituloAba.copyWith(
+                          style: context.letra.tituloAba.copyWith(
                             fontSize: 26,
                             letterSpacing: -1.2,
                           ),
@@ -62,7 +62,7 @@ class CartaoBoletim extends StatelessWidget {
                         child: Text(
                           boletim.subtitulo,
                           textAlign: TextAlign.end,
-                          style: Letra.legenda.copyWith(
+                          style: context.letra.legenda.copyWith(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
@@ -90,14 +90,14 @@ class CartaoBoletim extends StatelessWidget {
                             children: [
                               Text(
                                 'Média',
-                                style: Letra.legenda.copyWith(
+                                style: context.letra.legenda.copyWith(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                               Text(
                                 '${boletim.media}',
-                                style: Letra.tituloAba.copyWith(
+                                style: context.letra.tituloAba.copyWith(
                                   fontSize: 50,
                                   height: 1.05,
                                   letterSpacing: -3,
@@ -139,8 +139,10 @@ class _Linha extends StatelessWidget {
       excludeSemantics: true,
       child: Container(
         constraints: const BoxConstraints(minHeight: 51),
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: Cor.linha, width: 1)),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: context.cores.linha, width: 1),
+          ),
         ),
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
@@ -158,7 +160,7 @@ class _Linha extends StatelessWidget {
                 nome,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Letra.tituloCartao.copyWith(fontSize: 16),
+                style: context.letra.tituloCartao.copyWith(fontSize: 16),
               ),
             ),
             const SizedBox(width: 8),
@@ -166,7 +168,9 @@ class _Linha extends StatelessWidget {
               flex: 3,
               child: Text(
                 nota.textoRespostas,
-                style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+                style: context.letra.corpo.copyWith(
+                  color: context.cores.textoSecundario,
+                ),
               ),
             ),
             SizedBox(
@@ -174,10 +178,12 @@ class _Linha extends StatelessWidget {
               child: Text(
                 '${nota.nota}',
                 textAlign: TextAlign.end,
-                style: Letra.tituloAba.copyWith(
+                style: context.letra.tituloAba.copyWith(
                   fontSize: 28,
                   letterSpacing: -1.5,
-                  color: nota.positiva ? Cor.verde : Cor.erro,
+                  color: nota.positiva
+                      ? context.cores.verde
+                      : context.cores.erro,
                 ),
               ),
             ),

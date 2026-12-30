@@ -36,21 +36,21 @@ class PerguntaMarra extends StatelessWidget {
   /// A margem dos lados da pergunta e das respostas.
   static const _margem = 20.0;
 
-  static const _contexto = TextStyle(
+  static TextStyle _contexto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: Letra.alturaNormal,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
-  static const _pergunta = TextStyle(
+  static TextStyle _pergunta(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 36,
     fontWeight: FontWeight.w800,
     height: 1.15,
     letterSpacing: -1.2,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   /// Uma marca por pergunta: as já passadas pela primeira resposta; a
@@ -92,11 +92,11 @@ class PerguntaMarra extends StatelessWidget {
               key: ValueKey(pergunta.id),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(contexto, style: _contexto),
+                Text(contexto, style: _contexto(context)),
                 const SizedBox(height: 2),
                 Semantics(
                   header: true,
-                  child: Text(pergunta.enunciado, style: _pergunta),
+                  child: Text(pergunta.enunciado, style: _pergunta(context)),
                 ).entrar(context),
                 const SizedBox(height: 28),
                 Respostas(

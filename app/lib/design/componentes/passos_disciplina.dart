@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
@@ -29,12 +30,12 @@ class PassosDisciplina extends StatelessWidget {
   static const _traco = Size(22, 6);
   static const _entreTracos = 4.0;
   static const _antesNome = 11.0;
-  static const _nome = TextStyle(
+  static TextStyle _nome(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 15,
     fontWeight: FontWeight.w700,
     height: Letra.alturaNormal,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -55,7 +56,7 @@ class PassosDisciplina extends StatelessWidget {
                   color: switch (cada.index.compareTo(passo.index)) {
                     < 0 => Cor.verde,
                     0 => Cor.laranja,
-                    _ => Cor.linha,
+                    _ => context.cores.linha,
                   },
                   borderRadius: BorderRadius.circular(_traco.height / 2),
                 ),
@@ -65,7 +66,7 @@ class PassosDisciplina extends StatelessWidget {
             Flexible(
               child: Text(
                 passo.nome,
-                style: _nome,
+                style: _nome(context),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -96,12 +97,12 @@ class TopoDisciplina extends StatelessWidget {
 
   /// A área do atalho sai 12 da margem, para o texto acabar nela.
   static const _folgaAtalho = 12.0;
-  static const _atalho = TextStyle(
+  static TextStyle _atalho(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 15,
     fontWeight: FontWeight.w600,
     height: Letra.alturaNormal,
-    color: Cor.verdeEscuro,
+    color: context.cores.verdeEscuro,
   );
 
   @override
@@ -136,7 +137,7 @@ class TopoDisciplina extends StatelessWidget {
                     ),
                     child: Center(
                       widthFactor: 1,
-                      child: Text(atalho, style: _atalho),
+                      child: Text(atalho, style: _atalho(context)),
                     ),
                   ),
                 ),

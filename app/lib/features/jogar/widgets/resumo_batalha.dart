@@ -40,9 +40,9 @@ class ResumoBatalha extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.lista),
-        border: Border.all(color: Cor.contornoBloco),
+        border: Border.all(color: context.cores.contornoBloco),
       ),
       child: Column(
         children: [
@@ -51,14 +51,14 @@ class ResumoBatalha extends StatelessWidget {
             nome: 'Tu',
             marcas: marcasTu,
             total: total,
-            cor: Cor.verde,
+            cor: context.cores.verde,
           ),
-          const Padding(
-            padding: EdgeInsets.only(left: 16),
+          Padding(
+            padding: const EdgeInsets.only(left: 16),
             child: SizedBox(
               height: 1,
               width: double.infinity,
-              child: ColoredBox(color: Cor.separador),
+              child: ColoredBox(color: context.cores.separador),
             ),
           ),
           _Linha(
@@ -111,7 +111,7 @@ class _Linha extends StatelessWidget {
                   nome,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.destaque.copyWith(
+                  style: context.letra.destaque.copyWith(
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
                   ),
@@ -119,9 +119,9 @@ class _Linha extends StatelessWidget {
               ),
               Text(
                 _aindaNao,
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 17,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
             ],
@@ -148,7 +148,7 @@ class _Linha extends StatelessWidget {
                     nome,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Letra.destaque.copyWith(
+                    style: context.letra.destaque.copyWith(
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
                     ),
@@ -156,7 +156,7 @@ class _Linha extends StatelessWidget {
                 ),
                 Text(
                   '$certas',
-                  style: Letra.destaque.copyWith(
+                  style: context.letra.destaque.copyWith(
                     fontSize: 30,
                     fontWeight: FontWeight.w800,
                     height: 1,
@@ -175,7 +175,7 @@ class _Linha extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: i < marcas.length && marcas[i]
                             ? cor
-                            : CorExtra.esqueleto,
+                            : context.cores.esqueleto,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),

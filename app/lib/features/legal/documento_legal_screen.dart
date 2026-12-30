@@ -1,4 +1,5 @@
-import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,14 +8,19 @@ import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
+import 'documento_legal.dart';
 import 'texto_legal.dart';
+import 'widgets/capa_legal.dart';
+import 'widgets/partes_legais.dart';
 
-/// Um texto legal (`7-politica`), com ar de página de livro: o título em
-/// 34/800, o texto em 16,5 com linhas de 26 e margens de 24, sem caixas de
-/// cor, vistos, ícones nem imagens. Abre com o resumo e o índice; tocar num
-/// ponto desce até lá. Ao descer (`7-politica-a-ler`), o título passa para
-/// o topo. Abre-se com ou sem sessão (a criação da conta mostra-o por
-/// cima, sem perder o que já se escreveu).
+/// Um texto legal, o mesmo ecrã para os quatro e para os Créditos.
+///
+/// Em cima (`2-politica-capa`): a capa e, numa folha arredondada que sobe
+/// por cima dela, «O que mais importa» e o índice; tocar num ponto desce
+/// até lá em 300 ms. Mais abaixo (`3-politica-a-ler`): quando a capa sai
+/// do ecrã, o título passa para o topo, com a linha laranja de 3 que
+/// mostra quanto já se leu. Abre-se com ou sem sessão (a criação da conta
+/// mostra-o por cima, sem perder o que já se escreveu).
 class EcraDocumentoLegal extends ConsumerStatefulWidget {
   const EcraDocumentoLegal(this.texto, {super.key});
 
@@ -26,28 +32,61 @@ class EcraDocumentoLegal extends ConsumerStatefulWidget {
 
 class _EstadoDocumento extends ConsumerState<EcraDocumentoLegal> {
   final _deslizar = ScrollController();
+  final _capa = GlobalKey();
+  final _pontos = <GlobalKey>[];
 
-  /// O título já saiu de vista: aparece no topo.
+  /// A capa já saiu do ecrã: o título está no topo.
   var _tituloNoTopo = false;
 
-  /// Até onde se desce antes de o título passar para o topo.
-  static const _alturaTitulo = 96.0;
+  /// O topo de leitura: a linha da seta e a linha laranja.
+  static const _alturaBarra = 56.0;
+  static const _alturaLinha = 3.0;
 
-  final _seccoes = <GlobalKey>[];
+  /// Tocar num ponto do índice desce até lá neste tempo.
+  static const _irParaPonto = Duration(milliseconds: 300);
+
+  /// O espaço entre o topo de leitura e o ponto, depois de descer.
+  static const _folgaPonto = 12.0;
+
+  double get _alturaTopo =>
+      MediaQuery.paddingOf(context).top + _alturaBarra + _alturaLinha;
 
   @override
   void initState() {
     super.initState();
-    _deslizar.addListener(() {
-      final noTopo = _deslizar.offset > _alturaTitulo;
-      if (noTopo != _tituloNoTopo) setState(() => _tituloNoTopo = noTopo);
-    });
+    _deslizar.addListener(_aoDeslizar);
   }
 
   @override
   void dispose() {
     _deslizar.dispose();
     super.dispose();
+  }
+
+  void _aoDeslizar() {
+    final capa = _capa.currentContext?.size?.height;
+    if (capa == null) return;
+    final noTopo =
+        _deslizar.offset > capa - CapaLegal.sobreposicao - _alturaTopo;
+    if (noTopo != _tituloNoTopo) setState(() => _tituloNoTopo = noTopo);
+  }
+
+  /// Desce até ao ponto [i], que fica logo abaixo do topo de leitura.
+  void _irPara(int i) {
+    final ponto = _pontos[i].currentContext?.findRenderObject();
+    if (ponto == null || !_deslizar.hasClients) return;
+    final alvo =
+        (RenderAbstractViewport.of(ponto).getOffsetToReveal(ponto, 0).offset -
+                _alturaTopo -
+                _folgaPonto)
+            .clamp(0.0, _deslizar.position.maxScrollExtent);
+    if (context.semMovimento) {
+      _deslizar.jumpTo(alvo);
+    } else {
+      _deslizar
+          .animateTo(alvo, duration: _irParaPonto, curve: Curves.easeInOutCubic)
+          .ignore();
+    }
   }
 
   /// Um link dentro do texto: outro texto nosso abre aqui; «como apagar a
@@ -62,30 +101,36 @@ class _EstadoDocumento extends ConsumerState<EcraDocumentoLegal> {
     }
   }
 
+  // Sem sessão a Capa; com ela, o router leva ao Início.
+  void _voltar() => context.voltarOuIr(Rotas.capa);
+
   @override
   Widget build(BuildContext context) {
     final documento = ref.watch(textoLegalProvider(widget.texto));
+    return switch (documento) {
+      AsyncData(:final value) => _pagina(value),
+      AsyncError() => _simples(
+        ErroCarregar(
+          onTentar: () => ref.invalidate(textoLegalProvider(widget.texto)),
+        ),
+      ),
+      _ => _simples(const ACarregar()),
+    };
+  }
+
+  /// Enquanto o texto se lê, ou se não se leu: só a seta.
+  Widget _simples(Widget conteudo) {
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Topo(
-              titulo: _tituloNoTopo ? widget.texto.titulo : null,
-              // Sem sessão a Capa; com ela, o router leva ao Início.
-              onVoltar: () => context.voltarOuIr(Rotas.capa),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
+              child: Topo(onVoltar: _voltar),
             ),
-            Expanded(
-              child: switch (documento) {
-                AsyncData(:final value) => _pagina(value),
-                AsyncError() => ErroCarregar(
-                  onTentar: () =>
-                      ref.invalidate(textoLegalProvider(widget.texto)),
-                ),
-                _ => const ACarregar(),
-              },
-            ),
+            Expanded(child: conteudo),
           ],
         ),
       ),
@@ -93,151 +138,146 @@ class _EstadoDocumento extends ConsumerState<EcraDocumentoLegal> {
   }
 
   Widget _pagina(DocumentoLegal documento) {
-    while (_seccoes.length < documento.seccoes.length) {
-      _seccoes.add(GlobalKey());
+    while (_pontos.length < documento.pontos.length) {
+      _pontos.add(GlobalKey());
     }
-    return SingleChildScrollView(
-      controller: _deslizar,
-      padding: const EdgeInsets.fromLTRB(
-        Margem.ecra,
-        8,
-        Margem.ecra,
-        Margem.ecra * 2,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(documento.titulo, style: _Livro.titulo),
-          ),
-          if (documento.vigor.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(documento.vigor, style: _Livro.vigor),
-          ],
-          for (final paragrafo in documento.resumo) ...[
-            const SizedBox(height: 22),
-            _Paragrafo(paragrafo, _Livro.resumo, onLink: _abrirLink),
-          ],
-          if (documento.seccoes.isNotEmpty) ...[
-            const SizedBox(height: 26),
-            for (final (i, seccao) in documento.seccoes.indexed)
-              _LinhaIndice(
-                numero: i + 1,
-                titulo: seccao.titulo,
-                ultima: i == documento.seccoes.length - 1,
-                onTap: () => Scrollable.ensureVisible(
-                  _seccoes[i].currentContext!,
-                  duration: context.semMovimento
-                      ? Duration.zero
-                      : Movimento.transicao,
-                ),
-              ),
-          ],
-          for (final (i, seccao) in documento.seccoes.indexed) ...[
-            SizedBox(key: _seccoes[i], height: 34),
-            Semantics(
-              header: true,
-              child: Text('${i + 1}. ${seccao.titulo}', style: _Livro.parte),
-            ),
-            for (final paragrafo in seccao.paragrafos) ...[
-              const SizedBox(height: 12),
-              _Paragrafo(paragrafo, _Livro.texto, onLink: _abrirLink),
-            ],
-          ],
-          if (widget.texto == TextoLegal.creditos) ...[
-            const SizedBox(height: 34),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Botao.texto(
-                'Créditos das fotografias',
-                onTap: () => context.push(Rotas.creditos),
+    final letraCapa = CoresLegal.de(context).letra(documento.cor);
+    final iconesClaros = _tituloNoTopo
+        ? context.escuro
+        : letraCapa.computeLuminance() > 0.5;
+    final fundo = context.cores.fundo;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: iconesClaros
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: fundo,
+        body: Stack(
+          children: [
+            SingleChildScrollView(
+              controller: _deslizar,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  CapaLegal(
+                    key: _capa,
+                    titulo: widget.texto.titulo,
+                    documento: documento,
+                    onVoltar: _voltar,
+                  ),
+                  // A folha sobe por cima do fundo da capa.
+                  Transform.translate(
+                    offset: const Offset(0, -CapaLegal.sobreposicao),
+                    child: _folha(documento),
+                  ),
+                ],
               ),
             ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Botao.texto(
-                'Licenças de programas',
-                onTap: () => showLicensePage(
-                  context: context,
-                  applicationName: 'Dondza',
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: IgnorePointer(
+                ignoring: !_tituloNoTopo,
+                child: ExcludeSemantics(
+                  excluding: !_tituloNoTopo,
+                  child: AnimatedOpacity(
+                    opacity: _tituloNoTopo ? 1 : 0,
+                    duration: context.semMovimento
+                        ? Duration.zero
+                        : Movimento.tituloNoTopo,
+                    child: _BarraLeitura(
+                      titulo: widget.texto.titulo,
+                      deslizar: _deslizar,
+                      altura: _alturaBarra,
+                      alturaLinha: _alturaLinha,
+                      onVoltar: _voltar,
+                    ),
+                  ),
                 ),
               ),
             ),
+            // O texto esbate-se ao chegar ao fundo do ecrã.
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 40,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [fundo.withValues(alpha: 0), fundo],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
-        ],
+        ),
       ),
     );
   }
-}
 
-/// As medidas da página de livro.
-abstract final class _Livro {
-  static final titulo = Letra.tituloAba.copyWith(
-    fontSize: 34,
-    height: 1.1,
-    letterSpacing: -1.2,
-  );
-  static final vigor = Letra.corpo.copyWith(
-    fontSize: 16,
-    color: Cor.textoSecundario,
-  );
-  static final resumo = Letra.corpo.copyWith(
-    fontSize: 19,
-    height: 1.5,
-    color: Cor.texto,
-  );
-  static final parte = Letra.tituloAba.copyWith(
-    fontSize: 21,
-    height: 1.3,
-    letterSpacing: -0.4,
-  );
-
-  /// 16,5 com linhas de 26.
-  static final texto = Letra.corpo.copyWith(
-    fontSize: 16.5,
-    height: 26 / 16.5,
-    color: Cor.texto,
-  );
-}
-
-/// A seta e, ao descer, o título do texto, com um traço por baixo.
-class _Topo extends StatelessWidget {
-  const _Topo({required this.titulo, required this.onVoltar});
-
-  final String? titulo;
-  final VoidCallback onVoltar;
-
-  @override
-  Widget build(BuildContext context) {
-    final titulo = this.titulo;
+  /// A folha arredondada com o texto todo.
+  Widget _folha(DocumentoLegal documento) {
+    final numerado = documento.numerado;
     return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: titulo == null ? const Color(0x00000000) : Cor.linha,
-          ),
+        color: context.cores.fundo,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(CapaLegal.sobreposicao),
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          Margem.ecra - Topo.recuo,
-          4,
+        padding: EdgeInsets.fromLTRB(
           Margem.ecra,
-          4,
+          28,
+          Margem.ecra,
+          56 + MediaQuery.paddingOf(context).bottom,
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            BotaoIcone(icone: Icones.voltar, rotulo: 'Voltar', onTap: onVoltar),
-            if (titulo != null) ...[
-              const SizedBox(width: 6),
-              Expanded(
-                child: ExcludeSemantics(
-                  child: Text(
-                    titulo,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Letra.titulo.copyWith(fontSize: 19),
+            if (documento.importa.isNotEmpty) ...[
+              ImportaLegal(documento.importa),
+              const SizedBox(height: 28),
+            ],
+            if (numerado)
+              IndiceLegal(
+                titulos: [for (final p in documento.pontos) p.titulo],
+                onIr: _irPara,
+              ),
+            for (final (i, ponto) in documento.pontos.indexed)
+              Padding(
+                padding: EdgeInsets.only(
+                  top: numerado ? 44 : (i == 0 ? 0 : 34),
+                ),
+                child: PontoLegalVista(
+                  key: _pontos[i],
+                  ponto: ponto,
+                  numero: numerado ? i + 1 : null,
+                  onLink: _abrirLink,
+                ),
+              ),
+            if (widget.texto == TextoLegal.creditos) ...[
+              const SizedBox(height: 24),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Botao.texto(
+                  'Créditos das fotografias',
+                  onTap: () => context.push(Rotas.creditos),
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Botao.texto(
+                  'Licenças de programas',
+                  onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: 'Dondza',
                   ),
                 ),
               ),
@@ -249,105 +289,86 @@ class _Topo extends StatelessWidget {
   }
 }
 
-/// Uma linha do índice: o número e o título, com um traço fino por baixo.
-class _LinhaIndice extends StatelessWidget {
-  const _LinhaIndice({
-    required this.numero,
+/// O topo de leitura (`3-politica-a-ler`): a seta, o título e, por baixo,
+/// a linha laranja de 3 que mostra quanto já se leu.
+class _BarraLeitura extends StatelessWidget {
+  const _BarraLeitura({
     required this.titulo,
-    required this.ultima,
-    required this.onTap,
+    required this.deslizar,
+    required this.altura,
+    required this.alturaLinha,
+    required this.onVoltar,
   });
 
-  final int numero;
   final String titulo;
-  final bool ultima;
-  final VoidCallback onTap;
+  final ScrollController deslizar;
+  final double altura;
+  final double alturaLinha;
+  final VoidCallback onVoltar;
 
   @override
   Widget build(BuildContext context) {
-    return Tocavel(
-      onTap: onTap,
-      rotulo: 'Ir para $numero, $titulo',
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 56),
-        decoration: BoxDecoration(
-          border: ultima
-              ? null
-              : const Border(bottom: BorderSide(color: Cor.linha)),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 40,
-              child: Text(
-                '$numero',
-                style: _Livro.texto.copyWith(color: Cor.textoSecundario),
+    return ColoredBox(
+      color: context.cores.fundo,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: MediaQuery.paddingOf(context).top),
+          SizedBox(
+            height: altura,
+            child: Padding(
+              padding: const EdgeInsets.only(left: Margem.ecra - Topo.recuo),
+              child: Row(
+                children: [
+                  BotaoIcone(
+                    icone: Icones.voltar,
+                    rotulo: 'Voltar',
+                    onTap: onVoltar,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      titulo,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.letra.titulo.copyWith(fontSize: 17),
+                    ),
+                  ),
+                  const SizedBox(width: Margem.ecra),
+                ],
               ),
             ),
-            Expanded(
-              child: Text(titulo, style: _Livro.texto.copyWith(fontSize: 18)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Um parágrafo, com os links a verde e sublinhados (tocar abre-os).
-class _Paragrafo extends StatefulWidget {
-  const _Paragrafo(this.paragrafo, this.estilo, {required this.onLink});
-
-  final Paragrafo paragrafo;
-  final TextStyle estilo;
-  final ValueChanged<String> onLink;
-
-  @override
-  State<_Paragrafo> createState() => _EstadoParagrafo();
-}
-
-class _EstadoParagrafo extends State<_Paragrafo> {
-  /// Um reconhecedor por link, criado uma vez e largado no fim.
-  late final _toques = <TapGestureRecognizer?>[
-    for (final pedaco in widget.paragrafo)
-      switch (pedaco.link) {
-        final link? =>
-          TapGestureRecognizer()..onTap = () => widget.onLink(link),
-        null => null,
-      },
-  ];
-
-  @override
-  void dispose() {
-    for (final toque in _toques) {
-      toque?.dispose();
-    }
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Text.rich(
-      TextSpan(
-        style: widget.estilo,
-        children: [
-          for (final (i, pedaco) in widget.paragrafo.indexed)
-            TextSpan(
-              text: pedaco.texto,
-              recognizer: _toques[i],
-              style: switch (pedaco) {
-                Pedaco(link: _?) => const TextStyle(
-                  color: Cor.verdeEscuro,
-                  decoration: TextDecoration.underline,
+          ),
+          SizedBox(
+            height: alturaLinha,
+            child: ColoredBox(
+              color: CoresLegal.de(context).linha,
+              child: ListenableBuilder(
+                listenable: deslizar,
+                builder: (context, _) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: _lido(deslizar),
+                    heightFactor: 1,
+                    child: const ColoredBox(color: CoresLegal.progresso),
+                  ),
                 ),
-                Pedaco(negrito: true) => const TextStyle(
-                  fontWeight: FontWeight.w700,
-                ),
-                _ => null,
-              },
+              ),
             ),
+          ),
         ],
       ),
     );
+  }
+
+  /// Quanto já se leu, de 0 a 1.
+  static double _lido(ScrollController deslizar) {
+    if (!deslizar.hasClients) return 0;
+    final posicao = deslizar.position;
+    if (!posicao.hasContentDimensions || posicao.maxScrollExtent <= 0) {
+      return 0;
+    }
+    return (posicao.pixels / posicao.maxScrollExtent).clamp(0.0, 1.0);
   }
 }

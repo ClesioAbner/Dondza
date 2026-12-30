@@ -19,7 +19,7 @@ import '../support/captura.dart';
 import '../support/dados_perfil.dart';
 import '../support/sessao.dart';
 
-/// Privacidade e termos (`7-privacidade-e-termos`): os textos para ler, a
+/// Privacidade e termos (`1-privacidade-e-termos`): os quatro textos, a
 /// IA dos documentos, as pessoas bloqueadas, a cópia dos dados, apagar a
 /// conta e os créditos, com a versão da app em baixo.
 void main() {
@@ -66,24 +66,25 @@ void main() {
   Future<void> tocarTexto(WidgetTester tester, String texto) =>
       tocar(tester, find.text(texto));
 
-  testWidgets('três grupos e a versão verdadeira em baixo', (tester) async {
+  testWidgets('quatro cartões, os teus dados e a versão verdadeira', (
+    tester,
+  ) async {
     await abrir(tester);
     for (final texto in [
       'Privacidade e termos',
-      'Para ler',
       'Política de privacidade',
       'Termos de uso',
-      'Regras para jogar com os outros',
-      'Para o encarregado de educação',
+      'Jogar com os outros',
+      'Para o encarregado',
       'Os teus dados',
       'Ler documentos com IA',
       'Podes desligar quando quiseres',
       'Pessoas bloqueadas',
       'Pedir uma cópia dos meus dados',
       'Apagar a conta',
-      'Sobre',
-      'Créditos e licenças',
-      'Dondza, versão 1.0.0',
+      'Créditos',
+      'Fotografias e licenças',
+      'Versão 1.0.0',
     ]) {
       expect(find.text(texto), findsOneWidget, reason: texto);
     }
@@ -93,12 +94,12 @@ void main() {
 
   testWidgets('sem saber a versão, não inventa uma', (tester) async {
     await abrir(tester, Rotas.privacidade, null);
-    expect(find.textContaining('versão'), findsNothing);
+    expect(find.textContaining('Versão'), findsNothing);
   });
 
-  testWidgets('«Para ler» abre o texto no ecrã de livro', (tester) async {
+  testWidgets('cada cartão abre o seu texto', (tester) async {
     await abrir(tester);
-    await tocarTexto(tester, 'Regras para jogar com os outros');
+    await tocarTexto(tester, 'Jogar com os outros');
     await settleImages(tester);
     expect(find.byType(EcraDocumentoLegal), findsOneWidget);
   });
@@ -169,7 +170,7 @@ void main() {
     expect(email.texto, contains(ayrton.email));
   });
 
-  testWidgets('«Apagar a conta» e «Créditos e licenças»', (tester) async {
+  testWidgets('«Apagar a conta» e «Créditos»', (tester) async {
     await abrir(tester);
     await tocarTexto(tester, 'Apagar a conta');
     await settleImages(tester);
@@ -177,7 +178,7 @@ void main() {
     await tocarTexto(tester, 'Ficar com a conta');
     await settleImages(tester);
 
-    await tocarTexto(tester, 'Créditos e licenças');
+    await tocarTexto(tester, 'Créditos');
     await settleImages(tester);
     expect(find.byType(EcraDocumentoLegal), findsOneWidget);
     await tester.scrollUntilVisible(

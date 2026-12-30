@@ -53,7 +53,7 @@ class CartaoLugar extends StatelessWidget {
                   lugar.nome,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.tituloAba.copyWith(
+                  style: context.letra.tituloAba.copyWith(
                     fontSize: 20,
                     height: 1.1,
                     color: CorExtra.branco,
@@ -63,7 +63,9 @@ class CartaoLugar extends StatelessWidget {
                   lugar.onde,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.corpo.copyWith(color: CorExtra.brancoSuave),
+                  style: context.letra.corpo.copyWith(
+                    color: CorExtra.brancoSuave,
+                  ),
                 ),
               ],
             ),
@@ -111,7 +113,10 @@ class SeloASeguir extends StatelessWidget {
       ),
       child: Text(
         'A seguir',
-        style: Letra.botao.copyWith(fontSize: 14, color: Cor.texto),
+        style: context.letra.botao.copyWith(
+          fontSize: 14,
+          color: context.cores.texto,
+        ),
       ),
     );
   }

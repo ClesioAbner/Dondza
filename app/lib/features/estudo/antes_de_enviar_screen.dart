@@ -10,21 +10,21 @@ import '../../design/design.dart';
 class EcraAntesDeEnviar extends StatelessWidget {
   const EcraAntesDeEnviar({super.key});
 
-  static const _titulo = TextStyle(
+  static TextStyle _titulo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 34,
     fontWeight: FontWeight.w800,
     height: 1.1,
     letterSpacing: -1.2,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
-  static const _texto = TextStyle(
+  static TextStyle _texto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 19,
     fontWeight: FontWeight.w400,
     height: 1.45,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -36,25 +36,25 @@ class EcraAntesDeEnviar extends StatelessWidget {
         const SizedBox(height: 12),
         Semantics(
           header: true,
-          child: const Text('Quem lê o teu documento', style: _titulo),
+          child: Text('Quem lê o teu documento', style: _titulo(context)),
         ),
         const SizedBox(height: 16),
-        const Text(
+        Text(
           // Pedido do utilizador: sem o nome do serviço de IA.
           'As perguntas são feitas por uma inteligência artificial.',
-          style: _texto,
+          style: _texto(context),
         ),
         const SizedBox(height: 14),
-        const Text(
+        Text(
           'Mandamos só o ficheiro que escolheres. O teu nome e o teu número '
           'nunca vão.',
-          style: _texto,
+          style: _texto(context),
         ),
         const SizedBox(height: 14),
-        const Text(
+        Text(
           'Quando apagares o documento, apagamos também o ficheiro no '
           'servidor.',
-          style: _texto,
+          style: _texto(context),
         ),
         const SizedBox(height: 8),
         Align(

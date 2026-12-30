@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -42,7 +42,7 @@ class BotaoEscolha extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
-          color: escolhido ? Cor.verde : CorExtra.branco,
+          color: escolhido ? Cor.verde : context.cores.cartao,
           borderRadius: BorderRadius.circular(
             _pequeno ? Raio.botaoCartao : Raio.campo,
           ),
@@ -50,9 +50,9 @@ class BotaoEscolha extends StatelessWidget {
         child: Text(
           texto,
           textAlign: TextAlign.center,
-          style: Letra.seccao.copyWith(
+          style: context.letra.seccao.copyWith(
             fontSize: _pequeno ? 14 : null,
-            color: escolhido ? CorExtra.branco : Cor.texto,
+            color: escolhido ? CorExtra.branco : context.cores.texto,
           ),
         ),
       ),
@@ -88,7 +88,9 @@ class LinhaEscolhas<T> extends StatelessWidget {
           header: true,
           child: Text(
             titulo,
-            style: Letra.contador.copyWith(color: Cor.textoSecundario),
+            style: context.letra.contador.copyWith(
+              color: context.cores.textoSecundario,
+            ),
           ),
         ),
         const SizedBox(height: 10),

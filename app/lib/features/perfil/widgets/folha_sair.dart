@@ -22,7 +22,7 @@ Future<bool?> abrirFolhaSair(BuildContext context, FormaEntrada? entrada) {
       children: [
         Text(
           'O teu progresso fica guardado na tua conta. $voltar',
-          style: Letra.apoio,
+          style: context.letra.apoio,
         ),
         const SizedBox(height: 20),
         Botao('Terminar sessão', onTap: () => Navigator.of(context).pop(true)),

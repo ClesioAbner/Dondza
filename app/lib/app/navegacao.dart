@@ -2,7 +2,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/nivel_trilha.dart';
+import '../design/design.dart' show Aba;
 import '../features/abas/estrutura_abas.dart';
+import '../features/abas/rolagem_abas.dart';
 import '../features/aprender/experimenta_screen.dart';
 import '../features/aprender/percebe_screen.dart';
 import '../features/bandeiras/bandeiras_screen.dart';
@@ -405,32 +407,26 @@ List<RouteBase> _jogar() => [
   _fade(Rotas.classificacao, const EcraClassificacao()),
 ];
 
-/// As 5 abas do fluxo novo (Início, Estudar, Jogar, Progresso, Perfil),
-/// cada uma com a sua pilha.
+/// Os 5 separadores, pela ordem de [Aba] (Início, Estudar, Progresso, Perfil
+/// e, à parte no menu, Jogar), cada um com a sua pilha e a sua lista.
 StatefulShellRoute _abas() {
   return StatefulShellRoute.indexedStack(
     builder: (_, _, navegacao) => EstruturaAbas(navegacao: navegacao),
     branches: [
-      _abaInicio(),
-      StatefulShellBranch(
-        routes: [_instant(Rotas.estudar, const EcraEstudar())],
-      ),
-      _abaJogar(),
-      StatefulShellBranch(
-        routes: [_instant(Rotas.progresso, const EcraProgresso())],
-      ),
-      StatefulShellBranch(routes: [_instant(Rotas.perfil, const EcraPerfil())]),
+      _aba(Aba.inicio, Rotas.inicio, const EcraInicio()),
+      _aba(Aba.estudar, Rotas.estudar, const EcraEstudar()),
+      _aba(Aba.progresso, Rotas.progresso, const EcraProgresso()),
+      _aba(Aba.perfil, Rotas.perfil, const EcraPerfil()),
+      _aba(Aba.jogar, Rotas.jogar, const EcraJogar()),
     ],
   );
 }
 
-/// Aba Início: a Home.
-StatefulShellBranch _abaInicio() =>
-    StatefulShellBranch(routes: [_instant(Rotas.inicio, const EcraInicio())]);
-
-/// Aba Jogar: Jogar, JogarVazio e JogarOk.
-StatefulShellBranch _abaJogar() =>
-    StatefulShellBranch(routes: [_instant(Rotas.jogar, const EcraJogar())]);
+/// Um separador: o ecrã com a lista do separador ([RolagemDaAba]).
+StatefulShellBranch _aba(Aba aba, String caminho, Widget ecra) =>
+    StatefulShellBranch(
+      routes: [_instant(caminho, RolagemDaAba(aba: aba, child: ecra))],
+    );
 
 GoRoute _fade(String path, Widget screen) =>
     GoRoute(path: path, pageBuilder: (_, state) => paginaSuave(state, screen));

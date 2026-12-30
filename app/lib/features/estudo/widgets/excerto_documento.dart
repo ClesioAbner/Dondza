@@ -11,20 +11,20 @@ class ExcertoDoDocumento extends StatelessWidget {
 
   final ExcertoDocumento excerto;
 
-  static const _titulo = TextStyle(
+  static TextStyle _titulo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 14,
     fontWeight: FontWeight.w800,
     height: Letra.alturaNormal,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
-  static const _texto = TextStyle(
+  static TextStyle _texto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 15.5,
     fontWeight: FontWeight.w400,
     height: 1.55,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -32,18 +32,18 @@ class ExcertoDoDocumento extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(excerto.titulo, style: _titulo),
+        Text(excerto.titulo, style: _titulo(context)),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
           decoration: BoxDecoration(
-            color: CorExtra.branco,
+            color: context.cores.cartao,
             borderRadius: BorderRadius.circular(6),
             boxShadow: Sombra.suave,
           ),
           child: Text.rich(
             TextSpan(children: partesSublinhadas(excerto)),
-            style: _texto,
+            style: _texto(context),
           ),
         ),
       ],

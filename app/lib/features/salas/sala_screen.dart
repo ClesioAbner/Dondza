@@ -138,7 +138,7 @@ class _EstadoSala extends ConsumerState<EcraSala> {
       _ => 'Sala',
     };
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -263,11 +263,11 @@ class _Cabeca extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final anfitriao = sala.souAnfitriao;
-    final cinzento = Letra.corpo.copyWith(
+    final cinzento = context.letra.corpo.copyWith(
       fontSize: 17,
-      color: Cor.textoSecundario,
+      color: context.cores.textoSecundario,
     );
-    final seccao = Letra.titulo.copyWith(fontSize: 22);
+    final seccao = context.letra.titulo.copyWith(fontSize: 22);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -286,10 +286,10 @@ class _Cabeca extends StatelessWidget {
                       widthFactor: 1,
                       child: Text(
                         'Mudar',
-                        style: Letra.botao.copyWith(
+                        style: context.letra.botao.copyWith(
                           fontSize: 17,
                           fontWeight: FontWeight.w800,
-                          color: Cor.verde,
+                          color: context.cores.verde,
                         ),
                       ),
                     ),
@@ -358,7 +358,10 @@ class _AEspera extends StatelessWidget {
         child: Text(
           'À espera que $anfitriao comece',
           textAlign: TextAlign.center,
-          style: Letra.corpo.copyWith(fontSize: 17, color: Cor.textoSecundario),
+          style: context.letra.corpo.copyWith(
+            fontSize: 17,
+            color: context.cores.textoSecundario,
+          ),
         ),
       ),
     );

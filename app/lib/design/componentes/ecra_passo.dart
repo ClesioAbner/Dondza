@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import '../movimento.dart';
 import 'topo.dart';
@@ -20,7 +19,7 @@ class EcraPasso extends StatelessWidget {
     required this.filhos,
     this.titulo,
     this.rodape,
-    this.fundo = Cor.fundo,
+    this.fundo,
     this.iconeTopo,
     this.rotuloTopo = 'Voltar',
     this.direitaTopo,
@@ -36,7 +35,7 @@ class EcraPasso extends StatelessWidget {
 
   /// O botão de baixo.
   final Widget? rodape;
-  final Color fundo;
+  final Color? fundo;
   final String? iconeTopo;
   final String rotuloTopo;
   final Widget? direitaTopo;
@@ -46,6 +45,7 @@ class EcraPasso extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fundo = this.fundo ?? context.cores.fundo;
     final onVoltar = this.onVoltar;
     final rodape = this.rodape;
     return Scaffold(
@@ -101,7 +101,7 @@ class TituloEcra extends StatelessWidget {
       header: true,
       child: Text(
         texto,
-        style: Letra.pergunta,
+        style: context.letra.pergunta,
         textAlign: centrado ? TextAlign.center : TextAlign.start,
       ),
     ).entrar(context);
@@ -122,7 +122,7 @@ class SubtituloEcra extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       texto,
-      style: Letra.corpo,
+      style: context.letra.corpo,
       textAlign: centrado ? TextAlign.center : TextAlign.start,
     ).entrar(context, atraso: _atraso);
   }

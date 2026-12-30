@@ -33,7 +33,7 @@ class EcraFimDuelo extends ConsumerWidget {
         if (!saiu) voltar();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

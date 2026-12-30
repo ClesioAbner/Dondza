@@ -61,7 +61,7 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
         child: value.contraDondo ? _batalha(value) : _sozinho(value),
       ),
       AsyncError() => Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           child: ErroCarregar(
             onTentar: () =>
@@ -69,9 +69,9 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
           ),
         ),
       ),
-      _ => const Scaffold(
-        backgroundColor: Cor.fundo,
-        body: SafeArea(child: ACarregar()),
+      _ => Scaffold(
+        backgroundColor: context.cores.fundo,
+        body: const SafeArea(child: ACarregar()),
       ),
     };
   }
@@ -81,7 +81,7 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
     final atual = jogo.atual;
     final pergunta = atual.pergunta;
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -112,7 +112,7 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
                   key: ValueKey(pergunta.id),
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('Bandeiras', style: _Estilos.contexto),
+                    Text('Bandeiras', style: _Estilos.contexto(context)),
                     const SizedBox(height: 2),
                     TituloBandeira(pergunta),
                     const SizedBox(height: 24),
@@ -150,7 +150,7 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
     final pergunta = jogo.atual.pergunta;
     final dondo = jogo.escolhaDondo;
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -180,7 +180,7 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
                   children: [
                     Text(
                       'Bandeira ${jogo.indice + 1} de ${jogo.total}',
-                      style: _Estilos.contexto,
+                      style: _Estilos.contexto(context),
                     ),
                     const SizedBox(height: 4),
                     TituloBandeira(pergunta),
@@ -210,11 +210,11 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
                               ? 'O tempo acabou.'
                               : 'À espera do Dondo...',
                           textAlign: TextAlign.center,
-                          style: Letra.corpo.copyWith(
+                          style: context.letra.corpo.copyWith(
                             fontSize: 18,
                             color: jogo.esgotada
                                 ? Cor.perigo
-                                : Cor.textoSecundario,
+                                : context.cores.textoSecundario,
                           ),
                         ),
                       ),
@@ -279,12 +279,12 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
 }
 
 abstract final class _Estilos {
-  static const contexto = TextStyle(
+  static TextStyle contexto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: Letra.alturaNormal,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 }
 

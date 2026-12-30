@@ -89,7 +89,7 @@ class _Conteudo extends ConsumerWidget {
                         header: true,
                         child: Text(
                           'Notas do mês',
-                          style: Letra.titulo.copyWith(fontSize: 20),
+                          style: context.letra.titulo.copyWith(fontSize: 20),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -107,8 +107,7 @@ class _Conteudo extends ConsumerWidget {
                       Ligacao(
                         icone: Icones.ajustes,
                         titulo: 'Definições',
-                        // O grupo «Tema» fica escondido até haver modo escuro.
-                        detalhe: 'Lembretes e conta',
+                        detalhe: 'Tema, lembretes e conta',
                         onTap: () => context.push(Rotas.definicoes),
                       ),
                       Ligacao(
@@ -127,6 +126,8 @@ class _Conteudo extends ConsumerWidget {
                 ),
               ),
             ),
+            // O cartão sobe [_sobreposicao]: já deixa esse espaço em baixo.
+            SizedBox(height: MenuDondza.espacoFim(context) - _sobreposicao),
           ],
         ),
       ),
@@ -152,7 +153,7 @@ class _Topo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final branco = Letra.tituloAba.copyWith(color: CorExtra.branco);
+    final branco = context.letra.tituloAba.copyWith(color: CorExtra.branco);
     return Container(
       padding: EdgeInsets.only(bottom: fundo),
       decoration: const BoxDecoration(
@@ -200,7 +201,7 @@ class _Topo extends StatelessWidget {
                           widthFactor: 1,
                           child: Text(
                             'Editar',
-                            style: Letra.botao.copyWith(
+                            style: context.letra.botao.copyWith(
                               fontSize: 17,
                               color: CorExtra.branco,
                             ),
@@ -248,7 +249,7 @@ class _Topo extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             detalhe,
-                            style: Letra.corpo.copyWith(
+                            style: context.letra.corpo.copyWith(
                               fontSize: 16,
                               height: 1.35,
                               color: CorExtra.verdeClaro,

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
 import '../letra.dart';
 import 'topo.dart';
@@ -40,20 +41,21 @@ class TopoMarra extends StatelessWidget {
   static const _marca = 7.0;
   static const _entreMarcas = 4.0;
 
-  static const _contador = TextStyle(
+  static TextStyle _contador(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 16,
     fontWeight: FontWeight.w800,
     height: Letra.alturaNormal,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
-  static Color _cor(MarcaPergunta marca) => switch (marca) {
-    MarcaPergunta.certa => Cor.verde,
-    MarcaPergunta.errada => Cor.perigo,
-    MarcaPergunta.actual => Cor.laranja,
-    MarcaPergunta.porFazer => Cor.linha,
-  };
+  static Color _cor(BuildContext context, MarcaPergunta marca) =>
+      switch (marca) {
+        MarcaPergunta.certa => Cor.verde,
+        MarcaPergunta.errada => Cor.perigo,
+        MarcaPergunta.actual => Cor.laranja,
+        MarcaPergunta.porFazer => context.cores.linha,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +80,7 @@ class TopoMarra extends StatelessWidget {
                         child: Container(
                           height: _marca,
                           decoration: BoxDecoration(
-                            color: _cor(marca),
+                            color: _cor(context, marca),
                             borderRadius: BorderRadius.circular(_marca / 2),
                           ),
                         ),
@@ -91,7 +93,10 @@ class TopoMarra extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           ExcludeSemantics(
-            child: Text('$numero de ${marcas.length}', style: _contador),
+            child: Text(
+              '$numero de ${marcas.length}',
+              style: _contador(context),
+            ),
           ),
         ],
       ),

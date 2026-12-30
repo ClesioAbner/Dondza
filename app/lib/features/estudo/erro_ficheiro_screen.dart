@@ -26,13 +26,13 @@ class EcraErroFicheiro extends ConsumerWidget {
   final String? nome;
   final int? paginas;
 
-  static const _titulo = TextStyle(
+  static TextStyle _titulo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 35,
     fontWeight: FontWeight.w800,
     height: 1.08,
     letterSpacing: -1.4,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -62,15 +62,18 @@ class EcraErroFicheiro extends ConsumerWidget {
         const SizedBox(height: 24),
         Semantics(
           header: true,
-          child: const Text('Não consegui ler este ficheiro.', style: _titulo),
+          child: Text(
+            'Não consegui ler este ficheiro.',
+            style: _titulo(context),
+          ),
         ),
         const SizedBox(height: 12),
         Text(
           problema.texto,
-          style: Letra.corpo.copyWith(
+          style: context.letra.corpo.copyWith(
             fontSize: 17,
             height: 1.45,
-            color: Cor.textoSecundario,
+            color: context.cores.textoSecundario,
           ),
         ),
         const Spacer(flex: 2),
@@ -110,17 +113,17 @@ class _Ficheiro extends StatelessWidget {
             children: [
               Text(
                 tituloDoFicheiro(nome),
-                style: Letra.botao.copyWith(
+                style: context.letra.botao.copyWith(
                   fontSize: 16.5,
                   fontWeight: FontWeight.w800,
-                  color: Cor.texto,
+                  color: context.cores.texto,
                 ),
               ),
               Text(
                 detalhe,
-                style: Letra.apoio.copyWith(
+                style: context.letra.apoio.copyWith(
                   fontSize: 14,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
             ],

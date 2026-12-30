@@ -69,26 +69,26 @@ class _EstadoPainelResposta extends State<PainelResposta> {
     final ronda = widget.ronda;
     final correcao = ronda.correcao;
     final reaccao = switch (correcao) {
-      null when _demorou => const _Reaccao(
+      null when _demorou => _Reaccao(
         mascote: 'masc_pensa.png',
         titulo: 'Pensa com calma.',
         detalhe: 'Lê a pergunta outra vez e escolhe uma opção.',
-        fundo: Cor.superficie,
-        cor: Cor.texto,
+        fundo: context.cores.superficie,
+        cor: context.cores.texto,
       ),
       null => null,
-      _ when correcao.certa => const _Reaccao(
+      _ when correcao.certa => _Reaccao(
         mascote: 'masc_boa.png',
         titulo: 'Certo!',
-        fundo: CorExtra.verdeCerto,
-        cor: Cor.verdeEscuro,
+        fundo: context.cores.verdeCerto,
+        cor: context.cores.verdeEscuro,
       ),
       _ => _Reaccao(
         mascote: 'masc_ups.png',
         titulo: 'A certa é: ${ronda.atual.opcoes[correcao.indiceCerto]}',
         detalhe: correcao.explicacao,
-        fundo: CorExtra.laranjaFundo,
-        cor: CorExtra.laranjaTexto,
+        fundo: context.cores.laranjaFundo,
+        cor: context.cores.laranjaTexto,
       ),
     };
     // Vazio, ocupa o mesmo que a linha de correcção (as capturas não mudam).
@@ -148,15 +148,18 @@ class _Reaccao extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(titulo, style: Letra.seccao.copyWith(color: cor)),
+                    Text(
+                      titulo,
+                      style: context.letra.seccao.copyWith(color: cor),
+                    ),
                     if (detalhe != null) ...[
                       const SizedBox(height: 4),
                       Text(
                         detalhe,
-                        style: Letra.apoio.copyWith(
+                        style: context.letra.apoio.copyWith(
                           fontSize: 14,
                           height: 1.35,
-                          color: Cor.texto,
+                          color: context.cores.texto,
                         ),
                       ),
                     ],

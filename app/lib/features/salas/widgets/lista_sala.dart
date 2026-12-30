@@ -50,7 +50,7 @@ class ListaSala extends StatelessWidget {
             chave: 'faltam',
             titulo: faltam == 1 ? 'Falta 1 pessoa' : 'Faltam $faltam pessoas',
             icone: const _LugarVazio(_avatar),
-            cor: Cor.textoSecundario,
+            cor: context.cores.textoSecundario,
             onTap: null,
           ),
       ],
@@ -66,19 +66,25 @@ class _LugarVazio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(size: Size.square(tamanho), painter: const _Tracejado());
+    return CustomPaint(
+      size: Size.square(tamanho),
+      painter: _Tracejado(cores: context.cores),
+    );
   }
 }
 
 class _Tracejado extends CustomPainter {
-  const _Tracejado();
+  const _Tracejado({required this.cores});
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   static const _tracos = 12;
 
   @override
   void paint(Canvas canvas, Size size) {
     final pincel = Paint()
-      ..color = CorExtra.contorno
+      ..color = cores.contorno
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
@@ -90,5 +96,5 @@ class _Tracejado extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Tracejado antigo) => false;
+  bool shouldRepaint(_Tracejado antigo) => antigo.cores != cores;
 }

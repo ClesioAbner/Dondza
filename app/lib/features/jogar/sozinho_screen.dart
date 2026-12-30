@@ -30,7 +30,7 @@ class _EstadoSozinho extends ConsumerState<EcraSozinho> {
   Widget build(BuildContext context) {
     final opcoes = ref.watch(opcoesSozinhoProvider);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -92,12 +92,12 @@ class _Escolhas extends StatelessWidget {
   final ValueChanged<int> onQuantidade;
   final VoidCallback onComecar;
 
-  static const _cinzento = TextStyle(
+  static TextStyle _cinzento(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: 1.35,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
   @override
@@ -117,11 +117,11 @@ class _Escolhas extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     'Só com perguntas dos\npassos que já passaste.',
-                    style: _cinzento,
+                    style: _cinzento(context),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -140,12 +140,12 @@ class _Escolhas extends StatelessWidget {
                   onEscolher: onEscolher,
                 ),
                 const SizedBox(height: 16),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     'As outras disciplinas aparecem aqui\nquando passares '
                     'o primeiro passo.',
-                    style: _cinzento,
+                    style: _cinzento(context),
                   ),
                 ),
                 const SizedBox(height: 32),
@@ -155,7 +155,7 @@ class _Escolhas extends StatelessWidget {
                     header: true,
                     child: Text(
                       'Quantas perguntas',
-                      style: Letra.titulo.copyWith(fontSize: 22),
+                      style: context.letra.titulo.copyWith(fontSize: 22),
                     ),
                   ),
                 ),
@@ -217,9 +217,9 @@ class _SemPassos extends StatelessWidget {
                         'Aqui treinas o que já aprendeste. Escolhe uma '
                         'disciplina e começa pelo passo 1.',
                         textAlign: TextAlign.center,
-                        style: Letra.corpo.copyWith(
+                        style: context.letra.corpo.copyWith(
                           fontSize: 17,
-                          color: Cor.textoSecundario,
+                          color: context.cores.textoSecundario,
                         ),
                       ),
                       const Spacer(flex: 2),

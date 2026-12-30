@@ -84,7 +84,7 @@ class _Simples extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(child: child),
     );
   }
@@ -143,7 +143,7 @@ class _EstadoPergunta extends ConsumerState<_Pergunta> {
     final comDica = _comDica.contains(pergunta.id);
 
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         bottom: !sessao.verificada,
         child: Column(
@@ -256,7 +256,7 @@ class _Tracos extends StatelessWidget {
                   color: switch (i) {
                     _ when i < atual || (i == atual && verificada) => Cor.verde,
                     _ when i == atual => Cor.laranja,
-                    _ => Cor.linha,
+                    _ => context.cores.linha,
                   },
                   borderRadius: BorderRadius.circular(Raio.pilula),
                 ),

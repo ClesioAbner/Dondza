@@ -98,19 +98,19 @@ class _Jogador extends StatelessWidget {
         if (pontos case final pontos?)
           Text(
             '$pontos',
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: Letra.familia,
               fontSize: 24,
               fontWeight: FontWeight.w800,
               height: 1.05,
-              color: Cor.texto,
+              color: context.cores.texto,
             ),
           ),
         Text(
           nome,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: Letra.corpo.copyWith(fontSize: 15, height: 1.2),
+          style: context.letra.corpo.copyWith(fontSize: 15, height: 1.2),
         ),
       ],
     );

@@ -67,10 +67,10 @@ class _EstadoPaginaALer extends State<PaginaALer>
         primeira != null &&
         primeira.length <= PaginaALer.tamanhoTitulo &&
         !primeira.endsWith('.');
-    final texto = Letra.corpo.copyWith(
+    final texto = context.letra.corpo.copyWith(
       fontSize: 15,
       height: 1.45,
-      color: Cor.texto,
+      color: context.cores.texto,
     );
 
     return ExcludeSemantics(
@@ -78,9 +78,9 @@ class _EstadoPaginaALer extends State<PaginaALer>
         width: _largura,
         height: altura,
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.cartao),
-          border: Border.all(color: Cor.linha),
+          border: Border.all(color: context.cores.linha),
           boxShadow: Sombra.flutuante,
         ),
         child: ClipRRect(
@@ -99,7 +99,7 @@ class _EstadoPaginaALer extends State<PaginaALer>
                         child: i == 0 && temTitulo
                             ? Text(
                                 linha,
-                                style: Letra.titulo.copyWith(
+                                style: context.letra.titulo.copyWith(
                                   fontSize: 22,
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: -0.8,

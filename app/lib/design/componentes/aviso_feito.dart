@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 
 /// O aviso escuro de uma coisa feita («Treino guardado: +20 XP», JogarOk):
 /// 52 de altura, cantos de 16, o visto verde-claro e o texto branco ao
@@ -26,7 +26,10 @@ class AvisoFeito extends StatelessWidget {
         constraints: BoxConstraints(minHeight: visto ? 52 : 42),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: Cor.texto,
+          color: // No escuro, o verde da noite: a cor do texto seria clara.
+          context.escuro
+              ? CorExtra.verdeNoite
+              : context.cores.texto,
           borderRadius: BorderRadius.circular(visto ? 16 : 12),
         ),
         child: Row(
@@ -45,7 +48,7 @@ class AvisoFeito extends StatelessWidget {
               child: Text(
                 texto,
                 textAlign: TextAlign.center,
-                style: Letra.botao.copyWith(
+                style: context.letra.botao.copyWith(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: CorExtra.branco,

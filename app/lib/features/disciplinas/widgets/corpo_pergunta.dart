@@ -30,11 +30,8 @@ class CorpoPergunta extends StatelessWidget {
 
   /// `font-size: 23px; line-height: 1.25; font-weight: 800;
   /// letter-spacing: -.02em`.
-  static final estilo = Letra.pergunta.copyWith(
-    fontSize: 23,
-    height: 1.25,
-    letterSpacing: -0.46,
-  );
+  static TextStyle estilo(BuildContext context) => context.letra.pergunta
+      .copyWith(fontSize: 23, height: 1.25, letterSpacing: -0.46);
 
   @override
   Widget build(BuildContext context) {
@@ -49,12 +46,12 @@ class CorpoPergunta extends StatelessWidget {
         if (nivel != null)
           Text(
             nivel.texto.toUpperCase(),
-            style: Letra.rotulo.copyWith(letterSpacing: 0.72),
+            style: context.letra.rotulo.copyWith(letterSpacing: 0.72),
           ),
         const SizedBox(height: 6),
         Semantics(
           header: true,
-          child: Text(pergunta.enunciado, style: estilo),
+          child: Text(pergunta.enunciado, style: estilo(context)),
         ).entrar(context),
         if (pergunta.imagem case final imagem?) ...[
           const SizedBox(height: 14),

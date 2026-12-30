@@ -34,7 +34,7 @@ class EcraBandeiras extends ConsumerWidget {
     void jogar(ModoBandeiras modo) =>
         context.push(Rotas.jogoBandeiras(modo.caminho));
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 24),
@@ -61,7 +61,7 @@ class EcraBandeiras extends ConsumerWidget {
                       header: true,
                       child: Text(
                         'Com quem queres jogar?',
-                        style: Letra.tituloAba.copyWith(
+                        style: context.letra.tituloAba.copyWith(
                           fontSize: 30,
                           letterSpacing: -1,
                         ),
@@ -171,9 +171,9 @@ class _DuasCaras extends StatelessWidget {
             left: 20,
             top: 8,
             child: DecoratedBox(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: CorExtra.branco,
+                color: context.cores.cartao,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(1.5),
@@ -207,18 +207,18 @@ class _Conhecidas extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Bandeiras que já conheces',
-                  style: Letra.corpo.copyWith(
+                  style: context.letra.corpo.copyWith(
                     fontSize: 17,
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
               ),
               Text(
                 '$conhecidas de $total',
-                style: Letra.botao.copyWith(
+                style: context.letra.botao.copyWith(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Cor.texto,
+                  color: context.cores.texto,
                 ),
               ),
             ],
@@ -230,8 +230,8 @@ class _Conhecidas extends StatelessWidget {
               height: 8,
               child: LinearProgressIndicator(
                 value: total == 0 ? 0 : conhecidas / total,
-                color: Cor.verde,
-                backgroundColor: CorExtra.esqueleto,
+                color: context.cores.verde,
+                backgroundColor: context.cores.esqueleto,
               ),
             ),
           ),

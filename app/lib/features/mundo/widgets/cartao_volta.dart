@@ -51,7 +51,7 @@ class CartaoVolta extends ConsumerWidget {
                       'Volta ao mundo',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Letra.tituloAba.copyWith(
+                      style: context.letra.tituloAba.copyWith(
                         fontSize: 24,
                         color: CorExtra.branco,
                       ),
@@ -60,7 +60,7 @@ class CartaoVolta extends ConsumerWidget {
                       texto,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Letra.opcao.copyWith(
+                      style: context.letra.opcao.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                         color: CorExtra.branco,

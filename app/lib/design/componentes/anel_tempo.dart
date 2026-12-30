@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../letra.dart';
 
 /// Um número dentro de um anel que se esvazia: o relógio da batalha
@@ -19,8 +20,8 @@ class AnelTempo extends StatelessWidget {
     this.tamanho = 52,
     this.espessura = 4,
     this.cor = Cor.laranja,
-    this.trilho = CorExtra.esqueleto,
-    this.corNumero = Cor.texto,
+    this.trilho,
+    this.corNumero,
     this.letra = 24,
   });
 
@@ -32,14 +33,16 @@ class AnelTempo extends StatelessWidget {
   final double tamanho;
   final double espessura;
   final Color cor;
-  final Color trilho;
-  final Color corNumero;
+  final Color? trilho;
+  final Color? corNumero;
 
   /// O tamanho do número.
   final double letra;
 
   @override
   Widget build(BuildContext context) {
+    final trilho = this.trilho ?? context.cores.esqueleto;
+    final corNumero = this.corNumero ?? context.cores.texto;
     return Semantics(
       label: rotulo,
       excludeSemantics: true,

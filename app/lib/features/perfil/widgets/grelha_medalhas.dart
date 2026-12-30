@@ -89,15 +89,15 @@ class _Medalha extends StatelessWidget {
                     child: Container(
                       width: _cadeado,
                       height: _cadeado,
-                      decoration: const BoxDecoration(
-                        color: CorExtra.branco,
+                      decoration: BoxDecoration(
+                        color: context.cores.cartao,
                         shape: BoxShape.circle,
                         boxShadow: Sombra.suave,
                       ),
                       alignment: Alignment.center,
-                      child: const Icone(
+                      child: Icone(
                         Icones.cadeado,
-                        cor: Cor.textoSecundario,
+                        cor: context.cores.textoSecundario,
                         tamanho: 13,
                         espessura: 2.4,
                       ),
@@ -110,9 +110,11 @@ class _Medalha extends StatelessWidget {
           Text(
             medalha.nome,
             textAlign: TextAlign.center,
-            style: Letra.botao.copyWith(
+            style: context.letra.botao.copyWith(
               fontSize: 15,
-              color: ganha ? Cor.texto : Cor.textoSecundario,
+              color: ganha
+                  ? context.cores.texto
+                  : context.cores.textoSecundario,
             ),
           ),
           if (!ganha) ...[
@@ -120,7 +122,7 @@ class _Medalha extends StatelessWidget {
             Text(
               medalha.como,
               textAlign: TextAlign.center,
-              style: Letra.pequena.copyWith(height: 1.3),
+              style: context.letra.pequena.copyWith(height: 1.3),
             ),
           ],
         ],

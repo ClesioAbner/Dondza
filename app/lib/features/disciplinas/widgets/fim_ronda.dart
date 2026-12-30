@@ -25,7 +25,7 @@ class FimRonda extends StatelessWidget {
         ? 0
         : (ronda.acertos * 100 / ronda.total).round();
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 0, Margem.ecra, 8),
@@ -69,14 +69,16 @@ class FimRonda extends StatelessWidget {
                         Text(
                           'Sem erros. Muito bem!',
                           textAlign: TextAlign.center,
-                          style: Letra.seccao.copyWith(color: Cor.verde),
+                          style: context.letra.seccao.copyWith(
+                            color: context.cores.verde,
+                          ),
                         )
                       else ...[
                         Semantics(
                           header: true,
-                          child: const Text(
+                          child: Text(
                             'Revê as erradas',
-                            style: Letra.seccao,
+                            style: context.letra.seccao,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -125,26 +127,26 @@ class _CartaoErro extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.cartao),
           boxShadow: Sombra.suave,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(erro.pergunta.enunciado, style: Letra.seccao),
+            Text(erro.pergunta.enunciado, style: context.letra.seccao),
             const SizedBox(height: 8),
             _Linha(
               icone: Icones.fechar,
               cor: Cor.laranja,
-              corTexto: CorExtra.laranjaTexto,
+              corTexto: context.cores.laranjaTexto,
               texto: 'A tua resposta: ${erro.escolhida}',
             ),
             const SizedBox(height: 4),
             _Linha(
               icone: Icones.certo,
-              cor: Cor.verde,
-              corTexto: Cor.verdeEscuro,
+              cor: context.cores.verde,
+              corTexto: context.cores.verdeEscuro,
               texto: 'Certa: ${erro.certa}',
             ),
           ],
@@ -180,7 +182,7 @@ class _Linha extends StatelessWidget {
         Expanded(
           child: Text(
             texto,
-            style: Letra.apoio.copyWith(
+            style: context.letra.apoio.copyWith(
               fontWeight: FontWeight.w600,
               color: corTexto,
             ),

@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -60,7 +59,7 @@ class Topo extends StatelessWidget {
                 header: true,
                 child: Text(
                   titulo,
-                  style: Letra.titulo,
+                  style: context.letra.titulo,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -73,7 +72,7 @@ class Topo extends StatelessWidget {
                 header: true,
                 child: Text(
                   titulo,
-                  style: Letra.botao,
+                  style: context.letra.botao,
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -98,7 +97,7 @@ class BotaoIcone extends StatelessWidget {
     required this.icone,
     required this.rotulo,
     required this.onTap,
-    this.cor = Cor.texto,
+    this.cor,
   });
 
   final String icone;
@@ -106,10 +105,11 @@ class BotaoIcone extends StatelessWidget {
   /// O `aria-label` dos HTML: é o que o leitor de ecrã diz.
   final String rotulo;
   final VoidCallback onTap;
-  final Color cor;
+  final Color? cor;
 
   @override
   Widget build(BuildContext context) {
+    final cor = this.cor ?? context.cores.texto;
     return Tocavel(
       onTap: onTap,
       rotulo: rotulo,
@@ -136,7 +136,7 @@ class TituloAba extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: Semantics(
           header: true,
-          child: Text(texto, style: Letra.tituloAba),
+          child: Text(texto, style: context.letra.tituloAba),
         ),
       ),
     );
@@ -171,7 +171,7 @@ class TopoTitulo extends StatelessWidget {
                 titulo,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Letra.tituloAba.copyWith(fontSize: 28),
+                style: context.letra.tituloAba.copyWith(fontSize: 28),
               ),
             ),
           ),

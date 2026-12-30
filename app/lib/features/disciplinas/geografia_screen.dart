@@ -26,7 +26,7 @@ class EcraGeografia extends ConsumerWidget {
       margem: Margem.abas,
       filhos: switch (resumo) {
         AsyncData(:final value) => [
-          const Text(
+          Text(
             'Aprende o mundo a olhar para ele.',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -34,7 +34,7 @@ class EcraGeografia extends ConsumerWidget {
               fontSize: 14,
               height: Letra.alturaNormal,
               letterSpacing: 0,
-              color: Cor.textoSecundario,
+              color: context.cores.textoSecundario,
             ),
           ),
           const SizedBox(height: 12),
@@ -87,7 +87,7 @@ class EcraGeografia extends ConsumerWidget {
             ),
           ),
         ],
-        _ => const [Expanded(child: ACarregar())],
+        _ => [const Expanded(child: ACarregar())],
       },
     );
   }

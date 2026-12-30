@@ -47,7 +47,7 @@ class EcraRelatorio extends ConsumerWidget {
         child: _Linha(linha).entrar(context),
       ),
     const SizedBox(height: 14),
-    Text(relatorio.dica, style: Letra.corpo.copyWith(fontSize: 14)),
+    Text(relatorio.dica, style: context.letra.corpo.copyWith(fontSize: 14)),
   ];
 }
 
@@ -70,23 +70,26 @@ class _Meta extends StatelessWidget {
             // estão dentro de um bloco de 16).
             Text(
               'HOJE CONCLUÍSTE',
-              style: Letra.pequena.copyWith(
-                color: Cor.textoSecundario,
+              style: context.letra.pequena.copyWith(
+                color: context.cores.textoSecundario,
                 height: _linha16 / 12,
               ),
             ),
             Text(
               relatorio.textoPercentagem,
-              style: Letra.titulo.copyWith(
+              style: context.letra.titulo.copyWith(
                 fontSize: 64,
                 fontWeight: FontWeight.w700,
                 letterSpacing: -0.04 * 64,
-                color: Cor.verde,
+                color: context.cores.verde,
               ),
             ),
             Text(
               'da tua meta diária',
-              style: Letra.apoio.copyWith(fontSize: 14, height: _linha16 / 14),
+              style: context.letra.apoio.copyWith(
+                fontSize: 14,
+                height: _linha16 / 14,
+              ),
             ),
           ],
         ),
@@ -117,8 +120,8 @@ class _Linha extends StatelessWidget {
         alturaMinima: 64,
         fim: Text(
           linha.avaliacao.texto,
-          style: Letra.contador.copyWith(
-            color: bom ? Cor.verde : CorExtra.laranjaTexto,
+          style: context.letra.contador.copyWith(
+            color: bom ? context.cores.verde : context.cores.laranjaTexto,
           ),
         ),
       ),

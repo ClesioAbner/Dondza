@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import 'botao.dart';
 import 'imagem.dart';
 
@@ -17,12 +16,12 @@ class ACarregar extends StatelessWidget {
     return Semantics(
       label: 'A carregar',
       liveRegion: true,
-      child: const Center(
+      child: Center(
         child: SizedBox.square(
           dimension: 32,
           child: CircularProgressIndicator(
-            color: Cor.verde,
-            backgroundColor: Cor.linha,
+            color: context.cores.verde,
+            backgroundColor: context.cores.linha,
             strokeWidth: 3,
           ),
         ),
@@ -45,16 +44,16 @@ class ErroCarregar extends StatelessWidget {
         children: [
           const Imagem('masc_ups.png', largura: 140, altura: 140),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'Não foi possível carregar.',
             textAlign: TextAlign.center,
-            style: Letra.tituloCartao,
+            style: context.letra.tituloCartao,
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Confirma a ligação e tenta outra vez.',
             textAlign: TextAlign.center,
-            style: Letra.corpo,
+            style: context.letra.corpo,
           ),
           const SizedBox(height: 20),
           Botao.contorno('Tentar outra vez', onTap: onTentar),

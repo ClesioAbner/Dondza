@@ -128,7 +128,7 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
     }
 
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -203,9 +203,9 @@ class _Escolhas extends StatelessWidget {
                 const SizedBox(height: 34),
                 Text(
                   escolhido.resumo,
-                  style: Letra.corpo.copyWith(
+                  style: context.letra.corpo.copyWith(
                     fontSize: 17,
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
                 const SizedBox(height: 22),
@@ -213,7 +213,7 @@ class _Escolhas extends StatelessWidget {
                   header: true,
                   child: Text(
                     'O que lhe dizes?',
-                    style: Letra.titulo.copyWith(fontSize: 22),
+                    style: context.letra.titulo.copyWith(fontSize: 22),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -284,12 +284,16 @@ class _FilaAmigos extends StatelessWidget {
               width: _foto,
               height: _foto,
               decoration: BoxDecoration(
-                color: CorExtra.branco,
+                color: context.cores.cartao,
                 shape: BoxShape.circle,
-                border: Border.all(color: CorExtra.contorno, width: 1.5),
+                border: Border.all(color: context.cores.contorno, width: 1.5),
               ),
-              child: const Center(
-                child: Icone(Icones.mais, cor: Cor.verde, tamanho: 26),
+              child: Center(
+                child: Icone(
+                  Icones.mais,
+                  cor: context.cores.verde,
+                  tamanho: 26,
+                ),
               ),
             ),
           ),
@@ -332,7 +336,7 @@ class _Pessoa extends StatelessWidget {
               decoration: escolhido
                   ? BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: Cor.verde, width: 3),
+                      border: Border.all(color: context.cores.verde, width: 3),
                     )
                   : null,
               child: foto,
@@ -342,10 +346,10 @@ class _Pessoa extends StatelessWidget {
               nome,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Letra.botao.copyWith(
+              style: context.letra.botao.copyWith(
                 fontSize: 16,
                 fontWeight: escolhido ? FontWeight.w800 : FontWeight.w700,
-                color: Cor.texto,
+                color: context.cores.texto,
               ),
             ),
           ],

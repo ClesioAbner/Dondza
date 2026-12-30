@@ -32,9 +32,9 @@ class LinhaCorrecao extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         child: Text(
           texto,
-          style: Letra.seccao.copyWith(
+          style: context.letra.seccao.copyWith(
             fontSize: 14,
-            color: certa ? Cor.verde : CorExtra.laranjaTexto,
+            color: certa ? context.cores.verde : context.cores.laranjaTexto,
           ),
         ),
       ),

@@ -110,6 +110,7 @@ class AnelZona extends StatelessWidget {
         curve: Curves.easeOutCubic,
         builder: (context, avanco, filho) => CustomPaint(
           painter: _Anel(
+            cores: context.cores,
             lugares: lugares,
             feitos: feitos,
             ultimo: pintarUltimo ? avanco : 1,
@@ -122,7 +123,7 @@ class AnelZona extends StatelessWidget {
           child: Center(
             child: ContornoZona(
               zona,
-              cor: feitos > 0 ? Cor.verde : Cor.linha,
+              cor: feitos > 0 ? context.cores.verde : context.cores.linha,
               lado: lado * 0.5,
             ),
           ),
@@ -134,11 +135,15 @@ class AnelZona extends StatelessWidget {
 
 class _Anel extends CustomPainter {
   _Anel({
+    required this.cores,
     required this.lugares,
     required this.feitos,
     required this.ultimo,
     required this.espessura,
   });
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   final int lugares;
   final int feitos;
@@ -164,7 +169,7 @@ class _Anel extends CustomPainter {
     final arco = lugares == 1 ? 2 * math.pi : passo - folga;
     for (var i = 0; i < lugares; i++) {
       final inicio = -math.pi / 2 + i * passo + (lugares == 1 ? 0 : folga / 2);
-      canvas.drawArc(caixa, inicio, arco, false, traco..color = Cor.linha);
+      canvas.drawArc(caixa, inicio, arco, false, traco..color = cores.linha);
       if (i >= feitos) continue;
       final parte = i == feitos - 1 ? ultimo : 1.0;
       if (parte <= 0) continue;
@@ -180,6 +185,7 @@ class _Anel extends CustomPainter {
 
   @override
   bool shouldRepaint(_Anel antigo) =>
+      antigo.cores != cores ||
       antigo.lugares != lugares ||
       antigo.feitos != feitos ||
       antigo.ultimo != ultimo ||

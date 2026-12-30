@@ -28,19 +28,22 @@ class Apontamentos extends StatelessWidget {
         width: largura,
         height: largura * proporcao,
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(largura * 0.07),
-          border: Border.all(color: CorExtra.linhaApontamentos),
+          border: Border.all(color: context.cores.linhaApontamentos),
           boxShadow: Sombra.suave,
         ),
-        child: CustomPaint(painter: _Linhas(linhas)),
+        child: CustomPaint(painter: _Linhas(cores: context.cores, linhas)),
       ),
     );
   }
 }
 
 class _Linhas extends CustomPainter {
-  const _Linhas(this.linhas);
+  const _Linhas(this.linhas, {required this.cores});
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   final int linhas;
 
@@ -75,7 +78,7 @@ class _Linhas extends CustomPainter {
       linha(
         y,
         _larguras[i % _larguras.length],
-        marcada ? CorExtra.marcador : CorExtra.linhaApontamentos,
+        marcada ? cores.marcador : cores.linhaApontamentos,
         marcada ? grossura * 2.2 : grossura,
       );
       y += passo;
@@ -83,7 +86,8 @@ class _Linhas extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Linhas antes) => antes.linhas != linhas;
+  bool shouldRepaint(_Linhas antes) =>
+      antes.cores != cores || antes.linhas != linhas;
 }
 
 /// O anel da percentagem certa da última sessão (Estudar): o traço verde
@@ -103,13 +107,13 @@ class AnelPercentagem extends StatelessWidget {
       child: SizedBox.square(
         dimension: _tamanho,
         child: CustomPaint(
-          painter: _Anel(percentagem / 100),
+          painter: _Anel(cores: context.cores, percentagem / 100),
           child: Center(
             child: Text(
               '$percentagem',
               maxLines: 1,
               textScaler: TextScaler.noScaling,
-              style: Letra.contador.copyWith(
+              style: context.letra.contador.copyWith(
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
               ),
@@ -122,7 +126,10 @@ class AnelPercentagem extends StatelessWidget {
 }
 
 class _Anel extends CustomPainter {
-  const _Anel(this.fraccao);
+  const _Anel(this.fraccao, {required this.cores});
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   final double fraccao;
 
@@ -135,7 +142,7 @@ class _Anel extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = _espessura
       ..strokeCap = StrokeCap.round;
-    canvas.drawArc(rect, 0, 2 * math.pi, false, pincel..color = Cor.menta);
+    canvas.drawArc(rect, 0, 2 * math.pi, false, pincel..color = cores.menta);
     if (fraccao <= 0) return;
     canvas.drawArc(
       rect,
@@ -147,5 +154,6 @@ class _Anel extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Anel antes) => antes.fraccao != fraccao;
+  bool shouldRepaint(_Anel antes) =>
+      antes.cores != cores || antes.fraccao != fraccao;
 }

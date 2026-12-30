@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -11,7 +11,7 @@ class Segmento {
   const Segmento(
     this.texto, {
     this.icone,
-    this.corIcone = Cor.textoSecundario,
+    this.corIcone,
     this.espessuraIcone = 2,
     this.bloqueado = false,
     this.rotulo,
@@ -21,7 +21,7 @@ class Segmento {
 
   /// Ícone de [Icones] antes do texto (o cadeado ou o ✓ dos níveis).
   final String? icone;
-  final Color corIcone;
+  final Color? corIcone;
   final double espessuraIcone;
 
   /// Não se pode escolher (nível por desbloquear).
@@ -69,7 +69,7 @@ class Segmentos extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(_espaco),
       decoration: BoxDecoration(
-        color: claro ? Cor.menta : CorExtra.branco,
+        color: claro ? context.cores.menta : context.cores.cartao,
         borderRadius: BorderRadius.circular(claro ? Raio.cartao : Raio.botao),
       ),
       child: Row(
@@ -114,14 +114,14 @@ class _Aba extends StatelessWidget {
   Widget build(BuildContext context) {
     final icone = opcao.icone;
     final corTexto = !escolhida
-        ? Cor.textoSecundario
+        ? context.cores.textoSecundario
         : claro
-        ? Cor.texto
+        ? context.cores.texto
         : CorExtra.branco;
     final fundo = !escolhida
         ? null
         : claro
-        ? CorExtra.branco
+        ? context.cores.escolha
         : Cor.verde;
     return Tocavel(
       onTap: onTap,
@@ -143,7 +143,9 @@ class _Aba extends StatelessWidget {
             if (icone != null) ...[
               Icone(
                 icone,
-                cor: escolhida ? corTexto : opcao.corIcone,
+                cor: escolhida
+                    ? corTexto
+                    : opcao.corIcone ?? context.cores.textoSecundario,
                 tamanho: 14,
                 espessura: opcao.espessuraIcone,
               ),
@@ -154,7 +156,7 @@ class _Aba extends StatelessWidget {
                 opcao.texto,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Letra.contador.copyWith(
+                style: context.letra.contador.copyWith(
                   fontSize: tamanhoLetra,
                   fontWeight: claro ? FontWeight.w800 : null,
                   color: corTexto,

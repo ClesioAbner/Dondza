@@ -61,7 +61,9 @@ class _Lapis extends StatelessWidget {
       (true, false) => 'Hoje, ${barra.nome}',
       _ => barra.nome[0].toUpperCase() + barra.nome.substring(1),
     };
-    final corTexto = barra.atual ? Cor.texto : Cor.textoSecundario;
+    final corTexto = barra.atual
+        ? context.cores.texto
+        : context.cores.textoSecundario;
     return Semantics(
       label: '$quando: $quantas',
       container: true,
@@ -71,7 +73,7 @@ class _Lapis extends StatelessWidget {
         children: [
           Text(
             '${barra.valor}',
-            style: Letra.botao.copyWith(
+            style: context.letra.botao.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w800,
               color: corTexto,
@@ -93,7 +95,7 @@ class _Lapis extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             barra.rotulo,
-            style: Letra.botao.copyWith(
+            style: context.letra.botao.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w800,
               color: corTexto,

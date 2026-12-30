@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 
 /// A chama laranja com os dias seguidos (Home, Jogar): 36 de altura, cantos
 /// de 18, fundo laranja-claro. O leitor de ecrã diz «7 dias seguidos».
@@ -24,7 +24,7 @@ class ChamaDias extends StatelessWidget {
         height: 36,
         padding: const EdgeInsets.only(left: 10, right: 14),
         decoration: BoxDecoration(
-          color: CorExtra.laranjaFundo,
+          color: context.cores.laranjaFundo,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Row(
@@ -34,9 +34,9 @@ class ChamaDias extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               '$dias',
-              style: Letra.botao.copyWith(
+              style: context.letra.botao.copyWith(
                 fontWeight: FontWeight.w800,
-                color: CorExtra.laranjaTexto,
+                color: context.cores.laranjaTexto,
               ),
             ),
           ],

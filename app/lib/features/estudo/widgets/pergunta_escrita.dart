@@ -31,9 +31,9 @@ class PerguntaEscrita extends StatelessWidget {
     final pergunta = sessao.atual;
     final dica = sessao.dica;
     final semDicas = dicasHoje == 0 && dica == null;
-    final apoio = Letra.corpo.copyWith(
+    final apoio = context.letra.corpo.copyWith(
       fontSize: 14.5,
-      color: Cor.textoSecundario,
+      color: context.cores.textoSecundario,
     );
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
@@ -57,16 +57,16 @@ class PerguntaEscrita extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: CorExtra.laranjaFundo,
+                color: context.cores.laranjaFundo,
                 borderRadius: BorderRadius.circular(Raio.campo),
               ),
               child: Semantics(
                 liveRegion: true,
                 child: Text(
                   dica,
-                  style: Letra.corpo.copyWith(
+                  style: context.letra.corpo.copyWith(
                     fontSize: 15,
-                    color: CorExtra.laranjaTexto,
+                    color: context.cores.laranjaTexto,
                   ),
                 ),
               ),
@@ -107,10 +107,12 @@ class _BotaoDica extends StatelessWidget {
           widthFactor: 1,
           child: Text(
             texto,
-            style: Letra.botao.copyWith(
+            style: context.letra.botao.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: onTap == null ? Cor.textoApagado : Cor.verdeEscuro,
+              color: onTap == null
+                  ? context.cores.textoApagado
+                  : context.cores.verdeEscuro,
             ),
           ),
         ),
@@ -135,10 +137,10 @@ class ComparacaoEscrita extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final excerto = correcao.excerto;
-    final rotulo = Letra.botao.copyWith(
+    final rotulo = context.letra.botao.copyWith(
       fontSize: 14,
       fontWeight: FontWeight.w800,
-      color: Cor.texto,
+      color: context.cores.texto,
     );
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
@@ -156,16 +158,16 @@ class ComparacaoEscrita extends StatelessWidget {
                 fontWeight: FontWeight.w800,
                 height: 1.08,
                 letterSpacing: -1.3,
-                color: correcao.certa ? Cor.verde : Cor.perigo,
+                color: correcao.certa ? context.cores.verde : Cor.perigo,
               ),
             ),
           ),
           const SizedBox(height: 6),
           Text(
             sessao.atual.enunciado,
-            style: Letra.corpo.copyWith(
+            style: context.letra.corpo.copyWith(
               fontSize: 16,
-              color: Cor.textoSecundario,
+              color: context.cores.textoSecundario,
             ),
           ),
           const SizedBox(height: 18),
@@ -184,7 +186,7 @@ class ComparacaoEscrita extends StatelessWidget {
           if (correcao.ideias.isNotEmpty) ...[
             const SizedBox(height: 14),
             for (final (i, ideia) in correcao.ideias.indexed) ...[
-              if (i > 0) const Divider(height: 1, color: Cor.separador),
+              if (i > 0) Divider(height: 1, color: context.cores.separador),
               _Ideia(ideia),
             ],
           ],
@@ -214,9 +216,9 @@ class _Ideia extends StatelessWidget {
             SizedBox(
               width: 28,
               child: dita
-                  ? const Icone(
+                  ? Icone(
                       Icones.certo,
-                      cor: Cor.verde,
+                      cor: context.cores.verde,
                       tamanho: 18,
                       espessura: 3,
                     )
@@ -225,20 +227,22 @@ class _Ideia extends StatelessWidget {
             Expanded(
               child: Text(
                 ideia.texto,
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 16.5,
                   fontWeight: FontWeight.w600,
-                  color: dita ? Cor.texto : Cor.textoSecundario,
+                  color: dita
+                      ? context.cores.texto
+                      : context.cores.textoSecundario,
                 ),
               ),
             ),
             if (!dita)
               Text(
                 'Faltou',
-                style: Letra.botao.copyWith(
+                style: context.letra.botao.copyWith(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
           ],

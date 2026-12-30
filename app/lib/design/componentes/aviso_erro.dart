@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 
 /// O aviso vermelho por baixo do campo, com o círculo «!»: o erro nunca
 /// fica só na cor do contorno.
@@ -31,7 +31,7 @@ class AvisoErro extends StatelessWidget {
             Expanded(
               child: Text(
                 texto,
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 16,
                   height: 1.3,
                   color: Cor.perigo,

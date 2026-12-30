@@ -7,6 +7,7 @@ import '../../app/rotas.dart';
 import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/email.dart';
 import '../../core/conta/perfil.dart';
+import '../../core/definicoes/repositorio_definicoes.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
 import '../lembretes/pedir_lembrete.dart';
@@ -15,11 +16,11 @@ import 'data/repositorio_mensagens.dart';
 import 'widgets/folha_escolha.dart';
 import 'widgets/folha_mensagem.dart';
 import 'widgets/folha_sair.dart';
+import 'widgets/grupo_tema.dart';
 
-/// Definições (`2-definicoes-claro`), em grupos de um só cartão:
-/// «Marrar» (meta, lembrete, desafios dos amigos), «Conta» (com que entras,
-/// privacidade) e, a pedido do utilizador, «Ajuda» e «Sobre». O grupo
-/// «Tema» do fluxo fica escondido até haver modo escuro. Em baixo,
+/// Definições (`2-definicoes-claro`), em grupos de um só cartão: «Tema»
+/// (claro, escuro ou automático, aplicado logo e guardado), «Marrar» (meta, lembrete, desafios dos amigos), «Conta» (com que entras,
+/// privacidade) e, a pedido do utilizador, «Ajuda» e «Sobre». Em baixo,
 /// terminar sessão (com confirmação) e apagar a conta.
 ///
 /// Sem licença de notificações, os dois interruptores aparecem desligados
@@ -67,12 +68,20 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
     final perfil = ref.watch(contaProvider).perfil;
     if (perfil == null) return const SizedBox.shrink();
     final permitido = ref.watch(permissaoNotificacoesProvider).value ?? true;
+    final tema = ref.watch(definicoesProvider.select((d) => d.tema));
 
     return EcraPasso(
       titulo: 'Definições',
       onVoltar: () => context.voltarOuIr(Rotas.perfil),
       filhos: [
         const SizedBox(height: 8),
+        GrupoTema(
+          tema: tema,
+          onEscolher: (escolha) => ref
+              .read(definicoesProvider.notifier)
+              .actualizar((d) => d.copyWith(tema: escolha)),
+        ).entrar(context),
+        const SizedBox(height: _entreGrupos),
         GrupoLinhas(
           titulo: 'Marrar',
           linhas: [
@@ -104,7 +113,7 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
               ),
             ),
           ],
-        ).entrar(context),
+        ).entrar(context, atraso: _atraso),
         const SizedBox(height: _entreGrupos),
         GrupoLinhas(
           titulo: 'Conta',
@@ -123,7 +132,7 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
               onTap: () => context.push(Rotas.privacidade),
             ),
           ],
-        ).entrar(context, atraso: _atraso),
+        ).entrar(context, atraso: _atraso * 2),
         const SizedBox(height: _entreGrupos),
         GrupoLinhas(
           titulo: 'Ajuda',
@@ -139,7 +148,7 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
               onTap: () => _escrever(TipoMensagem.sugestao),
             ),
           ],
-        ).entrar(context, atraso: _atraso * 2),
+        ).entrar(context, atraso: _atraso * 3),
         const SizedBox(height: _entreGrupos),
         GrupoLinhas(
           titulo: 'Sobre',
@@ -161,7 +170,7 @@ class _EstadoDefinicoes extends ConsumerState<EcraDefinicoes> {
               ),
             ),
           ],
-        ).entrar(context, atraso: _atraso * 3),
+        ).entrar(context, atraso: _atraso * 4),
         const SizedBox(height: 8),
         const Spacer(),
         Row(

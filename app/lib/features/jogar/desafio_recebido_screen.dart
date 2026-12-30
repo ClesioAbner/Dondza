@@ -125,7 +125,7 @@ class _EstadoRecebido extends ConsumerState<EcraDesafioRecebido> {
           child: Text(
             '$nome\ndesafiou-te',
             textAlign: TextAlign.center,
-            style: Letra.pergunta.copyWith(
+            style: context.letra.pergunta.copyWith(
               fontSize: 36,
               height: 1.05,
               letterSpacing: -1.2,
@@ -136,7 +136,7 @@ class _EstadoRecebido extends ConsumerState<EcraDesafioRecebido> {
         Text(
           '«${desafio.frase}»',
           textAlign: TextAlign.center,
-          style: Letra.titulo.copyWith(
+          style: context.letra.titulo.copyWith(
             fontSize: 22,
             fontWeight: FontWeight.w700,
           ),
@@ -146,10 +146,10 @@ class _EstadoRecebido extends ConsumerState<EcraDesafioRecebido> {
           '${RegrasDuelo.perguntas} perguntas misturadas.\n'
           'Tens até ${RegrasDesafio.prazo(desafio.prazo, agora)}.',
           textAlign: TextAlign.center,
-          style: Letra.corpo.copyWith(
+          style: context.letra.corpo.copyWith(
             fontSize: 17,
             height: 1.35,
-            color: Cor.textoSecundario,
+            color: context.cores.textoSecundario,
           ),
         ),
         const Spacer(),

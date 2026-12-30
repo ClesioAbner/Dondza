@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 
 /// Um cartão branco com dois a quatro números lado a lado, cada um com o
@@ -20,7 +19,7 @@ class CartaoNumeros extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.cartaoFoto),
         boxShadow: Sombra.suave,
       ),
@@ -33,7 +32,7 @@ class CartaoNumeros extends StatelessWidget {
                 Container(
                   width: 1,
                   margin: const EdgeInsets.symmetric(vertical: 4),
-                  color: Cor.linha,
+                  color: context.cores.linha,
                 ),
               Expanded(child: _Numero(valor, rotulo)),
             ],
@@ -59,12 +58,15 @@ class _Numero extends StatelessWidget {
           Text(
             valor,
             maxLines: 1,
-            style: Letra.tituloAba.copyWith(fontSize: 28, letterSpacing: -0.8),
+            style: context.letra.tituloAba.copyWith(
+              fontSize: 28,
+              letterSpacing: -0.8,
+            ),
           ),
           Text(
             rotulo,
             textAlign: TextAlign.center,
-            style: Letra.apoio.copyWith(fontSize: 15),
+            style: context.letra.apoio.copyWith(fontSize: 15),
           ),
         ],
       ),

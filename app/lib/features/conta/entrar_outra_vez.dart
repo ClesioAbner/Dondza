@@ -126,7 +126,7 @@ class _EstadoFolhaCodigo extends ConsumerState<_FolhaCodigo> {
           Text(
             'Para apagar a conta, escreve o código que mandámos para '
             '${Email.escondido(widget.email)}.',
-            style: Letra.corpo.copyWith(fontSize: 16, height: 1.45),
+            style: context.letra.corpo.copyWith(fontSize: 16, height: 1.45),
           ),
           const SizedBox(height: 18),
           CampoCodigo(

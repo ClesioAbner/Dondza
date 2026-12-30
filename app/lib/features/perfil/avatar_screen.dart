@@ -73,7 +73,7 @@ class _EstadoAvatar extends ConsumerState<EcraAvatar> {
   Widget build(BuildContext context) {
     final catalogo = ref.watch(catalogoAvataresProvider);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,7 +98,7 @@ class _EstadoAvatar extends ConsumerState<EcraAvatar> {
                       header: true,
                       child: Text(
                         'O teu avatar',
-                        style: Letra.tituloAba.copyWith(fontSize: 28),
+                        style: context.letra.tituloAba.copyWith(fontSize: 28),
                       ),
                     ),
                   ),
@@ -279,7 +279,7 @@ class _Opcao extends StatelessWidget {
         decoration: escolhido
             ? BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: Cor.verde, width: _anel),
+                border: Border.all(color: context.cores.verde, width: _anel),
               )
             : null,
         child: ClipOval(child: child),
@@ -311,7 +311,10 @@ class _LinhaCores extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nome = Text(rotulo, style: Letra.tituloCartao.copyWith(fontSize: 18));
+    final nome = Text(
+      rotulo,
+      style: context.letra.tituloCartao.copyWith(fontSize: 18),
+    );
     final opcoes = Row(
       mainAxisAlignment: MainAxisAlignment.end,
       mainAxisSize: MainAxisSize.min,

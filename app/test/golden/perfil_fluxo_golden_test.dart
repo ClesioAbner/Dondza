@@ -4,6 +4,7 @@ import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/conta/versao_termos.dart';
 import 'package:dondza/features/jogar/data/repositorio_amigos.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
+import 'package:dondza/features/legal/texto_legal.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
 import 'package:flutter/widgets.dart' show Offset, Scrollable;
 import 'package:flutter_test/flutter_test.dart';
@@ -59,11 +60,15 @@ void main() {
       (Rotas.editarPerfil, 'EditarPerfil'),
       (Rotas.definicoes, 'Definicoes'),
       (Rotas.relatorio, 'Relatorio'),
-      // 6-escolher-avatar e 7-privacidade-e-termos.
+      // 6-escolher-avatar e 1-privacidade-e-termos.
       (Rotas.avatar, 'Avatar'),
       (Rotas.privacidade, 'Privacidade'),
-      // 7-politica: o mesmo ecrã de livro para os cinco textos.
+      // 2-politica-capa: a capa, o que mais importa e o índice; o mesmo
+      // ecrã para os quatro textos e para os Créditos.
       (Rotas.politicaPrivacidade, 'Politica'),
+      (Rotas.legal(TextoLegal.regras), 'JogarComOutros'),
+      (Rotas.legal(TextoLegal.encarregados), 'Encarregado'),
+      (Rotas.legal(TextoLegal.creditos), 'CreditosLicencas'),
       // Sem desenho no fluxo: seguem os cartões e os grupos do Perfil.
       (Rotas.medalhas, 'Medalhas'),
       (Rotas.creditos, 'Creditos'),
@@ -88,24 +93,33 @@ void main() {
       ),
     );
 
-    // 7-politica-a-ler: ao descer, o título passa para o topo.
-    testWidgets(
-      'PoliticaALer',
-      (tester) => capturarFluxo(
-        tester,
-        Rotas.politicaPrivacidade,
-        'PoliticaALer',
-        perfil: ayrton,
-        extra: extra,
-        preparar: (tester) async {
-          await tester.drag(
-            find.byType(Scrollable).first,
-            const Offset(0, -700),
-          );
-          await esperar(tester);
-        },
-      ),
-    );
+    // 3-politica-a-ler e 3-politica-mais-abaixo: tocar num ponto do
+    // índice desce até lá; o título passa para o topo, com a linha laranja.
+    for (final (ponto, nome) in [
+      ('O que guardamos', 'PoliticaALer'),
+      ('Os teus direitos', 'PoliticaMaisAbaixo'),
+    ]) {
+      testWidgets(
+        nome,
+        (tester) => capturarFluxo(
+          tester,
+          Rotas.politicaPrivacidade,
+          nome,
+          perfil: ayrton,
+          extra: extra,
+          preparar: (tester) async {
+            // Sobe o índice um pouco, para o ponto aparecer.
+            await tester.drag(
+              find.byType(Scrollable).first,
+              const Offset(0, -240),
+            );
+            await esperar(tester);
+            await tester.tap(find.text(ponto).first);
+            await esperar(tester);
+          },
+        ),
+      );
+    }
 
     // Sem desenho no fluxo: as linhas finas da Privacidade.
     testWidgets(

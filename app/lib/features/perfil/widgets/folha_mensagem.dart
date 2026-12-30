@@ -76,7 +76,7 @@ class _EstadoMensagem extends ConsumerState<_Mensagem> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 4),
-          Text(explicacao, style: Letra.corpo),
+          Text(explicacao, style: context.letra.corpo),
           const SizedBox(height: 12),
           CampoResposta(
             controller: _campo,
@@ -91,7 +91,9 @@ class _EstadoMensagem extends ConsumerState<_Mensagem> {
               liveRegion: true,
               child: Text(
                 erro,
-                style: Letra.apoio.copyWith(color: CorExtra.laranjaTexto),
+                style: context.letra.apoio.copyWith(
+                  color: context.cores.laranjaTexto,
+                ),
               ),
             ),
           ],

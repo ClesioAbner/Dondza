@@ -52,7 +52,7 @@ class _Simples extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           children: [
@@ -89,7 +89,7 @@ class _Lugar extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -119,7 +119,7 @@ class _Lugar extends StatelessWidget {
               ),
             ),
             ColoredBox(
-              color: Cor.fundo,
+              color: context.cores.fundo,
               child: SafeArea(
                 top: false,
                 minimum: const EdgeInsets.only(bottom: 16),
@@ -151,12 +151,13 @@ class _Cabeca extends StatelessWidget {
   final Lugar lugar;
   final double cimo;
 
-  static final _nome = Letra.tituloAba.copyWith(
-    fontSize: 34,
-    height: 1.05,
-    letterSpacing: -1.2,
-    color: CorExtra.branco,
-  );
+  static TextStyle _nome(BuildContext context) =>
+      context.letra.tituloAba.copyWith(
+        fontSize: 34,
+        height: 1.05,
+        letterSpacing: -1.2,
+        color: CorExtra.branco,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -198,7 +199,7 @@ class _Cabeca extends StatelessWidget {
                 children: [
                   Text(
                     lugar.onde,
-                    style: Letra.opcao.copyWith(color: CorExtra.branco),
+                    style: context.letra.opcao.copyWith(color: CorExtra.branco),
                   ),
                   Semantics(
                     header: true,
@@ -206,7 +207,7 @@ class _Cabeca extends StatelessWidget {
                       lugar.nome,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: _nome,
+                      style: _nome(context),
                     ),
                   ),
                 ],
@@ -231,22 +232,26 @@ class _Folha extends StatelessWidget {
       offset: const Offset(0, -Raio.folha),
       child: Container(
         padding: const EdgeInsets.fromLTRB(Margem.ecra, 20, Margem.ecra, 0),
-        decoration: const BoxDecoration(
-          color: Cor.fundo,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(Raio.folha)),
+        decoration: BoxDecoration(
+          color: context.cores.fundo,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(Raio.folha),
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (i, facto) in lugar.factos.indexed) ...[
-              if (i > 0) const Divider(height: 1, color: Cor.linha),
+              if (i > 0) Divider(height: 1, color: context.cores.linha),
               _LinhaFacto(facto),
             ],
             if (lugar.mostraCredito) ...[
               const SizedBox(height: 16),
               Text(
                 'Foto: ${lugar.credito}',
-                style: Letra.apoio.copyWith(color: Cor.textoSecundario),
+                style: context.letra.apoio.copyWith(
+                  color: context.cores.textoSecundario,
+                ),
               ),
             ],
           ],
@@ -263,11 +268,8 @@ class _LinhaFacto extends StatelessWidget {
 
   static const _largura = 120.0;
 
-  static final _destaque = Letra.tituloAba.copyWith(
-    fontSize: 30,
-    letterSpacing: -1,
-    color: Cor.verde,
-  );
+  static TextStyle _destaque(BuildContext context) => context.letra.tituloAba
+      .copyWith(fontSize: 30, letterSpacing: -1, color: context.cores.verde);
 
   @override
   Widget build(BuildContext context) {
@@ -282,14 +284,16 @@ class _LinhaFacto extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(facto.destaque, style: _destaque),
+                child: Text(facto.destaque, style: _destaque(context)),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 facto.texto,
-                style: Letra.opcao.copyWith(fontWeight: FontWeight.w400),
+                style: context.letra.opcao.copyWith(
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ),
           ],

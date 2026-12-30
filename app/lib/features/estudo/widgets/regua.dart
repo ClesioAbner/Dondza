@@ -36,12 +36,12 @@ class Regua extends StatelessWidget {
   static const _topoNumero = 34.0;
   static const _fundo = 22.0;
 
-  static const _estiloNumero = TextStyle(
+  static TextStyle _estiloNumero(CoresDondza cores) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 15,
     fontWeight: FontWeight.w800,
     height: 1.2,
-    color: Cor.textoSecundario,
+    color: cores.textoSecundario,
   );
 
   /// Os números por baixo da régua: de 5 em 5 e o [maximo]; um 5 colado
@@ -77,7 +77,8 @@ class Regua extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final escala = MediaQuery.textScalerOf(context);
-    final alturaNumero = escala.scale(_estiloNumero.fontSize!) * 1.2;
+    final alturaNumero =
+        escala.scale(_estiloNumero(context.cores).fontSize!) * 1.2;
     final altura = _pega + _topoNumero + alturaNumero + _fundo;
     final duracao = context.semMovimento
         ? Duration.zero
@@ -106,7 +107,7 @@ class Regua extends StatelessWidget {
                   top: _pega,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: CorExtra.branco,
+                      color: context.cores.cartao,
                       borderRadius: BorderRadius.circular(Raio.cartaoFoto),
                       boxShadow: Sombra.cartao,
                     ),
@@ -119,6 +120,7 @@ class Regua extends StatelessWidget {
                     curve: Movimento.curva,
                     builder: (_, posicao, _) => CustomPaint(
                       painter: _PinturaRegua(
+                        cores: context.cores,
                         posicao: posicao,
                         valor: valor,
                         maximo: maximo,
@@ -138,11 +140,15 @@ class Regua extends StatelessWidget {
 
 class _PinturaRegua extends CustomPainter {
   const _PinturaRegua({
+    required this.cores,
     required this.posicao,
     required this.valor,
     required this.maximo,
     required this.escala,
   });
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   /// Onde está a pega (a meio caminho, enquanto desliza).
   final double posicao;
@@ -167,7 +173,7 @@ class _PinturaRegua extends CustomPainter {
       final grande = i % 5 == 0 || i == maximo;
       final x = _x(i.toDouble(), size);
       pincel
-        ..color = grande ? Cor.texto : CorExtra.marcaRegua
+        ..color = grande ? cores.texto : CorExtra.marcaRegua
         ..strokeWidth = grande ? 2.5 : 2;
       canvas.drawLine(
         Offset(x, topo),
@@ -181,9 +187,8 @@ class _PinturaRegua extends CustomPainter {
       final texto = TextPainter(
         text: TextSpan(
           text: '$n',
-          style: Regua._estiloNumero.copyWith(
-            color: n == valor ? Cor.texto : null,
-          ),
+          style: Regua._estiloNumero(cores)
+              .copyWith(color: n == valor ? cores.texto : null),
         ),
         textDirection: TextDirection.ltr,
         textScaler: escala,
@@ -225,6 +230,7 @@ class _PinturaRegua extends CustomPainter {
 
   @override
   bool shouldRepaint(_PinturaRegua antes) =>
+      antes.cores != cores ||
       antes.posicao != posicao ||
       antes.valor != valor ||
       antes.maximo != maximo ||

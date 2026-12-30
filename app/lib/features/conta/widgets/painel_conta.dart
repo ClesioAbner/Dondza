@@ -137,9 +137,9 @@ class _EstadoPainelConta extends State<PainelConta> {
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: DecoratedBox(
-                  decoration: const BoxDecoration(
-                    color: Cor.fundo,
-                    borderRadius: BorderRadius.vertical(
+                  decoration: BoxDecoration(
+                    color: context.cores.fundo,
+                    borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(Raio.folha),
                     ),
                   ),
@@ -201,9 +201,12 @@ class _Conteudo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(header: true, child: Text(titulo, style: EstiloConta.titulo)),
+        Semantics(
+          header: true,
+          child: Text(titulo, style: EstiloConta.titulo(context)),
+        ),
         const SizedBox(height: 10),
-        Text(texto, style: EstiloConta.texto),
+        Text(texto, style: EstiloConta.texto(context)),
         const SizedBox(height: 22),
         ...corpo,
         if (botao != null) ...[const SizedBox(height: 24), botao],
@@ -215,14 +218,12 @@ class _Conteudo extends StatelessWidget {
 /// As letras dos painéis e da folha de entrar (`12-conta`).
 abstract final class EstiloConta {
   /// «Escreve o código», «Cria a tua conta».
-  static final titulo = Letra.pergunta.copyWith(
-    fontSize: 30,
-    height: 1.1,
-    letterSpacing: -0.9,
-  );
+  static TextStyle titulo(BuildContext context) => context.letra.pergunta
+      .copyWith(fontSize: 30, height: 1.1, letterSpacing: -0.9);
 
   /// «Foi para ana.macuacua@gmail.com.»
-  static final texto = Letra.corpo.copyWith(fontSize: 17, height: 1.35);
+  static TextStyle texto(BuildContext context) =>
+      context.letra.corpo.copyWith(fontSize: 17, height: 1.35);
 }
 
 /// Avisa [onAltura] da altura do filho sempre que ele se mede.

@@ -97,12 +97,12 @@ class _Opcao extends StatelessWidget {
   Widget build(BuildContext context) {
     final (fundo, tinta) = switch (estado) {
       _EstadoOpcao.certa => (Cor.verde, CorExtra.branco),
-      _EstadoOpcao.errada => (Cor.erro, CorExtra.branco),
+      _EstadoOpcao.errada => (context.cores.erro, CorExtra.branco),
       _EstadoOpcao.livre when escuro => (
         Cor.verde.withValues(alpha: 0.4),
         CorExtra.branco,
       ),
-      _EstadoOpcao.livre => (Cor.menta, Cor.texto),
+      _EstadoOpcao.livre => (context.cores.menta, context.cores.texto),
     };
     final rotulo = switch (estado) {
       _EstadoOpcao.certa => '$texto, resposta certa',

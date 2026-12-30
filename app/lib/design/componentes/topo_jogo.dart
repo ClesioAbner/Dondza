@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'barra_progresso.dart';
 import 'tocavel.dart';
@@ -40,9 +40,11 @@ class TopoJogo extends StatelessWidget {
           Tocavel(
             onTap: onSair,
             rotulo: 'Sair',
-            child: const SizedBox.square(
+            child: SizedBox.square(
               dimension: Altura.toque,
-              child: Center(child: Icone(Icones.fechar, cor: Cor.texto)),
+              child: Center(
+                child: Icone(Icones.fechar, cor: context.cores.texto),
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -63,14 +65,14 @@ class TopoJogo extends StatelessWidget {
                 children: [
                   const Icone(Icones.relogio, cor: Cor.laranja, tamanho: 18),
                   const SizedBox(width: 4),
-                  Text('$segundos s', style: Letra.contador),
+                  Text('$segundos s', style: context.letra.contador),
                 ],
               ),
             ),
           ],
           const SizedBox(width: 12),
           ExcludeSemantics(
-            child: Text('$numero/$total', style: Letra.contador),
+            child: Text('$numero/$total', style: context.letra.contador),
           ),
         ],
       ),

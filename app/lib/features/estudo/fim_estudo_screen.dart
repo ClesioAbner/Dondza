@@ -36,7 +36,7 @@ class EcraFimEstudo extends ConsumerWidget {
         if (!saiu) voltar();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -65,13 +65,18 @@ class EcraFimEstudo extends ConsumerWidget {
                               header: true,
                               child: Text(
                                 'Falta-te perceber estas',
-                                style: Letra.titulo.copyWith(fontSize: 22),
+                                style: context.letra.titulo.copyWith(
+                                  fontSize: 22,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 10),
                             for (final (i, falhada) in falhadas.indexed) ...[
                               if (i > 0)
-                                const Divider(height: 1, color: Cor.separador),
+                                Divider(
+                                  height: 1,
+                                  color: context.cores.separador,
+                                ),
                               _Falhada(falhada),
                             ],
                           ],
@@ -133,7 +138,7 @@ class _Marcas extends StatelessWidget {
               child: Container(
                 height: 10,
                 decoration: BoxDecoration(
-                  color: certa ? CorExtra.branco : CorExtra.haloLaranja,
+                  color: certa ? context.cores.cartao : CorExtra.haloLaranja,
                   borderRadius: BorderRadius.circular(5),
                 ),
               ),
@@ -167,7 +172,7 @@ class _Falhada extends StatelessWidget {
                 children: [
                   Text(
                     falhada.pergunta.enunciado,
-                    style: Letra.titulo.copyWith(fontSize: 22),
+                    style: context.letra.titulo.copyWith(fontSize: 22),
                   ),
                   const SizedBox(height: 16),
                   ExcertoDoDocumento(excerto),
@@ -185,27 +190,27 @@ class _Falhada extends StatelessWidget {
                 children: [
                   Text(
                     falhada.pergunta.enunciado,
-                    style: Letra.botao.copyWith(
+                    style: context.letra.botao.copyWith(
                       fontSize: 16.5,
                       fontWeight: FontWeight.w800,
-                      color: Cor.texto,
+                      color: context.cores.texto,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     falhada.detalhe,
-                    style: Letra.apoio.copyWith(
+                    style: context.letra.apoio.copyWith(
                       fontSize: 14,
-                      color: Cor.textoSecundario,
+                      color: context.cores.textoSecundario,
                     ),
                   ),
                 ],
               ),
             ),
             if (excerto != null)
-              const Icone(
+              Icone(
                 Icones.seguinte,
-                cor: Cor.textoSecundario,
+                cor: context.cores.textoSecundario,
                 tamanho: 20,
               ),
           ],

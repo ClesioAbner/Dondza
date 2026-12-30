@@ -40,7 +40,7 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
     final erro = mapa.hasError || volta.hasError || marcas.hasError;
 
     return Scaffold(
-      backgroundColor: CorExtra.mar.last,
+      backgroundColor: context.cores.mar.last,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -267,16 +267,16 @@ class _Topo extends StatelessWidget {
                 Etapa.mocambique.nome,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Letra.tituloAba.copyWith(fontSize: 28),
+                style: context.letra.tituloAba.copyWith(fontSize: 28),
               ),
             ),
           ),
           if (contagem case final contagem?)
             Text(
               contagem,
-              style: Letra.tituloCartao.copyWith(
+              style: context.letra.tituloCartao.copyWith(
                 fontWeight: FontWeight.w800,
-                color: Cor.textoSecundario,
+                color: context.cores.textoSecundario,
               ),
             )
           else
@@ -329,22 +329,26 @@ class _CartaoLugar extends StatelessWidget {
               children: [
                 Text(
                   estado,
-                  style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+                  style: context.letra.corpo.copyWith(
+                    color: context.cores.textoSecundario,
+                  ),
                 ),
                 Text(
                   lugar.nome,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.tituloAba.copyWith(fontSize: 20),
+                  style: context.letra.tituloAba.copyWith(fontSize: 20),
                 ),
                 Text(
                   lugar.onde,
-                  style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+                  style: context.letra.corpo.copyWith(
+                    color: context.cores.textoSecundario,
+                  ),
                 ),
               ],
             ),
           ),
-          const Icone(Icones.seguinte, cor: Cor.texto),
+          Icone(Icones.seguinte, cor: context.cores.texto),
         ],
       ),
     );
@@ -370,11 +374,19 @@ class _CartaoLingua extends StatelessWidget {
             if (obrigado != null) ...[
               Text(
                 'Obrigado, em ${lingua.nome}',
-                style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+                style: context.letra.corpo.copyWith(
+                  color: context.cores.textoSecundario,
+                ),
               ),
-              Text(obrigado, style: Letra.tituloAba.copyWith(fontSize: 30)),
+              Text(
+                obrigado,
+                style: context.letra.tituloAba.copyWith(fontSize: 30),
+              ),
             ] else
-              Text(lingua.nome, style: Letra.tituloAba.copyWith(fontSize: 30)),
+              Text(
+                lingua.nome,
+                style: context.letra.tituloAba.copyWith(fontSize: 30),
+              ),
           ],
         ),
       ),
@@ -410,16 +422,18 @@ class _CartaoMarco extends StatelessWidget {
               children: [
                 Text(
                   '${marco.ano}',
-                  style: Letra.tituloAba.copyWith(fontSize: 22),
+                  style: context.letra.tituloAba.copyWith(fontSize: 22),
                 ),
                 Text(
                   marco.texto,
-                  style: Letra.corpo.copyWith(color: Cor.textoSecundario),
+                  style: context.letra.corpo.copyWith(
+                    color: context.cores.textoSecundario,
+                  ),
                 ),
               ],
             ),
           ),
-          const Icone(Icones.seguinte, cor: Cor.texto),
+          Icone(Icones.seguinte, cor: context.cores.texto),
         ],
       ),
     );

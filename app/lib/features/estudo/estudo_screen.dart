@@ -116,7 +116,7 @@ class _EstadoEstudo extends ConsumerState<EcraEstudo> {
   Widget build(BuildContext context) {
     final sessao = ref.watch(controladorEstudoProvider(_pedido));
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         bottom: false,
         child: switch (sessao) {

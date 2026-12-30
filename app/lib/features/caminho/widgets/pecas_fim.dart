@@ -25,6 +25,6 @@ class SemLicao extends StatelessWidget {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (context.mounted) context.go(Rotas.caminho(disciplina));
     });
-    return const Scaffold(backgroundColor: Cor.fundo);
+    return Scaffold(backgroundColor: context.cores.fundo);
   }
 }

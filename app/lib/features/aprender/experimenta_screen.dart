@@ -64,13 +64,13 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta>
 
   @override
   Widget build(BuildContext context) {
-    if (!aberto) return const Scaffold(backgroundColor: Cor.fundo);
+    if (!aberto) return Scaffold(backgroundColor: context.cores.fundo);
     final aula = ref.watch(aulaDoPassoProvider(qual));
     // As regras só mudam números; enquanto não chegam, as de sempre.
     final regras =
         ref.watch(regrasPassosProvider).value ?? const RegrasPassos();
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: switch (aula) {
           AsyncValue(value: final aula?) when aula.aquecimentos.isNotEmpty =>
@@ -128,7 +128,11 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta>
       miolo: MioloAquecimento(
         aula: aula,
         pergunta: tentativa.pergunta,
-        lacuna: Lacuna.de(tentativa, escuro: visual.escuro),
+        lacuna: Lacuna.de(
+          tentativa,
+          escuro: visual.escuro,
+          tema: context.cores,
+        ),
       ),
     );
 
@@ -240,21 +244,21 @@ class _Corpo extends StatelessWidget {
   /// O título não passa por baixo do Dondo.
   static const _espacoDondo = 130.0;
 
-  static const _titulo = TextStyle(
+  static TextStyle _titulo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 37,
     fontWeight: FontWeight.w800,
     height: 1.0,
     letterSpacing: -1.5,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
-  static const _nivel = TextStyle(
+  static TextStyle _nivel(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 16,
     fontWeight: FontWeight.w400,
     height: 1.21,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
   @override
@@ -283,12 +287,12 @@ class _Corpo extends StatelessWidget {
                     children: [
                       TituloAjustado(
                         aula.nome,
-                        estilo: _titulo,
+                        estilo: _titulo(context),
                         menor: 26,
                         linhas: 2,
                       ),
                       const SizedBox(height: 5),
-                      Text(subtitulo, style: _nivel),
+                      Text(subtitulo, style: _nivel(context)),
                     ],
                   ),
                 ),
@@ -313,12 +317,12 @@ class _Regra extends StatelessWidget {
 
   final RegrasPassos regras;
 
-  static const _estilo = TextStyle(
+  static TextStyle _estilo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 15,
     fontWeight: FontWeight.w400,
     height: Letra.alturaNormal,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
   @override
@@ -329,14 +333,14 @@ class _Regra extends StatelessWidget {
           TextSpan(text: '${regras.perguntasPorPasso} perguntas. '),
           TextSpan(
             text: 'Passas com ${regras.certasParaPassar} certas.',
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w700,
-              color: Cor.texto,
+              color: context.cores.texto,
             ),
           ),
         ],
       ),
-      style: _estilo,
+      style: _estilo(context),
       textAlign: TextAlign.center,
     );
   }

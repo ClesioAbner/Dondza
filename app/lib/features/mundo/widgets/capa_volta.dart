@@ -54,19 +54,22 @@ class _CapaVoltaState extends State<CapaVolta> {
     widget.onSeguir();
   }
 
-  static final _titulo = Letra.tituloAba.copyWith(
-    fontSize: 46,
-    height: 1.05,
-    letterSpacing: -1.8,
-    color: Cor.sombraBotao,
-  );
-  static final _frase = Letra.destaque.copyWith(
-    fontSize: 20,
-    color: Cor.verdeEscuro,
-  );
+  static TextStyle _titulo(BuildContext context) =>
+      context.letra.tituloAba.copyWith(
+        fontSize: 46,
+        height: 1.05,
+        letterSpacing: -1.8,
+        color: Cor.sombraBotao,
+      );
+  static TextStyle _frase(BuildContext context) =>
+      context.letra.destaque.copyWith(fontSize: 20, color: Cor.verdeEscuro);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      // A fotografia é clara: a capa fica com o tema claro também no escuro.
+      SempreClaro(child: Builder(builder: _capa));
+
+  Widget _capa(BuildContext context) {
     final conteudo = Stack(
       fit: StackFit.expand,
       children: [
@@ -104,12 +107,15 @@ class _CapaVoltaState extends State<CapaVolta> {
                           children: [
                             Semantics(
                               header: true,
-                              child: Text('Volta ao mundo', style: _titulo),
+                              child: Text(
+                                'Volta ao mundo',
+                                style: _titulo(context),
+                              ),
                             ),
                             const SizedBox(height: 10),
                             Text(
                               'Vamos juntos nessa viagem, bro.',
-                              style: _frase,
+                              style: _frase(context),
                             ),
                           ],
                         ).entrar(context),
@@ -126,9 +132,9 @@ class _CapaVoltaState extends State<CapaVolta> {
                             Text(
                               'O Dondo leva-te a conhecer lugares e culturas. '
                               'A primeira paragem é Moçambique.',
-                              style: Letra.corpo.copyWith(
+                              style: context.letra.corpo.copyWith(
                                 fontSize: 18,
-                                color: Cor.texto,
+                                color: context.cores.texto,
                               ),
                             ).entrar(
                               context,

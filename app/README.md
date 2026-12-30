@@ -19,6 +19,13 @@ Depois de uma mudança visual intencional, actualizar as imagens de
 referência: `flutter test --update-goldens test/golden`. Os goldens foram
 gerados em Windows (o CI também corre em Windows).
 
+Tema escuro: os mesmos ecrãs com o telemóvel no escuro ficam em
+`test/golden/goldens/escuro/`. Comparar com
+`flutter test --dart-define=DONDZA_ESCURO=true test/golden` e actualizar com
+`flutter test --update-goldens --dart-define=DONDZA_ESCURO=true test/golden`.
+As cores dos dois temas estão em `lib/design/cores_tema.dart`
+(`context.cores`, `context.letra`).
+
 ## Por onde começar a ler
 
 1. `lib/main.dart` → `lib/app/app.dart`: arranque, tema e providers.

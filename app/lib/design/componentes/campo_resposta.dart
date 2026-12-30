@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 
 /// A caixa para escrever uma resposta (Aberta): 120 de altura, contorno de
@@ -53,9 +52,9 @@ class _EstadoCampoResposta extends State<CampoResposta> {
 
   @override
   Widget build(BuildContext context) {
-    final estilo = Letra.corpo.copyWith(
+    final estilo = context.letra.corpo.copyWith(
       fontWeight: FontWeight.w500,
-      color: Cor.texto,
+      color: context.cores.texto,
     );
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -64,10 +63,12 @@ class _EstadoCampoResposta extends State<CampoResposta> {
         height: _altura,
         padding: const EdgeInsets.all(_recuo - _contorno),
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.opcao),
           border: Border.all(
-            color: _foco.hasFocus ? Cor.verde : CorExtra.contorno,
+            color: _foco.hasFocus
+                ? context.cores.verde
+                : context.cores.contorno,
             width: _contorno,
           ),
         ),
@@ -83,10 +84,10 @@ class _EstadoCampoResposta extends State<CampoResposta> {
             keyboardType: TextInputType.multiline,
             textCapitalization: TextCapitalization.sentences,
             style: estilo,
-            cursorColor: Cor.verde,
+            cursorColor: context.cores.verde,
             decoration: InputDecoration.collapsed(
               hintText: widget.dica,
-              hintStyle: estilo.copyWith(color: Cor.textoSecundario),
+              hintStyle: estilo.copyWith(color: context.cores.textoSecundario),
             ),
           ),
         ),

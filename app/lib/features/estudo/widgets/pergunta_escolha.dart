@@ -35,7 +35,7 @@ class TituloEstudo extends StatelessWidget {
           fontWeight: FontWeight.w800,
           height: 1.12,
           letterSpacing: tamanho >= 32 ? -1.4 : -1,
-          color: Cor.texto,
+          color: context.cores.texto,
         ),
       ),
     ).entrar(context);
@@ -51,7 +51,10 @@ class OrigemEstudo extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     pagina == null ? 'Do teu documento' : 'Do teu documento, página $pagina',
-    style: Letra.corpo.copyWith(fontSize: 14.5, color: Cor.textoSecundario),
+    style: context.letra.corpo.copyWith(
+      fontSize: 14.5,
+      color: context.cores.textoSecundario,
+    ),
   );
 }
 
@@ -183,7 +186,7 @@ class _Linha extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final estilo = Letra.botao.copyWith(
+    final estilo = context.letra.botao.copyWith(
       fontSize: 17,
       fontWeight: FontWeight.w700,
       color: CorExtra.branco,

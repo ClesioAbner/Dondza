@@ -80,7 +80,7 @@ class EcraClassificacao extends ConsumerWidget {
         if (!saiu) sair();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

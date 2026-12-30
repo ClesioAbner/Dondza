@@ -37,11 +37,11 @@ enum Visual {
   bool get escuro => this == ecraEscuro;
 
   /// O fundo do cartão: folha pautada, papel quadriculado, ecrã ou branco.
-  Color get fundo => escuro ? Cor.noite : CorExtra.branco;
+  Color fundo(CoresDondza tema) => escuro ? Cor.noite : tema.cartao;
 
-  CustomPainter? get padrao => switch (this) {
-    papelQuadriculado => const PapelQuadriculado(),
-    cadernoLinhas => const FolhaPautada(),
+  CustomPainter? padrao(CoresDondza tema) => switch (this) {
+    papelQuadriculado => PapelQuadriculado(cor: tema.linha),
+    cadernoLinhas => FolhaPautada(cor: tema.linha),
     _ => null,
   };
 }
@@ -154,13 +154,13 @@ class _ComTitulo extends StatelessWidget {
   final Widget titulo;
   final Widget child;
 
-  static const estilo = TextStyle(
+  static TextStyle estilo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 24,
     fontWeight: FontWeight.w800,
     height: 1.2,
     letterSpacing: -0.7,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -168,7 +168,7 @@ class _ComTitulo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DefaultTextStyle(style: estilo, child: titulo),
+        DefaultTextStyle(style: estilo(context), child: titulo),
         const SizedBox(height: 12),
         Expanded(child: child),
       ],
@@ -218,10 +218,8 @@ class _ComResposta extends StatelessWidget {
             Text(
               resposta,
               textAlign: TextAlign.center,
-              style: _ComTitulo.estilo.copyWith(
-                fontSize: 30,
-                color: lacuna.cor,
-              ),
+              style: _ComTitulo.estilo(context)
+                  .copyWith(fontSize: 30, color: lacuna.cor),
             ),
           ],
         ],
@@ -267,9 +265,9 @@ class _Balao extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 26, 24, 30),
-      decoration: const BoxDecoration(
-        color: Cor.menta,
-        borderRadius: BorderRadius.only(
+      decoration: BoxDecoration(
+        color: context.cores.menta,
+        borderRadius: const BorderRadius.only(
           topLeft: _raio,
           topRight: _raio,
           bottomRight: _raio,
@@ -321,13 +319,13 @@ class _FrasePautada extends StatelessWidget {
   final String texto;
   final Lacuna lacuna;
 
-  static const _estilo = TextStyle(
+  static TextStyle _estilo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 46,
     fontWeight: FontWeight.w800,
     height: FolhaPautada.entreLinhas / 46,
     letterSpacing: -2,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   /// O espaço da lacuna antes de responder.
@@ -350,7 +348,7 @@ class _FrasePautada extends StatelessWidget {
         ),
         child: Text(
           this.lacuna.resposta ?? '\u200B',
-          style: _estilo.copyWith(color: this.lacuna.cor),
+          style: _estilo(context).copyWith(color: this.lacuna.cor),
         ),
       ),
     );
@@ -369,7 +367,7 @@ class _FrasePautada extends StatelessWidget {
               ],
             ],
           ),
-          style: _estilo,
+          style: _estilo(context),
         ),
       ),
     );

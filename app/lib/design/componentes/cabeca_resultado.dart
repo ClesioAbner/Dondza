@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
 import '../letra.dart';
 import '../medidas.dart';
@@ -9,20 +10,33 @@ import 'topo.dart';
 
 /// As três cores do cabeçalho do resultado.
 enum CorCabeca {
-  /// Passou um passo: verde-escuro, letra branca.
-  passou(Cor.verdeEscuro, CorExtra.branco, Color(0xCCFFFFFF)),
+  /// Passou um passo: verde-escuro, letra branca (igual nos dois temas).
+  passou,
 
-  /// Ainda não: menta, letra escura.
-  aindaNao(Cor.mentaForte, Cor.texto, Color(0xFF3C4A40)),
+  /// Ainda não: menta, letra escura (no escuro, menta escura e letra clara).
+  aindaNao,
 
-  /// Um nível inteiro: laranja, letra escura.
-  nivel(Cor.laranja, Cor.texto, Color(0xBF1F2A22));
+  /// Um nível inteiro: laranja, letra escura (igual nos dois temas).
+  nivel;
 
-  const CorCabeca(this.fundo, this.letra, this.subtitulo);
+  Color fundo(CoresDondza tema) => switch (this) {
+    passou => Cor.verdeEscuro,
+    aindaNao => tema.mentaForte,
+    nivel => Cor.laranja,
+  };
 
-  final Color fundo;
-  final Color letra;
-  final Color subtitulo;
+  Color letra(CoresDondza tema) => switch (this) {
+    passou => CorExtra.branco,
+    aindaNao => tema.texto,
+    nivel => CoresDondza.claro.texto,
+  };
+
+  Color subtitulo(CoresDondza tema) => switch (this) {
+    passou => const Color(0xCCFFFFFF),
+    aindaNao =>
+      tema.temaEscuro ? tema.textoSecundario : const Color(0xFF3C4A40),
+    nivel => const Color(0xBF1F2A22),
+  };
 }
 
 /// O cabeçalho de um resultado (Marra, batalha), com os cantos de baixo
@@ -83,7 +97,7 @@ class CabecaResultado extends StatelessWidget {
     final fundo = this.fundo;
     return Container(
       decoration: BoxDecoration(
-        color: cor.fundo,
+        color: cor.fundo(context.cores),
         borderRadius: const BorderRadius.vertical(
           bottom: Radius.circular(_raio),
         ),
@@ -102,7 +116,7 @@ class CabecaResultado extends StatelessWidget {
                   child: BotaoIcone(
                     icone: Icones.fechar,
                     rotulo: 'Fechar',
-                    cor: cor.letra,
+                    cor: cor.letra(context.cores),
                     onTap: onFechar,
                   ),
                 ),
@@ -134,7 +148,7 @@ class CabecaResultado extends StatelessWidget {
                                   fontWeight: FontWeight.w800,
                                   height: 0.95,
                                   letterSpacing: -6,
-                                  color: cor.letra,
+                                  color: cor.letra(context.cores),
                                 ),
                               ),
                             )
@@ -146,7 +160,7 @@ class CabecaResultado extends StatelessWidget {
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
                                 height: Letra.alturaNormal,
-                                color: cor.subtitulo,
+                                color: cor.subtitulo(context.cores),
                               ),
                             ),
                           SizedBox(height: numero == null ? 8 : 0),
@@ -162,7 +176,7 @@ class CabecaResultado extends StatelessWidget {
                                 fontWeight: FontWeight.w800,
                                 height: 0.95,
                                 letterSpacing: numero == null ? -2 : -1.2,
-                                color: cor.letra,
+                                color: cor.letra(context.cores),
                               ),
                             ),
                           ),
@@ -177,7 +191,7 @@ class CabecaResultado extends StatelessWidget {
                                     ? FontWeight.w700
                                     : FontWeight.w400,
                                 height: 1.15,
-                                color: cor.letra,
+                                color: cor.letra(context.cores),
                               ),
                             ),
                           ],

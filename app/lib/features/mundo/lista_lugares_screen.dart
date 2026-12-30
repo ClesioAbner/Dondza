@@ -57,7 +57,7 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
   Widget build(BuildContext context) {
     final volta = ref.watch(voltaProvider);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: switch (volta) {
           AsyncValue(:final value?) => _conteudo(value),
@@ -99,7 +99,7 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
               _mocambique ? Etapa.mocambique.nome : 'Resto do mundo',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Letra.tituloAba.copyWith(fontSize: 28),
+              style: context.letra.tituloAba.copyWith(fontSize: 28),
             ),
           ),
         ),
@@ -221,14 +221,17 @@ class CabecaZona extends StatelessWidget {
               children: [
                 Text(
                   titulo,
-                  style: Letra.destaque.copyWith(fontSize: 19, height: 1.2),
+                  style: context.letra.destaque.copyWith(
+                    fontSize: 19,
+                    height: 1.2,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   '$certas de $perguntas perguntas certas',
-                  style: Letra.corpo.copyWith(
+                  style: context.letra.corpo.copyWith(
                     fontSize: 16.5,
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
               ],

@@ -52,9 +52,9 @@ class BotaoMetodo extends StatelessWidget {
               child: Container(
                 height: Altura.botao,
                 decoration: BoxDecoration(
-                  color: premido ? _premido : CorExtra.branco,
+                  color: premido ? _premido : context.cores.cartao,
                   borderRadius: BorderRadius.circular(Raio.botao),
-                  border: Border.all(color: CorExtra.contorno, width: 1.5),
+                  border: Border.all(color: context.cores.contorno, width: 1.5),
                 ),
                 child: Stack(
                   alignment: Alignment.center,
@@ -65,11 +65,11 @@ class BotaoMetodo extends StatelessWidget {
                         dimension: _caixa,
                         child: Center(
                           child: aEntrar
-                              ? const SizedBox.square(
+                              ? SizedBox.square(
                                   dimension: 20,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2.5,
-                                    color: Cor.verde,
+                                    color: context.cores.verde,
                                   ),
                                 )
                               : simbolo,
@@ -84,9 +84,9 @@ class BotaoMetodo extends StatelessWidget {
                         texto,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Letra.botao.copyWith(
+                        style: context.letra.botao.copyWith(
                           fontSize: 17,
-                          color: Cor.texto,
+                          color: context.cores.texto,
                         ),
                       ),
                     ),

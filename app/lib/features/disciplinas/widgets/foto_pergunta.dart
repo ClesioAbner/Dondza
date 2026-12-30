@@ -64,7 +64,9 @@ class FotoPergunta extends StatelessWidget {
                       credito,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Letra.apoio.copyWith(color: CorExtra.branco),
+                      style: context.letra.apoio.copyWith(
+                        color: CorExtra.branco,
+                      ),
                     ),
                   ),
                 ),

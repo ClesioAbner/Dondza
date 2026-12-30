@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -35,7 +34,7 @@ class GrupoLigacoes extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.cartaoFoto),
         boxShadow: Sombra.suave,
       ),
@@ -50,7 +49,7 @@ class GrupoLigacoes extends StatelessWidget {
                   margin: const EdgeInsets.only(
                     left: _LinhaLigacao.inicioTexto,
                   ),
-                  color: Cor.linha,
+                  color: context.cores.linha,
                 ),
               _LinhaLigacao(ligacao),
             ],
@@ -85,7 +84,11 @@ class _LinhaLigacao extends StatelessWidget {
               width: inicioTexto - 16,
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Icone(ligacao.icone, cor: Cor.verde, tamanho: 24),
+                child: Icone(
+                  ligacao.icone,
+                  cor: context.cores.verde,
+                  tamanho: 24,
+                ),
               ),
             ),
             Expanded(
@@ -94,17 +97,21 @@ class _LinhaLigacao extends StatelessWidget {
                 children: [
                   Text(
                     ligacao.titulo,
-                    style: Letra.botao.copyWith(fontSize: 17),
+                    style: context.letra.botao.copyWith(fontSize: 17),
                   ),
                   Text(
                     ligacao.detalhe,
-                    style: Letra.apoio.copyWith(fontSize: 15),
+                    style: context.letra.apoio.copyWith(fontSize: 15),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: 8),
-            const Icone(Icones.seguinte, cor: Cor.textoSecundario, tamanho: 20),
+            Icone(
+              Icones.seguinte,
+              cor: context.cores.textoSecundario,
+              tamanho: 20,
+            ),
           ],
         ),
       ),

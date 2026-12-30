@@ -78,7 +78,7 @@ class _ConteudoLembrete extends StatelessWidget {
           child: Text(
             'Avisamos-te às ${textoHora(hora)} para não perderes a '
             'sequência.',
-            style: Letra.corpo.copyWith(fontSize: 14),
+            style: context.letra.corpo.copyWith(fontSize: 14),
           ),
         ),
         Botao(

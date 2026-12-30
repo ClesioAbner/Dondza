@@ -38,7 +38,7 @@ class FolhaPautada extends StatelessWidget {
       fontSize: tamanhoLetra,
       fontWeight: FontWeight.w400,
       height: entrelinha / tamanhoLetra,
-      color: Cor.texto,
+      color: context.cores.texto,
     );
     final controlador = this.controlador;
     final conteudo = controlador == null
@@ -53,18 +53,18 @@ class FolhaPautada extends StatelessWidget {
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration.collapsed(
               hintText: rotulo,
-              hintStyle: estilo.copyWith(color: Cor.textoSecundario),
+              hintStyle: estilo.copyWith(color: context.cores.textoSecundario),
             ),
           );
     return Container(
       constraints: BoxConstraints(minHeight: linhas * entrelinha),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(6),
         boxShadow: Sombra.suave,
       ),
       child: CustomPaint(
-        painter: _Pauta(entrelinha: entrelinha),
+        painter: _Pauta(cores: context.cores, entrelinha: entrelinha),
         child: Padding(
           // O texto assenta nas linhas: começa meia entrelinha abaixo.
           padding: EdgeInsets.fromLTRB(
@@ -81,14 +81,17 @@ class FolhaPautada extends StatelessWidget {
 }
 
 class _Pauta extends CustomPainter {
-  const _Pauta({required this.entrelinha});
+  const _Pauta({required this.cores, required this.entrelinha});
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   final double entrelinha;
 
   @override
   void paint(Canvas canvas, Size size) {
     final linha = Paint()
-      ..color = CorExtra.pauta
+      ..color = cores.pauta
       ..strokeWidth = 1;
     for (var y = entrelinha; y < size.height; y += entrelinha) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), linha);
@@ -97,11 +100,12 @@ class _Pauta extends CustomPainter {
       const Offset(FolhaPautada._margem, 0),
       Offset(FolhaPautada._margem, size.height),
       Paint()
-        ..color = CorExtra.margemCaderno
+        ..color = cores.margemCaderno
         ..strokeWidth = 1.5,
     );
   }
 
   @override
-  bool shouldRepaint(_Pauta antes) => antes.entrelinha != entrelinha;
+  bool shouldRepaint(_Pauta antes) =>
+      antes.cores != cores || antes.entrelinha != entrelinha;
 }

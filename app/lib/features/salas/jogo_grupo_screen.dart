@@ -236,9 +236,9 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
               child: Text(
                 '${partida.origem.bandeiras ? 'Bandeira' : 'Pergunta'} '
                 '${partida.indice + 1} de ${partida.total}',
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 17,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
             ),
@@ -352,7 +352,7 @@ class _RodapeJogo extends StatelessWidget {
                 liveRegion: true,
                 child: Text(
                   'O tempo acabou.',
-                  style: Letra.corpo.copyWith(
+                  style: context.letra.corpo.copyWith(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: Cor.perigo,
@@ -408,7 +408,7 @@ class _Moldura extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Padding(padding: const EdgeInsets.only(bottom: 8), child: child),
       ),

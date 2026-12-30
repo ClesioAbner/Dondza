@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../movimento.dart';
 import 'tocavel.dart';
 
@@ -49,7 +50,7 @@ class Interruptor extends StatelessWidget {
               padding: const EdgeInsets.all(_margem),
               alignment: ligado ? Alignment.centerRight : Alignment.centerLeft,
               decoration: BoxDecoration(
-                color: ligado ? Cor.verde : CorExtra.contorno,
+                color: ligado ? Cor.verde : context.cores.contorno,
                 borderRadius: BorderRadius.circular(_altura / 2),
               ),
               child: const SizedBox.square(

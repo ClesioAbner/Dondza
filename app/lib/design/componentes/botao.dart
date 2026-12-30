@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import '../movimento.dart';
 import 'tocavel.dart';
@@ -109,10 +109,12 @@ class Botao extends StatelessWidget {
     final desligado = onTap == null;
     final premido = Tocavel.premido(context);
     final apagado = desligado && _estilo == _Estilo.principal;
-    final cores = apagado ? _Estilo.coresApagado : _estilo.cores;
+    final cores = apagado
+        ? _Estilo.coresApagado(context.cores)
+        : _estilo.cores(context.cores);
     final claro = _estilo == _Estilo.claro;
     final peso = _estilo.peso;
-    final estilo = Letra.botao.copyWith(
+    final estilo = context.letra.botao.copyWith(
       fontSize: _estilo.tamanhoLetra,
       fontWeight: peso,
       color: premido && cores.fundo == null
@@ -210,26 +212,34 @@ enum _Estilo {
   };
 
   /// O principal desligado: falta escolher ou preencher.
-  static const coresApagado = (
-    fundo: Cor.apagado,
-    texto: Cor.textoApagado,
-    contorno: null,
-  );
+  static ({Color? fundo, Color texto, Color? contorno}) coresApagado(
+    CoresDondza tema,
+  ) => (fundo: tema.apagado, texto: tema.textoApagado, contorno: null);
 
-  ({Color? fundo, Color texto, Color? contorno}) get cores => switch (this) {
-    principal => (fundo: Cor.verde, texto: CorExtra.branco, contorno: null),
-    claro ||
-    branco => (fundo: CorExtra.branco, texto: Cor.verdeEscuro, contorno: null),
-    contorno => (
-      fundo: CorExtra.branco,
-      texto: Cor.texto,
-      contorno: CorExtra.contorno,
-    ),
-    suave => (fundo: CorExtra.botaoSuave, texto: Cor.texto, contorno: null),
-    textoClaro => (fundo: null, texto: CorExtra.branco, contorno: null),
-    texto => (fundo: null, texto: Cor.verdeEscuro, contorno: null),
-    perigo => (fundo: CorExtra.perigo, texto: CorExtra.branco, contorno: null),
-    textoPerigo => (fundo: null, texto: CorExtra.perigo, contorno: null),
-    linha => (fundo: null, texto: Cor.texto, contorno: CorExtra.contorno),
-  };
+  /// As cores no [tema]. O verde, o branco sobre os cartões verdes e o
+  /// vermelho de apagar são iguais nos dois temas.
+  ({Color? fundo, Color texto, Color? contorno}) cores(CoresDondza tema) =>
+      switch (this) {
+        principal => (fundo: Cor.verde, texto: CorExtra.branco, contorno: null),
+        claro || branco => (
+          fundo: CorExtra.branco,
+          texto: Cor.verdeEscuro,
+          contorno: null,
+        ),
+        contorno => (
+          fundo: tema.cartao,
+          texto: tema.texto,
+          contorno: tema.contorno,
+        ),
+        suave => (fundo: tema.botaoSuave, texto: tema.texto, contorno: null),
+        textoClaro => (fundo: null, texto: CorExtra.branco, contorno: null),
+        texto => (fundo: null, texto: tema.verdeEscuro, contorno: null),
+        perigo => (
+          fundo: CorExtra.perigo,
+          texto: CorExtra.branco,
+          contorno: null,
+        ),
+        textoPerigo => (fundo: null, texto: tema.perigo, contorno: null),
+        linha => (fundo: null, texto: tema.texto, contorno: tema.contorno),
+      };
 }

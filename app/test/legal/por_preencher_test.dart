@@ -4,21 +4,35 @@ import 'package:dondza/core/apoio.dart';
 import 'package:dondza/features/legal/texto_legal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Os espaços a laranja dos textos legais («[DATA]», «[E-MAIL DE APOIO]»…)
-/// têm de estar preenchidos antes de a app ir para a loja. Corre com
-/// `flutter test --dart-define=DONDZA_PRODUCAO=true`; nos testes de todos
-/// os dias fica de fora (os textos ainda são rascunhos).
+/// Os espaços por preencher dos textos legais (`[[ASSIM]]` no JSON,
+/// `<mark>` nas páginas) têm de estar preenchidos antes de a app ir para a
+/// loja. Corre com `flutter test --dart-define=DONDZA_PRODUCAO=true`; nos
+/// testes de todos os dias fica de fora (os textos ainda são rascunhos).
 void main() {
   const producao = bool.fromEnvironment('DONDZA_PRODUCAO');
   const porPreencher = producao ? false : 'só na versão de produção';
 
-  test('os textos legais não têm espaços por preencher', () {
-    for (final texto in TextoLegal.values) {
-      final html = File(texto.ficheiro).readAsStringSync();
+  test('textos.json não tem [[ ]] por preencher', () {
+    final json = File(TextoLegal.ficheiroTextos).readAsStringSync();
+    expect(
+      RegExp(r'\[\[[^\]]*\]\]').allMatches(json).map((m) => m[0]).toSet(),
+      isEmpty,
+    );
+  }, skip: porPreencher);
+
+  test('as páginas não têm <mark> por preencher', () {
+    final paginas = [
+      File(TextoLegal.ficheiroCreditos),
+      ...Directory('../paginas/legal')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.html')),
+    ];
+    for (final pagina in paginas) {
       expect(
-        RegExp(r'\[[^\]]+\]').allMatches(html).map((m) => m[0]).toSet(),
-        isEmpty,
-        reason: texto.ficheiro,
+        pagina.readAsStringSync(),
+        isNot(contains('<mark>')),
+        reason: pagina.path,
       );
     }
   }, skip: porPreencher);
@@ -27,13 +41,4 @@ void main() {
     expect(Apoio.email, isNot(contains('[')));
     expect(PedidosDados.diasParaApagar, isNot(contains('[')));
   }, skip: porPreencher);
-
-  test('a página da internet tem os mesmos textos que a app', () {
-    for (final texto in TextoLegal.values) {
-      final daApp = File(texto.ficheiro).readAsStringSync();
-      final daPagina = File('../paginas/legal/${texto.nome}.html')
-          .readAsStringSync();
-      expect(daPagina, daApp, reason: texto.nome);
-    }
-  });
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../movimento.dart';
 
 /// Uma peça cinzenta com um brilho a passar, no lugar do que ainda está a
@@ -54,7 +54,7 @@ class _EstadoEsqueleto extends State<Esqueleto>
         height: widget.altura,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(widget.raio),
-          color: context.semMovimento ? CorExtra.esqueleto : null,
+          color: context.semMovimento ? context.cores.esqueleto : null,
           gradient: context.semMovimento
               ? null
               : LinearGradient(
@@ -63,10 +63,10 @@ class _EstadoEsqueleto extends State<Esqueleto>
                   // direita.
                   begin: Alignment.centerLeft,
                   end: const Alignment(3, 0),
-                  colors: const [
-                    CorExtra.esqueleto,
-                    CorExtra.brilhoEsqueleto,
-                    CorExtra.esqueleto,
+                  colors: [
+                    context.cores.esqueleto,
+                    context.cores.brilhoEsqueleto,
+                    context.cores.esqueleto,
                   ],
                   stops: const [0.4, 0.5, 0.6],
                   transform: _Deslizar(_brilho.value),

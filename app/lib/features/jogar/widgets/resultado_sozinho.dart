@@ -38,7 +38,7 @@ class ResultadoSozinho extends StatelessWidget {
         if (!saiu) onFechar();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -65,7 +65,9 @@ class ResultadoSozinho extends StatelessWidget {
                               header: true,
                               child: Text(
                                 'Falta-te perceber estas',
-                                style: Letra.titulo.copyWith(fontSize: 22),
+                                style: context.letra.titulo.copyWith(
+                                  fontSize: 22,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 14),

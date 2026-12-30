@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -57,7 +56,7 @@ class CartaoLinha extends StatelessWidget {
       constraints: BoxConstraints(minHeight: alturaMinima),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.cartao),
         boxShadow: Sombra.suave,
       ),
@@ -69,23 +68,28 @@ class CartaoLinha extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(titulo, style: Letra.seccao),
+                Text(titulo, style: context.letra.seccao),
                 if (detalhe != null) ...[
                   SizedBox(height: espacoDetalhe),
-                  Text(detalhe, style: Letra.apoio),
+                  Text(detalhe, style: context.letra.apoio),
                 ],
               ],
             ),
           ),
           if (valor != null) ...[
             const SizedBox(width: 12),
-            Text(valor, style: Letra.botao.copyWith(color: Cor.verdeEscuro)),
+            Text(
+              valor,
+              style: context.letra.botao.copyWith(
+                color: context.cores.verdeEscuro,
+              ),
+            ),
           ],
           if (seta) ...[
             const SizedBox(width: 8),
             Icone(
               Icones.seguinte,
-              cor: Cor.textoSecundario,
+              cor: context.cores.textoSecundario,
               tamanho: tamanhoSeta,
             ),
           ],

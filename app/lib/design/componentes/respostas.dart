@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'opcao_resposta.dart';
 import 'tocavel.dart';
@@ -53,18 +53,18 @@ class Respostas extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(_folga),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.lista),
-        border: Border.all(color: Cor.contornoBloco),
+        border: Border.all(color: context.cores.contornoBloco),
       ),
       child: Column(
         children: [
           for (final (i, opcao) in opcoes.indexed) ...[
             if (i > 0)
-              const SizedBox(
+              SizedBox(
                 height: 1,
                 width: double.infinity,
-                child: ColoredBox(color: Cor.separador),
+                child: ColoredBox(color: context.cores.separador),
               ),
             _Resposta(
               letra: _letras[i],
@@ -122,13 +122,18 @@ class _Resposta extends StatelessWidget {
   Widget build(BuildContext context) {
     final fundo = switch (estado) {
       EstadoOpcao.normal => null,
-      EstadoOpcao.escolhida => Cor.texto,
+      EstadoOpcao.escolhida => context.cores.texto,
       EstadoOpcao.certa => Cor.verde,
       EstadoOpcao.errada => Cor.perigo,
     };
     final cheia = fundo != null;
-    final corLetra = cheia ? CorExtra.branco : Cor.verde;
-    final corTexto = cheia ? CorExtra.branco : Cor.texto;
+    // Sobre a cor do texto (escolhida) a letra inverte; sobre o verde e o
+    // vermelho fica branca.
+    final sobre = estado == EstadoOpcao.escolhida
+        ? context.cores.sobreTexto
+        : CorExtra.branco;
+    final corLetra = cheia ? sobre : context.cores.verde;
+    final corTexto = cheia ? sobre : context.cores.texto;
     final marca = switch (estado) {
       EstadoOpcao.certa => Icones.certo,
       EstadoOpcao.errada => Icones.fechar,
@@ -147,7 +152,7 @@ class _Resposta extends StatelessWidget {
             width: _larguraLetra,
             child: Text(
               letra,
-              style: Letra.botao.copyWith(
+              style: context.letra.botao.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
                 color: corLetra,
@@ -159,7 +164,7 @@ class _Resposta extends StatelessWidget {
               texto,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: Letra.botao.copyWith(
+              style: context.letra.botao.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
                 color: corTexto,

@@ -89,9 +89,14 @@ class _Contagem extends StatelessWidget {
               children: [
                 TextSpan(
                   text: '$ganhas',
-                  style: Letra.titulo.copyWith(color: Cor.verdeEscuro),
+                  style: context.letra.titulo.copyWith(
+                    color: context.cores.verdeEscuro,
+                  ),
                 ),
-                TextSpan(text: ' de $total medalhas', style: Letra.apoio),
+                TextSpan(
+                  text: ' de $total medalhas',
+                  style: context.letra.apoio,
+                ),
               ],
             ),
             semanticsLabel: texto,

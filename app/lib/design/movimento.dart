@@ -52,8 +52,15 @@ abstract final class Movimento {
   /// tempo do interruptor do Android).
   static const interruptor = Duration(milliseconds: 200);
 
-  /// A aba do menu desliza para o separador escolhido.
-  static const menu = Duration(milliseconds: 220);
+  /// O fundo activo do menu aparece no separador escolhido (sem deslizar);
+  /// o anel do Jogar cresce no mesmo tempo.
+  static const menu = Duration(milliseconds: 280);
+
+  /// A curva do menu (`easeOutCubic`).
+  static const curvaMenu = Curves.easeOutCubic;
+
+  /// O título de um texto legal a passar para o topo, ao ler.
+  static const tituloNoTopo = Duration(milliseconds: 180);
 
   /// O painel da correcção sobe em 220 ms (Marra, secção 14).
   static const painel = Duration(milliseconds: 220);

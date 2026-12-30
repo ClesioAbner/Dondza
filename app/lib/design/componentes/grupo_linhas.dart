@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -23,7 +22,7 @@ class GrupoLinhas extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(vertical: 4),
           decoration: BoxDecoration(
-            color: CorExtra.branco,
+            color: context.cores.cartao,
             borderRadius: BorderRadius.circular(Raio.cartao),
             boxShadow: Sombra.suave,
           ),
@@ -46,7 +45,10 @@ class TituloGrupo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 4, bottom: 6),
-      child: Semantics(header: true, child: Text(texto, style: Letra.botao)),
+      child: Semantics(
+        header: true,
+        child: Text(texto, style: context.letra.botao),
+      ),
     );
   }
 }
@@ -83,10 +85,10 @@ class LinhaGrupo extends StatelessWidget {
   static const _tamanhoIcone = 22.0;
   static const _tamanhoSeta = 18.0;
 
-  static final _estiloTitulo = Letra.botao.copyWith(
-    fontWeight: FontWeight.w500,
-  );
-  static final _estiloValor = Letra.apoio.copyWith(fontSize: 15);
+  static TextStyle _estiloTitulo(BuildContext context) =>
+      context.letra.botao.copyWith(fontWeight: FontWeight.w500);
+  static TextStyle _estiloValor(BuildContext context) =>
+      context.letra.apoio.copyWith(fontSize: 15);
 
   @override
   Widget build(BuildContext context) {
@@ -96,27 +98,28 @@ class LinhaGrupo extends StatelessWidget {
     final onTap = this.onTap;
     final texto = Row(
       children: [
-        Icone(icone, cor: Cor.verde, tamanho: _tamanhoIcone),
+        Icone(icone, cor: context.cores.verde, tamanho: _tamanhoIcone),
         const SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(titulo, style: _estiloTitulo),
-              if (subtitulo != null) Text(subtitulo, style: _estiloValor),
+              Text(titulo, style: _estiloTitulo(context)),
+              if (subtitulo != null)
+                Text(subtitulo, style: _estiloValor(context)),
             ],
           ),
         ),
         if (valor != null) ...[
           const SizedBox(width: 12),
-          Text(valor, style: _estiloValor),
+          Text(valor, style: _estiloValor(context)),
         ],
         if (onTap != null && fim == null) ...[
           const SizedBox(width: 8),
-          const Icone(
+          Icone(
             Icones.seguinte,
-            cor: Cor.textoSecundario,
+            cor: context.cores.textoSecundario,
             tamanho: _tamanhoSeta,
           ),
         ],

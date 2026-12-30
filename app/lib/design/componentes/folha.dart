@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import 'topo.dart';
 
@@ -35,7 +35,7 @@ Future<T?> abrirFolhaCom<T>(
     // Por cima de tudo, também da barra das abas (Consentimento, Enviar).
     useRootNavigator: true,
     isScrollControlled: true,
-    backgroundColor: Cor.fundo,
+    backgroundColor: context.cores.fundo,
     barrierColor: veu,
     barrierLabel: 'Fechar',
     shape: const RoundedRectangleBorder(
@@ -81,7 +81,7 @@ class Folha extends StatelessWidget {
                     width: 36,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: CorExtra.contorno,
+                      color: context.cores.contorno,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -96,7 +96,7 @@ class Folha extends StatelessWidget {
                         header: true,
                         child: Text(
                           titulo,
-                          style: Letra.destaque.copyWith(
+                          style: context.letra.destaque.copyWith(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                           ),

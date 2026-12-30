@@ -408,11 +408,13 @@ void main() {
       expect(find.text('Google'), findsNothing);
     });
 
-    testWidgets('os grupos Marrar, Conta, Ajuda e Sobre, sem o Tema', (
-      tester,
-    ) async {
+    testWidgets('os grupos Tema, Marrar, Conta, Ajuda e Sobre', (tester) async {
       await abrir(tester, Rotas.definicoes);
       for (final texto in [
+        'Tema',
+        'Claro',
+        'Escuro',
+        'Automático',
         'Marrar',
         'Meta diária',
         'Lembrete',
@@ -432,9 +434,7 @@ void main() {
       ]) {
         expect(find.text(texto), findsOneWidget, reason: texto);
       }
-      // Sem modo escuro ainda, o grupo «Tema» fica escondido.
-      expect(find.text('Tema'), findsNothing);
-      for (final grupo in ['Marrar', 'Conta', 'Ajuda', 'Sobre']) {
+      for (final grupo in ['Tema', 'Marrar', 'Conta', 'Ajuda', 'Sobre']) {
         expect(
           tester.getSemantics(find.text(grupo)),
           isSemantics(label: grupo, isHeader: true),

@@ -37,7 +37,7 @@ class LinhaLiga extends StatelessWidget {
   Widget build(BuildContext context) {
     final xp = Numeros.milhares(pessoa.pontos);
     final eu = pessoa.souEu;
-    final estilo = Letra.botao.copyWith(
+    final estilo = context.letra.botao.copyWith(
       fontSize: 15,
       fontWeight: eu ? FontWeight.w800 : FontWeight.w600,
     );
@@ -48,7 +48,7 @@ class LinhaLiga extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: _altura),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: eu ? CorExtra.verdeClaro : null,
+          color: eu ? context.cores.realce : null,
           borderRadius: BorderRadius.circular(Raio.campo),
         ),
         child: Row(
@@ -57,9 +57,11 @@ class LinhaLiga extends StatelessWidget {
               width: 26,
               child: Text(
                 '$lugar',
-                style: Letra.botao.copyWith(
+                style: context.letra.botao.copyWith(
                   fontSize: 15,
-                  color: lugar <= 3 ? Cor.verdeEscuro : Cor.textoSecundario,
+                  color: lugar <= 3
+                      ? context.cores.verdeEscuro
+                      : context.cores.textoSecundario,
                 ),
               ),
             ),
@@ -69,11 +71,11 @@ class LinhaLiga extends StatelessWidget {
             ],
             Expanded(child: Text(nome, style: estilo)),
             if (sobe) ...[
-              const RotatedBox(
+              RotatedBox(
                 quarterTurns: 3,
                 child: Icone(
                   Icones.seguinte,
-                  cor: Cor.verde,
+                  cor: context.cores.verde,
                   tamanho: 16,
                   espessura: 2.6,
                 ),
@@ -101,9 +103,9 @@ class _Foto extends StatelessWidget {
     return Container(
       width: tamanho,
       height: tamanho,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: CorExtra.porAbrir,
+        color: context.cores.apagado,
       ),
       clipBehavior: Clip.antiAlias,
       alignment: Alignment.center,
@@ -117,7 +119,10 @@ class _Foto extends StatelessWidget {
             )
           : Text(
               pessoa.nome.characters.first.toUpperCase(),
-              style: Letra.botao.copyWith(fontSize: 15, color: Cor.verdeEscuro),
+              style: context.letra.botao.copyWith(
+                fontSize: 15,
+                color: context.cores.verdeEscuro,
+              ),
             ),
     );
   }
@@ -131,8 +136,8 @@ class LinhaSobem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const traco = Expanded(
-      child: SizedBox(height: 1, child: ColoredBox(color: Cor.verde)),
+    final traco = Expanded(
+      child: SizedBox(height: 1, child: ColoredBox(color: context.cores.verde)),
     );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -143,8 +148,8 @@ class LinhaSobem extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Text(
               'Sobem para $liga',
-              style: Letra.pequena.copyWith(
-                color: Cor.verdeEscuro,
+              style: context.letra.pequena.copyWith(
+                color: context.cores.verdeEscuro,
                 fontWeight: FontWeight.w700,
               ),
             ),

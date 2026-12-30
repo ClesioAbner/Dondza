@@ -146,8 +146,8 @@ void main() {
         );
         await tester.pump();
       }
-      // A última letra acaba de subir aos 985 ms.
-      await tester.pump(const Duration(milliseconds: 1100));
+      // A última letra acaba de subir aos 1570 ms; o nome fica até aos 2100.
+      await tester.pump(const Duration(milliseconds: 1800));
       await expectScreen('Arranque');
       // Deixa a entrada acabar, para não ficarem relógios pendentes.
       await tester.pump(EntradaDondza.limite);

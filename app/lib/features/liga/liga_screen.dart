@@ -44,7 +44,7 @@ class _EstadoLiga extends ConsumerState<EcraLiga> {
               child: ErroCarregar(onTentar: () => ref.invalidate(ligaProvider)),
             ),
           ],
-          _ => const [Expanded(child: ACarregar())],
+          _ => [const Expanded(child: ACarregar())],
         },
       ],
     );
@@ -108,9 +108,9 @@ class _CartaoLiga extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(liga.nome, style: Letra.tituloCartao),
+                  Text(liga.nome, style: context.letra.tituloCartao),
                   const SizedBox(height: 2),
-                  Text(liga.resumo, style: Letra.apoio),
+                  Text(liga.resumo, style: context.letra.apoio),
                 ],
               ),
             ),

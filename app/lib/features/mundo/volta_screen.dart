@@ -25,7 +25,7 @@ class EcraVoltaAoMundo extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final volta = ref.watch(voltaProvider);
     final ecra = Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: switch (volta) {
           AsyncValue(:final value?) when value.lugares.isEmpty => const Column(
@@ -58,7 +58,7 @@ class EcraVoltaAoMundo extends ConsumerWidget {
           // Material: dá à capa o estilo de texto (sem ele, o texto sai
           // sublinhado a amarelo).
           child: Material(
-            color: Cor.fundo,
+            color: context.cores.fundo,
             child: CapaVolta(
               primeiraVez: !repositorio.embarcou,
               sozinhaApos: ref.read(tempoCapaProvider)(!repositorio.embarcou),
@@ -108,7 +108,7 @@ class _Topo extends StatelessWidget {
                 'Volta ao mundo',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Letra.tituloAba.copyWith(fontSize: 28),
+                style: context.letra.tituloAba.copyWith(fontSize: 28),
               ),
             ),
           ),
@@ -146,7 +146,7 @@ class _Conteudo extends StatelessWidget {
                         header: true,
                         child: Text(
                           'Resto do mundo',
-                          style: Letra.tituloAba.copyWith(fontSize: 22),
+                          style: context.letra.tituloAba.copyWith(fontSize: 22),
                         ),
                       ),
                     ),
@@ -177,16 +177,15 @@ class _CartaoEtapa extends StatelessWidget {
 
   static const _altura = 348.0;
 
-  static final _nome = Letra.tituloAba.copyWith(
-    fontSize: 38,
-    height: 1.05,
-    letterSpacing: -1.2,
-    color: CorExtra.branco,
-  );
-  static final _branco = Letra.opcao.copyWith(
-    fontWeight: FontWeight.w500,
-    color: CorExtra.branco,
-  );
+  static TextStyle _nome(BuildContext context) =>
+      context.letra.tituloAba.copyWith(
+        fontSize: 38,
+        height: 1.05,
+        letterSpacing: -1.2,
+        color: CorExtra.branco,
+      );
+  static TextStyle _branco(BuildContext context) => context.letra.opcao
+      .copyWith(fontWeight: FontWeight.w500, color: CorExtra.branco);
 
   @override
   Widget build(BuildContext context) {
@@ -214,9 +213,12 @@ class _CartaoEtapa extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(etapa.nome, style: _nome, maxLines: 1),
+                  Text(etapa.nome, style: _nome(context), maxLines: 1),
                   const SizedBox(height: 4),
-                  Text('$feitos de ${lugares.length} lugares', style: _branco),
+                  Text(
+                    '$feitos de ${lugares.length} lugares',
+                    style: _branco(context),
+                  ),
                   const Spacer(),
                   Text(
                     seguinte == null
@@ -224,7 +226,8 @@ class _CartaoEtapa extends StatelessWidget {
                         : 'A seguir: ${seguinte.nome}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: _branco.copyWith(fontWeight: FontWeight.w700),
+                    style: _branco(context)
+                        .copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 10),
                 ],
@@ -306,7 +309,7 @@ class _Continente extends StatelessWidget {
             etapa.nome,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: Letra.tituloAba.copyWith(color: CorExtra.branco),
+            style: context.letra.tituloAba.copyWith(color: CorExtra.branco),
           ),
         ),
       ),

@@ -9,26 +9,30 @@ import '../../../design/design.dart';
 import '../domain/aula.dart';
 import 'lacuna.dart';
 
-TextStyle _letra(double tamanho, {Color cor = Cor.texto, double? altura}) =>
-    TextStyle(
-      fontFamily: Letra.familia,
-      fontSize: tamanho,
-      fontWeight: FontWeight.w800,
-      height: altura ?? 1.1,
-      letterSpacing: -tamanho * 0.03,
-      color: cor,
-    );
+/// Sem [cor], a letra fica com a cor do texto do tema (a do
+/// `DefaultTextStyle`).
+TextStyle _letra(double tamanho, {Color? cor, double? altura}) => TextStyle(
+  fontFamily: Letra.familia,
+  fontSize: tamanho,
+  fontWeight: FontWeight.w800,
+  height: altura ?? 1.1,
+  letterSpacing: -tamanho * 0.03,
+  color: cor,
+);
 
 /// O papel quadriculado da Matemática: quadrados de 25.
 class PapelQuadriculado extends CustomPainter {
-  const PapelQuadriculado();
+  const PapelQuadriculado({required this.cor});
+
+  /// A cor dos quadrados (a linha do tema).
+  final Color cor;
 
   static const lado = 25.0;
 
   @override
   void paint(Canvas canvas, Size size) {
     final traco = Paint()
-      ..color = Cor.linha
+      ..color = cor
       ..strokeWidth = 1;
     for (var x = lado; x < size.width; x += lado) {
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), traco);
@@ -39,12 +43,15 @@ class PapelQuadriculado extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(PapelQuadriculado antes) => false;
+  bool shouldRepaint(PapelQuadriculado antes) => antes.cor != cor;
 }
 
 /// A folha pautada do Português: linhas de 64 em 64 e a margem rosada.
 class FolhaPautada extends CustomPainter {
-  const FolhaPautada();
+  const FolhaPautada({required this.cor});
+
+  /// A cor das linhas (a linha do tema).
+  final Color cor;
 
   static const primeiraLinha = 69.0;
   static const entreLinhas = 64.0;
@@ -53,7 +60,7 @@ class FolhaPautada extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final linha = Paint()
-      ..color = Cor.linha
+      ..color = cor
       ..strokeWidth = 1.2;
     for (var y = primeiraLinha; y < size.height; y += entreLinhas) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), linha);
@@ -68,7 +75,7 @@ class FolhaPautada extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(FolhaPautada antes) => false;
+  bool shouldRepaint(FolhaPautada antes) => antes.cor != cor;
 }
 
 /// A Física: a força F, a seta laranja a empurrar o bloco m e o chão.
@@ -81,12 +88,16 @@ class ForcaNoBloco extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox.fromSize(
       size: tamanho,
-      child: CustomPaint(painter: _PintorForca()),
+      child: CustomPaint(painter: _PintorForca(context.cores)),
     );
   }
 }
 
 class _PintorForca extends CustomPainter {
+  _PintorForca(this.cores);
+
+  final CoresDondza cores;
+
   /// O bloco de 111, assente no chão.
   static const _bloco = Rect.fromLTWH(140, 0, 111, 111);
   static const _chao = 113.0;
@@ -98,11 +109,11 @@ class _PintorForca extends CustomPainter {
       const Offset(0, _chao),
       Offset(size.width, _chao),
       Paint()
-        ..color = Cor.texto
+        ..color = cores.texto
         ..strokeWidth = 4,
     );
     final risca = Paint()
-      ..color = CorExtra.contorno
+      ..color = cores.contorno
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
     for (var x = 4.0; x < size.width - 10; x += 31) {
@@ -127,7 +138,7 @@ class _PintorForca extends CustomPainter {
           ..close(),
         laranja,
       );
-    _escrever(canvas, 'F', _letra(44), const Offset(59, 18));
+    _escrever(canvas, 'F', _letra(44, cor: cores.texto), const Offset(59, 18));
   }
 
   void _escrever(Canvas canvas, String texto, TextStyle estilo, Offset meio) {
@@ -140,7 +151,7 @@ class _PintorForca extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PintorForca antes) => false;
+  bool shouldRepaint(_PintorForca antes) => antes.cores != cores;
 }
 
 /// O quadrado da tabela periódica: o número, o símbolo (a lacuna) e o
@@ -163,8 +174,8 @@ class ElementoQuimico extends StatelessWidget {
         height: 236,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
         decoration: BoxDecoration(
-          color: CorExtra.branco,
-          border: Border.all(color: Cor.verde, width: 5),
+          color: context.cores.cartao,
+          border: Border.all(color: context.cores.verde, width: 5),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -222,7 +233,7 @@ class LinhaDoTempo extends StatelessWidget {
                     style: _letra(46).copyWith(
                       color: ano == Aquecimento.marca
                           ? lacuna.cor
-                          : CorExtra.contorno,
+                          : context.cores.contorno,
                       letterSpacing: -2.4,
                     ),
                   ),
@@ -256,9 +267,9 @@ class Calendario extends StatelessWidget {
       child: Container(
         width: 202,
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(_raio),
-          border: Border.all(color: Cor.linha, width: 2),
+          border: Border.all(color: context.cores.linha, width: 2),
           boxShadow: Sombra.cartao,
         ),
         clipBehavior: Clip.antiAlias,
@@ -310,6 +321,7 @@ class CapaLivro extends StatelessWidget {
       resposta: lacuna.resposta,
       certa: lacuna.certa,
       escuro: true,
+      tema: lacuna.tema,
     );
     return Center(
       child: Container(

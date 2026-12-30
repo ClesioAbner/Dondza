@@ -19,13 +19,13 @@ class CabecalhoInicio extends StatelessWidget {
   /// Avatar de 44 e nome em 21/800, sem bandeira (pedido do utilizador).
   static const _foto = 44.0;
 
-  static const _nome = TextStyle(
+  static TextStyle _nome(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 21,
     fontWeight: FontWeight.w800,
     height: Letra.alturaNormal,
     letterSpacing: -0.6,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   @override
@@ -45,7 +45,7 @@ class CabecalhoInicio extends StatelessWidget {
               perfil.nome,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: _nome,
+              style: _nome(context),
             ),
           ),
         ),

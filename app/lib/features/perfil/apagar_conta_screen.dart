@@ -76,7 +76,7 @@ class _EstadoApagarConta extends ConsumerState<EcraApagarConta> {
     return PopScope(
       canPop: !_aApagar,
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -98,7 +98,7 @@ class _EstadoApagarConta extends ConsumerState<EcraApagarConta> {
                       header: true,
                       child: Text(
                         'Apagar a conta',
-                        style: Letra.tituloAba.copyWith(
+                        style: context.letra.tituloAba.copyWith(
                           fontSize: 40,
                           height: 1.1,
                           letterSpacing: -1,
@@ -110,7 +110,10 @@ class _EstadoApagarConta extends ConsumerState<EcraApagarConta> {
                       'Isto não tem volta. Em até '
                       '${PedidosDados.diasParaApagar} dias apagamos o teu '
                       'nome, o teu e-mail, o avatar e tudo o que fizeste:',
-                      style: Letra.corpo.copyWith(fontSize: 17.5, height: 1.5),
+                      style: context.letra.corpo.copyWith(
+                        fontSize: 17.5,
+                        height: 1.5,
+                      ),
                     ),
                     if (numeros.isNotEmpty) ...[
                       const SizedBox(height: 32),

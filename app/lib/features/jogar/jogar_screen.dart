@@ -63,7 +63,12 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
       child: Stack(
         children: [
           SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24),
+            padding: EdgeInsets.fromLTRB(
+              Margem.abas,
+              4,
+              Margem.abas,
+              MenuDondza.espacoFim(context),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -85,7 +90,7 @@ class _EstadoJogar extends ConsumerState<EcraJogar> {
                   header: true,
                   child: Text(
                     'Outras formas de jogar',
-                    style: Letra.titulo.copyWith(fontSize: 19),
+                    style: context.letra.titulo.copyWith(fontSize: 19),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -161,7 +166,10 @@ class _Ligacao extends StatelessWidget {
           widthFactor: 1,
           child: Text(
             texto,
-            style: Letra.tituloCartao.copyWith(fontSize: 17, color: Cor.verde),
+            style: context.letra.tituloCartao.copyWith(
+              fontSize: 17,
+              color: context.cores.verde,
+            ),
           ),
         ),
       ),

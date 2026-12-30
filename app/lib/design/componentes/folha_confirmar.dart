@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../letra.dart';
 import 'botao.dart';
 import 'folha.dart';
@@ -49,21 +49,21 @@ class _Confirmar extends StatelessWidget {
   final String sair;
   final bool sairApaga;
 
-  static const _titulo = TextStyle(
+  static TextStyle _titulo(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 28,
     fontWeight: FontWeight.w800,
     height: 1.2,
     letterSpacing: -1,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
-  static const _texto = TextStyle(
+  static TextStyle _texto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: 1.45,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
   @override
@@ -73,9 +73,9 @@ class _Confirmar extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(header: true, child: Text(titulo, style: _titulo)),
+        Semantics(header: true, child: Text(titulo, style: _titulo(context))),
         const SizedBox(height: 10),
-        Text(texto, style: _texto),
+        Text(texto, style: _texto(context)),
         const SizedBox(height: 26),
         Botao(ficar, onTap: () => fechar(false)),
         const SizedBox(height: 8),

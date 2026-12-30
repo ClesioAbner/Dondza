@@ -55,7 +55,7 @@ class _EstadoJogoSozinho extends ConsumerState<EcraJogoSozinho> {
     if (opcao == null) {
       final opcoes = ref.watch(opcoesSozinhoProvider);
       return Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           child: switch (opcoes) {
             AsyncError() => ErroCarregar(
@@ -78,7 +78,7 @@ class _EstadoJogoSozinho extends ConsumerState<EcraJogoSozinho> {
         controlador,
       ),
       AsyncData(:final value) => Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           bottom: false,
           child: PerguntaMarra(
@@ -94,16 +94,16 @@ class _EstadoJogoSozinho extends ConsumerState<EcraJogoSozinho> {
         ),
       ),
       AsyncError() => Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           child: ErroCarregar(
             onTentar: () => ref.invalidate(controladorRondaProvider(fonte)),
           ),
         ),
       ),
-      _ => const Scaffold(
-        backgroundColor: Cor.fundo,
-        body: SafeArea(child: ACarregar()),
+      _ => Scaffold(
+        backgroundColor: context.cores.fundo,
+        body: const SafeArea(child: ACarregar()),
       ),
     };
   }

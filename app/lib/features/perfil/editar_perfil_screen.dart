@@ -157,7 +157,7 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
         if (!saiu) unawaited(_voltar());
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -202,9 +202,9 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
                       Text(
                         'A fotografia só aparece aos teus amigos. As outras '
                         'pessoas vêem sempre o avatar.',
-                        style: Letra.corpo.copyWith(
+                        style: context.letra.corpo.copyWith(
                           fontSize: 16,
-                          color: Cor.textoSecundario,
+                          color: context.cores.textoSecundario,
                         ),
                       ),
                       const SizedBox(height: 22),
@@ -289,7 +289,10 @@ class _Ligacao extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(
             texto,
-            style: Letra.botao.copyWith(fontSize: 18, color: Cor.verdeEscuro),
+            style: context.letra.botao.copyWith(
+              fontSize: 18,
+              color: context.cores.verdeEscuro,
+            ),
           ),
         ),
       ),

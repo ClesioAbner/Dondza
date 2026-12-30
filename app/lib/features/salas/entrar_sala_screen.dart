@@ -78,7 +78,7 @@ class _EstadoEntrarSala extends ConsumerState<EcraEntrarSala> {
   Widget build(BuildContext context) {
     final erro = _erro;
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
@@ -93,9 +93,9 @@ class _EstadoEntrarSala extends ConsumerState<EcraEntrarSala> {
               const SizedBox(height: 10),
               Text(
                 'Escreve o código que o teu colega partilhou.',
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 17,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
               const SizedBox(height: 18),

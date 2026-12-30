@@ -67,9 +67,9 @@ class PaginaPassaporte extends StatelessWidget {
                             child: Text(
                               nome,
                               textAlign: TextAlign.center,
-                              style: Letra.destaque.copyWith(
+                              style: context.letra.destaque.copyWith(
                                 fontSize: 17,
-                                color: Cor.textoApagado,
+                                color: context.cores.textoApagado,
                               ),
                             ),
                           ),
@@ -134,7 +134,7 @@ class _Titular extends StatelessWidget {
                   perfil.nome,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.tituloAba.copyWith(fontSize: 22),
+                  style: context.letra.tituloAba.copyWith(fontSize: 22),
                 ),
                 const SizedBox(height: 6),
                 Row(
@@ -150,7 +150,7 @@ class _Titular extends StatelessWidget {
                     Flexible(
                       child: Text(
                         Etapa.mocambique.nome,
-                        style: Letra.opcao.copyWith(
+                        style: context.letra.opcao.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
                       ),

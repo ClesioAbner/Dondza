@@ -172,7 +172,7 @@ class _Reenviar extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text.rich(
             TextSpan(
-              style: Letra.corpo.copyWith(fontSize: 15, height: 1.3),
+              style: context.letra.corpo.copyWith(fontSize: 15, height: 1.3),
               children: [
                 const TextSpan(text: 'Não chegou? Pede outro em '),
                 TextSpan(
@@ -195,10 +195,10 @@ class _Reenviar extends StatelessWidget {
             widthFactor: 1,
             child: Text(
               'Mandar outro código',
-              style: Letra.botao.copyWith(
+              style: context.letra.botao.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: Cor.verdeEscuro,
+                color: context.cores.verdeEscuro,
               ),
             ),
           ),

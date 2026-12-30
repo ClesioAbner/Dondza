@@ -85,7 +85,7 @@ class _EstadoProcurar extends ConsumerState<EcraProcurar>
         if (!saiu) _cancelar();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(Margem.ecra, 0, Margem.ecra, 16),
@@ -143,7 +143,7 @@ class _Procura extends StatelessWidget {
                             ? 'À procura de alguém para jogar'
                             : 'À procura de alguém do teu nível',
                         textAlign: TextAlign.center,
-                        style: Letra.tituloAba.copyWith(
+                        style: context.letra.tituloAba.copyWith(
                           fontSize: 32,
                           fontWeight: FontWeight.w900,
                           letterSpacing: -1.2,
@@ -159,9 +159,9 @@ class _Procura extends StatelessWidget {
                 'Se ninguém aparecer em ${RegrasDuelo.procura.inSeconds} '
                 'segundos, jogas contra o Dondo.',
                 textAlign: TextAlign.center,
-                style: Letra.corpo.copyWith(
+                style: context.letra.corpo.copyWith(
                   fontSize: 18,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
               ),
               const SizedBox(height: 40),
@@ -241,10 +241,10 @@ class _EstadoRadar extends State<_Radar> with SingleTickerProviderStateMixin {
           alignment: Alignment.center,
           clipBehavior: Clip.none,
           children: [
-            for (final (diametro, cor) in const [
-              (_lado, CorExtra.radarFora),
-              (250.0, CorExtra.radarMeio),
-              (166.0, CorExtra.radarDentro),
+            for (final (diametro, cor) in [
+              (_lado, context.cores.radar[0]),
+              (250.0, context.cores.radar[1]),
+              (166.0, context.cores.radar[2]),
             ])
               Container(
                 width: diametro,
@@ -267,8 +267,8 @@ class _EstadoRadar extends State<_Radar> with SingleTickerProviderStateMixin {
                   width: tamanho + 8,
                   height: tamanho + 8,
                   padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    color: CorExtra.branco,
+                  decoration: BoxDecoration(
+                    color: context.cores.cartao,
                     shape: BoxShape.circle,
                     boxShadow: Sombra.suave,
                   ),

@@ -45,7 +45,7 @@ class CartaoCodigoSala extends StatelessWidget {
                     children: [
                       Text(
                         'Código da sala',
-                        style: Letra.corpo.copyWith(
+                        style: context.letra.corpo.copyWith(
                           fontSize: 15,
                           color: CorExtra.textoSobreVerde,
                         ),
@@ -53,7 +53,7 @@ class CartaoCodigoSala extends StatelessWidget {
                       Text(
                         codigo,
                         maxLines: 1,
-                        style: Letra.pergunta.copyWith(
+                        style: context.letra.pergunta.copyWith(
                           fontSize: 52,
                           height: 1.1,
                           letterSpacing: -1.5,

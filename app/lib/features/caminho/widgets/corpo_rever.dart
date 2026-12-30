@@ -38,29 +38,29 @@ class _EstadoCorpoRever extends ConsumerState<CorpoRever> {
 
   static const _margem = 20.0;
 
-  static const _contador = TextStyle(
+  static TextStyle _contador(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 16,
     fontWeight: FontWeight.w800,
     height: Letra.alturaNormal,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
-  static const _contexto = TextStyle(
+  static TextStyle _contexto(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
     fontWeight: FontWeight.w400,
     height: Letra.alturaNormal,
-    color: Cor.textoSecundario,
+    color: context.cores.textoSecundario,
   );
 
-  static const _pergunta = TextStyle(
+  static TextStyle _pergunta(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 36,
     fontWeight: FontWeight.w800,
     height: 1.15,
     letterSpacing: -1.2,
-    color: Cor.texto,
+    color: context.cores.texto,
   );
 
   void _voltar() => widget.onVoltar();
@@ -72,7 +72,7 @@ class _EstadoCorpoRever extends ConsumerState<CorpoRever> {
     final RespostaDada(:pergunta, :correcao) = erradas[indice];
     final ultima = indice == erradas.length - 1;
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -92,7 +92,7 @@ class _EstadoCorpoRever extends ConsumerState<CorpoRever> {
                     const Spacer(),
                     Text(
                       '${indice + 1} de ${erradas.length}',
-                      style: _contador,
+                      style: _contador(context),
                     ),
                   ],
                 ),
@@ -109,12 +109,15 @@ class _EstadoCorpoRever extends ConsumerState<CorpoRever> {
                       erradas.length == 1
                           ? 'A que falhaste'
                           : 'As que falhaste',
-                      style: _contexto,
+                      style: _contexto(context),
                     ),
                     const SizedBox(height: 2),
                     Semantics(
                       header: true,
-                      child: Text(pergunta.enunciado, style: _pergunta),
+                      child: Text(
+                        pergunta.enunciado,
+                        style: _pergunta(context),
+                      ),
                     ),
                     if (widget.imagem?.call(pergunta) case final imagem?) ...[
                       const SizedBox(height: 20),

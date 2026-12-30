@@ -47,7 +47,7 @@ class BolinhasPassos extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: estados[i - 1] == EstadoNo.feito
                             ? Cor.verde
-                            : Cor.linha,
+                            : context.cores.linha,
                         borderRadius: BorderRadius.circular(1.5),
                       ),
                     ),
@@ -78,8 +78,8 @@ class _Bolinha extends StatelessWidget {
         shape: BoxShape.circle,
         color: switch (estado) {
           EstadoNo.feito => Cor.verde,
-          EstadoNo.atual => CorExtra.branco,
-          EstadoNo.bloqueado => Cor.contornoBloco,
+          EstadoNo.atual => context.cores.cartao,
+          EstadoNo.bloqueado => context.cores.contornoBloco,
         },
         border: estado == EstadoNo.atual
             ? Border.all(color: Cor.laranja, width: 3)
@@ -93,11 +93,13 @@ class _Bolinha extends StatelessWidget {
         ),
         EstadoNo.atual => Text(
           '$numero',
-          style: BolinhasPassos._numero.copyWith(color: Cor.texto),
+          style: BolinhasPassos._numero.copyWith(color: context.cores.texto),
         ),
         EstadoNo.bloqueado => Text(
           '$numero',
-          style: BolinhasPassos._numero.copyWith(color: Cor.textoSecundario),
+          style: BolinhasPassos._numero.copyWith(
+            color: context.cores.textoSecundario,
+          ),
         ),
       },
     );

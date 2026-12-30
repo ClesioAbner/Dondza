@@ -1,9 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../icones.dart';
-import '../letra.dart';
 import '../medidas.dart';
 import '../movimento.dart';
 import 'tocavel.dart';
@@ -109,9 +108,9 @@ class ListaDondza extends StatelessWidget {
     final semMovimento = context.semMovimento;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.lista),
-        border: Border.all(color: Cor.contornoBloco),
+        border: Border.all(color: context.cores.contornoBloco),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(Raio.lista - 1),
@@ -121,10 +120,10 @@ class ListaDondza extends StatelessWidget {
               if (i > 0)
                 Padding(
                   padding: EdgeInsets.only(left: inicioTexto),
-                  child: const SizedBox(
+                  child: SizedBox(
                     height: 1,
                     width: double.infinity,
-                    child: ColoredBox(color: Cor.separador),
+                    child: ColoredBox(color: context.cores.separador),
                   ),
                 ),
               if (linha.chave case final chave?)
@@ -168,10 +167,12 @@ class _Linha extends StatelessWidget {
   Widget build(BuildContext context) {
     final linha = this.linha;
     final direita = linha.direita;
-    final cor = linha.apagada ? Cor.textoApagado : (linha.cor ?? Cor.texto);
+    final cor = linha.apagada
+        ? context.cores.textoApagado
+        : (linha.cor ?? context.cores.texto);
     final conteudo = Container(
       constraints: BoxConstraints(minHeight: altura),
-      color: linha.destacada ? Cor.menta : null,
+      color: linha.destacada ? context.cores.menta : null,
       padding: EdgeInsets.symmetric(horizontal: margem, vertical: 6),
       child: Row(
         children: [
@@ -194,7 +195,7 @@ class _Linha extends StatelessWidget {
                   linha.titulo,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Letra.botao.copyWith(
+                  style: context.letra.botao.copyWith(
                     fontSize: grande ? 18 : 16.5,
                     fontWeight: FontWeight.w700,
                     color: cor,
@@ -203,9 +204,9 @@ class _Linha extends StatelessWidget {
                 if (linha.subtitulo case final subtitulo?)
                   Text(
                     subtitulo,
-                    style: Letra.apoio.copyWith(
+                    style: context.letra.apoio.copyWith(
                       fontSize: grande ? 16 : 14.5,
-                      color: Cor.textoSecundario,
+                      color: context.cores.textoSecundario,
                     ),
                   ),
               ],
@@ -215,16 +216,20 @@ class _Linha extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               direita,
-              style: Letra.apoio.copyWith(
+              style: context.letra.apoio.copyWith(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Cor.textoSecundario,
+                color: context.cores.textoSecundario,
               ),
             ),
           ],
           if (linha.onTap != null && linha.seta) ...[
             const SizedBox(width: 6),
-            const Icone(Icones.seguinte, cor: Cor.textoSecundario, tamanho: 20),
+            Icone(
+              Icones.seguinte,
+              cor: context.cores.textoSecundario,
+              tamanho: 20,
+            ),
           ],
         ],
       ),

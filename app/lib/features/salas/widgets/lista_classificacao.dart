@@ -26,9 +26,9 @@ class ListaClassificacao extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.lista),
-        border: Border.all(color: Cor.contornoBloco),
+        border: Border.all(color: context.cores.contornoBloco),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(Raio.lista - 1),
@@ -36,12 +36,12 @@ class ListaClassificacao extends StatelessWidget {
           children: [
             for (final (i, c) in classificacao.indexed) ...[
               if (i > 0)
-                const Padding(
-                  padding: EdgeInsets.only(left: _inicioSeparador),
+                Padding(
+                  padding: const EdgeInsets.only(left: _inicioSeparador),
                   child: SizedBox(
                     height: 1,
                     width: double.infinity,
-                    child: ColoredBox(color: Cor.separador),
+                    child: ColoredBox(color: context.cores.separador),
                   ),
                 ),
               _Linha(
@@ -72,7 +72,7 @@ class _Linha extends StatelessWidget {
       rotulo: '$lugar.º, $nome, $certas',
       child: Container(
         constraints: const BoxConstraints(minHeight: Altura.linha),
-        color: jogador.souEu ? Cor.menta : null,
+        color: jogador.souEu ? context.cores.menta : null,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Row(
           children: [
@@ -80,9 +80,11 @@ class _Linha extends StatelessWidget {
               width: 24,
               child: Text(
                 '$lugar',
-                style: Letra.titulo.copyWith(
+                style: context.letra.titulo.copyWith(
                   fontSize: 20,
-                  color: lugar == 1 ? Cor.laranja : Cor.textoSecundario,
+                  color: lugar == 1
+                      ? Cor.laranja
+                      : context.cores.textoSecundario,
                 ),
               ),
             ),
@@ -94,19 +96,19 @@ class _Linha extends StatelessWidget {
                 nome,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Letra.botao.copyWith(
+                style: context.letra.botao.copyWith(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: Cor.texto,
+                  color: context.cores.texto,
                 ),
               ),
             ),
             const SizedBox(width: 8),
             Text(
               certas,
-              style: Letra.corpo.copyWith(
+              style: context.letra.corpo.copyWith(
                 fontSize: 15,
-                color: Cor.textoSecundario,
+                color: context.cores.textoSecundario,
               ),
             ),
           ],

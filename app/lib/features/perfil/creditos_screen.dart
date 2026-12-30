@@ -48,7 +48,10 @@ class _Lista extends StatelessWidget {
         Text(
           'As fotografias dos lugares são reais e só se cortam, nunca se '
           'alteram. Obrigado a quem as tirou.',
-          style: Letra.corpo.copyWith(color: Cor.textoSecundario, height: 1.5),
+          style: context.letra.corpo.copyWith(
+            color: context.cores.textoSecundario,
+            height: 1.5,
+          ),
         ),
         const SizedBox(height: 16),
         Cartao(
@@ -58,18 +61,18 @@ class _Lista extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final (i, credito) in creditos.indexed) ...[
-                if (i > 0) const Divider(height: 1, color: Cor.linha),
+                if (i > 0) Divider(height: 1, color: context.cores.linha),
                 MergeSemantics(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(credito.lugar, style: Letra.botao),
+                        Text(credito.lugar, style: context.letra.botao),
                         const SizedBox(height: 2),
                         Text(
                           credito.credito,
-                          style: Letra.apoio.copyWith(fontSize: 14),
+                          style: context.letra.apoio.copyWith(fontSize: 14),
                         ),
                       ],
                     ),

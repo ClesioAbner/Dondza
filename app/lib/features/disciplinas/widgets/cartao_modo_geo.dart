@@ -33,7 +33,7 @@ class CartaoModoGeo extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: _altura),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: CorExtra.branco,
+          color: context.cores.cartao,
           borderRadius: BorderRadius.circular(Raio.cartaoFoto),
           boxShadow: Sombra.cartao,
         ),
@@ -50,8 +50,11 @@ class CartaoModoGeo extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(titulo, style: Letra.seccao.copyWith(fontSize: 14)),
-                Text(detalhe, style: Letra.legenda),
+                Text(
+                  titulo,
+                  style: context.letra.seccao.copyWith(fontSize: 14),
+                ),
+                Text(detalhe, style: context.letra.legenda),
               ],
             ),
           ],

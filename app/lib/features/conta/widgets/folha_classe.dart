@@ -71,19 +71,19 @@ class _Linha extends StatelessWidget {
         height: escolhida ? 48 : 36,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: escolhida ? CorExtra.verdeClaro : null,
+          color: escolhida ? context.cores.realce : null,
           borderRadius: BorderRadius.circular(Raio.botaoCartao),
         ),
         child: Text(
           classe,
           style: escolhida
-              ? Letra.destaque.copyWith(
+              ? context.letra.destaque.copyWith(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                 )
-              : Letra.botao.copyWith(
+              : context.letra.botao.copyWith(
                   fontWeight: FontWeight.w400,
-                  color: Cor.textoSecundario,
+                  color: context.cores.textoSecundario,
                 ),
         ),
       ),

@@ -36,7 +36,7 @@ class CartaoEnviar extends StatelessWidget {
                     Text(
                       // Parte como no desenho; com letra grande, parte mais.
                       'Marra com os\nteus apontamentos',
-                      style: Letra.tituloAba.copyWith(
+                      style: context.letra.tituloAba.copyWith(
                         fontSize: 28,
                         color: CorExtra.branco,
                         letterSpacing: -1,
@@ -97,7 +97,7 @@ class _Pilula extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 52),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.botao),
         boxShadow: Sombra.cartao,
       ),
@@ -114,10 +114,10 @@ class _Pilula extends StatelessWidget {
           Flexible(
             child: Text(
               'Enviar PDF ou Word',
-              style: Letra.botao.copyWith(
+              style: context.letra.botao.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: Cor.verdeEscuro,
+                color: context.cores.verdeEscuro,
               ),
             ),
           ),

@@ -35,7 +35,7 @@ class EcraFaltaAmigo extends ConsumerWidget {
         if (!saiu) inicio();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -63,10 +63,10 @@ class EcraFaltaAmigo extends ConsumerWidget {
                       padding: const EdgeInsets.fromLTRB(24, 30, 24, 16),
                       child: Text(
                         'Avisamos-te quando $nome acabar. Tem até $prazo.',
-                        style: Letra.corpo.copyWith(
+                        style: context.letra.corpo.copyWith(
                           fontSize: 17,
                           height: 1.35,
-                          color: Cor.textoSecundario,
+                          color: context.cores.textoSecundario,
                         ),
                       ),
                     ),

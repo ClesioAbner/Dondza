@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../movimento.dart';
 
 /// Barra de progresso com cantos redondos. Enche da esquerda ao abrir
@@ -15,7 +16,7 @@ class BarraProgresso extends StatelessWidget {
     required this.rotulo,
     this.altura = 12,
     this.cor = Cor.verde,
-    this.corFundo = Cor.linha,
+    this.corFundo,
   });
 
   /// De 0 a 1.
@@ -26,10 +27,11 @@ class BarraProgresso extends StatelessWidget {
 
   final double altura;
   final Color cor;
-  final Color corFundo;
+  final Color? corFundo;
 
   @override
   Widget build(BuildContext context) {
+    final corFundo = this.corFundo ?? context.cores.linha;
     final raio = BorderRadius.circular(altura);
     return Semantics(
       label: rotulo,

@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -39,7 +38,7 @@ class CabecalhoSeccao extends StatelessWidget {
             header: true,
             child: Text(
               titulo,
-              style: Letra.tituloAba.copyWith(
+              style: context.letra.tituloAba.copyWith(
                 fontSize: tamanho,
                 letterSpacing: -0.4,
               ),
@@ -53,7 +52,10 @@ class CabecalhoSeccao extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: Altura.toque),
             child: Center(
               widthFactor: 1,
-              child: Text(acao, style: Letra.botao.copyWith(color: Cor.verde)),
+              child: Text(
+                acao,
+                style: context.letra.botao.copyWith(color: context.cores.verde),
+              ),
             ),
           ),
         ),

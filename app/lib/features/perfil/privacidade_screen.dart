@@ -11,28 +11,20 @@ import '../../core/versao_app.dart';
 import '../../design/design.dart';
 import '../estudo/data/repositorio_estudo.dart';
 import '../legal/texto_legal.dart';
+import 'widgets/cartoes_legais.dart';
 
-/// Privacidade e termos (`7-privacidade-e-termos`), aberta nas Definições.
-/// Três grupos de linhas finas, sem cartões: o que se lê, os dados da
-/// pessoa e os créditos. Em baixo, a versão verdadeira da app.
+/// Privacidade e termos (`1-privacidade-e-termos`), aberta nas Definições:
+/// os quatro cartões dos textos, com o Dondo no canto; «Os teus dados» num
+/// cartão com contorno; o cartão dos Créditos; em baixo, a versão
+/// verdadeira da app.
 class EcraPrivacidade extends ConsumerStatefulWidget {
   const EcraPrivacidade({super.key});
-
-  /// Os textos de «Para ler» (os créditos ficam em «Sobre»).
-  static const paraLer = [
-    TextoLegal.privacidade,
-    TextoLegal.termos,
-    TextoLegal.regras,
-    TextoLegal.encarregados,
-  ];
 
   @override
   ConsumerState<EcraPrivacidade> createState() => _EstadoPrivacidade();
 }
 
 class _EstadoPrivacidade extends ConsumerState<EcraPrivacidade> {
-  static const _entreGrupos = 36.0;
-
   /// «Ler documentos com IA»: a autorização guardada no repositório.
   late bool _ia = ref.read(repositorioEstudoProvider).consentiu;
 
@@ -72,7 +64,7 @@ class _EstadoPrivacidade extends ConsumerState<EcraPrivacidade> {
   Widget build(BuildContext context) {
     final versao = ref.watch(versaoAppProvider).value;
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -85,67 +77,69 @@ class _EstadoPrivacidade extends ConsumerState<EcraPrivacidade> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
                   Margem.abas,
-                  20,
+                  4,
                   Margem.abas,
                   24,
                 ),
                 children: [
-                  ListaFina(
-                    titulo: 'Para ler',
-                    linhas: [
-                      for (final texto in EcraPrivacidade.paraLer)
-                        LinhaFina(
-                          texto.titulo,
-                          onTap: () => context.push(Rotas.legal(texto)),
-                        ),
-                    ],
+                  CartoesLegais(
+                    onAbrir: (texto) => context.push(Rotas.legal(texto)),
                   ).entrar(context),
-                  const SizedBox(height: _entreGrupos),
-                  ListaFina(
-                    titulo: 'Os teus dados',
-                    linhas: [
-                      LinhaFina(
-                        'Ler documentos com IA',
-                        subtitulo: 'Podes desligar quando quiseres',
-                        fim: Interruptor(
-                          ligado: _ia,
-                          rotulo: 'Ler documentos com IA',
-                          onChanged: _mudarIa,
+                  const SizedBox(height: 24),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        'Os teus dados',
+                        style: context.letra.tituloAba.copyWith(
+                          fontSize: 21,
+                          letterSpacing: -0.8,
                         ),
                       ),
-                      LinhaFina(
-                        'Pessoas bloqueadas',
-                        onTap: () => context.push(Rotas.bloqueadas),
-                      ),
-                      LinhaFina(
-                        'Pedir uma cópia dos meus dados',
-                        onTap: _pedirCopia,
-                      ),
-                      LinhaFina(
-                        'Apagar a conta',
-                        onTap: () => context.push(Rotas.apagarConta),
-                      ),
-                    ],
+                    ),
+                  ),
+                  _comContorno(
+                    ListaFina(
+                      linhas: [
+                        LinhaFina(
+                          'Ler documentos com IA',
+                          subtitulo: 'Podes desligar quando quiseres',
+                          fim: Interruptor(
+                            ligado: _ia,
+                            rotulo: 'Ler documentos com IA',
+                            onChanged: _mudarIa,
+                          ),
+                        ),
+                        LinhaFina(
+                          'Pessoas bloqueadas',
+                          onTap: () => context.push(Rotas.bloqueadas),
+                        ),
+                        LinhaFina(
+                          'Pedir uma cópia dos meus dados',
+                          onTap: _pedirCopia,
+                        ),
+                        LinhaFina(
+                          'Apagar a conta',
+                          onTap: () => context.push(Rotas.apagarConta),
+                        ),
+                      ],
+                    ),
                   ).entrar(context, atraso: const Duration(milliseconds: 60)),
-                  const SizedBox(height: _entreGrupos),
-                  ListaFina(
-                    titulo: 'Sobre',
-                    linhas: [
-                      LinhaFina(
-                        TextoLegal.creditos.titulo,
-                        onTap: () =>
-                            context.push(Rotas.legal(TextoLegal.creditos)),
-                      ),
-                    ],
+                  const SizedBox(height: 12),
+                  CartaoContorno(
+                    titulo: 'Créditos',
+                    subtitulo: 'Fotografias e licenças',
+                    onTap: () => context.push(Rotas.legal(TextoLegal.creditos)),
                   ).entrar(context, atraso: const Duration(milliseconds: 120)),
                   if (versao != null) ...[
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 14),
                     Text(
-                      'Dondza, versão $versao',
+                      'Versão $versao',
                       textAlign: TextAlign.center,
-                      style: Letra.apoio.copyWith(
+                      style: context.letra.apoio.copyWith(
                         fontSize: 15,
-                        color: Cor.textoSecundario,
+                        color: context.cores.textoSecundario,
                       ),
                     ),
                   ],
@@ -155,6 +149,19 @@ class _EstadoPrivacidade extends ConsumerState<EcraPrivacidade> {
           ],
         ),
       ),
+    );
+  }
+
+  /// O cartão branco com contorno de «Os teus dados».
+  Widget _comContorno(Widget filho) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
+        borderRadius: BorderRadius.circular(Raio.cartaoGrande),
+        border: Border.all(color: context.cores.contorno),
+      ),
+      child: filho,
     );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../cores.dart';
-import '../letra.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 import 'imagem.dart';
 import 'tocavel.dart';
@@ -39,11 +39,13 @@ class CartaoDuelo extends StatelessWidget {
                 children: [
                   Text(
                     'Duelo de bandeiras',
-                    style: Letra.botao.copyWith(color: CorExtra.branco),
+                    style: context.letra.botao.copyWith(color: CorExtra.branco),
                   ),
                   Text(
                     '4 amigos, 8 rondas',
-                    style: Letra.legenda.copyWith(color: CorExtra.verdeClaro),
+                    style: context.letra.legenda.copyWith(
+                      color: CorExtra.verdeClaro,
+                    ),
                   ),
                 ],
               ),

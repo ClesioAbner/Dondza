@@ -154,7 +154,7 @@ class _EstadoLicao extends ConsumerState<EcraLicao> {
         if (!saiu) _pedirParar();
       },
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: SafeArea(
           bottom: false,
           child: switch (ronda) {

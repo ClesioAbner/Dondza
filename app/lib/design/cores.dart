@@ -12,16 +12,8 @@ abstract final class Cor {
   static const verde = Color(0xFF336A4C);
   static const verdeEscuro = Color(0xFF245C3F);
   static const laranja = Color(0xFFEA580C);
-  static const fundo = Color(0xFFF7F9F6);
-  static const superficie = Color(0xFFF0F5EE);
-  static const linha = Color(0xFFDBE5DC);
-  static const texto = Color(0xFF1F2A22);
-  static const textoSecundario = Color(0xFF566058);
 
   // Da actualização do design de 2026-12-28 (a base visual).
-
-  /// Fundo das opções e dos cartões claros.
-  static const menta = Color(0xFFE7F0E9);
 
   /// O traço de giz no quadro.
   static const giz = Color(0xFFF3F7F1);
@@ -32,30 +24,14 @@ abstract final class Cor {
   /// Fundos escuros (Jogar).
   static const noite = Color(0xFF10241A);
 
-  /// Erros e apagar a conta.
-  static const erro = Color(0xFFBA1A1A);
-
   /// A base sólida dos botões verdes (`0 4px 0`). Os botões da versão 1 são
   /// lisos: fica só nos desenhos que a usam como sombra (mapa, Início).
   static const sombraBotao = Color(0xFF1F4632);
 
   // Da versão 1 do design (`INTERFACE.md`, secção 2).
 
-  /// Fundo das escolhas fortes (avatar sem fotografia, aba activa).
-  static const mentaForte = Color(0xFFD3E8D8);
-
-  /// Botão apagado (falta escolher ou preencher): o fundo e o texto.
-  static const apagado = Color(0xFFDDE4DC);
-  static const textoApagado = Color(0xFF4D574F);
-
   /// O botão que apaga («Apagar a minha conta») e a resposta errada.
   static const perigo = Color(0xFFB42318);
-
-  /// O contorno dos blocos brancos (`ListaDondza`, `Respostas`).
-  static const contornoBloco = Color(0xFFE4EAE4);
-
-  /// O separador fino entre as linhas de um bloco.
-  static const separador = Color(0xFFE8EDE8);
 }
 
 /// Cores dos HTML que ainda não estão em `tokens.json`.
@@ -71,10 +47,6 @@ abstract final class CorExtra {
 
   /// Fim do degradê do cartão «Continua» e fundo do «Duelo de bandeiras».
   static const verdeNoite = Cor.sombraBotao;
-
-  /// Fundo e texto da sequência de dias (Home).
-  static const laranjaFundo = Color(0xFFFFF1E6);
-  static const laranjaTexto = Color(0xFF9A3412);
 
   /// Véu escuro sobre as fotos (cartão «Desafia a tua turma»): `#0B1A12` a
   /// 88 %, 50 % e 0 %.
@@ -93,18 +65,12 @@ abstract final class CorExtra {
   static const brancoMeio = Color(0x80FFFFFF);
   static const brancoSuave = Color(0xD9FFFFFF);
 
-  /// Contorno dos campos e dos botões brancos (folha de entrar, EditarPerfil, Codigo).
-  static const contorno = Color(0xFFC3CCC4);
-
   /// Fundo escuro das fotos (Capa) e véu das folhas de baixo (Classe).
   static const noite = Color(0xFF0B1A12);
   static const veuFolha = Color(0x990B1A12);
 
   /// Texto de apoio sobre fundo escuro (Aquecimento).
   static const textoNoite = Color(0xFFC9D8CE);
-
-  /// Fundo da opção certa (painel da resposta).
-  static const verdeCerto = Color(0xFFDCEDE1);
 
   /// Avatar de adversário (duelos, Estudar).
   static const tijolo = Color(0xFFA03A14);
@@ -118,34 +84,11 @@ abstract final class CorExtra {
   /// Sombra das bandeiras empilhadas do D_geo (`0 4px 10px #0002`).
   static const sombraBandeira = Color(0x22000000);
 
-  /// Esqueleto a carregar (`INTERFACE.md`, secção 5): o cinzento e o brilho.
-  static const esqueleto = Color(0xFFE3EAE4);
-  static const brilhoEsqueleto = Color(0xFFF3F7F1);
-
-  /// Nó do Caminho por desbloquear (T1): o fundo e o número.
-  static const noBloqueado = Cor.apagado;
-  static const textoNoBloqueado = Cor.textoApagado;
-
   /// A base mais escura de cada nó (`border-bottom:5px solid #00000026`).
   static const baseNo = Color(0x26000000);
 
   // O Progresso da actualização do fluxo (`5-progresso`).
 
-  /// O círculo da inicial de quem não tem fotografia (Liga).
-  static const porAbrir = Color(0xFFDDE4DC);
-
-  /// O fundo do botão suave («Cancelar» da procura).
-  static const botaoSuave = Color(0xFFE1EAE3);
-
-  /// Os três círculos de À procura, de fora para dentro.
-  static const radarFora = Color(0xFFECF2EE);
-  static const radarMeio = Color(0xFFE2ECE5);
-  static const radarDentro = Color(0xFFD3E4D8);
-
-  /// O caderno do Encontrámos: as linhas, a margem, as argolas e a
-  /// fita-cola das fotografias.
-  static const pauta = Color(0xFFE3E9E4);
-  static const margemCaderno = Color(0xFFF6C7B3);
   static const argola = [
     Color(0xFF9DB2A4),
     Color(0xFFE9EFEA),
@@ -156,25 +99,12 @@ abstract final class CorExtra {
   /// O texto de apoio sobre verde.
   static const textoSobreVerde = Color(0xFFCDE3D4);
 
-  /// O mar à volta do mapa: de cima para baixo.
-  static const mar = [Color(0xFFEEF3EF), Color(0xFFE1EAE3)];
-
-  /// As ondas desenhadas no mar.
-  static const onda = Color(0xFFC3D4C8);
-
-  /// Província por abrir e a sua espessura.
-  static const provinciaPorAbrir = Color(0xFFE9F0EA);
-  static const ladoPorAbrir = Color(0xFFB2C3B6);
-
   /// A espessura da província actual (laranja).
   static const ladoLaranja = Color(0xFFC2410C);
 
   /// O padrão das províncias conquistadas e os pontos dele.
   static const padrao = Color(0x26FFFFFF);
   static const padraoPonto = Color(0x73FFFFFF);
-
-  /// O pontilhado do caminho que falta e o anel das cidades por abrir.
-  static const pontilhado = Color(0xFF4E5D53);
 
   /// O halo da cidade onde está o Dondo.
   static const haloLaranja = Color(0x80F59A62);
@@ -200,20 +130,11 @@ abstract final class CorExtra {
   /// O giz laranja-claro do que se destaca no quadro escrito.
   static const gizLaranja = Color(0xFFFFB68A);
 
-  /// O número de quem perdeu a última batalha (Jogar, `6-jogar`).
-  static const placarApagado = Color(0xFFB8C8BC);
-
   /// O visto verde-claro sobre o fundo escuro (o aviso de feito).
   static const certoNoite = Color(0xFF8FE0A8);
 
   /// Apagar a conta: o botão e o texto vermelhos (ApagarConta, Definições).
   static const perigo = Cor.perigo;
-
-  /// O fundo do × de «Bloquear jogador» (Jogador).
-  static const perigoFundo = Color(0xFFFDECEA);
-
-  /// O lugar vazio «Convidar» da sala de espera (Sala).
-  static const vaga = Color(0xFF9AA59C);
 
   /// O bloco do 3.º lugar (Podio).
   static const terceiroLugar = Color(0xFF7C877E);
@@ -226,12 +147,6 @@ abstract final class CorExtra {
   /// O papel do passaporte (`9-passaporte`) e os arcos desenhados nele.
   static const papelPassaporte = Color(0xFFFAF6EC);
   static const arcoPassaporte = Color(0xFFE6DCC6);
-
-  /// O marcador laranja-claro dos apontamentos (Estudar, Enviar).
-  static const marcador = Color(0xFFF9C6A3);
-
-  /// As linhas cinzentas dos apontamentos desenhados.
-  static const linhaApontamentos = Color(0xFFD9E2DB);
 
   /// As marcas pequenas da régua (Nova sessão).
   static const marcaRegua = Color(0xFF9AAA9F);

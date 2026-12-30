@@ -72,12 +72,12 @@ class _CasaBandeira extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borda = switch (estado) {
-      EstadoOpcao.normal => Cor.linha,
-      EstadoOpcao.escolhida || EstadoOpcao.certa => Cor.verde,
+      EstadoOpcao.normal => context.cores.linha,
+      EstadoOpcao.escolhida || EstadoOpcao.certa => context.cores.verde,
       EstadoOpcao.errada => Cor.laranja,
     };
     final marca = switch (estado) {
-      EstadoOpcao.certa => (Icones.certo, Cor.verde),
+      EstadoOpcao.certa => (Icones.certo, context.cores.verde),
       EstadoOpcao.errada => (Icones.fechar, Cor.laranja),
       _ => null,
     };
@@ -93,8 +93,8 @@ class _CasaBandeira extends StatelessWidget {
         height: _altura,
         decoration: BoxDecoration(
           color: estado == EstadoOpcao.normal
-              ? CorExtra.branco
-              : Cor.superficie,
+              ? context.cores.cartao
+              : context.cores.superficie,
           borderRadius: BorderRadius.circular(Raio.cartao),
           border: Border(
             top: BorderSide(color: borda, width: 3),
@@ -121,8 +121,8 @@ class _CasaBandeira extends StatelessWidget {
                   width: 26,
                   height: 26,
                   alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: CorExtra.branco,
+                  decoration: BoxDecoration(
+                    color: context.cores.cartao,
                     shape: BoxShape.circle,
                   ),
                   child: Icone(

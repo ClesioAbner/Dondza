@@ -32,13 +32,18 @@ class EcraEstudar extends ConsumerWidget {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24),
+        padding: EdgeInsets.fromLTRB(
+          Margem.abas,
+          4,
+          Margem.abas,
+          MenuDondza.espacoFim(context),
+        ),
         children: [
           Semantics(
             header: true,
             child: Text(
               'Estudar',
-              style: Letra.tituloAba.copyWith(
+              style: context.letra.tituloAba.copyWith(
                 fontSize: 32,
                 fontWeight: FontWeight.w900,
                 letterSpacing: -1.2,
@@ -57,7 +62,7 @@ class EcraEstudar extends ConsumerWidget {
               const SizedBox(height: 32),
               ErroCarregar(onTentar: () => ref.invalidate(documentosProvider)),
             ],
-            _ => const [EsqueletoDocumentos()],
+            _ => [const EsqueletoDocumentos()],
           },
         ],
       ),
@@ -97,7 +102,7 @@ class _EstadoLista extends ConsumerState<_Lista> {
             padding: const EdgeInsets.only(top: 8, bottom: 16),
             child: Text(
               'O documento e as perguntas dele deixam de existir.',
-              style: Letra.corpo.copyWith(fontSize: 14, height: 1.55),
+              style: context.letra.corpo.copyWith(fontSize: 14, height: 1.55),
             ),
           ),
           Botao('Apagar', onTap: () => Navigator.of(context).pop(true)),
@@ -146,12 +151,12 @@ class _EstadoLista extends ConsumerState<_Lista> {
           header: true,
           child: Text(
             'Os teus documentos',
-            style: Letra.titulo.copyWith(fontSize: 22),
+            style: context.letra.titulo.copyWith(fontSize: 22),
           ),
         ),
         const SizedBox(height: 16),
         for (final (i, linha) in linhas.indexed) ...[
-          const Divider(height: 1, color: Cor.linha),
+          Divider(height: 1, color: context.cores.linha),
           linha.entrar(context, atraso: _atraso + _passo * i),
         ],
       ],
@@ -199,7 +204,7 @@ class _Documento extends StatelessWidget {
           color: CorExtra.tijolo,
           child: Text(
             'Apagar',
-            style: Letra.seccao.copyWith(color: CorExtra.branco),
+            style: context.letra.seccao.copyWith(color: CorExtra.branco),
           ),
         ),
         child: Tocavel(
@@ -251,11 +256,11 @@ class _EmCriacao extends StatelessWidget {
             detalhe: detalhe,
             direita: falhou
                 ? const _Acao('Ver')
-                : const SizedBox.square(
+                : SizedBox.square(
                     dimension: 24,
                     child: CircularProgressIndicator(
                       strokeWidth: 3,
-                      color: Cor.verde,
+                      color: context.cores.verde,
                     ),
                   ),
           ),
@@ -275,10 +280,10 @@ class _Acao extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       texto,
-      style: Letra.botao.copyWith(
+      style: context.letra.botao.copyWith(
         fontSize: 17,
         fontWeight: FontWeight.w800,
-        color: Cor.verdeEscuro,
+        color: context.cores.verdeEscuro,
       ),
     );
   }

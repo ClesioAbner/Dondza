@@ -84,7 +84,12 @@ class _Conteudo extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(Margem.abas, 9, Margem.abas, 16),
+      padding: EdgeInsets.fromLTRB(
+        Margem.abas,
+        9,
+        Margem.abas,
+        MenuDondza.espacoFim(context),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

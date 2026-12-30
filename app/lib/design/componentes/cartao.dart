@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
+import '../cores_tema.dart';
 import '../medidas.dart';
 import 'tocavel.dart';
 
@@ -36,7 +36,7 @@ class Cartao extends StatelessWidget {
       height: altura,
       padding: padding,
       decoration: BoxDecoration(
-        color: CorExtra.branco,
+        color: context.cores.cartao,
         borderRadius: BorderRadius.circular(Raio.cartao),
         boxShadow: sombra,
       ),

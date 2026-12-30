@@ -35,19 +35,17 @@ class FaltamLugar extends StatelessWidget {
   final VoidCallback onSair;
   final VoidCallback onOutraVez;
 
-  static final _titulo = Letra.tituloAba.copyWith(
-    fontSize: 46,
-    height: 1.05,
-    letterSpacing: -1.6,
-  );
-  static final _texto = Letra.corpo.copyWith(fontSize: 18, height: 1.3);
+  static TextStyle _titulo(BuildContext context) => context.letra.tituloAba
+      .copyWith(fontSize: 46, height: 1.05, letterSpacing: -1.6);
+  static TextStyle _texto(BuildContext context) =>
+      context.letra.corpo.copyWith(fontSize: 18, height: 1.3);
 
   @override
   Widget build(BuildContext context) {
     final faltam = erradas.length;
     final zona = volta.zonaDe(lugar);
     return Scaffold(
-      backgroundColor: Cor.fundo,
+      backgroundColor: context.cores.fundo,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -91,14 +89,14 @@ class FaltamLugar extends StatelessWidget {
                                 liveRegion: true,
                                 child: Text(
                                   faltam == 1 ? 'Falta 1.' : 'Faltam $faltam.',
-                                  style: _titulo,
+                                  style: _titulo(context),
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Text(
                                 'Acertaste $certas de $total.\n'
                                 '${faltam == 1 ? 'Esta volta agora.' : 'Estas ${_porExtenso(faltam)} voltam agora.'}',
-                                style: _texto,
+                                style: _texto(context),
                               ),
                             ],
                           ),
@@ -134,14 +132,15 @@ class FaltamLugar extends StatelessWidget {
                                   Text(
                                     '${volta.certasNa(zona)} de '
                                     '${volta.perguntasDa(zona)} certas',
-                                    style: Letra.destaque.copyWith(
+                                    style: context.letra.destaque.copyWith(
                                       fontSize: 20,
                                     ),
                                   ),
                                   Text(
                                     'Com as ${volta.perguntasDa(zona)}, '
                                     'vem o carimbo.',
-                                    style: _texto.copyWith(fontSize: 17.5),
+                                    style: _texto(context)
+                                        .copyWith(fontSize: 17.5),
                                   ),
                                 ],
                               ),
@@ -206,7 +205,7 @@ class _CartaoErrada extends StatelessWidget {
           pergunta.pergunta,
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
-          style: Letra.tituloAba.copyWith(
+          style: context.letra.tituloAba.copyWith(
             fontSize: 22,
             height: 1.2,
             color: CorExtra.branco,
@@ -259,7 +258,7 @@ class LugarFeito extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -297,7 +296,7 @@ class LugarFeito extends StatelessWidget {
                                   liveRegion: true,
                                   child: Text(
                                     titulo,
-                                    style: Letra.tituloAba.copyWith(
+                                    style: context.letra.tituloAba.copyWith(
                                       fontSize: 30,
                                       height: 1.12,
                                       letterSpacing: -1,
@@ -331,7 +330,7 @@ class LugarFeito extends StatelessWidget {
                                       seguinte.nome,
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
-                                      style: Letra.tituloAba.copyWith(
+                                      style: context.letra.tituloAba.copyWith(
                                         fontSize: 24,
                                         color: CorExtra.branco,
                                       ),
@@ -442,7 +441,7 @@ class _FotoFeito extends StatelessWidget {
                                     lugar.nome,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: Letra.tituloAba.copyWith(
+                                    style: context.letra.tituloAba.copyWith(
                                       fontSize: 34,
                                       height: 1.05,
                                       letterSpacing: -1.2,
@@ -452,7 +451,7 @@ class _FotoFeito extends StatelessWidget {
                                   const SizedBox(height: 4),
                                   Text(
                                     '$total de $total certas',
-                                    style: Letra.destaque.copyWith(
+                                    style: context.letra.destaque.copyWith(
                                       fontSize: 18,
                                       color: CorExtra.branco,
                                     ),
@@ -569,7 +568,7 @@ class _EstadoCarimbado extends State<CarimbadoZona> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Cor.fundo,
+        backgroundColor: context.cores.fundo,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -607,7 +606,7 @@ class _EstadoCarimbado extends State<CarimbadoZona> {
                               child: Text(
                                 'Carimbado!',
                                 textAlign: TextAlign.center,
-                                style: Letra.tituloAba.copyWith(
+                                style: context.letra.tituloAba.copyWith(
                                   fontSize: 44,
                                   letterSpacing: -1.6,
                                   color: CorExtra.branco,
@@ -650,7 +649,7 @@ class _EstadoCarimbado extends State<CarimbadoZona> {
                         children: [
                           Text(
                             'Já conheces ${zona.nome}.',
-                            style: Letra.tituloAba.copyWith(
+                            style: context.letra.tituloAba.copyWith(
                               fontSize: 34,
                               letterSpacing: -1.2,
                             ),
@@ -659,7 +658,7 @@ class _EstadoCarimbado extends State<CarimbadoZona> {
                           Text(
                             '${lugares.length} lugares, '
                             '${volta.perguntasDa(zona)} perguntas certas.',
-                            style: Letra.corpo.copyWith(fontSize: 19),
+                            style: context.letra.corpo.copyWith(fontSize: 19),
                           ),
                           const SizedBox(height: 20),
                           _Miniaturas(lugares),

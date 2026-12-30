@@ -31,10 +31,13 @@ class EcraDisciplina extends ConsumerWidget {
       ),
       AsyncData() => EcraPasso(
         onVoltar: voltar,
-        filhos: const [
+        filhos: [
           Expanded(
             child: Center(
-              child: Text('Esta disciplina não existe.', style: Letra.corpo),
+              child: Text(
+                'Esta disciplina não existe.',
+                style: context.letra.corpo,
+              ),
             ),
           ),
         ],
@@ -82,13 +85,13 @@ class EcraDisciplina extends ConsumerWidget {
       Text(
         disciplina.temas,
         textAlign: TextAlign.center,
-        style: Letra.corpo.copyWith(fontSize: 14, height: 1.6),
+        style: context.letra.corpo.copyWith(fontSize: 14, height: 1.6),
       ),
       const SizedBox(height: 22),
       // O fluxo só abre o Caminho pelo «Continuar» do Início; daqui vê-se o
       // de qualquer disciplina, com os 3 níveis.
       CartaoLinha(
-        inicio: const Icone(Icones.bandeira, cor: Cor.verde, tamanho: 22),
+        inicio: Icone(Icones.bandeira, cor: context.cores.verde, tamanho: 22),
         titulo: 'Ver o caminho',
         detalhe: 'Lições do nível Iniciante ao Difícil',
         espacoDetalhe: 2,

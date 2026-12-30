@@ -45,7 +45,7 @@ class Carimbo extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final cor = ganho ? this.cor : CorExtra.contorno;
+    final cor = ganho ? this.cor : context.cores.contorno;
     final deMocambique = Carimbos.deMocambique(carimbo);
     final meio = lado * 0.42;
     Widget centro;
@@ -315,7 +315,7 @@ class _PorGanhar extends StatelessWidget {
         child: SizedBox.square(
           dimension: lado,
           child: CustomPaint(
-            painter: const Tracejado(),
+            painter: Tracejado(cores: context.cores),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -328,9 +328,9 @@ class _PorGanhar extends StatelessWidget {
                 Text(
                   zona.nome,
                   maxLines: 1,
-                  style: Letra.opcao.copyWith(
+                  style: context.letra.opcao.copyWith(
                     fontSize: (lado * 0.12).clamp(12, 17),
-                    color: Cor.textoSecundario,
+                    color: context.cores.textoSecundario,
                   ),
                 ),
               ],
@@ -344,14 +344,17 @@ class _PorGanhar extends StatelessWidget {
 
 /// O círculo tracejado de um carimbo por ganhar.
 class Tracejado extends CustomPainter {
-  const Tracejado();
+  const Tracejado({required this.cores});
+
+  /// As cores do tema (claro ou escuro).
+  final CoresDondza cores;
 
   @override
   void paint(Canvas canvas, Size size) {
     final raio = size.shortestSide / 2 * 0.92;
     final centro = size.center(Offset.zero);
     final traco = Paint()
-      ..color = CorExtra.vaga
+      ..color = cores.vaga
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
@@ -369,5 +372,5 @@ class Tracejado extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(Tracejado antigo) => false;
+  bool shouldRepaint(Tracejado antigo) => antigo.cores != cores;
 }
