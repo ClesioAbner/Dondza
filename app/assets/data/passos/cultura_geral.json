@@ -1,866 +1,671 @@
 {
- "disciplina": "cultura_geral",
- "passos": [
-  {
-   "nivel": "Iniciante",
-   "passo": 1,
-   "assunto": "Recordes da Terra",
-   "dondo": "boa",
-   "fala": "O animal mais rápido em terra vive em África: é a chita.",
-   "perguntas": [
+  "disciplina": "cultura_geral",
+  "passos": [
     {
-     "pergunta": "Qual é o maior animal do mundo?",
-     "opcoes": [
-      "O tubarão-branco",
-      "A baleia-azul",
-      "O elefante",
-      "A girafa"
-     ],
-     "certa": 1,
-     "explicacao": "Pode passar dos 25 metros.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 1,
+      "assunto": "Recordes da Terra",
+      "dondo": "boa",
+      "fala": "O animal mais rápido em terra vive em África: é a chita.",
+      "perguntas": [
+        {
+          "pergunta": "Qual é o maior animal do mundo?",
+          "opcoes": [
+            "O tubarão-branco",
+            "A baleia-azul",
+            "O elefante",
+            "A girafa"
+          ],
+          "certa": 1,
+          "explicacao": "Pode passar dos 25 metros.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o maior animal terrestre?",
+          "opcoes": [
+            "O rinoceronte",
+            "O hipopótamo",
+            "O elefante africano",
+            "A girafa"
+          ],
+          "certa": 2,
+          "explicacao": "Vive também em Moçambique.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o animal terrestre mais rápido?",
+          "opcoes": ["O leão", "O cavalo", "A chita", "A gazela"],
+          "certa": 2,
+          "explicacao": "Passa dos 100 km/h.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o animal mais alto?",
+          "opcoes": ["O elefante", "O camelo", "A avestruz", "A girafa"],
+          "certa": 3,
+          "explicacao": "Pode passar dos 5 metros.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é a montanha mais alta de África?",
+          "opcoes": ["Kilimanjaro", "Monte Binga", "Evereste", "Monte Quénia"],
+          "certa": 0,
+          "explicacao": "Fica na Tanzânia.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é a maior ave do mundo?",
+          "opcoes": ["A avestruz", "O flamingo", "O pavão", "A águia"],
+          "certa": 0,
+          "explicacao": "Não voa, mas corre muito.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o maior país do mundo em área?",
+          "opcoes": ["China", "Rússia", "Canadá", "Brasil"],
+          "certa": 1,
+          "explicacao": "Vai da Europa ao fim da Ásia.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é a maior ilha de África?",
+          "opcoes": [
+            "Ilha de Moçambique",
+            "Madagáscar",
+            "Zanzibar",
+            "Maurícia"
+          ],
+          "certa": 1,
+          "explicacao": "Fica em frente à costa de Moçambique.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o país mais pequeno do mundo?",
+          "opcoes": ["Malta", "Essuatíni", "Mónaco", "Vaticano"],
+          "certa": 3,
+          "explicacao": "Fica dentro da cidade de Roma.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual é o lugar mais fundo dos oceanos?",
+          "opcoes": [
+            "O canal de Moçambique",
+            "O mar Vermelho",
+            "A fossa das Marianas",
+            "A baía de Pemba"
+          ],
+          "certa": 2,
+          "explicacao": "Tem perto de 11 mil metros.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "Evereste",
+          "tamanho": "grande",
+          "destaque": "Evereste"
+        },
+        {
+          "texto": "a montanha mais alta: 8849 m",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "mais rápido em terra: a chita",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "maior animal: a baleia-azul",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "mais alto: a girafa",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "A montanha mais alta do mundo é o {r}",
+        "opcoes": ["Binga", "Kilimanjaro", "Monte Quénia", "Evereste"],
+        "certa": 3,
+        "explicacao": "O Kilimanjaro é a mais alta de África."
+      }
     },
     {
-     "pergunta": "Qual é o maior animal terrestre?",
-     "opcoes": [
-      "O rinoceronte",
-      "O hipopótamo",
-      "O elefante africano",
-      "A girafa"
-     ],
-     "certa": 2,
-     "explicacao": "Vive também em Moçambique.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 2,
+      "assunto": "O Sistema Solar",
+      "dondo": "festa",
+      "fala": "São oito planetas. O nosso é o terceiro a contar do Sol.",
+      "perguntas": [
+        {
+          "pergunta": "Quantos planetas tem o Sistema Solar?",
+          "opcoes": ["7", "9", "10", "8"],
+          "certa": 3,
+          "explicacao": "Plutão deixou de contar em 2006.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "A que planeta chamam «planeta vermelho»?",
+          "opcoes": ["Saturno", "Júpiter", "Marte", "Vénus"],
+          "certa": 2,
+          "explicacao": "A cor vem do ferro no solo.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que planeta é famoso pelos anéis?",
+          "opcoes": ["Mercúrio", "Saturno", "Marte", "Terra"],
+          "certa": 1,
+          "explicacao": "São feitos de gelo e rocha.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que é o Sol?",
+          "opcoes": ["Uma lua", "Um planeta", "Um cometa", "Uma estrela"],
+          "certa": 3,
+          "explicacao": "É a estrela mais perto de nós.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o maior planeta?",
+          "opcoes": ["Júpiter", "Marte", "Saturno", "Terra"],
+          "certa": 0,
+          "explicacao": "Cabiam lá mais de mil Terras.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que planeta está mais perto do Sol?",
+          "opcoes": ["Mercúrio", "Marte", "Terra", "Vénus"],
+          "certa": 0,
+          "explicacao": "É também o mais pequeno.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que é a Lua?",
+          "opcoes": [
+            "Um cometa",
+            "O satélite natural da Terra",
+            "Um planeta",
+            "Uma estrela"
+          ],
+          "certa": 1,
+          "explicacao": "Dá a volta à Terra.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Porque há dia e noite?",
+          "opcoes": [
+            "Porque o Sol se apaga",
+            "Porque a Terra pára",
+            "Porque a Lua tapa o Sol",
+            "Porque a Terra roda sobre si"
+          ],
+          "certa": 3,
+          "explicacao": "Uma volta demora 24 horas.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto tempo demora, mais ou menos, a Lua a dar a volta à Terra?",
+          "opcoes": ["Um dia", "Uma hora", "Um mês", "Um ano"],
+          "certa": 2,
+          "explicacao": "São cerca de 27 dias.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quem foi o primeiro homem a pisar a Lua?",
+          "opcoes": [
+            "Neil Armstrong",
+            "Iuri Gagarin",
+            "Albert Einstein",
+            "Buzz Aldrin"
+          ],
+          "certa": 0,
+          "explicacao": "Foi em Julho de 1969.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "do mais perto ao mais longe do Sol",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "Mercúrio Vénus",
+          "tamanho": "grande"
+        },
+        {
+          "texto": "Terra Marte",
+          "tamanho": "grande",
+          "destaque": "Terra"
+        },
+        {
+          "texto": "Júpiter Saturno",
+          "tamanho": "grande"
+        },
+        {
+          "texto": "Úrano Neptuno",
+          "tamanho": "grande"
+        }
+      ],
+      "experimenta": {
+        "texto": "A Terra é o {r} planeta a contar do Sol",
+        "opcoes": ["primeiro", "terceiro", "segundo", "quinto"],
+        "certa": 1,
+        "explicacao": "Antes vêm Mercúrio e Vénus."
+      }
     },
     {
-     "pergunta": "Qual é o animal terrestre mais rápido?",
-     "opcoes": [
-      "O leão",
-      "O cavalo",
-      "A chita",
-      "A gazela"
-     ],
-     "certa": 2,
-     "explicacao": "Passa dos 100 km/h.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 3,
+      "assunto": "Os anos bissextos",
+      "dondo": "boa",
+      "fala": "Todos os anos sobram 6 horas. Ao fim de quatro anos já são um dia inteiro!",
+      "perguntas": [
+        {
+          "pergunta": "Quantos dias tem um ano comum?",
+          "opcoes": ["366", "364", "360", "365"],
+          "certa": 3,
+          "explicacao": "O bissexto tem mais um.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quantos dias tem um ano bissexto?",
+          "opcoes": ["364", "367", "366", "365"],
+          "certa": 2,
+          "explicacao": "Tem o dia 29 de Fevereiro.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que mês ganha um dia no ano bissexto?",
+          "opcoes": ["Dezembro", "Março", "Janeiro", "Fevereiro"],
+          "certa": 3,
+          "explicacao": "Passa de 28 para 29 dias.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que faz a Terra num ano?",
+          "opcoes": [
+            "Roda uma vez sobre si",
+            "Fica parada",
+            "Dá uma volta ao Sol",
+            "Dá uma volta à Lua"
+          ],
+          "certa": 2,
+          "explicacao": "Rodar uma vez sobre si demora um dia.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "De quantos em quantos anos há, quase sempre, um ano bissexto?",
+          "opcoes": ["4", "2", "10", "5"],
+          "certa": 0,
+          "explicacao": "Sobram 6 horas por ano. Em 4 anos, é um dia.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Depois de 2024, qual é o ano bissexto seguinte?",
+          "opcoes": ["2026", "2028", "2030", "2025"],
+          "certa": 1,
+          "explicacao": "2024 + 4 = 2028.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destes anos foi bissexto?",
+          "opcoes": ["2023", "2024", "2025", "2022"],
+          "certa": 1,
+          "explicacao": "2024 divide-se por 4.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quantas semanas completas tem um ano?",
+          "opcoes": ["50", "60", "48", "52"],
+          "certa": 3,
+          "explicacao": "52 × 7 = 364.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quantas horas sobram, mais ou menos, em cada ano?",
+          "opcoes": ["6", "1", "12", "24"],
+          "certa": 0,
+          "explicacao": "A Terra demora 365 dias e quase 6 horas.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quantos meses do ano têm 31 dias?",
+          "opcoes": ["8", "6", "5", "7"],
+          "certa": 3,
+          "explicacao": "Janeiro, Março, Maio, Julho, Agosto, Outubro e Dezembro.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro": "quadro_cultura_geral.png",
+      "descricao_do_quadro": "A Terra dá uma volta ao Sol em 365 dias e 6 horas. Quatro vezes 6 horas é um dia.",
+      "experimenta": {
+        "texto": "Este ano tem {r} dias",
+        "opcoes": ["365", "364", "366", "360"],
+        "certa": 2,
+        "explicacao": "O ano bissexto tem mais um dia."
+      },
+      "visual": "calendario"
     },
     {
-     "pergunta": "Qual é o animal mais alto?",
-     "opcoes": [
-      "O elefante",
-      "O camelo",
-      "A avestruz",
-      "A girafa"
-     ],
-     "certa": 3,
-     "explicacao": "Pode passar dos 5 metros.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 4,
+      "assunto": "O que quer dizer a sigla?",
+      "dondo": "pensa",
+      "fala": "Cada letra é o começo de uma palavra. Moçambique está em todas estas.",
+      "perguntas": [
+        {
+          "pergunta": "O que quer dizer ONU?",
+          "opcoes": [
+            "Organização dos Negócios Unidos",
+            "Organização das Nações Unidas",
+            "Oceano do Norte Unido",
+            "Ordem Nova Universal"
+          ],
+          "certa": 1,
+          "explicacao": "Nasceu em 1945.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que quer dizer UA?",
+          "opcoes": [
+            "Universidade Aberta",
+            "União Asiática",
+            "União Atlântica",
+            "União Africana"
+          ],
+          "certa": 3,
+          "explicacao": "Sucedeu à OUA em 2002.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "De que trata a UNICEF?",
+          "opcoes": ["Aviões", "Bancos", "Florestas", "Crianças"],
+          "certa": 3,
+          "explicacao": "Ajuda crianças no mundo inteiro.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "De que trata a FIFA?",
+          "opcoes": ["Música", "Saúde", "Futebol", "Escolas"],
+          "certa": 2,
+          "explicacao": "Organiza o Campeonato do Mundo.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Onde fica a sede da ONU?",
+          "opcoes": ["Maputo", "Paris", "Nova Iorque", "Genebra"],
+          "certa": 2,
+          "explicacao": "Fica nos Estados Unidos.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "A SADC junta países de que região?",
+          "opcoes": ["África do Norte", "África Austral", "Ásia", "Europa"],
+          "certa": 1,
+          "explicacao": "Moçambique é um dos fundadores.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destes países não é da CPLP?",
+          "opcoes": ["Portugal", "Cabo Verde", "África do Sul", "Angola"],
+          "certa": 2,
+          "explicacao": "Lá o português não é língua oficial.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "De que trata a OMS?",
+          "opcoes": ["Saúde", "Futebol", "Cinema", "Comércio"],
+          "certa": 0,
+          "explicacao": "É a Organização Mundial da Saúde.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Onde fica a sede da União Africana?",
+          "opcoes": ["Adis Abeba", "Maputo", "Cairo", "Nairobi"],
+          "certa": 0,
+          "explicacao": "Fica na Etiópia.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "O que quer dizer PIB?",
+          "opcoes": [
+            "Preço Igual e Bom",
+            "Partido Independente do Brasil",
+            "Plano Internacional de Bancos",
+            "Produto Interno Bruto"
+          ],
+          "certa": 3,
+          "explicacao": "É o valor do que um país produz num ano.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "ONU: Nações Unidas",
+          "tamanho": "pequeno",
+          "destaque": "ONU"
+        },
+        {
+          "texto": "UA: União Africana",
+          "tamanho": "pequeno",
+          "destaque": "UA"
+        },
+        {
+          "texto": "SADC: países da África Austral",
+          "tamanho": "pequeno",
+          "destaque": "SADC"
+        },
+        {
+          "texto": "CPLP: países de língua portuguesa",
+          "tamanho": "pequeno",
+          "destaque": "CPLP"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "Moçambique está nas quatro.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "A sigla dos países de língua portuguesa é {r}",
+        "opcoes": ["CPLP", "UA", "SADC", "ONU"],
+        "certa": 0,
+        "explicacao": "Comunidade dos Países de Língua Portuguesa."
+      }
     },
     {
-     "pergunta": "Qual é a montanha mais alta de África?",
-     "opcoes": [
-      "Kilimanjaro",
-      "Monte Binga",
-      "Evereste",
-      "Monte Quénia"
-     ],
-     "certa": 0,
-     "explicacao": "Fica na Tanzânia.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é a maior ave do mundo?",
-     "opcoes": [
-      "A avestruz",
-      "O flamingo",
-      "O pavão",
-      "A águia"
-     ],
-     "certa": 0,
-     "explicacao": "Não voa, mas corre muito.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o maior país do mundo em área?",
-     "opcoes": [
-      "China",
-      "Rússia",
-      "Canadá",
-      "Brasil"
-     ],
-     "certa": 1,
-     "explicacao": "Vai da Europa ao fim da Ásia.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é a maior ilha de África?",
-     "opcoes": [
-      "Ilha de Moçambique",
-      "Madagáscar",
-      "Zanzibar",
-      "Maurícia"
-     ],
-     "certa": 1,
-     "explicacao": "Fica em frente à costa de Moçambique.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o país mais pequeno do mundo?",
-     "opcoes": [
-      "Malta",
-      "Essuatíni",
-      "Mónaco",
-      "Vaticano"
-     ],
-     "certa": 3,
-     "explicacao": "Fica dentro da cidade de Roma.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual é o lugar mais fundo dos oceanos?",
-     "opcoes": [
-      "O canal de Moçambique",
-      "O mar Vermelho",
-      "A fossa das Marianas",
-      "A baía de Pemba"
-     ],
-     "certa": 2,
-     "explicacao": "Tem perto de 11 mil metros.",
-     "revisto": true,
-     "dificuldade": 3
+      "nivel": "Iniciante",
+      "passo": 5,
+      "assunto": "Quem inventou?",
+      "dondo": "le",
+      "fala": "Quase nenhuma invenção é de uma pessoa só. Mas alguns nomes ficaram na história.",
+      "perguntas": [
+        {
+          "pergunta": "Quem recebeu a patente do telefone em 1876?",
+          "opcoes": [
+            "Alexander Graham Bell",
+            "Isaac Newton",
+            "Thomas Edison",
+            "Marie Curie"
+          ],
+          "certa": 0,
+          "explicacao": "Outros trabalhavam na mesma ideia.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Em que país nasceu o papel?",
+          "opcoes": ["China", "França", "Índia", "Egipto"],
+          "certa": 0,
+          "explicacao": "No Egipto usava-se o papiro.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quem explicou a lei da gravidade no século XVII?",
+          "opcoes": [
+            "Charles Darwin",
+            "Isaac Newton",
+            "Albert Einstein",
+            "Marie Curie"
+          ],
+          "certa": 1,
+          "explicacao": "A unidade de força tem o nome dele.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quem ficou famoso pela imprensa de letras móveis na Europa?",
+          "opcoes": ["Galileu", "Gutenberg", "Bell", "Edison"],
+          "certa": 1,
+          "explicacao": "Foi por volta de 1450.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quem descobriu a penicilina?",
+          "opcoes": [
+            "Charles Darwin",
+            "Edward Jenner",
+            "Alexander Fleming",
+            "Louis Pasteur"
+          ],
+          "certa": 2,
+          "explicacao": "Foi em 1928.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que irmãos fizeram o primeiro voo controlado de avião com motor?",
+          "opcoes": ["Grimm", "Lumière", "Montgolfier", "Wright"],
+          "certa": 3,
+          "explicacao": "Foi em 1903, nos Estados Unidos.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que irmãos ficaram ligados ao começo do cinema?",
+          "opcoes": ["Montgolfier", "Wright", "Lumière", "Grimm"],
+          "certa": 2,
+          "explicacao": "Foi em Paris, em 1895.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que doença combateu a primeira vacina, a de Jenner?",
+          "opcoes": ["A gripe", "A varíola", "O sarampo", "A malária"],
+          "certa": 1,
+          "explicacao": "Foi em 1796.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Que cientista ganhou dois Prémios Nobel e estudou a radioactividade?",
+          "opcoes": [
+            "Albert Einstein",
+            "Marie Curie",
+            "Galileu",
+            "Isaac Newton"
+          ],
+          "certa": 1,
+          "explicacao": "Um em Física e outro em Química.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quem propôs a World Wide Web em 1989?",
+          "opcoes": [
+            "Bill Gates",
+            "Steve Jobs",
+            "Mark Zuckerberg",
+            "Tim Berners-Lee"
+          ],
+          "certa": 3,
+          "explicacao": "Trabalhava no CERN, na Suíça.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "imprensa na Europa: Gutenberg",
+          "tamanho": "pequeno",
+          "destaque": "imprensa na Europa"
+        },
+        {
+          "texto": "telefone: Bell",
+          "tamanho": "pequeno",
+          "destaque": "telefone"
+        },
+        {
+          "texto": "vacina: Jenner",
+          "tamanho": "pequeno",
+          "destaque": "vacina"
+        },
+        {
+          "texto": "penicilina: Fleming",
+          "tamanho": "pequeno",
+          "destaque": "penicilina"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "papel: nasceu na China",
+          "tamanho": "pequeno",
+          "destaque": "papel"
+        }
+      ],
+      "experimenta": {
+        "texto": "A patente do telefone é de {r}",
+        "opcoes": ["Bell", "Fleming", "Gutenberg", "Newton"],
+        "certa": 0,
+        "explicacao": "Alexander Graham Bell, em 1876."
+      }
     }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "Evereste",
-     "tamanho": "grande",
-     "destaque": "Evereste"
-    },
-    {
-     "texto": "a montanha mais alta: 8849 m",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "mais rápido em terra: a chita",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "maior animal: a baleia-azul",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "mais alto: a girafa",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "A montanha mais alta do mundo é o {r}",
-    "opcoes": [
-     "Binga",
-     "Kilimanjaro",
-     "Monte Quénia",
-     "Evereste"
-    ],
-    "certa": 3,
-    "explicacao": "O Kilimanjaro é a mais alta de África."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 2,
-   "assunto": "O Sistema Solar",
-   "dondo": "festa",
-   "fala": "São oito planetas. O nosso é o terceiro a contar do Sol.",
-   "perguntas": [
-    {
-     "pergunta": "Quantos planetas tem o Sistema Solar?",
-     "opcoes": [
-      "7",
-      "9",
-      "10",
-      "8"
-     ],
-     "certa": 3,
-     "explicacao": "Plutão deixou de contar em 2006.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "A que planeta chamam «planeta vermelho»?",
-     "opcoes": [
-      "Saturno",
-      "Júpiter",
-      "Marte",
-      "Vénus"
-     ],
-     "certa": 2,
-     "explicacao": "A cor vem do ferro no solo.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que planeta é famoso pelos anéis?",
-     "opcoes": [
-      "Mercúrio",
-      "Saturno",
-      "Marte",
-      "Terra"
-     ],
-     "certa": 1,
-     "explicacao": "São feitos de gelo e rocha.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que é o Sol?",
-     "opcoes": [
-      "Uma lua",
-      "Um planeta",
-      "Um cometa",
-      "Uma estrela"
-     ],
-     "certa": 3,
-     "explicacao": "É a estrela mais perto de nós.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é o maior planeta?",
-     "opcoes": [
-      "Júpiter",
-      "Marte",
-      "Saturno",
-      "Terra"
-     ],
-     "certa": 0,
-     "explicacao": "Cabiam lá mais de mil Terras.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que planeta está mais perto do Sol?",
-     "opcoes": [
-      "Mercúrio",
-      "Marte",
-      "Terra",
-      "Vénus"
-     ],
-     "certa": 0,
-     "explicacao": "É também o mais pequeno.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que é a Lua?",
-     "opcoes": [
-      "Um cometa",
-      "O satélite natural da Terra",
-      "Um planeta",
-      "Uma estrela"
-     ],
-     "certa": 1,
-     "explicacao": "Dá a volta à Terra.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Porque há dia e noite?",
-     "opcoes": [
-      "Porque o Sol se apaga",
-      "Porque a Terra pára",
-      "Porque a Lua tapa o Sol",
-      "Porque a Terra roda sobre si"
-     ],
-     "certa": 3,
-     "explicacao": "Uma volta demora 24 horas.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto tempo demora, mais ou menos, a Lua a dar a volta à Terra?",
-     "opcoes": [
-      "Um dia",
-      "Uma hora",
-      "Um mês",
-      "Um ano"
-     ],
-     "certa": 2,
-     "explicacao": "São cerca de 27 dias.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quem foi o primeiro homem a pisar a Lua?",
-     "opcoes": [
-      "Neil Armstrong",
-      "Iuri Gagarin",
-      "Albert Einstein",
-      "Buzz Aldrin"
-     ],
-     "certa": 0,
-     "explicacao": "Foi em Julho de 1969.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "do mais perto ao mais longe do Sol",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "Mercúrio Vénus",
-     "tamanho": "grande"
-    },
-    {
-     "texto": "Terra Marte",
-     "tamanho": "grande",
-     "destaque": "Terra"
-    },
-    {
-     "texto": "Júpiter Saturno",
-     "tamanho": "grande"
-    },
-    {
-     "texto": "Úrano Neptuno",
-     "tamanho": "grande"
-    }
-   ],
-   "experimenta": {
-    "texto": "A Terra é o {r} planeta a contar do Sol",
-    "opcoes": [
-     "primeiro",
-     "terceiro",
-     "segundo",
-     "quinto"
-    ],
-    "certa": 1,
-    "explicacao": "Antes vêm Mercúrio e Vénus."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 3,
-   "assunto": "Os anos bissextos",
-   "dondo": "boa",
-   "fala": "Todos os anos sobram 6 horas. Ao fim de quatro anos já são um dia inteiro!",
-   "perguntas": [
-    {
-     "pergunta": "Quantos dias tem um ano comum?",
-     "opcoes": [
-      "366",
-      "364",
-      "360",
-      "365"
-     ],
-     "certa": 3,
-     "explicacao": "O bissexto tem mais um.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quantos dias tem um ano bissexto?",
-     "opcoes": [
-      "364",
-      "367",
-      "366",
-      "365"
-     ],
-     "certa": 2,
-     "explicacao": "Tem o dia 29 de Fevereiro.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que mês ganha um dia no ano bissexto?",
-     "opcoes": [
-      "Dezembro",
-      "Março",
-      "Janeiro",
-      "Fevereiro"
-     ],
-     "certa": 3,
-     "explicacao": "Passa de 28 para 29 dias.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que faz a Terra num ano?",
-     "opcoes": [
-      "Roda uma vez sobre si",
-      "Fica parada",
-      "Dá uma volta ao Sol",
-      "Dá uma volta à Lua"
-     ],
-     "certa": 2,
-     "explicacao": "Rodar uma vez sobre si demora um dia.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "De quantos em quantos anos há, quase sempre, um ano bissexto?",
-     "opcoes": [
-      "4",
-      "2",
-      "10",
-      "5"
-     ],
-     "certa": 0,
-     "explicacao": "Sobram 6 horas por ano. Em 4 anos, é um dia.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Depois de 2024, qual é o ano bissexto seguinte?",
-     "opcoes": [
-      "2026",
-      "2028",
-      "2030",
-      "2025"
-     ],
-     "certa": 1,
-     "explicacao": "2024 + 4 = 2028.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destes anos foi bissexto?",
-     "opcoes": [
-      "2023",
-      "2024",
-      "2025",
-      "2022"
-     ],
-     "certa": 1,
-     "explicacao": "2024 divide-se por 4.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quantas semanas completas tem um ano?",
-     "opcoes": [
-      "50",
-      "60",
-      "48",
-      "52"
-     ],
-     "certa": 3,
-     "explicacao": "52 × 7 = 364.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quantas horas sobram, mais ou menos, em cada ano?",
-     "opcoes": [
-      "6",
-      "1",
-      "12",
-      "24"
-     ],
-     "certa": 0,
-     "explicacao": "A Terra demora 365 dias e quase 6 horas.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quantos meses do ano têm 31 dias?",
-     "opcoes": [
-      "8",
-      "6",
-      "5",
-      "7"
-     ],
-     "certa": 3,
-     "explicacao": "Janeiro, Março, Maio, Julho, Agosto, Outubro e Dezembro.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro": "quadro_cultura_geral.png",
-   "descricao_do_quadro": "A Terra dá uma volta ao Sol em 365 dias e 6 horas. Quatro vezes 6 horas é um dia.",
-   "experimenta": {
-    "texto": "Este ano tem {r} dias",
-    "opcoes": [
-     "365",
-     "364",
-     "366",
-     "360"
-    ],
-    "certa": 2,
-    "explicacao": "O ano bissexto tem mais um dia."
-   },
-   "visual": "calendario"
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 4,
-   "assunto": "O que quer dizer a sigla?",
-   "dondo": "pensa",
-   "fala": "Cada letra é o começo de uma palavra. Moçambique está em todas estas.",
-   "perguntas": [
-    {
-     "pergunta": "O que quer dizer ONU?",
-     "opcoes": [
-      "Organização dos Negócios Unidos",
-      "Organização das Nações Unidas",
-      "Oceano do Norte Unido",
-      "Ordem Nova Universal"
-     ],
-     "certa": 1,
-     "explicacao": "Nasceu em 1945.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que quer dizer UA?",
-     "opcoes": [
-      "Universidade Aberta",
-      "União Asiática",
-      "União Atlântica",
-      "União Africana"
-     ],
-     "certa": 3,
-     "explicacao": "Sucedeu à OUA em 2002.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "De que trata a UNICEF?",
-     "opcoes": [
-      "Aviões",
-      "Bancos",
-      "Florestas",
-      "Crianças"
-     ],
-     "certa": 3,
-     "explicacao": "Ajuda crianças no mundo inteiro.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "De que trata a FIFA?",
-     "opcoes": [
-      "Música",
-      "Saúde",
-      "Futebol",
-      "Escolas"
-     ],
-     "certa": 2,
-     "explicacao": "Organiza o Campeonato do Mundo.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Onde fica a sede da ONU?",
-     "opcoes": [
-      "Maputo",
-      "Paris",
-      "Nova Iorque",
-      "Genebra"
-     ],
-     "certa": 2,
-     "explicacao": "Fica nos Estados Unidos.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "A SADC junta países de que região?",
-     "opcoes": [
-      "África do Norte",
-      "África Austral",
-      "Ásia",
-      "Europa"
-     ],
-     "certa": 1,
-     "explicacao": "Moçambique é um dos fundadores.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destes países não é da CPLP?",
-     "opcoes": [
-      "Portugal",
-      "Cabo Verde",
-      "África do Sul",
-      "Angola"
-     ],
-     "certa": 2,
-     "explicacao": "Lá o português não é língua oficial.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "De que trata a OMS?",
-     "opcoes": [
-      "Saúde",
-      "Futebol",
-      "Cinema",
-      "Comércio"
-     ],
-     "certa": 0,
-     "explicacao": "É a Organização Mundial da Saúde.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Onde fica a sede da União Africana?",
-     "opcoes": [
-      "Adis Abeba",
-      "Maputo",
-      "Cairo",
-      "Nairobi"
-     ],
-     "certa": 0,
-     "explicacao": "Fica na Etiópia.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "O que quer dizer PIB?",
-     "opcoes": [
-      "Preço Igual e Bom",
-      "Partido Independente do Brasil",
-      "Plano Internacional de Bancos",
-      "Produto Interno Bruto"
-     ],
-     "certa": 3,
-     "explicacao": "É o valor do que um país produz num ano.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "ONU: Nações Unidas",
-     "tamanho": "pequeno",
-     "destaque": "ONU"
-    },
-    {
-     "texto": "UA: União Africana",
-     "tamanho": "pequeno",
-     "destaque": "UA"
-    },
-    {
-     "texto": "SADC: países da África Austral",
-     "tamanho": "pequeno",
-     "destaque": "SADC"
-    },
-    {
-     "texto": "CPLP: países de língua portuguesa",
-     "tamanho": "pequeno",
-     "destaque": "CPLP"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "Moçambique está nas quatro.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "A sigla dos países de língua portuguesa é {r}",
-    "opcoes": [
-     "CPLP",
-     "UA",
-     "SADC",
-     "ONU"
-    ],
-    "certa": 0,
-    "explicacao": "Comunidade dos Países de Língua Portuguesa."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 5,
-   "assunto": "Quem inventou?",
-   "dondo": "le",
-   "fala": "Quase nenhuma invenção é de uma pessoa só. Mas alguns nomes ficaram na história.",
-   "perguntas": [
-    {
-     "pergunta": "Quem recebeu a patente do telefone em 1876?",
-     "opcoes": [
-      "Alexander Graham Bell",
-      "Isaac Newton",
-      "Thomas Edison",
-      "Marie Curie"
-     ],
-     "certa": 0,
-     "explicacao": "Outros trabalhavam na mesma ideia.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Em que país nasceu o papel?",
-     "opcoes": [
-      "China",
-      "França",
-      "Índia",
-      "Egipto"
-     ],
-     "certa": 0,
-     "explicacao": "No Egipto usava-se o papiro.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quem explicou a lei da gravidade no século XVII?",
-     "opcoes": [
-      "Charles Darwin",
-      "Isaac Newton",
-      "Albert Einstein",
-      "Marie Curie"
-     ],
-     "certa": 1,
-     "explicacao": "A unidade de força tem o nome dele.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quem ficou famoso pela imprensa de letras móveis na Europa?",
-     "opcoes": [
-      "Galileu",
-      "Gutenberg",
-      "Bell",
-      "Edison"
-     ],
-     "certa": 1,
-     "explicacao": "Foi por volta de 1450.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quem descobriu a penicilina?",
-     "opcoes": [
-      "Charles Darwin",
-      "Edward Jenner",
-      "Alexander Fleming",
-      "Louis Pasteur"
-     ],
-     "certa": 2,
-     "explicacao": "Foi em 1928.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que irmãos fizeram o primeiro voo controlado de avião com motor?",
-     "opcoes": [
-      "Grimm",
-      "Lumière",
-      "Montgolfier",
-      "Wright"
-     ],
-     "certa": 3,
-     "explicacao": "Foi em 1903, nos Estados Unidos.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que irmãos ficaram ligados ao começo do cinema?",
-     "opcoes": [
-      "Montgolfier",
-      "Wright",
-      "Lumière",
-      "Grimm"
-     ],
-     "certa": 2,
-     "explicacao": "Foi em Paris, em 1895.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que doença combateu a primeira vacina, a de Jenner?",
-     "opcoes": [
-      "A gripe",
-      "A varíola",
-      "O sarampo",
-      "A malária"
-     ],
-     "certa": 1,
-     "explicacao": "Foi em 1796.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Que cientista ganhou dois Prémios Nobel e estudou a radioactividade?",
-     "opcoes": [
-      "Albert Einstein",
-      "Marie Curie",
-      "Galileu",
-      "Isaac Newton"
-     ],
-     "certa": 1,
-     "explicacao": "Um em Física e outro em Química.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quem propôs a World Wide Web em 1989?",
-     "opcoes": [
-      "Bill Gates",
-      "Steve Jobs",
-      "Mark Zuckerberg",
-      "Tim Berners-Lee"
-     ],
-     "certa": 3,
-     "explicacao": "Trabalhava no CERN, na Suíça.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "imprensa na Europa: Gutenberg",
-     "tamanho": "pequeno",
-     "destaque": "imprensa na Europa"
-    },
-    {
-     "texto": "telefone: Bell",
-     "tamanho": "pequeno",
-     "destaque": "telefone"
-    },
-    {
-     "texto": "vacina: Jenner",
-     "tamanho": "pequeno",
-     "destaque": "vacina"
-    },
-    {
-     "texto": "penicilina: Fleming",
-     "tamanho": "pequeno",
-     "destaque": "penicilina"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "papel: nasceu na China",
-     "tamanho": "pequeno",
-     "destaque": "papel"
-    }
-   ],
-   "experimenta": {
-    "texto": "A patente do telefone é de {r}",
-    "opcoes": [
-     "Bell",
-     "Fleming",
-     "Gutenberg",
-     "Newton"
-    ],
-    "certa": 0,
-    "explicacao": "Alexander Graham Bell, em 1876."
-   }
-  }
- ]
+  ]
 }

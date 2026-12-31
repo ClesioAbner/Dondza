@@ -97,7 +97,12 @@
           "id": "qui-med-l2-q5",
           "tipo": "multipla",
           "enunciado": "Qual destas equações está acertada?",
-          "opcoes": ["N₂ + H₂ → NH₃", "N₂ + 2H₂ → 2NH₃", "2N₂ + 3H₂ → NH₃", "N₂ + 3H₂ → 2NH₃"],
+          "opcoes": [
+            "N₂ + H₂ → NH₃",
+            "N₂ + 2H₂ → 2NH₃",
+            "2N₂ + 3H₂ → NH₃",
+            "N₂ + 3H₂ → 2NH₃"
+          ],
           "correta": 3,
           "explicacao": "Há 2 N e 6 H de cada lado da seta, por isso a equação está acertada.",
           "revisto": true

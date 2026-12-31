@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../cores_tema.dart';
 import '../medidas.dart';
+import 'esqueleto.dart';
 
 /// Um número grande com o rótulo por baixo, num cartão branco.
 ///
@@ -52,6 +53,33 @@ class CartaoNumero extends StatelessWidget {
             Text(rotulo, style: context.letra.legenda),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// O [CartaoNumero] a carregar: o mesmo cartão, com o número e o rótulo em
+/// cinzento.
+class EsqueletoCartaoNumero extends StatelessWidget {
+  const EsqueletoCartaoNumero({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
+        borderRadius: BorderRadius.circular(Raio.opcao),
+        boxShadow: Sombra.cartao,
+      ),
+      child: const Column(
+        children: [
+          SizedBox(height: 4),
+          Esqueleto.linha(largura: 28, altura: 22),
+          SizedBox(height: 8),
+          Esqueleto.linha(largura: 56, altura: 10),
+          SizedBox(height: 2),
+        ],
       ),
     );
   }

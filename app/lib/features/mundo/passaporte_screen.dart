@@ -34,8 +34,78 @@ class EcraPassaporte extends ConsumerWidget {
               ),
             ],
           ),
-          _ => const ACarregar(),
+          _ => const _Esqueleto(),
         },
+      ),
+    );
+  }
+}
+
+/// O passaporte a carregar: a página com a fotografia, o nome e os oito
+/// carimbos, e o botão, em cinzento; o topo fica.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto();
+
+  /// Os carimbos que se vêem: quatro linhas de dois.
+  static const _linhas = 4;
+  static const _carimbo = 108.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return ZonaEsqueleto(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const _Topo(contagem: null),
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: context.cores.cartao,
+                  borderRadius: BorderRadius.circular(Raio.cartaoGrande),
+                  border: Border.all(color: context.cores.contornoBloco),
+                ),
+                child: Column(
+                  children: [
+                    const Row(
+                      children: [
+                        Esqueleto(largura: 64, altura: 64, raio: 14),
+                        SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Esqueleto.linha(largura: 150, altura: 18),
+                              SizedBox(height: 10),
+                              Esqueleto.linha(largura: 100, altura: 12),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    for (var i = 0; i < _linhas; i++) ...[
+                      const SizedBox(height: 22),
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Esqueleto.circulo(_carimbo),
+                          Esqueleto.circulo(_carimbo),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 16),
+            child: Esqueleto.botao(),
+          ),
+        ],
       ),
     );
   }

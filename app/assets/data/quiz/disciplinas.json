@@ -12,11 +12,7 @@
           "nivel": "iniciante",
           "enunciado": "Quanto é 7 × 8?",
           "certa": "56",
-          "erradas": [
-            "54",
-            "64",
-            "48"
-          ],
+          "erradas": ["54", "64", "48"],
           "explicacao": "7 × 8 é somar 8 sete vezes: 8 + 8 + 8 + 8 + 8 + 8 + 8 = 56.",
           "revisto": true
         },
@@ -25,11 +21,7 @@
           "nivel": "iniciante",
           "enunciado": "Quanto é 144 ÷ 12?",
           "certa": "12",
-          "erradas": [
-            "14",
-            "11",
-            "16"
-          ],
+          "erradas": ["14", "11", "16"],
           "explicacao": "Dividir é procurar o número que, vezes 12, dá 144: 12 × 12 = 144.",
           "revisto": true
         },
@@ -38,11 +30,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é 25% de 200?",
           "certa": "50",
-          "erradas": [
-            "25",
-            "40",
-            "75"
-          ],
+          "erradas": ["25", "40", "75"],
           "explicacao": "25% é um quarto. Um quarto de 200 é 200 ÷ 4 = 50.",
           "revisto": true
         },
@@ -51,11 +39,7 @@
           "nivel": "iniciante",
           "enunciado": "Quanto é 3² + 4²?",
           "certa": "25",
-          "erradas": [
-            "14",
-            "49",
-            "12"
-          ],
+          "erradas": ["14", "49", "12"],
           "explicacao": "3² = 3 × 3 = 9 e 4² = 4 × 4 = 16. Logo, 9 + 16 = 25.",
           "revisto": true
         },
@@ -64,11 +48,7 @@
           "nivel": "iniciante",
           "enunciado": "Quantos graus somam os ângulos de um triângulo?",
           "certa": "180°",
-          "erradas": [
-            "90°",
-            "270°",
-            "360°"
-          ],
+          "erradas": ["90°", "270°", "360°"],
           "explicacao": "Em qualquer triângulo, os três ângulos internos somam sempre 180°.",
           "revisto": true
         },
@@ -77,11 +57,7 @@
           "nivel": "iniciante",
           "enunciado": "Quanto vale x em 3x + 5 = 17?",
           "certa": "4",
-          "erradas": [
-            "6",
-            "3",
-            "5"
-          ],
+          "erradas": ["6", "3", "5"],
           "explicacao": "Tira 5 aos dois lados: 3x = 12. Divide por 3: x = 4. Confirma: 3 × 4 + 5 = 17.",
           "revisto": true
         },
@@ -90,11 +66,7 @@
           "nivel": "medio",
           "enunciado": "Qual é a área de um quadrado de lado 9 cm?",
           "certa": "81 cm²",
-          "erradas": [
-            "36 cm²",
-            "18 cm²",
-            "72 cm²"
-          ],
+          "erradas": ["36 cm²", "18 cm²", "72 cm²"],
           "explicacao": "A área do quadrado é lado × lado: 9 × 9 = 81 cm².",
           "revisto": true
         },
@@ -103,11 +75,7 @@
           "nivel": "medio",
           "enunciado": "Qual destes é um número primo?",
           "certa": "29",
-          "erradas": [
-            "27",
-            "33",
-            "39"
-          ],
+          "erradas": ["27", "33", "39"],
           "explicacao": "29 só se divide por 1 e por 29. Os outros têm mais divisores: 27 = 3 × 9, 33 = 3 × 11, 39 = 3 × 13.",
           "revisto": true
         },
@@ -116,11 +84,7 @@
           "nivel": "medio",
           "enunciado": "Quanto é 2/3 + 1/6?",
           "certa": "5/6",
-          "erradas": [
-            "3/9",
-            "1/2",
-            "2/9"
-          ],
+          "erradas": ["3/9", "1/2", "2/9"],
           "explicacao": "Põe as frações com o mesmo denominador: 2/3 = 4/6. Depois 4/6 + 1/6 = 5/6.",
           "revisto": true
         },
@@ -129,11 +93,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o m.m.c. de 4 e 6?",
           "certa": "12",
-          "erradas": [
-            "24",
-            "10",
-            "2"
-          ],
+          "erradas": ["24", "10", "2"],
           "explicacao": "Múltiplos de 4: 4, 8, 12… Múltiplos de 6: 6, 12… O menor que se repete é 12.",
           "revisto": true
         },
@@ -142,11 +102,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o perímetro de um retângulo 8 cm × 5 cm?",
           "certa": "26 cm",
-          "erradas": [
-            "40 cm",
-            "13 cm",
-            "18 cm"
-          ],
+          "erradas": ["40 cm", "13 cm", "18 cm"],
           "explicacao": "O perímetro é a soma dos lados: 8 + 5 + 8 + 5 = 26 cm.",
           "revisto": true
         },
@@ -155,11 +111,7 @@
           "nivel": "dificil",
           "enunciado": "Quanto é (−6) × (−7)?",
           "certa": "42",
-          "erradas": [
-            "−42",
-            "13",
-            "−13"
-          ],
+          "erradas": ["−42", "13", "−13"],
           "explicacao": "Menos vezes menos dá mais: (−6) × (−7) = +42.",
           "revisto": true
         },
@@ -168,11 +120,7 @@
           "nivel": "dificil",
           "enunciado": "Quais são as raízes de x² − 5x + 6 = 0?",
           "certa": "2 e 3",
-          "erradas": [
-            "1 e 6",
-            "−2 e −3",
-            "5 e 6"
-          ],
+          "erradas": ["1 e 6", "−2 e −3", "5 e 6"],
           "explicacao": "Procura dois números que somam 5 e multiplicam 6: 2 e 3. Assim, (x − 2)(x − 3) = 0.",
           "revisto": true
         },
@@ -181,11 +129,7 @@
           "nivel": "dificil",
           "enunciado": "Num triângulo retângulo com catetos 6 e 8, a hipotenusa mede:",
           "certa": "10",
-          "erradas": [
-            "14",
-            "12",
-            "9"
-          ],
+          "erradas": ["14", "12", "9"],
           "explicacao": "Pelo teorema de Pitágoras: 6² + 8² = 36 + 64 = 100, e √100 = 10.",
           "revisto": true
         },
@@ -194,11 +138,7 @@
           "nivel": "dificil",
           "enunciado": "Se f(x) = 2x − 1, quanto é f(5)?",
           "certa": "9",
-          "erradas": [
-            "10",
-            "11",
-            "4"
-          ],
+          "erradas": ["10", "11", "4"],
           "explicacao": "Troca x por 5: f(5) = 2 × 5 − 1 = 10 − 1 = 9.",
           "revisto": true
         },
@@ -207,11 +147,7 @@
           "nivel": "dificil",
           "enunciado": "Quanto é log₁₀ 1000?",
           "certa": "3",
-          "erradas": [
-            "10",
-            "100",
-            "30"
-          ],
+          "erradas": ["10", "100", "30"],
           "explicacao": "log₁₀ 1000 pergunta: 10 elevado a quanto dá 1000? 10³ = 1000, logo é 3.",
           "revisto": true
         }
@@ -228,11 +164,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o plural de «pão»?",
           "certa": "pães",
-          "erradas": [
-            "pãos",
-            "pões",
-            "pãeis"
-          ],
+          "erradas": ["pãos", "pões", "pãeis"],
           "explicacao": "As palavras em «-ão» podem fazer o plural em «-ões», «-ães» ou «-ãos». «Pão» faz «pães».",
           "revisto": true
         },
@@ -241,11 +173,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual destas palavras é um verbo?",
           "certa": "correr",
-          "erradas": [
-            "bonito",
-            "casa",
-            "muito"
-          ],
+          "erradas": ["bonito", "casa", "muito"],
           "explicacao": "Um verbo indica uma ação ou um estado. «Correr» é uma ação e termina em «-er», como muitos verbos.",
           "revisto": true
         },
@@ -254,11 +182,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o antónimo de «alegre»?",
           "certa": "triste",
-          "erradas": [
-            "contente",
-            "feliz",
-            "animado"
-          ],
+          "erradas": ["contente", "feliz", "animado"],
           "explicacao": "Antónimo é a palavra de sentido contrário. O contrário de «alegre» é «triste».",
           "revisto": true
         },
@@ -267,11 +191,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o sinónimo de «começar»?",
           "certa": "iniciar",
-          "erradas": [
-            "terminar",
-            "parar",
-            "adiar"
-          ],
+          "erradas": ["terminar", "parar", "adiar"],
           "explicacao": "Sinónimo é a palavra de sentido igual ou parecido. «Começar» e «iniciar» querem dizer o mesmo.",
           "revisto": true
         },
@@ -280,11 +200,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o feminino de «ator»?",
           "certa": "atriz",
-          "erradas": [
-            "atora",
-            "atorisa",
-            "atrisa"
-          ],
+          "erradas": ["atora", "atorisa", "atrisa"],
           "explicacao": "O feminino de «ator» é «atriz», como «embaixador» → «embaixatriz».",
           "revisto": true
         },
@@ -293,11 +209,7 @@
           "nivel": "medio",
           "enunciado": "Em «A menina leu o livro», qual é o sujeito?",
           "certa": "A menina",
-          "erradas": [
-            "leu",
-            "o livro",
-            "leu o livro"
-          ],
+          "erradas": ["leu", "o livro", "leu o livro"],
           "explicacao": "O sujeito é quem faz a ação. Quem leu o livro? «A menina».",
           "revisto": true
         },
@@ -306,11 +218,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o plural de «cidadão»?",
           "certa": "cidadãos",
-          "erradas": [
-            "cidadães",
-            "cidadões",
-            "cidadãs"
-          ],
+          "erradas": ["cidadães", "cidadões", "cidadãs"],
           "explicacao": "«Cidadão» faz o plural em «-ãos»: «cidadãos», como «irmão» → «irmãos».",
           "revisto": true
         },
@@ -332,11 +240,7 @@
           "nivel": "medio",
           "enunciado": "«Ontem nós ___ ao mercado.»",
           "certa": "fomos",
-          "erradas": [
-            "vamos",
-            "iremos",
-            "irmos"
-          ],
+          "erradas": ["vamos", "iremos", "irmos"],
           "explicacao": "«Ontem» pede o passado. O verbo ir, com «nós», no pretérito perfeito é «fomos».",
           "revisto": true
         },
@@ -345,11 +249,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o coletivo de peixes?",
           "certa": "cardume",
-          "erradas": [
-            "alcateia",
-            "manada",
-            "enxame"
-          ],
+          "erradas": ["alcateia", "manada", "enxame"],
           "explicacao": "Coletivo é a palavra que nomeia um grupo. Um grupo de peixes é um «cardume».",
           "revisto": true
         },
@@ -358,11 +258,7 @@
           "nivel": "dificil",
           "enunciado": "Que figura está em «Os teus olhos são estrelas»?",
           "certa": "Metáfora",
-          "erradas": [
-            "Comparação",
-            "Hipérbole",
-            "Ironia"
-          ],
+          "erradas": ["Comparação", "Hipérbole", "Ironia"],
           "explicacao": "A metáfora compara sem usar «como»: os olhos são chamados estrelas.",
           "revisto": true
         },
@@ -371,11 +267,7 @@
           "nivel": "dificil",
           "enunciado": "Qual palavra é um advérbio?",
           "certa": "rapidamente",
-          "erradas": [
-            "rápido",
-            "rapidez",
-            "apressar"
-          ],
+          "erradas": ["rápido", "rapidez", "apressar"],
           "explicacao": "O advérbio diz como, quando ou onde se faz a ação. Muitos terminam em «-mente», como «rapidamente».",
           "revisto": true
         },
@@ -384,11 +276,7 @@
           "nivel": "dificil",
           "enunciado": "Em «Comprei um caderno azul», «azul» é:",
           "certa": "adjetivo",
-          "erradas": [
-            "nome",
-            "verbo",
-            "pronome"
-          ],
+          "erradas": ["nome", "verbo", "pronome"],
           "explicacao": "«Azul» diz como é o caderno, dá-lhe uma característica. Por isso é um adjetivo.",
           "revisto": true
         },
@@ -397,11 +285,7 @@
           "nivel": "dificil",
           "enunciado": "Que palavra é esdrúxula?",
           "certa": "matemática",
-          "erradas": [
-            "caderno",
-            "papel",
-            "amor"
-          ],
+          "erradas": ["caderno", "papel", "amor"],
           "explicacao": "Esdrúxula é a palavra com a sílaba forte na antepenúltima: ma-te-MÁ-ti-ca.",
           "revisto": true
         }
@@ -418,11 +302,7 @@
           "nivel": "iniciante",
           "enunciado": "Como se diz «livro» em inglês?",
           "certa": "Book",
-          "erradas": [
-            "Look",
-            "Desk",
-            "Note"
-          ],
+          "erradas": ["Look", "Desk", "Note"],
           "explicacao": "«Livro» em inglês diz-se «book».",
           "revisto": true
         },
@@ -431,11 +311,7 @@
           "nivel": "iniciante",
           "enunciado": "O que significa «school»?",
           "certa": "Escola",
-          "erradas": [
-            "Casa",
-            "Loja",
-            "Igreja"
-          ],
+          "erradas": ["Casa", "Loja", "Igreja"],
           "explicacao": "«School» quer dizer «escola».",
           "revisto": true
         },
@@ -444,11 +320,7 @@
           "nivel": "iniciante",
           "enunciado": "Como se diz «obrigado»?",
           "certa": "Thank you",
-          "erradas": [
-            "Please",
-            "Sorry",
-            "Welcome"
-          ],
+          "erradas": ["Please", "Sorry", "Welcome"],
           "explicacao": "«Obrigado» em inglês diz-se «thank you».",
           "revisto": true
         },
@@ -457,11 +329,7 @@
           "nivel": "iniciante",
           "enunciado": "«I ___ a student.»",
           "certa": "am",
-          "erradas": [
-            "is",
-            "are",
-            "be"
-          ],
+          "erradas": ["is", "are", "be"],
           "explicacao": "Com «I» (eu), o verbo to be é «am»: «I am a student» (eu sou estudante).",
           "revisto": true
         },
@@ -470,11 +338,7 @@
           "nivel": "iniciante",
           "enunciado": "«She ___ to school every day.»",
           "certa": "goes",
-          "erradas": [
-            "go",
-            "going",
-            "gone"
-          ],
+          "erradas": ["go", "going", "gone"],
           "explicacao": "No presente, com she, he e it, junta-se «-s» ou «-es» ao verbo: go → goes.",
           "revisto": true
         },
@@ -483,11 +347,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o plural de «child»?",
           "certa": "children",
-          "erradas": [
-            "childs",
-            "childes",
-            "childrens"
-          ],
+          "erradas": ["childs", "childes", "childrens"],
           "explicacao": "«Child» tem plural irregular: «children» (crianças).",
           "revisto": true
         },
@@ -496,11 +356,7 @@
           "nivel": "medio",
           "enunciado": "O passado de «eat» é:",
           "certa": "ate",
-          "erradas": [
-            "eated",
-            "eaten",
-            "eats"
-          ],
+          "erradas": ["eated", "eaten", "eats"],
           "explicacao": "«Eat» é um verbo irregular: o passado é «ate» (comeu).",
           "revisto": true
         },
@@ -509,11 +365,7 @@
           "nivel": "medio",
           "enunciado": "O que significa «library»?",
           "certa": "Biblioteca",
-          "erradas": [
-            "Livraria",
-            "Liberdade",
-            "Laboratório"
-          ],
+          "erradas": ["Livraria", "Liberdade", "Laboratório"],
           "explicacao": "«Library» é «biblioteca». Livraria diz-se «bookshop».",
           "revisto": true
         },
@@ -522,11 +374,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o oposto de «cheap»?",
           "certa": "expensive",
-          "erradas": [
-            "easy",
-            "small",
-            "empty"
-          ],
+          "erradas": ["easy", "small", "empty"],
           "explicacao": "«Cheap» é barato. O contrário é «expensive» (caro).",
           "revisto": true
         },
@@ -535,11 +383,7 @@
           "nivel": "medio",
           "enunciado": "«They ___ playing football now.»",
           "certa": "are",
-          "erradas": [
-            "is",
-            "am",
-            "do"
-          ],
+          "erradas": ["is", "am", "do"],
           "explicacao": "Com «they» usa-se «are». «Now» indica que a ação está a acontecer: «are playing».",
           "revisto": true
         },
@@ -548,11 +392,7 @@
           "nivel": "dificil",
           "enunciado": "Como se pergunta a idade?",
           "certa": "How old are you?",
-          "erradas": [
-            "How are you?",
-            "Where are you?",
-            "Who are you?"
-          ],
+          "erradas": ["How are you?", "Where are you?", "Who are you?"],
           "explicacao": "Para saber a idade pergunta-se «How old are you?» (Quantos anos tens?).",
           "revisto": true
         },
@@ -561,11 +401,7 @@
           "nivel": "dificil",
           "enunciado": "«If it rains, we ___ stay home.»",
           "certa": "will",
-          "erradas": [
-            "would have",
-            "did",
-            "are"
-          ],
+          "erradas": ["would have", "did", "are"],
           "explicacao": "Numa condição possível no futuro: «If» + presente, e depois «will» + verbo.",
           "revisto": true
         },
@@ -574,11 +410,7 @@
           "nivel": "dificil",
           "enunciado": "O comparativo de «good» é:",
           "certa": "better",
-          "erradas": [
-            "gooder",
-            "more good",
-            "best"
-          ],
+          "erradas": ["gooder", "more good", "best"],
           "explicacao": "«Good» é irregular: good → better → the best.",
           "revisto": true
         },
@@ -587,11 +419,7 @@
           "nivel": "dificil",
           "enunciado": "«I have lived here ___ 2020.»",
           "certa": "since",
-          "erradas": [
-            "for",
-            "from",
-            "during"
-          ],
+          "erradas": ["for", "from", "during"],
           "explicacao": "«Since» indica o momento em que começou (desde 2020). «For» indica a duração (há 5 anos).",
           "revisto": true
         }
@@ -608,11 +436,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é a unidade de força no SI?",
           "certa": "Newton",
-          "erradas": [
-            "Joule",
-            "Watt",
-            "Pascal"
-          ],
+          "erradas": ["Joule", "Watt", "Pascal"],
           "explicacao": "A força mede-se em newton (N), em honra de Isaac Newton.",
           "revisto": true
         },
@@ -621,11 +445,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é a unidade de energia?",
           "certa": "Joule",
-          "erradas": [
-            "Newton",
-            "Volt",
-            "Ampere"
-          ],
+          "erradas": ["Newton", "Volt", "Ampere"],
           "explicacao": "No Sistema Internacional, a energia mede-se em joule (J).",
           "revisto": true
         },
@@ -634,11 +454,7 @@
           "nivel": "iniciante",
           "enunciado": "A que temperatura ferve a água ao nível do mar?",
           "certa": "100 °C",
-          "erradas": [
-            "90 °C",
-            "120 °C",
-            "80 °C"
-          ],
+          "erradas": ["90 °C", "120 °C", "80 °C"],
           "explicacao": "Ao nível do mar, a água pura ferve a 100 °C. Em zonas altas ferve a menos.",
           "revisto": true
         },
@@ -647,11 +463,7 @@
           "nivel": "iniciante",
           "enunciado": "Que aparelho mede a corrente elétrica?",
           "certa": "Amperímetro",
-          "erradas": [
-            "Voltímetro",
-            "Barómetro",
-            "Termómetro"
-          ],
+          "erradas": ["Voltímetro", "Barómetro", "Termómetro"],
           "explicacao": "O amperímetro mede a corrente elétrica, em amperes (A). Liga-se em série no circuito.",
           "revisto": true
         },
@@ -660,11 +472,7 @@
           "nivel": "iniciante",
           "enunciado": "O som não se propaga:",
           "certa": "no vácuo",
-          "erradas": [
-            "na água",
-            "no ar",
-            "no ferro"
-          ],
+          "erradas": ["na água", "no ar", "no ferro"],
           "explicacao": "O som precisa de matéria (ar, água, sólidos) para se propagar. No vácuo não há nada que vibre.",
           "revisto": true
         },
@@ -673,11 +481,7 @@
           "nivel": "medio",
           "enunciado": "Velocidade de quem percorre 100 km em 2 h:",
           "certa": "50 km/h",
-          "erradas": [
-            "200 km/h",
-            "100 km/h",
-            "25 km/h"
-          ],
+          "erradas": ["200 km/h", "100 km/h", "25 km/h"],
           "explicacao": "Velocidade = distância ÷ tempo: 100 km ÷ 2 h = 50 km/h.",
           "revisto": true
         },
@@ -686,11 +490,7 @@
           "nivel": "medio",
           "enunciado": "Qual é a unidade de potência?",
           "certa": "Watt",
-          "erradas": [
-            "Joule",
-            "Ohm",
-            "Coulomb"
-          ],
+          "erradas": ["Joule", "Ohm", "Coulomb"],
           "explicacao": "A potência mede-se em watt (W): 1 W é 1 joule por segundo.",
           "revisto": true
         },
@@ -699,11 +499,7 @@
           "nivel": "medio",
           "enunciado": "A 2.ª lei de Newton escreve-se:",
           "certa": "F = m × a",
-          "erradas": [
-            "E = m × c²",
-            "V = R × I",
-            "P = F/A"
-          ],
+          "erradas": ["E = m × c²", "V = R × I", "P = F/A"],
           "explicacao": "A força é a massa vezes a aceleração: F = m × a.",
           "revisto": true
         },
@@ -712,11 +508,7 @@
           "nivel": "medio",
           "enunciado": "Numa pilha, a energia química transforma-se em:",
           "certa": "energia elétrica",
-          "erradas": [
-            "energia nuclear",
-            "energia eólica",
-            "energia solar"
-          ],
+          "erradas": ["energia nuclear", "energia eólica", "energia solar"],
           "explicacao": "Numa pilha, uma reação química faz mover eletrões: a energia química passa a elétrica.",
           "revisto": true
         },
@@ -725,11 +517,7 @@
           "nivel": "medio",
           "enunciado": "A resistência elétrica mede-se em:",
           "certa": "ohm",
-          "erradas": [
-            "volt",
-            "ampere",
-            "watt"
-          ],
+          "erradas": ["volt", "ampere", "watt"],
           "explicacao": "A resistência elétrica mede-se em ohm (Ω).",
           "revisto": true
         },
@@ -738,11 +526,7 @@
           "nivel": "dificil",
           "enunciado": "A velocidade da luz no vácuo é cerca de:",
           "certa": "300 000 km/s",
-          "erradas": [
-            "3 000 km/s",
-            "340 m/s",
-            "150 000 km/s"
-          ],
+          "erradas": ["3 000 km/s", "340 m/s", "150 000 km/s"],
           "explicacao": "A luz viaja no vácuo a cerca de 300 000 km por segundo.",
           "revisto": true
         },
@@ -751,11 +535,7 @@
           "nivel": "dificil",
           "enunciado": "A aceleração da gravidade na Terra é cerca de:",
           "certa": "9,8 m/s²",
-          "erradas": [
-            "1,6 m/s²",
-            "3,7 m/s²",
-            "12 m/s²"
-          ],
+          "erradas": ["1,6 m/s²", "3,7 m/s²", "12 m/s²"],
           "explicacao": "Perto da superfície da Terra, um corpo em queda livre ganha cerca de 9,8 m/s de velocidade em cada segundo.",
           "revisto": true
         },
@@ -777,11 +557,7 @@
           "nivel": "dificil",
           "enunciado": "Com 12 V numa resistência de 4 Ω, a corrente é:",
           "certa": "3 A",
-          "erradas": [
-            "48 A",
-            "8 A",
-            "0,3 A"
-          ],
+          "erradas": ["48 A", "8 A", "0,3 A"],
           "explicacao": "Pela lei de Ohm, I = V ÷ R = 12 ÷ 4 = 3 A.",
           "revisto": true
         }
@@ -805,11 +581,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é a fórmula química da água?",
           "certa": "H₂O",
-          "erradas": [
-            "CO₂",
-            "O₂",
-            "NaCl"
-          ],
+          "erradas": ["CO₂", "O₂", "NaCl"],
           "explicacao": "Cada molécula de água tem 2 átomos de hidrogénio e 1 de oxigénio: H₂O.",
           "revisto": true
         },
@@ -818,11 +590,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o símbolo do ouro?",
           "certa": "Au",
-          "erradas": [
-            "Ag",
-            "Fe",
-            "Ou"
-          ],
+          "erradas": ["Ag", "Fe", "Ou"],
           "explicacao": "O símbolo do ouro é Au, do latim «aurum».",
           "revisto": true
         },
@@ -831,11 +599,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o sal de cozinha?",
           "certa": "NaCl",
-          "erradas": [
-            "KCl",
-            "CaCO₃",
-            "HCl"
-          ],
+          "erradas": ["KCl", "CaCO₃", "HCl"],
           "explicacao": "O sal de cozinha é o cloreto de sódio: sódio (Na) e cloro (Cl).",
           "revisto": true
         },
@@ -844,11 +608,7 @@
           "nivel": "iniciante",
           "enunciado": "Que gás as plantas absorvem na fotossíntese?",
           "certa": "Dióxido de carbono",
-          "erradas": [
-            "Oxigénio",
-            "Azoto",
-            "Hidrogénio"
-          ],
+          "erradas": ["Oxigénio", "Azoto", "Hidrogénio"],
           "explicacao": "Na fotossíntese, as plantas absorvem dióxido de carbono (CO₂) e libertam oxigénio.",
           "revisto": true
         },
@@ -857,11 +617,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o símbolo do ferro?",
           "certa": "Fe",
-          "erradas": [
-            "F",
-            "Fr",
-            "Ir"
-          ],
+          "erradas": ["F", "Fr", "Ir"],
           "explicacao": "O símbolo do ferro é Fe, do latim «ferrum».",
           "revisto": true
         },
@@ -870,11 +626,7 @@
           "nivel": "medio",
           "enunciado": "Um ácido tem pH:",
           "certa": "menor que 7",
-          "erradas": [
-            "igual a 7",
-            "maior que 7",
-            "igual a 14"
-          ],
+          "erradas": ["igual a 7", "maior que 7", "igual a 14"],
           "explicacao": "Na escala de pH, 7 é neutro. Abaixo de 7 é ácido e acima é básico.",
           "revisto": true
         },
@@ -883,11 +635,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o gás mais abundante no ar?",
           "certa": "Azoto",
-          "erradas": [
-            "Oxigénio",
-            "Dióxido de carbono",
-            "Árgon"
-          ],
+          "erradas": ["Oxigénio", "Dióxido de carbono", "Árgon"],
           "explicacao": "O ar tem cerca de 78% de azoto (nitrogénio) e 21% de oxigénio.",
           "revisto": true
         },
@@ -896,11 +644,7 @@
           "nivel": "medio",
           "enunciado": "O número atómico indica o número de:",
           "certa": "protões",
-          "erradas": [
-            "neutrões",
-            "moléculas",
-            "camadas"
-          ],
+          "erradas": ["neutrões", "moléculas", "camadas"],
           "explicacao": "O número atómico é o número de protões no núcleo. Cada elemento tem o seu.",
           "revisto": true
         },
@@ -909,11 +653,7 @@
           "nivel": "medio",
           "enunciado": "A passagem de sólido a líquido chama-se:",
           "certa": "fusão",
-          "erradas": [
-            "ebulição",
-            "condensação",
-            "sublimação"
-          ],
+          "erradas": ["ebulição", "condensação", "sublimação"],
           "explicacao": "A fusão é a passagem de sólido a líquido, como o gelo a derreter.",
           "revisto": true
         },
@@ -922,11 +662,7 @@
           "nivel": "medio",
           "enunciado": "Qual partícula tem carga negativa?",
           "certa": "Eletrão",
-          "erradas": [
-            "Protão",
-            "Neutrão",
-            "Núcleo"
-          ],
+          "erradas": ["Protão", "Neutrão", "Núcleo"],
           "explicacao": "O eletrão tem carga negativa, o protão positiva e o neutrão não tem carga.",
           "revisto": true
         },
@@ -935,11 +671,7 @@
           "nivel": "dificil",
           "enunciado": "Qual é o símbolo do sódio?",
           "certa": "Na",
-          "erradas": [
-            "So",
-            "S",
-            "Sd"
-          ],
+          "erradas": ["So", "S", "Sd"],
           "explicacao": "O símbolo do sódio é Na, do latim «natrium».",
           "revisto": true
         },
@@ -948,11 +680,7 @@
           "nivel": "dificil",
           "enunciado": "Qual é um gás nobre?",
           "certa": "Hélio",
-          "erradas": [
-            "Cloro",
-            "Oxigénio",
-            "Hidrogénio"
-          ],
+          "erradas": ["Cloro", "Oxigénio", "Hidrogénio"],
           "explicacao": "Os gases nobres quase não reagem: hélio, néon, árgon, crípton, xénon e rádon.",
           "revisto": true
         },
@@ -961,11 +689,7 @@
           "nivel": "dificil",
           "enunciado": "A ferrugem resulta de uma reação de:",
           "certa": "oxidação",
-          "erradas": [
-            "destilação",
-            "fusão",
-            "filtração"
-          ],
+          "erradas": ["destilação", "fusão", "filtração"],
           "explicacao": "A ferrugem forma-se quando o ferro reage com o oxigénio e a água: é uma oxidação.",
           "revisto": true
         },
@@ -974,11 +698,7 @@
           "nivel": "dificil",
           "enunciado": "Quantos átomos há numa molécula de CO₂?",
           "certa": "3",
-          "erradas": [
-            "2",
-            "1",
-            "4"
-          ],
+          "erradas": ["2", "1", "4"],
           "explicacao": "CO₂ tem 1 átomo de carbono e 2 de oxigénio: 1 + 2 = 3 átomos.",
           "revisto": true
         }
@@ -995,11 +715,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual destes é um dispositivo de entrada?",
           "certa": "Teclado",
-          "erradas": [
-            "Monitor",
-            "Impressora",
-            "Coluna"
-          ],
+          "erradas": ["Monitor", "Impressora", "Coluna"],
           "explicacao": "Um dispositivo de entrada manda dados para o computador. O teclado é um deles; o ecrã é de saída.",
           "revisto": true
         },
@@ -1021,11 +737,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual destes é um sistema operativo?",
           "certa": "Android",
-          "erradas": [
-            "Google",
-            "Wi-Fi",
-            "PDF"
-          ],
+          "erradas": ["Google", "Wi-Fi", "PDF"],
           "explicacao": "O sistema operativo gere o aparelho e as apps. Android, Windows e Linux são exemplos.",
           "revisto": true
         },
@@ -1034,11 +746,7 @@
           "nivel": "iniciante",
           "enunciado": "Onde se guardam ficheiros de forma permanente?",
           "certa": "Disco ou SSD",
-          "erradas": [
-            "Memória RAM",
-            "Processador",
-            "Placa de som"
-          ],
+          "erradas": ["Memória RAM", "Processador", "Placa de som"],
           "explicacao": "O disco ou o SSD guardam os ficheiros mesmo com o aparelho desligado. A RAM apaga-se.",
           "revisto": true
         },
@@ -1047,11 +755,7 @@
           "nivel": "iniciante",
           "enunciado": "Quantos bits tem um byte?",
           "certa": "8",
-          "erradas": [
-            "4",
-            "16",
-            "10"
-          ],
+          "erradas": ["4", "16", "10"],
           "explicacao": "Um byte tem 8 bits. Cada bit é um 0 ou um 1.",
           "revisto": true
         },
@@ -1060,11 +764,7 @@
           "nivel": "medio",
           "enunciado": "Qual é uma palavra-passe mais segura?",
           "certa": "Uma frase longa e única",
-          "erradas": [
-            "A data de nascimento",
-            "123456",
-            "O nome da escola"
-          ],
+          "erradas": ["A data de nascimento", "123456", "O nome da escola"],
           "explicacao": "Uma frase longa e única é difícil de adivinhar e fácil de lembrar. Não a uses em vários sítios.",
           "revisto": true
         },
@@ -1112,11 +812,7 @@
           "nivel": "medio",
           "enunciado": "O número 1010 em binário vale:",
           "certa": "10",
-          "erradas": [
-            "12",
-            "8",
-            "5"
-          ],
+          "erradas": ["12", "8", "5"],
           "explicacao": "Da direita para a esquerda, as casas valem 1, 2, 4 e 8: 1010 = 8 + 0 + 2 + 0 = 10.",
           "revisto": true
         },
@@ -1125,11 +821,7 @@
           "nivel": "dificil",
           "enunciado": "Numa folha de cálculo, qual fórmula soma A1 até A5?",
           "certa": "=SOMA(A1:A5)",
-          "erradas": [
-            "=A1-A5",
-            "=CONTAR(A5)",
-            "=MEDIA(A1;A5)"
-          ],
+          "erradas": ["=A1-A5", "=CONTAR(A5)", "=MEDIA(A1;A5)"],
           "explicacao": "A função SOMA junta um intervalo de células. A1:A5 quer dizer de A1 até A5.",
           "revisto": true
         },
@@ -1151,11 +843,7 @@
           "nivel": "dificil",
           "enunciado": "Qual é uma linguagem de programação?",
           "certa": "Python",
-          "erradas": [
-            "HTTPS",
-            "USB",
-            "JPEG"
-          ],
+          "erradas": ["HTTPS", "USB", "JPEG"],
           "explicacao": "Python é uma linguagem de programação. Serve para escrever programas.",
           "revisto": true
         },
@@ -1164,11 +852,7 @@
           "nivel": "dificil",
           "enunciado": "Em Ctrl + Z, normalmente:",
           "certa": "anula a última ação",
-          "erradas": [
-            "copia",
-            "cola",
-            "guarda"
-          ],
+          "erradas": ["copia", "cola", "guarda"],
           "explicacao": "Ctrl + Z desfaz a última ação. Ctrl + Y costuma refazer.",
           "revisto": true
         }
@@ -1185,11 +869,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é a capital de Moçambique?",
           "certa": "Maputo",
-          "erradas": [
-            "Beira",
-            "Nampula",
-            "Tete"
-          ],
+          "erradas": ["Beira", "Nampula", "Tete"],
           "explicacao": "A capital de Moçambique é Maputo, no sul do país.",
           "revisto": true
         },
@@ -1198,11 +878,7 @@
           "nivel": "iniciante",
           "enunciado": "Que oceano banha Moçambique?",
           "certa": "Índico",
-          "erradas": [
-            "Atlântico",
-            "Pacífico",
-            "Árctico"
-          ],
+          "erradas": ["Atlântico", "Pacífico", "Árctico"],
           "explicacao": "Toda a costa de Moçambique, com cerca de 2500 km, é banhada pelo oceano Índico.",
           "revisto": true
         },
@@ -1211,11 +887,7 @@
           "nivel": "iniciante",
           "enunciado": "Quantas províncias tem Moçambique, sem contar a cidade de Maputo?",
           "certa": "10",
-          "erradas": [
-            "9",
-            "11",
-            "12"
-          ],
+          "erradas": ["9", "11", "12"],
           "explicacao": "São 10 províncias: Niassa, Cabo Delgado, Nampula, Zambézia, Tete, Manica, Sofala, Inhambane, Gaza e Maputo.",
           "revisto": true
         },
@@ -1224,11 +896,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o maior continente?",
           "certa": "Ásia",
-          "erradas": [
-            "África",
-            "América",
-            "Europa"
-          ],
+          "erradas": ["África", "América", "Europa"],
           "explicacao": "A Ásia é o maior continente, em área e em população.",
           "revisto": true
         },
@@ -1237,11 +905,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é a capital de Angola?",
           "certa": "Luanda",
-          "erradas": [
-            "Benguela",
-            "Huambo",
-            "Lubango"
-          ],
+          "erradas": ["Benguela", "Huambo", "Lubango"],
           "explicacao": "A capital de Angola é Luanda.",
           "revisto": true
         },
@@ -1250,11 +914,7 @@
           "nivel": "medio",
           "enunciado": "Que país NÃO faz fronteira com Moçambique?",
           "certa": "Botsuana",
-          "erradas": [
-            "Malawi",
-            "Zâmbia",
-            "Essuatíni"
-          ],
+          "erradas": ["Malawi", "Zâmbia", "Essuatíni"],
           "explicacao": "Moçambique faz fronteira com a Tanzânia, o Malawi, a Zâmbia, o Zimbabwe, a África do Sul e o Essuatíni. O Botsuana não.",
           "revisto": true
         },
@@ -1263,11 +923,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o maior deserto quente do mundo?",
           "certa": "Saara",
-          "erradas": [
-            "Kalahari",
-            "Namibe",
-            "Gobi"
-          ],
+          "erradas": ["Kalahari", "Namibe", "Gobi"],
           "explicacao": "O Saara, no norte de África, é o maior deserto quente do mundo.",
           "revisto": true
         },
@@ -1276,11 +932,7 @@
           "nivel": "medio",
           "enunciado": "Qual é a capital do Japão?",
           "certa": "Tóquio",
-          "erradas": [
-            "Quioto",
-            "Osaca",
-            "Seul"
-          ],
+          "erradas": ["Quioto", "Osaca", "Seul"],
           "explicacao": "A capital do Japão é Tóquio.",
           "revisto": true
         },
@@ -1289,11 +941,7 @@
           "nivel": "medio",
           "enunciado": "Que rio moçambicano alimenta a barragem de Cahora Bassa?",
           "certa": "Zambeze",
-          "erradas": [
-            "Limpopo",
-            "Save",
-            "Rovuma"
-          ],
+          "erradas": ["Limpopo", "Save", "Rovuma"],
           "explicacao": "A barragem de Cahora Bassa, em Tete, fica no rio Zambeze.",
           "revisto": true
         },
@@ -1302,11 +950,7 @@
           "nivel": "medio",
           "enunciado": "Qual é o ponto mais alto de Moçambique?",
           "certa": "Monte Binga",
-          "erradas": [
-            "Monte Namúli",
-            "Serra da Gorongosa",
-            "Monte Domué"
-          ],
+          "erradas": ["Monte Namúli", "Serra da Gorongosa", "Monte Domué"],
           "explicacao": "O Monte Binga, em Manica, junto à fronteira com o Zimbabwe, tem cerca de 2436 m.",
           "revisto": true
         },
@@ -1315,11 +959,7 @@
           "nivel": "dificil",
           "enunciado": "Que rio marca a fronteira com a Tanzânia?",
           "certa": "Rovuma",
-          "erradas": [
-            "Zambeze",
-            "Lúrio",
-            "Pungué"
-          ],
+          "erradas": ["Zambeze", "Lúrio", "Pungué"],
           "explicacao": "O rio Rovuma separa Moçambique da Tanzânia, no norte do país.",
           "revisto": true
         },
@@ -1328,11 +968,7 @@
           "nivel": "dificil",
           "enunciado": "Qual é o país mais extenso do mundo?",
           "certa": "Rússia",
-          "erradas": [
-            "Canadá",
-            "China",
-            "Brasil"
-          ],
+          "erradas": ["Canadá", "China", "Brasil"],
           "explicacao": "A Rússia é o país mais extenso do mundo, entre a Europa e a Ásia.",
           "revisto": true
         },
@@ -1341,11 +977,7 @@
           "nivel": "dificil",
           "enunciado": "Qual é a capital da Tanzânia?",
           "certa": "Dodoma",
-          "erradas": [
-            "Dar es Salaam",
-            "Arusha",
-            "Mwanza"
-          ],
+          "erradas": ["Dar es Salaam", "Arusha", "Mwanza"],
           "explicacao": "A capital oficial da Tanzânia é Dodoma. Dar es Salaam é a maior cidade.",
           "revisto": true
         },
@@ -1354,11 +986,7 @@
           "nivel": "dificil",
           "enunciado": "Qual é a capital da Austrália?",
           "certa": "Camberra",
-          "erradas": [
-            "Sydney",
-            "Melbourne",
-            "Perth"
-          ],
+          "erradas": ["Sydney", "Melbourne", "Perth"],
           "explicacao": "A capital da Austrália é Camberra. Sydney é a maior cidade, mas não é a capital.",
           "revisto": true
         }
@@ -1375,11 +1003,7 @@
           "nivel": "iniciante",
           "enunciado": "Em que ano Moçambique ficou independente?",
           "certa": "1975",
-          "erradas": [
-            "1964",
-            "1986",
-            "1992"
-          ],
+          "erradas": ["1964", "1986", "1992"],
           "explicacao": "Moçambique ficou independente a 25 de Junho de 1975.",
           "revisto": true
         },
@@ -1401,11 +1025,7 @@
           "nivel": "iniciante",
           "enunciado": "Em que dia se celebra a Independência?",
           "certa": "25 de Junho",
-          "erradas": [
-            "7 de Setembro",
-            "4 de Outubro",
-            "3 de Fevereiro"
-          ],
+          "erradas": ["7 de Setembro", "4 de Outubro", "3 de Fevereiro"],
           "explicacao": "A Independência celebra-se a 25 de Junho, dia em que foi proclamada, em 1975.",
           "revisto": true
         },
@@ -1414,11 +1034,7 @@
           "nivel": "iniciante",
           "enunciado": "Quem foi o primeiro presidente da FRELIMO?",
           "certa": "Eduardo Mondlane",
-          "erradas": [
-            "Samora Machel",
-            "Marcelino dos Santos",
-            "Uria Simango"
-          ],
+          "erradas": ["Samora Machel", "Marcelino dos Santos", "Uria Simango"],
           "explicacao": "Eduardo Mondlane foi o primeiro presidente da FRELIMO, de 1962 até ser assassinado, em 1969.",
           "revisto": true
         },
@@ -1427,11 +1043,7 @@
           "nivel": "iniciante",
           "enunciado": "Como se chamava Maputo no tempo colonial?",
           "certa": "Lourenço Marques",
-          "erradas": [
-            "Vila Cabral",
-            "João Belo",
-            "Porto Amélia"
-          ],
+          "erradas": ["Vila Cabral", "João Belo", "Porto Amélia"],
           "explicacao": "No tempo colonial, Maputo chamava-se Lourenço Marques. O nome mudou em 1976.",
           "revisto": true
         },
@@ -1440,11 +1052,7 @@
           "nivel": "iniciante",
           "enunciado": "Em que ano foi fundada a FRELIMO?",
           "certa": "1962",
-          "erradas": [
-            "1959",
-            "1964",
-            "1970"
-          ],
+          "erradas": ["1959", "1964", "1970"],
           "explicacao": "A FRELIMO foi fundada em 1962, em Dar es Salaam, na Tanzânia.",
           "revisto": true
         },
@@ -1466,11 +1074,7 @@
           "nivel": "medio",
           "enunciado": "Que dia é o Dia dos Heróis Moçambicanos?",
           "certa": "3 de Fevereiro",
-          "erradas": [
-            "7 de Abril",
-            "25 de Setembro",
-            "19 de Outubro"
-          ],
+          "erradas": ["7 de Abril", "25 de Setembro", "19 de Outubro"],
           "explicacao": "O Dia dos Heróis é a 3 de Fevereiro, data da morte de Eduardo Mondlane, em 1969.",
           "revisto": true
         },
@@ -1479,11 +1083,7 @@
           "nivel": "medio",
           "enunciado": "Quem foi o último imperador de Gaza?",
           "certa": "Ngungunhane",
-          "erradas": [
-            "Soshangane",
-            "Muzila",
-            "Maguiguane"
-          ],
+          "erradas": ["Soshangane", "Muzila", "Maguiguane"],
           "explicacao": "Ngungunhane foi o último imperador de Gaza. Foi preso pelos portugueses em 1895.",
           "revisto": true
         },
@@ -1505,11 +1105,7 @@
           "nivel": "medio",
           "enunciado": "Em que cidade foi assinado o Acordo Geral de Paz de 1992?",
           "certa": "Roma",
-          "erradas": [
-            "Lusaka",
-            "Maputo",
-            "Pretória"
-          ],
+          "erradas": ["Lusaka", "Maputo", "Pretória"],
           "explicacao": "O Acordo Geral de Paz foi assinado em Roma, a 4 de Outubro de 1992, e terminou a guerra civil.",
           "revisto": true
         },
@@ -1518,11 +1114,7 @@
           "nivel": "dificil",
           "enunciado": "Que navegador chegou à costa moçambicana em 1498?",
           "certa": "Vasco da Gama",
-          "erradas": [
-            "Bartolomeu Dias",
-            "Pedro Álvares Cabral",
-            "Diogo Cão"
-          ],
+          "erradas": ["Bartolomeu Dias", "Pedro Álvares Cabral", "Diogo Cão"],
           "explicacao": "Vasco da Gama passou pela costa moçambicana em 1498, na viagem para a Índia.",
           "revisto": true
         },
@@ -1531,11 +1123,7 @@
           "nivel": "dificil",
           "enunciado": "Qual foi a primeira capital colonial?",
           "certa": "Ilha de Moçambique",
-          "erradas": [
-            "Beira",
-            "Lourenço Marques",
-            "Sofala"
-          ],
+          "erradas": ["Beira", "Lourenço Marques", "Sofala"],
           "explicacao": "A Ilha de Moçambique foi a capital até 1898, quando a capital passou para Lourenço Marques.",
           "revisto": true
         },
@@ -1544,11 +1132,7 @@
           "nivel": "dificil",
           "enunciado": "Em que dia se celebra a Mulher Moçambicana?",
           "certa": "7 de Abril",
-          "erradas": [
-            "8 de Março",
-            "1 de Junho",
-            "25 de Junho"
-          ],
+          "erradas": ["8 de Março", "1 de Junho", "25 de Junho"],
           "explicacao": "O Dia da Mulher Moçambicana é a 7 de Abril, data da morte de Josina Machel, em 1971.",
           "revisto": true
         },
@@ -1557,11 +1141,7 @@
           "nivel": "dificil",
           "enunciado": "Em que ano morreu Samora Machel?",
           "certa": "1986",
-          "erradas": [
-            "1984",
-            "1989",
-            "1992"
-          ],
+          "erradas": ["1984", "1989", "1992"],
           "explicacao": "Samora Machel morreu a 19 de Outubro de 1986, num acidente de avião em Mbuzini.",
           "revisto": true
         },
@@ -1570,11 +1150,7 @@
           "nivel": "dificil",
           "enunciado": "Em que ano houve as primeiras eleições multipartidárias?",
           "certa": "1994",
-          "erradas": [
-            "1990",
-            "1992",
-            "1999"
-          ],
+          "erradas": ["1990", "1992", "1999"],
           "explicacao": "As primeiras eleições multipartidárias foram em Outubro de 1994, depois do Acordo Geral de Paz.",
           "revisto": true
         }
@@ -1591,11 +1167,7 @@
           "nivel": "iniciante",
           "enunciado": "Que civilização construiu as pirâmides de Gizé?",
           "certa": "Egípcia",
-          "erradas": [
-            "Romana",
-            "Grega",
-            "Maia"
-          ],
+          "erradas": ["Romana", "Grega", "Maia"],
           "explicacao": "As pirâmides de Gizé foram construídas pelos antigos egípcios, há mais de 4500 anos.",
           "revisto": true
         },
@@ -1604,11 +1176,7 @@
           "nivel": "iniciante",
           "enunciado": "Em que ano terminou a Segunda Guerra Mundial?",
           "certa": "1945",
-          "erradas": [
-            "1918",
-            "1939",
-            "1950"
-          ],
+          "erradas": ["1918", "1939", "1950"],
           "explicacao": "A Segunda Guerra Mundial terminou em 1945.",
           "revisto": true
         },
@@ -1617,11 +1185,7 @@
           "nivel": "iniciante",
           "enunciado": "Quem chegou à América em 1492?",
           "certa": "Cristóvão Colombo",
-          "erradas": [
-            "Vasco da Gama",
-            "Fernão de Magalhães",
-            "Marco Polo"
-          ],
+          "erradas": ["Vasco da Gama", "Fernão de Magalhães", "Marco Polo"],
           "explicacao": "Cristóvão Colombo chegou à América em 1492, ao serviço de Espanha.",
           "revisto": true
         },
@@ -1630,11 +1194,7 @@
           "nivel": "iniciante",
           "enunciado": "Onde nasceu a democracia antiga?",
           "certa": "Atenas",
-          "erradas": [
-            "Roma",
-            "Cartago",
-            "Esparta"
-          ],
+          "erradas": ["Roma", "Cartago", "Esparta"],
           "explicacao": "A democracia antiga nasceu em Atenas, na Grécia, por volta do século V antes de Cristo.",
           "revisto": true
         },
@@ -1643,11 +1203,7 @@
           "nivel": "iniciante",
           "enunciado": "Em que ano começou a Primeira Guerra Mundial?",
           "certa": "1914",
-          "erradas": [
-            "1905",
-            "1918",
-            "1939"
-          ],
+          "erradas": ["1905", "1918", "1939"],
           "explicacao": "A Primeira Guerra Mundial começou em 1914 e terminou em 1918.",
           "revisto": true
         },
@@ -1656,11 +1212,7 @@
           "nivel": "medio",
           "enunciado": "Quem foi o primeiro Presidente negro da África do Sul?",
           "certa": "Nelson Mandela",
-          "erradas": [
-            "Thabo Mbeki",
-            "Desmond Tutu",
-            "Steve Biko"
-          ],
+          "erradas": ["Thabo Mbeki", "Desmond Tutu", "Steve Biko"],
           "explicacao": "Nelson Mandela foi eleito em 1994, nas primeiras eleições livres da África do Sul.",
           "revisto": true
         },
@@ -1669,11 +1221,7 @@
           "nivel": "medio",
           "enunciado": "A Revolução Francesa começou em:",
           "certa": "1789",
-          "erradas": [
-            "1776",
-            "1815",
-            "1848"
-          ],
+          "erradas": ["1776", "1815", "1848"],
           "explicacao": "A Revolução Francesa começou em 1789, com a tomada da Bastilha.",
           "revisto": true
         },
@@ -1695,11 +1243,7 @@
           "nivel": "medio",
           "enunciado": "Em que ano o ser humano pisou a Lua pela primeira vez?",
           "certa": "1969",
-          "erradas": [
-            "1961",
-            "1972",
-            "1957"
-          ],
+          "erradas": ["1961", "1972", "1957"],
           "explicacao": "Em 1969, Neil Armstrong foi o primeiro ser humano a pisar a Lua.",
           "revisto": true
         },
@@ -1708,11 +1252,7 @@
           "nivel": "medio",
           "enunciado": "Quem inventou a imprensa de tipos móveis na Europa?",
           "certa": "Gutenberg",
-          "erradas": [
-            "Galileu",
-            "Newton",
-            "Edison"
-          ],
+          "erradas": ["Galileu", "Newton", "Edison"],
           "explicacao": "Johannes Gutenberg criou a imprensa de tipos móveis por volta de 1450, na Alemanha.",
           "revisto": true
         },
@@ -1747,11 +1287,7 @@
           "nivel": "dificil",
           "enunciado": "Em que ano foi criada a ONU?",
           "certa": "1945",
-          "erradas": [
-            "1919",
-            "1955",
-            "1963"
-          ],
+          "erradas": ["1919", "1955", "1963"],
           "explicacao": "A ONU foi criada em 1945, logo depois da Segunda Guerra Mundial.",
           "revisto": true
         },
@@ -1760,11 +1296,7 @@
           "nivel": "dificil",
           "enunciado": "Que país africano não foi colonizado, salvo uma ocupação italiana de cinco anos?",
           "certa": "Etiópia",
-          "erradas": [
-            "Gana",
-            "Quénia",
-            "Angola"
-          ],
+          "erradas": ["Gana", "Quénia", "Angola"],
           "explicacao": "A Etiópia manteve a independência. A Itália só a ocupou entre 1936 e 1941.",
           "revisto": true
         }
@@ -1781,11 +1313,7 @@
           "nivel": "iniciante",
           "enunciado": "Quantos dias tem um ano bissexto?",
           "certa": "366",
-          "erradas": [
-            "365",
-            "364",
-            "360"
-          ],
+          "erradas": ["365", "364", "360"],
           "explicacao": "Um ano normal tem 365 dias. O bissexto tem mais um, o 29 de Fevereiro: 366.",
           "revisto": true
         },
@@ -1794,11 +1322,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o maior planeta do Sistema Solar?",
           "certa": "Júpiter",
-          "erradas": [
-            "Saturno",
-            "Terra",
-            "Neptuno"
-          ],
+          "erradas": ["Saturno", "Terra", "Neptuno"],
           "explicacao": "Júpiter é o maior planeta do Sistema Solar.",
           "revisto": true
         },
@@ -1807,11 +1331,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é o maior mamífero?",
           "certa": "Baleia-azul",
-          "erradas": [
-            "Elefante",
-            "Girafa",
-            "Hipopótamo"
-          ],
+          "erradas": ["Elefante", "Girafa", "Hipopótamo"],
           "explicacao": "A baleia-azul é o maior mamífero e o maior animal que já existiu.",
           "revisto": true
         },
@@ -1820,11 +1340,7 @@
           "nivel": "iniciante",
           "enunciado": "Qual é a moeda de Moçambique?",
           "certa": "Metical",
-          "erradas": [
-            "Rand",
-            "Kwanza",
-            "Escudo"
-          ],
+          "erradas": ["Rand", "Kwanza", "Escudo"],
           "explicacao": "A moeda de Moçambique é o metical (MZN).",
           "revisto": true
         },
@@ -1833,11 +1349,7 @@
           "nivel": "medio",
           "enunciado": "Que planeta é conhecido como planeta vermelho?",
           "certa": "Marte",
-          "erradas": [
-            "Vénus",
-            "Júpiter",
-            "Mercúrio"
-          ],
+          "erradas": ["Vénus", "Júpiter", "Mercúrio"],
           "explicacao": "Marte parece vermelho por causa do óxido de ferro (ferrugem) no solo.",
           "revisto": true
         },
@@ -1846,11 +1358,7 @@
           "nivel": "medio",
           "enunciado": "Quantos jogadores tem uma equipa de futebol em campo?",
           "certa": "11",
-          "erradas": [
-            "9",
-            "10",
-            "12"
-          ],
+          "erradas": ["9", "10", "12"],
           "explicacao": "Cada equipa de futebol tem 11 jogadores em campo, incluindo o guarda-redes.",
           "revisto": true
         },
@@ -1859,11 +1367,7 @@
           "nivel": "medio",
           "enunciado": "Que órgão bombeia o sangue?",
           "certa": "Coração",
-          "erradas": [
-            "Fígado",
-            "Pulmão",
-            "Rim"
-          ],
+          "erradas": ["Fígado", "Pulmão", "Rim"],
           "explicacao": "O coração bombeia o sangue para todo o corpo.",
           "revisto": true
         },
@@ -1885,11 +1389,7 @@
           "nivel": "dificil",
           "enunciado": "Qual é o maior parque nacional conhecido do centro de Moçambique?",
           "certa": "Gorongosa",
-          "erradas": [
-            "Kruger",
-            "Serengeti",
-            "Etosha"
-          ],
+          "erradas": ["Kruger", "Serengeti", "Etosha"],
           "explicacao": "O Parque Nacional da Gorongosa fica em Sofala, no centro de Moçambique.",
           "revisto": true
         },
@@ -1898,11 +1398,7 @@
           "nivel": "dificil",
           "enunciado": "Quantos ossos tem, em regra, um adulto?",
           "certa": "206",
-          "erradas": [
-            "180",
-            "250",
-            "300"
-          ],
+          "erradas": ["180", "250", "300"],
           "explicacao": "Um adulto tem, em regra, 206 ossos. Os bebés nascem com mais, que depois se juntam.",
           "revisto": true
         },
@@ -1911,11 +1407,7 @@
           "nivel": "dificil",
           "enunciado": "Que língua é oficial em Moçambique?",
           "certa": "Português",
-          "erradas": [
-            "Emakhuwa",
-            "Xichangana",
-            "Inglês"
-          ],
+          "erradas": ["Emakhuwa", "Xichangana", "Inglês"],
           "explicacao": "O português é a língua oficial. Também se falam muitas línguas bantu, como o emakhuwa e o changana.",
           "revisto": true
         },
@@ -1924,11 +1416,7 @@
           "nivel": "dificil",
           "enunciado": "De quantos em quantos anos há Jogos Olímpicos de Verão?",
           "certa": "4",
-          "erradas": [
-            "2",
-            "5",
-            "3"
-          ],
+          "erradas": ["2", "5", "3"],
           "explicacao": "Os Jogos Olímpicos de Verão realizam-se de 4 em 4 anos.",
           "revisto": true
         }
@@ -1945,11 +1433,7 @@
           "nivel": "iniciante",
           "enunciado": "Malangatana ficou conhecido sobretudo como:",
           "certa": "Pintor",
-          "erradas": [
-            "Escritor",
-            "Cantor",
-            "Actor"
-          ],
+          "erradas": ["Escritor", "Cantor", "Actor"],
           "explicacao": "Malangatana Valente Ngwenya foi sobretudo pintor, conhecido no mundo inteiro. Também escreveu poesia.",
           "revisto": true
         },
@@ -1971,11 +1455,7 @@
           "nivel": "iniciante",
           "enunciado": "Quem escreveu «Niketche»?",
           "certa": "Paulina Chiziane",
-          "erradas": [
-            "Lília Momplé",
-            "Noémia de Sousa",
-            "Mia Couto"
-          ],
+          "erradas": ["Lília Momplé", "Noémia de Sousa", "Mia Couto"],
           "explicacao": "«Niketche» é um romance de Paulina Chiziane, publicado em 2002.",
           "revisto": true
         },
@@ -1984,11 +1464,7 @@
           "nivel": "iniciante",
           "enunciado": "Alberto Chissano destacou-se na:",
           "certa": "escultura",
-          "erradas": [
-            "fotografia",
-            "dança",
-            "culinária"
-          ],
+          "erradas": ["fotografia", "dança", "culinária"],
           "explicacao": "Alberto Chissano foi escultor, conhecido pelas figuras em madeira.",
           "revisto": true
         },
@@ -1997,11 +1473,7 @@
           "nivel": "iniciante",
           "enunciado": "José Craveirinha é sobretudo recordado como:",
           "certa": "poeta",
-          "erradas": [
-            "pintor",
-            "realizador",
-            "arquiteto"
-          ],
+          "erradas": ["pintor", "realizador", "arquiteto"],
           "explicacao": "José Craveirinha foi poeta. Venceu o Prémio Camões em 1991.",
           "revisto": true
         },
@@ -2023,11 +1495,7 @@
           "nivel": "medio",
           "enunciado": "Que prémio venceu Paulina Chiziane em 2021?",
           "certa": "Prémio Camões",
-          "erradas": [
-            "Prémio Nobel",
-            "Prémio Goncourt",
-            "Prémio Booker"
-          ],
+          "erradas": ["Prémio Nobel", "Prémio Goncourt", "Prémio Booker"],
           "explicacao": "Paulina Chiziane venceu o Prémio Camões em 2021. Foi a primeira mulher africana a recebê-lo.",
           "revisto": true
         },
@@ -2036,11 +1504,7 @@
           "nivel": "medio",
           "enunciado": "Ricardo Rangel é uma referência da:",
           "certa": "fotografia",
-          "erradas": [
-            "cerâmica",
-            "poesia",
-            "ópera"
-          ],
+          "erradas": ["cerâmica", "poesia", "ópera"],
           "explicacao": "Ricardo Rangel foi fotojornalista, um dos grandes nomes da fotografia moçambicana.",
           "revisto": true
         },
@@ -2049,11 +1513,7 @@
           "nivel": "medio",
           "enunciado": "Reinata Sadimba é conhecida pela:",
           "certa": "cerâmica",
-          "erradas": [
-            "pintura a óleo",
-            "fotografia",
-            "música"
-          ],
+          "erradas": ["pintura a óleo", "fotografia", "música"],
           "explicacao": "Reinata Sadimba é ceramista maconde, conhecida pelas figuras em barro.",
           "revisto": true
         },
@@ -2062,11 +1522,7 @@
           "nivel": "dificil",
           "enunciado": "Quem escreveu «Nós Matámos o Cão-Tinhoso»?",
           "certa": "Luís Bernardo Honwana",
-          "erradas": [
-            "Mia Couto",
-            "Suleiman Cassamo",
-            "Eduardo White"
-          ],
+          "erradas": ["Mia Couto", "Suleiman Cassamo", "Eduardo White"],
           "explicacao": "«Nós Matámos o Cão-Tinhoso», de 1964, é um livro de contos de Luís Bernardo Honwana.",
           "revisto": true
         },
@@ -2075,11 +1531,7 @@
           "nivel": "dificil",
           "enunciado": "A marrabenta é um género de:",
           "certa": "música e dança",
-          "erradas": [
-            "pintura",
-            "escultura",
-            "teatro de sombras"
-          ],
+          "erradas": ["pintura", "escultura", "teatro de sombras"],
           "explicacao": "A marrabenta é música e dança do sul de Moçambique, nascida em Maputo.",
           "revisto": true
         },
@@ -2088,11 +1540,7 @@
           "nivel": "dificil",
           "enunciado": "Gonçalo Mabunda cria esculturas a partir de:",
           "certa": "armas desativadas",
-          "erradas": [
-            "vidro reciclado",
-            "conchas",
-            "papel"
-          ],
+          "erradas": ["vidro reciclado", "conchas", "papel"],
           "explicacao": "Gonçalo Mabunda faz esculturas com armas desativadas da guerra civil.",
           "revisto": true
         },
@@ -2101,11 +1549,7 @@
           "nivel": "dificil",
           "enunciado": "Quem é a autora de «Sangue Negro»?",
           "certa": "Noémia de Sousa",
-          "erradas": [
-            "Paulina Chiziane",
-            "Lília Momplé",
-            "Lina Magaia"
-          ],
+          "erradas": ["Paulina Chiziane", "Lília Momplé", "Lina Magaia"],
           "explicacao": "«Sangue Negro» reúne os poemas de Noémia de Sousa.",
           "revisto": true
         }
@@ -2122,11 +1566,7 @@
           "nivel": "iniciante",
           "enunciado": "Em que jogo se movem pedrinhas entre filas de covas?",
           "certa": "Ntxuva",
-          "erradas": [
-            "Neca",
-            "Damas",
-            "Xadrez"
-          ],
+          "erradas": ["Neca", "Damas", "Xadrez"],
           "explicacao": "No ntxuva, os jogadores movem pedrinhas ou sementes entre filas de covas, para capturar as do adversário.",
           "revisto": true
         },
@@ -2148,11 +1588,7 @@
           "nivel": "iniciante",
           "enunciado": "A capulana é:",
           "certa": "um pano tradicional",
-          "erradas": [
-            "um instrumento",
-            "uma dança",
-            "um prato"
-          ],
+          "erradas": ["um instrumento", "uma dança", "um prato"],
           "explicacao": "A capulana é um pano tradicional colorido, usado como saia, para carregar bebés e muito mais.",
           "revisto": true
         },
@@ -2161,11 +1597,7 @@
           "nivel": "iniciante",
           "enunciado": "A timbila é um instrumento parecido com:",
           "certa": "um xilofone",
-          "erradas": [
-            "uma guitarra",
-            "uma flauta",
-            "um tambor"
-          ],
+          "erradas": ["uma guitarra", "uma flauta", "um tambor"],
           "explicacao": "A timbila é feita de teclas de madeira com cabaças por baixo, como um xilofone.",
           "revisto": true
         },
@@ -2174,11 +1606,7 @@
           "nivel": "medio",
           "enunciado": "A timbila é tradição de que povo?",
           "certa": "Chopes",
-          "erradas": [
-            "Macuas",
-            "Macondes",
-            "Senas"
-          ],
+          "erradas": ["Macuas", "Macondes", "Senas"],
           "explicacao": "A timbila é tradição do povo chope. A UNESCO reconheceu-a como Património da Humanidade.",
           "revisto": true
         },
@@ -2187,11 +1615,7 @@
           "nivel": "medio",
           "enunciado": "Em que província vivem sobretudo os Chopes?",
           "certa": "Inhambane",
-          "erradas": [
-            "Niassa",
-            "Cabo Delgado",
-            "Tete"
-          ],
+          "erradas": ["Niassa", "Cabo Delgado", "Tete"],
           "explicacao": "Os chopes vivem sobretudo na província de Inhambane, em zonas como Zavala.",
           "revisto": true
         },
@@ -2200,11 +1624,7 @@
           "nivel": "medio",
           "enunciado": "O mapiko é uma dança com máscaras do povo:",
           "certa": "Maconde",
-          "erradas": [
-            "Chope",
-            "Ronga",
-            "Ndau"
-          ],
+          "erradas": ["Chope", "Ronga", "Ndau"],
           "explicacao": "O mapiko é uma dança com máscaras de madeira do povo maconde, em Cabo Delgado.",
           "revisto": true
         },
@@ -2213,11 +1633,7 @@
           "nivel": "medio",
           "enunciado": "A dança Nyau (Gule Wamkulu), em Moçambique, liga-se sobretudo à província de:",
           "certa": "Tete",
-          "erradas": [
-            "Gaza",
-            "Maputo",
-            "Sofala"
-          ],
+          "erradas": ["Gaza", "Maputo", "Sofala"],
           "explicacao": "O Nyau (Gule Wamkulu) é uma dança com máscaras do povo chewa, que vive em Tete.",
           "revisto": true
         },
@@ -2226,11 +1642,7 @@
           "nivel": "dificil",
           "enunciado": "O tufo é uma dança associada sobretudo às mulheres de:",
           "certa": "Nampula e Ilha de Moçambique",
-          "erradas": [
-            "Gaza",
-            "Manica",
-            "Maputo"
-          ],
+          "erradas": ["Gaza", "Manica", "Maputo"],
           "explicacao": "O tufo é uma dança das mulheres de Nampula e da Ilha de Moçambique, ao som de pandeiros.",
           "revisto": true
         },
@@ -2252,11 +1664,7 @@
           "nivel": "dificil",
           "enunciado": "A matapa prepara-se com folhas de:",
           "certa": "mandioca",
-          "erradas": [
-            "alface",
-            "bananeira",
-            "eucalipto"
-          ],
+          "erradas": ["alface", "bananeira", "eucalipto"],
           "explicacao": "A matapa faz-se com folhas de mandioca piladas, cozidas com amendoim e, muitas vezes, coco.",
           "revisto": true
         },
@@ -2265,11 +1673,7 @@
           "nivel": "dificil",
           "enunciado": "A xima (upshwa) faz-se normalmente com farinha de:",
           "certa": "milho",
-          "erradas": [
-            "trigo",
-            "arroz integral",
-            "cevada"
-          ],
+          "erradas": ["trigo", "arroz integral", "cevada"],
           "explicacao": "A xima faz-se com farinha de milho e água, mexida até ficar firme.",
           "revisto": true
         }

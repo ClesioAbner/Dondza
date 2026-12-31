@@ -87,7 +87,9 @@ class _EstadoCaminho extends ConsumerState<EcraCaminho> {
               ..invalidate(conteudoProvider(widget.disciplina))
               ..invalidate(regrasPassosProvider),
           ),
-          _ => const EsqueletoCaminho(),
+          _ => EsqueletoCaminho(
+            onVoltar: () => context.voltarOuIr(Rotas.disciplinas),
+          ),
         },
       ),
     );

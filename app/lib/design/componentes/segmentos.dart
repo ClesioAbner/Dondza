@@ -4,6 +4,7 @@ import '../cores.dart';
 import '../cores_tema.dart';
 import '../icones.dart';
 import '../medidas.dart';
+import 'esqueleto.dart';
 import 'tocavel.dart';
 
 /// Uma opção de [Segmentos].
@@ -165,6 +166,48 @@ class _Aba extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Os [Segmentos] a carregar: o mesmo contentor, com a primeira aba
+/// escolhida e o texto das outras em cinzento. [claro]: como os
+/// [Segmentos.claro].
+class EsqueletoSegmentos extends StatelessWidget {
+  const EsqueletoSegmentos(this.quantos, {super.key, this.claro = false});
+
+  final int quantos;
+  final bool claro;
+
+  @override
+  Widget build(BuildContext context) {
+    final altura = claro ? _Aba._alturaClara : Altura.toque;
+    return Container(
+      padding: const EdgeInsets.all(Segmentos._espaco),
+      decoration: BoxDecoration(
+        color: claro ? context.cores.menta : context.cores.cartao,
+        borderRadius: BorderRadius.circular(claro ? Raio.cartao : Raio.botao),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < quantos; i++) ...[
+            if (i > 0) const SizedBox(width: Segmentos._espaco),
+            Expanded(
+              child: i == 0
+                  ? Esqueleto(
+                      altura: altura,
+                      raio: claro ? Raio.botao : Raio.botaoCartao,
+                    )
+                  : SizedBox(
+                      height: altura,
+                      child: const Center(
+                        child: Esqueleto.linha(largura: 56, altura: 12),
+                      ),
+                    ),
+            ),
+          ],
+        ],
       ),
     );
   }

@@ -10,10 +10,7 @@ class EsqueletoDocumentos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: 'A carregar',
-      container: true,
-      excludeSemantics: true,
+    return ZonaEsqueleto(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

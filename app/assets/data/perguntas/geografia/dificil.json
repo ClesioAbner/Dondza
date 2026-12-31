@@ -46,7 +46,12 @@
           "id": "geo-dif-l1-q5",
           "tipo": "multipla",
           "enunciado": "Que recurso produz Cahora Bassa e vende também a países vizinhos?",
-          "opcoes": ["gás natural", "carvão", "água potável", "energia elétrica"],
+          "opcoes": [
+            "gás natural",
+            "carvão",
+            "água potável",
+            "energia elétrica"
+          ],
           "correta": 3,
           "explicacao": "Cahora Bassa é uma central hidroelétrica e vende eletricidade, por exemplo, à África do Sul.",
           "revisto": true
@@ -62,7 +67,12 @@
           "id": "geo-dif-l2-q1",
           "tipo": "multipla",
           "enunciado": "Em que época do ano há mais ciclones em Moçambique?",
-          "opcoes": ["na época fresca e seca", "na época quente e chuvosa", "só em julho", "em agosto e setembro"],
+          "opcoes": [
+            "na época fresca e seca",
+            "na época quente e chuvosa",
+            "só em julho",
+            "em agosto e setembro"
+          ],
           "correta": 1,
           "explicacao": "Os ciclones formam-se sobre o Índico quente, sobretudo entre novembro e abril.",
           "revisto": true
@@ -88,7 +98,12 @@
           "id": "geo-dif-l2-q4",
           "tipo": "completar",
           "enunciado": "O corte de árvores sem voltar a plantar leva à ___.",
-          "opcoes": ["reflorestação", "desflorestação", "irrigação", "sementeira"],
+          "opcoes": [
+            "reflorestação",
+            "desflorestação",
+            "irrigação",
+            "sementeira"
+          ],
           "correta": 1,
           "explicacao": "A desflorestação é a perda de floresta; voltar a plantar árvores é a reflorestação.",
           "revisto": true

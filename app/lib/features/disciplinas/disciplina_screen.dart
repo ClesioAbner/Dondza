@@ -52,17 +52,26 @@ class EcraDisciplina extends ConsumerWidget {
           ),
         ],
       ),
-      _ => EcraPasso(
-        onVoltar: voltar,
-        filhos: const [Expanded(child: ACarregar())],
+      // A carregar: o mesmo ecrã, com o que vem do catálogo em cinzento.
+      _ => ZonaEsqueleto(
+        child: EcraPasso(
+          onVoltar: voltar,
+          filhos: _esqueleto(context),
+          rodape: const Esqueleto.botao(),
+        ),
       ),
     };
   }
 
   List<Widget> _conteudo(BuildContext context, Disciplina disciplina) {
     return [
-      Center(child: Imagem(disciplina.imagem, largura: 148, altura: 148))
-          .surgir(context),
+      Center(
+        child: Imagem(
+          disciplina.imagem,
+          largura: _ladoImagem,
+          altura: _ladoImagem,
+        ),
+      ).surgir(context),
       const SizedBox(height: 8),
       TituloEcra(disciplina.nome, centrado: true),
       const SizedBox(height: 10),
@@ -90,20 +99,49 @@ class EcraDisciplina extends ConsumerWidget {
       const SizedBox(height: 22),
       // O fluxo só abre o Caminho pelo «Continuar» do Início; daqui vê-se o
       // de qualquer disciplina, com os 3 níveis.
-      CartaoLinha(
-        inicio: Icone(Icones.bandeira, cor: context.cores.verde, tamanho: 22),
-        titulo: 'Ver o caminho',
-        detalhe: 'Lições do nível Iniciante ao Difícil',
-        espacoDetalhe: 2,
-        alturaMinima: 64,
-        seta: true,
-        tamanhoSeta: 18,
-        onTap: () => context.push(Rotas.caminho(disciplina.id)),
-      ).entrar(context, atraso: _atrasoCaminho),
+      _verCaminho(context).entrar(context, atraso: _atrasoCaminho),
       const SizedBox(height: 16),
       const Spacer(),
     ];
   }
+
+  /// A imagem, o nome, o resumo, os três níveis e os temas em cinzento.
+  List<Widget> _esqueleto(BuildContext context) => [
+    const Center(child: Esqueleto.circulo(_ladoImagem)),
+    const SizedBox(height: 14),
+    const Center(child: Esqueleto.linha(largura: 230, altura: 26)),
+    const SizedBox(height: 14),
+    const Center(child: Esqueleto.linha(largura: 190)),
+    const SizedBox(height: 22),
+    Row(
+      children: [
+        for (var i = 0; i < NivelTrilha.values.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          const Expanded(child: EsqueletoCartaoNumero()),
+        ],
+      ],
+    ),
+    const SizedBox(height: 22),
+    const Center(child: Esqueleto.linha(largura: 250, altura: 12)),
+    const SizedBox(height: 24),
+    _verCaminho(context),
+    const SizedBox(height: 16),
+    const Spacer(),
+  ];
+
+  /// «Ver o caminho»: não depende do catálogo, aparece já a carregar.
+  Widget _verCaminho(BuildContext context) => CartaoLinha(
+    inicio: Icone(Icones.bandeira, cor: context.cores.verde, tamanho: 22),
+    titulo: 'Ver o caminho',
+    detalhe: 'Lições do nível Iniciante ao Difícil',
+    espacoDetalhe: 2,
+    alturaMinima: 64,
+    seta: true,
+    tamanhoSeta: 18,
+    onTap: () => context.push(Rotas.caminho(id)),
+  );
+
+  static const _ladoImagem = 148.0;
 
   /// Entra depois dos 3 cartões dos níveis.
   static const _atrasoCaminho = Duration(milliseconds: 300);

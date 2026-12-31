@@ -7,6 +7,7 @@ import '../../app/rotas.dart';
 import '../../design/design.dart';
 import 'data/repositorio_salas.dart';
 import 'domain/sala.dart';
+import 'widgets/esqueleto_sala.dart';
 
 /// CriarSala: abre logo uma sala nova com o jogo por omissão («10
 /// perguntas misturadas») e passa para ela. O jogo muda-se depois, na Sala
@@ -46,14 +47,23 @@ class _EstadoCriarSala extends ConsumerState<EcraCriarSala> {
 
   @override
   Widget build(BuildContext context) {
-    return EcraPasso(
-      titulo: 'Sala da turma',
-      onVoltar: () => context.voltarOuIr(Rotas.jogar),
-      filhos: [
-        Expanded(
-          child: _falhou ? ErroCarregar(onTentar: _criar) : const ACarregar(),
-        ),
-      ],
+    void voltar() => context.voltarOuIr(Rotas.jogar);
+    if (_falhou) {
+      return EcraPasso(
+        titulo: 'Sala da turma',
+        onVoltar: voltar,
+        filhos: [Expanded(child: ErroCarregar(onTentar: _criar))],
+      );
+    }
+    // A criar: a sala que vem aí, em cinzento.
+    return ZonaEsqueleto(
+      child: EcraPasso(
+        titulo: 'Sala da turma',
+        onVoltar: voltar,
+        margem: Margem.abas,
+        filhos: const [EsqueletoSala(), Spacer()],
+        rodape: const Esqueleto.botao(),
+      ),
     );
   }
 }

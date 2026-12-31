@@ -45,7 +45,7 @@ class EcraVoltaAoMundo extends ConsumerWidget {
               ),
             ],
           ),
-          _ => const ACarregar(),
+          _ => const _Esqueleto(),
         },
       ),
     );
@@ -125,6 +125,10 @@ class _Conteudo extends StatelessWidget {
 
   final VoltaAoMundo volta;
 
+  static const _margens = EdgeInsets.fromLTRB(Margem.abas, 8, Margem.abas, 24);
+  static const _antesDoResto = 28.0;
+  static const _depoisDoResto = 14.0;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -133,31 +137,14 @@ class _Conteudo extends StatelessWidget {
         const _Topo(mapa: true),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(Margem.abas, 8, Margem.abas, 24),
+            padding: _margens,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _CartaoEtapa(volta).entrar(context),
-                const SizedBox(height: 28),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          'Resto do mundo',
-                          style: context.letra.tituloAba.copyWith(fontSize: 22),
-                        ),
-                      ),
-                    ),
-                    PilulaVolta(
-                      'Passaporte',
-                      passaporte: true,
-                      onTap: () => context.push(Rotas.passaporte),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 14),
+                const SizedBox(height: _antesDoResto),
+                const _TituloResto(),
+                const SizedBox(height: _depoisDoResto),
                 _Continentes(volta),
               ],
             ),
@@ -246,6 +233,89 @@ class _CartaoEtapa extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// A volta a carregar: o topo e «Resto do mundo» ficam; o cartão de
+/// Moçambique e os quatro continentes vão em cinzento.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget linha() => const Row(
+      children: [
+        Expanded(
+          child: Esqueleto(
+            altura: _Continente._altura,
+            raio: Raio.cartaoGrande,
+          ),
+        ),
+        SizedBox(width: _Continentes._espaco),
+        Expanded(
+          child: Esqueleto(
+            altura: _Continente._altura,
+            raio: Raio.cartaoGrande,
+          ),
+        ),
+      ],
+    );
+    return ZonaEsqueleto(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const _Topo(mapa: true),
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              padding: _Conteudo._margens,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Esqueleto(
+                    altura: _CartaoEtapa._altura,
+                    raio: Raio.cartaoGrande,
+                  ),
+                  const SizedBox(height: _Conteudo._antesDoResto),
+                  const _TituloResto(),
+                  const SizedBox(height: _Conteudo._depoisDoResto),
+                  linha(),
+                  const SizedBox(height: _Continentes._espaco),
+                  linha(),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// «Resto do mundo» e o Passaporte.
+class _TituloResto extends StatelessWidget {
+  const _TituloResto();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              'Resto do mundo',
+              style: context.letra.tituloAba.copyWith(fontSize: 22),
+            ),
+          ),
+        ),
+        PilulaVolta(
+          'Passaporte',
+          passaporte: true,
+          onTap: () => context.push(Rotas.passaporte),
+        ),
+      ],
     );
   }
 }

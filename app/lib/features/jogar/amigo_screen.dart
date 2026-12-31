@@ -93,6 +93,7 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
 
     final Widget corpo;
     Widget? rodape;
+    var aCarregar = false;
     if (amigos.hasError || frases.hasError) {
       corpo = ErroCarregar(
         onTentar: () => ref
@@ -100,7 +101,9 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
           ..invalidate(frasesDesafioProvider),
       );
     } else if (lista == null || textos == null) {
-      corpo = const ACarregar();
+      aCarregar = true;
+      corpo = _Esqueleto(onConvidar: _convidar);
+      rodape = const Esqueleto.botao();
     } else if (lista.isEmpty) {
       corpo = const _SemAmigos();
       rodape = Botao('Convidar', onTap: _convidar);
@@ -127,34 +130,28 @@ class _EstadoDesafiar extends ConsumerState<EcraDesafiarAmigo> {
       );
     }
 
+    final ecra = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+          child: Topo(
+            titulo: 'Desafia um amigo',
+            grande: true,
+            onVoltar: _voltar,
+          ),
+        ),
+        Expanded(child: corpo),
+        if (rodape != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
+            child: rodape,
+          ),
+      ],
+    );
     return Scaffold(
       backgroundColor: context.cores.fundo,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
-              child: Topo(
-                titulo: 'Desafia um amigo',
-                grande: true,
-                onVoltar: _voltar,
-              ),
-            ),
-            Expanded(child: corpo),
-            if (rodape != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  Margem.ecra,
-                  8,
-                  Margem.ecra,
-                  8,
-                ),
-                child: rodape,
-              ),
-          ],
-        ),
-      ),
+      body: SafeArea(child: aCarregar ? ZonaEsqueleto(child: ecra) : ecra),
     );
   }
 }
@@ -209,13 +206,7 @@ class _Escolhas extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 22),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    'O que lhe dizes?',
-                    style: context.letra.titulo.copyWith(fontSize: 22),
-                  ),
-                ),
+                const _TituloFrases(),
                 const SizedBox(height: 12),
                 ListaEscolha(
                   opcoes: [for (final f in frases) LinhaEscolha(f)],
@@ -226,6 +217,90 @@ class _Escolhas extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Os amigos e as frases a carregar: a fila de pessoas, o resumo e as
+/// três frases em cinzento; «Convidar» e o título ficam.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto({required this.onConvidar});
+
+  final VoidCallback onConvidar;
+
+  /// As pessoas que se vêem na fila.
+  static const _pessoas = 4;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.only(top: 12, bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: _FilaAmigos.alturaDe(context),
+            child: Row(
+              children: [
+                const SizedBox(width: _FilaAmigos._margem),
+                for (var i = 0; i < _pessoas; i++)
+                  const SizedBox(
+                    width: _FilaAmigos._largura,
+                    child: Column(
+                      children: [
+                        SizedBox.square(
+                          dimension: _FilaAmigos._anel,
+                          child: Center(
+                            child: Esqueleto.circulo(_FilaAmigos._foto),
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Esqueleto.linha(largura: 46, altura: 12),
+                      ],
+                    ),
+                  ),
+                _Convidar(onTap: onConvidar),
+              ],
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: Margem.abas),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(height: 36),
+                Esqueleto.linha(largura: 190),
+                SizedBox(height: 26),
+                _TituloFrases(),
+                SizedBox(height: 12),
+                EsqueletoLista(
+                  linhas: 3,
+                  icone: false,
+                  seta: false,
+                  marca: true,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// «O que lhe dizes?», por cima das frases.
+class _TituloFrases extends StatelessWidget {
+  const _TituloFrases();
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      header: true,
+      child: Text(
+        'O que lhe dizes?',
+        style: context.letra.titulo.copyWith(fontSize: 22),
       ),
     );
   }
@@ -258,12 +333,16 @@ class _FilaAmigos extends StatelessWidget {
   static const _largura = 74.0;
   static const _margem = 15.0;
 
+  /// 96 com a letra normal; o nome (16) pode crescer.
+  static double alturaDe(BuildContext context) {
+    final aMais = MediaQuery.textScalerOf(context).scale(16) - 16;
+    return 96 + aMais * 1.4;
+  }
+
   @override
   Widget build(BuildContext context) {
-    // 96 com a letra normal; o nome (16) pode crescer.
-    final aMais = MediaQuery.textScalerOf(context).scale(16) - 16;
     return SizedBox(
-      height: 96 + aMais * 1.4,
+      height: alturaDe(context),
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: _margem),
@@ -276,28 +355,36 @@ class _FilaAmigos extends StatelessWidget {
               onLongPress: () => onOpcoes(amigo),
               foto: AvatarJogador(amigo.jogador, tamanho: _foto),
             ),
-          _Pessoa(
-            nome: 'Convidar',
-            escolhido: false,
-            onTap: onConvidar,
-            foto: Container(
-              width: _foto,
-              height: _foto,
-              decoration: BoxDecoration(
-                color: context.cores.cartao,
-                shape: BoxShape.circle,
-                border: Border.all(color: context.cores.contorno, width: 1.5),
-              ),
-              child: Center(
-                child: Icone(
-                  Icones.mais,
-                  cor: context.cores.verde,
-                  tamanho: 26,
-                ),
-              ),
-            ),
-          ),
+          _Convidar(onTap: onConvidar),
         ],
+      ),
+    );
+  }
+}
+
+/// «Convidar», o último da fila: o + num círculo com contorno.
+class _Convidar extends StatelessWidget {
+  const _Convidar({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Pessoa(
+      nome: 'Convidar',
+      escolhido: false,
+      onTap: onTap,
+      foto: Container(
+        width: _FilaAmigos._foto,
+        height: _FilaAmigos._foto,
+        decoration: BoxDecoration(
+          color: context.cores.cartao,
+          shape: BoxShape.circle,
+          border: Border.all(color: context.cores.contorno, width: 1.5),
+        ),
+        child: Center(
+          child: Icone(Icones.mais, cor: context.cores.verde, tamanho: 26),
+        ),
       ),
     );
   }

@@ -62,7 +62,12 @@
           "id": "fis-ini-l2-q1",
           "tipo": "multipla",
           "enunciado": "Como é a velocidade num movimento retilíneo uniforme?",
-          "opcoes": ["constante", "sempre a aumentar", "sempre a diminuir", "nula"],
+          "opcoes": [
+            "constante",
+            "sempre a aumentar",
+            "sempre a diminuir",
+            "nula"
+          ],
           "correta": 0,
           "explicacao": "No movimento uniforme percorrem-se distâncias iguais em tempos iguais: a velocidade não muda.",
           "revisto": true

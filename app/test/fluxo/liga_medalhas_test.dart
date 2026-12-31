@@ -111,11 +111,15 @@ void main() {
       expect(find.text('10.ª B (a tua turma)'), findsOneWidget);
     });
 
-    testWidgets('a carregar, o círculo verde', (tester) async {
+    testWidgets('a carregar, o esqueleto, com «Voltar» à parte', (
+      tester,
+    ) async {
       await abrir(tester, Rotas.liga, [
         ligaProvider.overrideWith((_) => Completer<Liga>().future),
       ]);
       expect(find.bySemanticsLabel('A carregar'), findsOneWidget);
+      // A zona não junta a seta e o título num só nó.
+      expect(find.bySemanticsLabel('Voltar'), findsOneWidget);
     });
 
     testWidgets('sem rede, «Tentar outra vez» carrega de novo', (tester) async {

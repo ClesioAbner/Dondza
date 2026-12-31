@@ -64,7 +64,18 @@ class _EstadoSozinho extends ConsumerState<EcraSozinho> {
                 AsyncError() => ErroCarregar(
                   onTentar: () => ref.invalidate(opcoesSozinhoProvider),
                 ),
-                _ => const ACarregar(),
+                _ => const ZonaEsqueleto(
+                  child: _Pagina(
+                    lista: EsqueletoLista(
+                      linhas: 3,
+                      alturaLinha: 61,
+                      direita: true,
+                      marca: true,
+                    ),
+                    quantidades: EsqueletoSegmentos(3, claro: true),
+                    botao: Esqueleto.botao(),
+                  ),
+                ),
               },
             ),
           ],
@@ -92,6 +103,51 @@ class _Escolhas extends StatelessWidget {
   final ValueChanged<int> onQuantidade;
   final VoidCallback onComecar;
 
+  @override
+  Widget build(BuildContext context) {
+    final opcao = opcoes[escolhida];
+    return _Pagina(
+      lista: ListaEscolha(
+        marca: MarcaEscolha.visto,
+        alturaLinha: 61,
+        opcoes: [
+          for (final o in opcoes)
+            LinhaEscolha(
+              o.nome,
+              icone: IconeModo(o.imagem),
+              direita: o.textoPassos,
+            ),
+        ],
+        escolhida: escolhida,
+        onEscolher: onEscolher,
+      ),
+      quantidades: Segmentos.claro(
+        tamanhoLetra: 19,
+        opcoes: [
+          for (final n in quantidadesSozinho)
+            Segmento('$n', bloqueado: !opcao.chega(n), rotulo: '$n perguntas'),
+        ],
+        escolhida: quantidadesSozinho.indexOf(quantidade),
+        onEscolher: (i) => onQuantidade(quantidadesSozinho[i]),
+      ),
+      botao: Botao('Começar', onTap: onComecar),
+    );
+  }
+}
+
+/// O que se vê em Sozinho, com os dados ou a carregar: as duas notas, a
+/// [lista], «Quantas perguntas», as [quantidades] e o [botao].
+class _Pagina extends StatelessWidget {
+  const _Pagina({
+    required this.lista,
+    required this.quantidades,
+    required this.botao,
+  });
+
+  final Widget lista;
+  final Widget quantidades;
+  final Widget botao;
+
   static TextStyle _cinzento(BuildContext context) => TextStyle(
     fontFamily: Letra.familia,
     fontSize: 17,
@@ -102,7 +158,6 @@ class _Escolhas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final opcao = opcoes[escolhida];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -125,20 +180,7 @@ class _Escolhas extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-                ListaEscolha(
-                  marca: MarcaEscolha.visto,
-                  alturaLinha: 61,
-                  opcoes: [
-                    for (final o in opcoes)
-                      LinhaEscolha(
-                        o.nome,
-                        icone: IconeModo(o.imagem),
-                        direita: o.textoPassos,
-                      ),
-                  ],
-                  escolhida: escolhida,
-                  onEscolher: onEscolher,
-                ),
+                lista,
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -160,26 +202,14 @@ class _Escolhas extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Segmentos.claro(
-                  tamanhoLetra: 19,
-                  opcoes: [
-                    for (final n in quantidadesSozinho)
-                      Segmento(
-                        '$n',
-                        bloqueado: !opcao.chega(n),
-                        rotulo: '$n perguntas',
-                      ),
-                  ],
-                  escolhida: quantidadesSozinho.indexOf(quantidade),
-                  onEscolher: (i) => onQuantidade(quantidadesSozinho[i]),
-                ),
+                quantidades,
               ],
             ),
           ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
-          child: Botao('Começar', onTap: onComecar),
+          child: botao,
         ),
       ],
     );

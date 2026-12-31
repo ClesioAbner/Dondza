@@ -63,7 +63,7 @@ class _EstadoJogoSozinho extends ConsumerState<EcraJogoSozinho> {
             ),
             // A escolha já não existe (um link velho): de volta à escolha.
             AsyncData() => const Redirecionar(Rotas.sozinho),
-            _ => const ACarregar(),
+            _ => EsqueletoPergunta(onSair: _sair),
           },
         ),
       );
@@ -103,7 +103,7 @@ class _EstadoJogoSozinho extends ConsumerState<EcraJogoSozinho> {
       ),
       _ => Scaffold(
         backgroundColor: context.cores.fundo,
-        body: const SafeArea(child: ACarregar()),
+        body: SafeArea(child: EsqueletoPergunta(onSair: _sair)),
       ),
     };
   }

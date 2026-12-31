@@ -1,0 +1,6238 @@
+{
+ "nota": "Rascunho por rever por um professor. \"revisto\" passa a true só depois disso. O carimbo é da zona: só vem quando todas as perguntas de todos os lugares dela estiverem certas. \"falta_propria\": a pergunta ainda usa a fotografia do lugar e vai receber uma só dela.",
+ "zonas": [
+  {
+   "id": "maputo",
+   "nome": "Maputo",
+   "seccao": "mocambique",
+   "ordem": 1,
+   "lugares": [
+    "ponte",
+    "catedral",
+    "estacao",
+    "casa_ferro",
+    "fortaleza"
+   ],
+   "perguntas": 30
+  },
+  {
+   "id": "sul",
+   "nome": "Sul",
+   "seccao": "mocambique",
+   "ordem": 2,
+   "lugares": [
+    "ponta_ouro",
+    "bilene",
+    "tofo",
+    "bazaruto"
+   ],
+   "perguntas": 24
+  },
+  {
+   "id": "centro",
+   "nome": "Centro",
+   "seccao": "mocambique",
+   "ordem": 3,
+   "lugares": [
+    "macuti",
+    "chimanimani",
+    "gorongosa",
+    "cahora_bassa",
+    "gurue"
+   ],
+   "perguntas": 30
+  },
+  {
+   "id": "norte",
+   "nome": "Norte",
+   "seccao": "mocambique",
+   "ordem": 4,
+   "lugares": [
+    "ilha",
+    "embondeiro",
+    "ibo",
+    "meponda"
+   ],
+   "perguntas": 24
+  },
+  {
+   "id": "africa",
+   "nome": "África",
+   "seccao": "mundo",
+   "ordem": 5,
+   "lugares": [
+    "mesa",
+    "zanzibar",
+    "gize",
+    "tsavo"
+   ],
+   "perguntas": 24
+  },
+  {
+   "id": "europa",
+   "nome": "Europa",
+   "seccao": "mundo",
+   "ordem": 6,
+   "lugares": [
+    "coliseu",
+    "eiffel",
+    "belem",
+    "bigben"
+   ],
+   "perguntas": 24
+  },
+  {
+   "id": "asia",
+   "nome": "Ásia",
+   "seccao": "mundo",
+   "ordem": 7,
+   "lugares": [
+    "fuji",
+    "muralha",
+    "petra",
+    "taj"
+   ],
+   "perguntas": 24
+  },
+  {
+   "id": "america",
+   "nome": "América",
+   "seccao": "mundo",
+   "ordem": 8,
+   "lugares": [
+    "machu",
+    "cristo",
+    "liberdade",
+    "chichen"
+   ],
+   "perguntas": 24
+  }
+ ],
+ "lugares": [
+  {
+   "id": "ponte",
+   "nome": "Ponte Maputo-Katembe",
+   "etapa": "mocambique",
+   "zona": "Maputo",
+   "onde": "Maputo Cidade",
+   "ordem": 1,
+   "lat": -25.973,
+   "lon": 32.558,
+   "imagem": "v_ponte.jpg",
+   "credito": "Julia Grahl, CC BY-SA 4.0",
+   "factos": [
+    {
+     "destaque": "2018",
+     "texto": "Abriu em Novembro deste ano. Antes atravessava-se a baía de barco."
+    },
+    {
+     "destaque": "3 km",
+     "texto": "É mais ou menos o comprimento de toda a ponte."
+    },
+    {
+     "destaque": "680 m",
+     "texto": "É o vão central. Foi a maior ponte suspensa de África quando abriu."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "ponte-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_ponte.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Julia Grahl, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Catedral de Maputo",
+      "Ponte Maputo-Katembe",
+      "Casa de Ferro",
+      "Fortaleza de Maputo"
+     ],
+     "certa": 1,
+     "dica": "Os cabos vermelhos seguram a estrada.",
+     "sabias": "Uma ponte segura por cabos chama-se ponte suspensa.",
+     "imagemCerta": {
+      "ficheiro": "v_ponte.jpg",
+      "credito": "Julia Grahl, CC BY-SA 4.0"
+     }
+    },
+    {
+     "id": "ponte-2",
+     "tipo": "facto",
+     "pergunta": "Que nomes se lêem nas duas torres?",
+     "imagem": {
+      "ficheiro": "q_ponte_torre.jpg",
+      "x": 50,
+      "y": 30,
+      "zoom": 1,
+      "credito": "Julia Grahl, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Gaza e Tete",
+      "Beira e Dondo",
+      "Maputo e Katembe",
+      "Norte e Sul"
+     ],
+     "certa": 2,
+     "dica": "São os dois lados da baía.",
+     "sabias": "Cada torre tem o nome da margem onde está."
+    },
+    {
+     "id": "ponte-3",
+     "tipo": "facto",
+     "pergunta": "Em que ano abriu a ponte?",
+     "imagem": {
+      "ficheiro": "v_ponte.jpg",
+      "x": 50,
+      "y": 35,
+      "zoom": 1,
+      "credito": "Julia Grahl, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "1998",
+      "2008",
+      "2018",
+      "2023"
+     ],
+     "certa": 2,
+     "dica": "Foi há menos de dez anos.",
+     "sabias": "Abriu em Novembro de 2018."
+    },
+    {
+     "id": "ponte-4",
+     "tipo": "facto",
+     "pergunta": "Quanto mede o vão central?",
+     "imagem": {
+      "ficheiro": "q_ponte_vao.jpg",
+      "x": 55,
+      "y": 65,
+      "zoom": 1,
+      "credito": "Jcornelius, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "80 metros",
+      "180 metros",
+      "680 metros",
+      "2 quilómetros"
+     ],
+     "certa": 2,
+     "dica": "É mais do que seis campos de futebol em fila.",
+     "sabias": "Quando abriu, era a maior ponte suspensa de África."
+    },
+    {
+     "id": "ponte-5",
+     "tipo": "facto",
+     "pergunta": "Antes da ponte, como se atravessava a baía?",
+     "imagem": {
+      "ficheiro": "q_ponte_katembe.jpg",
+      "x": 50,
+      "y": 60,
+      "zoom": 1,
+      "credito": "Jcornelius, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "De barco",
+      "De comboio",
+      "De teleférico",
+      "Por um túnel"
+     ],
+     "certa": 0,
+     "dica": "Ainda hoje há quem o faça.",
+     "sabias": "Por terra, a volta à baía era muito mais longa."
+    },
+    {
+     "id": "ponte-6",
+     "tipo": "compara",
+     "pergunta": "Qual é a mais recente?",
+     "imagens": [
+      {
+       "ficheiro": "v_catedral.jpg",
+       "x": 50,
+       "y": 24,
+       "zoom": 1,
+       "credito": "Themisterpaps, CC BY-SA 4.0",
+       "nome": "Catedral de Maputo"
+      },
+      {
+       "ficheiro": "q_ponte_torre.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Julia Grahl, CC BY-SA 4.0",
+       "nome": "Ponte Maputo-Katembe"
+      }
+     ],
+     "certa": 1,
+     "dica": "Uma é do tempo dos teus avós.",
+     "sabias": "Entre as duas passaram 74 anos: 1944 e 2018."
+    }
+   ]
+  },
+  {
+   "id": "catedral",
+   "nome": "Catedral de Maputo",
+   "etapa": "mocambique",
+   "zona": "Maputo",
+   "onde": "Maputo Cidade",
+   "ordem": 2,
+   "lat": -25.969,
+   "lon": 32.575,
+   "imagem": "v_catedral.jpg",
+   "credito": "Themisterpaps, CC BY-SA 4.0",
+   "factos": [
+    {
+     "destaque": "1944",
+     "texto": "Foi inaugurada neste ano."
+    },
+    {
+     "destaque": "61 m",
+     "texto": "É a altura da torre."
+    },
+    {
+     "destaque": "Praça",
+     "texto": "Fica na Praça da Independência, no centro da cidade."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "catedral-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_catedral.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Themisterpaps, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Estação dos Caminhos de Ferro",
+      "Catedral de Maputo",
+      "Casa de Ferro",
+      "Fortaleza de Maputo"
+     ],
+     "certa": 1,
+     "dica": "É branca e tem um relógio na torre.",
+     "sabias": "A torre vê-se de muitos pontos da Baixa.",
+     "imagemCerta": {
+      "ficheiro": "v_catedral.jpg",
+      "credito": "Themisterpaps, CC BY-SA 4.0"
+     }
+    },
+    {
+     "id": "catedral-2",
+     "tipo": "escolhe",
+     "pergunta": "Por dentro, qual destas é a Catedral?",
+     "imagens": [
+      {
+       "ficheiro": "q_estacao_cais.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Claus Wonnemann, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "q_estacao_vapor.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Claus Wonnemann, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "q_catedral_dentro.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Claus Wonnemann, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "q_estacao_praca.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Claus Wonnemann, CC BY-SA 4.0"
+      }
+     ],
+     "certa": 2,
+     "dica": "Procura os bancos em fila.",
+     "sabias": "Ao fundo há vitrais, que são janelas de vidro com cores."
+    },
+    {
+     "id": "catedral-3",
+     "tipo": "facto",
+     "pergunta": "Em que ano foi inaugurada a Catedral?",
+     "imagem": {
+      "ficheiro": "q_catedral_frente.jpg",
+      "x": 50,
+      "y": 60,
+      "zoom": 1,
+      "credito": "Ajamophotography, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "1844",
+      "1914",
+      "1944",
+      "1975"
+     ],
+     "certa": 2,
+     "dica": "Foi antes da Independência, durante a Segunda Guerra Mundial.",
+     "sabias": "A construção demorou cerca de oito anos."
+    },
+    {
+     "id": "catedral-4",
+     "tipo": "facto",
+     "pergunta": "Que altura tem a torre?",
+     "imagem": {
+      "ficheiro": "v_catedral.jpg",
+      "x": 50,
+      "y": 24,
+      "zoom": 1,
+      "credito": "Themisterpaps, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "16 metros",
+      "161 metros",
+      "31 metros",
+      "61 metros"
+     ],
+     "certa": 3,
+     "dica": "É mais ou menos um prédio de 20 andares.",
+     "sabias": "Tem 61 metros."
+    },
+    {
+     "id": "catedral-5",
+     "tipo": "facto",
+     "pergunta": "De quem é a estátua no meio da praça?",
+     "imagem": {
+      "ficheiro": "q_catedral_praca.jpg",
+      "x": 50,
+      "y": 75,
+      "zoom": 1,
+      "credito": "Salazar Sérgio, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Eduardo Mondlane",
+      "Samora Machel",
+      "Ngungunhane",
+      "Vasco da Gama"
+     ],
+     "certa": 1,
+     "dica": "Foi o primeiro Presidente do país.",
+     "sabias": "Samora Machel foi Presidente de 1975 a 1986."
+    },
+    {
+     "id": "catedral-6",
+     "tipo": "facto",
+     "pergunta": "Em que praça fica a Catedral?",
+     "imagem": {
+      "ficheiro": "q_catedral_dentro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Claus Wonnemann, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Praça dos Heróis",
+      "Praça dos Trabalhadores",
+      "Praça da Independência",
+      "Praça 25 de Junho"
+     ],
+     "certa": 2,
+     "dica": "O nome lembra o dia 25 de Junho de 1975.",
+     "sabias": "O edifício do Município fica na mesma praça."
+    }
+   ]
+  },
+  {
+   "id": "estacao",
+   "nome": "Estação dos Caminhos de Ferro",
+   "etapa": "mocambique",
+   "zona": "Maputo",
+   "onde": "Maputo Cidade",
+   "ordem": 3,
+   "lat": -25.972,
+   "lon": 32.566,
+   "imagem": "v_estacao.jpg",
+   "credito": "Dumplestilskin, domínio público",
+   "factos": [
+    {
+     "destaque": "1916",
+     "texto": "Foi inaugurada neste ano."
+    },
+    {
+     "destaque": "CFM",
+     "texto": "Quer dizer Caminhos de Ferro de Moçambique."
+    },
+    {
+     "destaque": "Cúpula",
+     "texto": "A grande cúpula vê-se de longe, na Praça dos Trabalhadores."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "estacao-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_estacao.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Petr Berka, domínio público"
+     },
+     "opcoes": [
+      "Casa de Ferro",
+      "Fortaleza de Maputo",
+      "Catedral de Maputo",
+      "Estação dos Caminhos de Ferro"
+     ],
+     "certa": 3,
+     "dica": "É por aqui que se apanha o comboio.",
+     "sabias": "A grande cúpula vê-se de longe.",
+     "imagemCerta": {
+      "ficheiro": "v_estacao.jpg",
+      "credito": "Dumplestilskin, domínio público"
+     }
+    },
+    {
+     "id": "estacao-2",
+     "tipo": "compara",
+     "pergunta": "Qual é a mais antiga?",
+     "imagens": [
+      {
+       "ficheiro": "v_ferro.jpg",
+       "x": 62,
+       "y": 45,
+       "zoom": 1,
+       "credito": "Ajamophotography, CC BY-SA 4.0",
+       "nome": "Casa de Ferro"
+      },
+      {
+       "ficheiro": "v_estacao.jpg",
+       "x": 62,
+       "y": 40,
+       "zoom": 1,
+       "credito": "Dumplestilskin, domínio público",
+       "nome": "Estação dos Caminhos de Ferro"
+      }
+     ],
+     "certa": 0,
+     "dica": "Uma é do século XIX, a outra é do século XX.",
+     "sabias": "A Casa de Ferro é de 1892 e a Estação é de 1916."
+    },
+    {
+     "id": "estacao-3",
+     "tipo": "facto",
+     "pergunta": "Em que ano foi inaugurada a Estação?",
+     "imagem": {
+      "ficheiro": "q_estacao_1920.jpg",
+      "x": 50,
+      "y": 60,
+      "zoom": 1,
+      "credito": "postal de cerca de 1920, domínio público"
+     },
+     "opcoes": [
+      "1816",
+      "1916",
+      "1946",
+      "1986"
+     ],
+     "certa": 1,
+     "dica": "Este postal é de cerca de 1920.",
+     "sabias": "Passou dos cem anos e ainda funciona."
+    },
+    {
+     "id": "estacao-4",
+     "tipo": "facto",
+     "pergunta": "O que quer dizer CFM?",
+     "imagem": {
+      "ficheiro": "q_estacao_cais.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Claus Wonnemann, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Companhia de Fretes do Mar",
+      "Caminhos de Ferro de Moçambique",
+      "Centro de Formação de Maputo",
+      "Correios e Fretes de Moçambique"
+     ],
+     "certa": 1,
+     "dica": "Olha para os carris.",
+     "sabias": "São os comboios e os principais portos do país."
+    },
+    {
+     "id": "estacao-5",
+     "tipo": "facto",
+     "pergunta": "O que fazia andar esta locomotiva?",
+     "imagem": {
+      "ficheiro": "q_estacao_vapor.jpg",
+      "x": 62,
+      "y": 60,
+      "zoom": 1,
+      "credito": "Claus Wonnemann, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "O vento",
+      "A electricidade",
+      "O vapor",
+      "O gasóleo"
+     ],
+     "certa": 2,
+     "dica": "Aquecia-se água numa caldeira.",
+     "sabias": "O fogo aquecia a água e a força do vapor empurrava as rodas."
+    },
+    {
+     "id": "estacao-6",
+     "tipo": "facto",
+     "pergunta": "Que praça se vê à saída da Estação?",
+     "imagem": {
+      "ficheiro": "q_estacao_praca.jpg",
+      "x": 50,
+      "y": 60,
+      "zoom": 1,
+      "credito": "Claus Wonnemann, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Praça da Independência",
+      "Praça dos Trabalhadores",
+      "Praça 25 de Junho",
+      "Praça dos Heróis"
+     ],
+     "certa": 1,
+     "dica": "O nome é de quem trabalha.",
+     "sabias": "Muitos chapas e autocarros partem daqui."
+    }
+   ]
+  },
+  {
+   "id": "casa_ferro",
+   "nome": "Casa de Ferro",
+   "etapa": "mocambique",
+   "zona": "Maputo",
+   "onde": "Maputo Cidade",
+   "ordem": 4,
+   "lat": -25.97,
+   "lon": 32.573,
+   "imagem": "v_ferro.jpg",
+   "credito": "Ajamophotography, CC BY-SA 4.0",
+   "factos": [
+    {
+     "destaque": "1892",
+     "texto": "Foi montada em Maputo neste ano."
+    },
+    {
+     "destaque": "Bélgica",
+     "texto": "Foi fabricada lá e veio em peças, para se montar cá."
+    },
+    {
+     "destaque": "Calor",
+     "texto": "Era para o governador morar, mas ele não quis. No Verão é muito quente."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "casa_ferro-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_casa_ferro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Ajamophotography, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Casa de Ferro",
+      "Catedral de Maputo",
+      "Fortaleza de Maputo",
+      "Estação dos Caminhos de Ferro"
+     ],
+     "certa": 0,
+     "dica": "As paredes são chapas.",
+     "sabias": "As chapas estão presas com parafusos, peça a peça.",
+     "imagemCerta": {
+      "ficheiro": "v_ferro.jpg",
+      "credito": "Ajamophotography, CC BY-SA 4.0"
+     }
+    },
+    {
+     "id": "casa_ferro-2",
+     "tipo": "escolhe",
+     "pergunta": "Qual destas é feita de ferro?",
+     "imagens": [
+      {
+       "ficheiro": "v_catedral.jpg",
+       "x": 50,
+       "y": 24,
+       "zoom": 1,
+       "credito": "Themisterpaps, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "v_fortaleza.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_estacao.jpg",
+       "x": 62,
+       "y": 40,
+       "zoom": 1,
+       "credito": "Dumplestilskin, domínio público"
+      },
+      {
+       "ficheiro": "q_ferro_lado.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Kateregga1, CC BY-SA 4.0"
+      }
+     ],
+     "certa": 3,
+     "dica": "Não tem pedra nem tijolo à vista.",
+     "sabias": "Paredes, varandas e telhado: tudo é de metal."
+    },
+    {
+     "id": "casa_ferro-3",
+     "tipo": "facto",
+     "pergunta": "Em que país foi fabricada?",
+     "imagem": {
+      "ficheiro": "q_ferro_lado.jpg",
+      "x": 50,
+      "y": 45,
+      "zoom": 1,
+      "credito": "Kateregga1, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Bélgica",
+      "França",
+      "Brasil",
+      "China"
+     ],
+     "certa": 0,
+     "dica": "É um país pequeno da Europa.",
+     "sabias": "Veio de barco, em peças, para se montar cá."
+    },
+    {
+     "id": "casa_ferro-4",
+     "tipo": "facto",
+     "pergunta": "Em que ano foi montada em Maputo?",
+     "imagem": {
+      "ficheiro": "q_ferro_varanda.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Alexander Leisser, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "1792",
+      "1892",
+      "1932",
+      "1992"
+     ],
+     "certa": 1,
+     "dica": "Foi no fim do século XIX.",
+     "sabias": "Nessa altura a cidade chamava-se Lourenço Marques."
+    },
+    {
+     "id": "casa_ferro-5",
+     "tipo": "facto",
+     "pergunta": "Para quem foi feita a casa?",
+     "imagem": {
+      "ficheiro": "q_ferro_placa.jpg",
+      "x": 50,
+      "y": 72,
+      "zoom": 1,
+      "credito": "Kateregga1, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Para um hospital",
+      "Para guardar comboios",
+      "Para um mercado",
+      "Para o governador morar"
+     ],
+     "certa": 3,
+     "dica": "Era alguém que mandava na província.",
+     "sabias": "O governador não quis: com o sol, o metal aquecia muito."
+    },
+    {
+     "id": "casa_ferro-6",
+     "tipo": "facto",
+     "pergunta": "Que jardim fica mesmo ao lado?",
+     "imagem": {
+      "ficheiro": "q_ferro_jardim.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Claus Wonnemann, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Jardim dos Professores",
+      "Jardim Tunduru",
+      "Parque dos Continuadores",
+      "Jardim dos Namorados"
+     ],
+     "certa": 1,
+     "dica": "O portão branco é a entrada.",
+     "sabias": "É o jardim botânico da cidade."
+    }
+   ]
+  },
+  {
+   "id": "fortaleza",
+   "nome": "Fortaleza de Maputo",
+   "etapa": "mocambique",
+   "zona": "Maputo",
+   "onde": "Maputo Cidade",
+   "ordem": 5,
+   "lat": -25.975,
+   "lon": 32.571,
+   "imagem": "v_fortaleza.jpg",
+   "credito": "Emilio e JotaCartas, CC BY-SA 2.0",
+   "factos": [
+    {
+     "destaque": "Museu",
+     "texto": "A Fortaleza guarda hoje peças da história do país."
+    },
+    {
+     "destaque": "1985",
+     "texto": "Neste ano chegou dos Açores a urna de Ngungunhane."
+    },
+    {
+     "destaque": "Gaza",
+     "texto": "Ngungunhane foi o último imperador do Estado de Gaza."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "fortaleza-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_fortaleza.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "Estação dos Caminhos de Ferro",
+      "Casa de Ferro",
+      "Fortaleza de Maputo",
+      "Catedral de Maputo"
+     ],
+     "certa": 2,
+     "dica": "Servia para defender a baía.",
+     "sabias": "As muralhas são de pedra avermelhada.",
+     "imagemCerta": {
+      "ficheiro": "v_fortaleza.jpg",
+      "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+     }
+    },
+    {
+     "id": "fortaleza-2",
+     "tipo": "escolhe",
+     "pergunta": "Qual destas é a Fortaleza de Maputo?",
+     "imagens": [
+      {
+       "ficheiro": "v_ibo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Rosino, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "mz_ilha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Rosino, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_fortaleza.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "q_estacao_vapor.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Claus Wonnemann, CC BY-SA 4.0"
+      }
+     ],
+     "certa": 2,
+     "dica": "Procura a pedra vermelha.",
+     "sabias": "A primeira é a do Ibo, em Cabo Delgado."
+    },
+    {
+     "id": "fortaleza-3",
+     "tipo": "facto",
+     "pergunta": "Quem foi Ngungunhane?",
+     "imagem": {
+      "ficheiro": "q_ngungunhane.jpg",
+      "x": 50,
+      "y": 12,
+      "zoom": 1,
+      "credito": "domínio público"
+     },
+     "opcoes": [
+      "O primeiro Presidente do país",
+      "Um rei da Zâmbia",
+      "O último imperador de Gaza",
+      "Um navegador português"
+     ],
+     "certa": 2,
+     "dica": "Mandava num grande Estado do Sul.",
+     "sabias": "Morreu nos Açores, em 1906."
+    },
+    {
+     "id": "fortaleza-4",
+     "tipo": "facto",
+     "pergunta": "Em que ano chegou a urna de Ngungunhane?",
+     "imagem": {
+      "ficheiro": "v_fortaleza.jpg",
+      "x": 60,
+      "y": 60,
+      "zoom": 1,
+      "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "1895",
+      "1945",
+      "1985",
+      "2005"
+     ],
+     "certa": 2,
+     "dica": "Foi dez anos depois da Independência.",
+     "sabias": "Veio dos Açores e está guardada na Fortaleza."
+    },
+    {
+     "id": "fortaleza-5",
+     "tipo": "facto",
+     "pergunta": "Que peças estão no pátio?",
+     "imagem": {
+      "ficheiro": "q_fortaleza_canhoes.jpg",
+      "x": 50,
+      "y": 80,
+      "zoom": 1,
+      "credito": "Vanninis, CC BY-SA 3.0"
+     },
+     "opcoes": [
+      "Âncoras",
+      "Canhões",
+      "Carris",
+      "Tambores"
+     ],
+     "certa": 1,
+     "dica": "Disparavam contra os navios inimigos.",
+     "sabias": "Uma fortaleza junto ao mar defendia o porto."
+    },
+    {
+     "id": "fortaleza-6",
+     "tipo": "facto",
+     "pergunta": "Para onde foi levado Ngungunhane, preso?",
+     "imagem": {
+      "ficheiro": "q_ngungunhane.jpg",
+      "x": 50,
+      "y": 30,
+      "zoom": 1.6,
+      "credito": "domínio público"
+     },
+     "opcoes": [
+      "Angola",
+      "Brasil",
+      "Índia",
+      "Açores"
+     ],
+     "certa": 3,
+     "dica": "São ilhas portuguesas no Atlântico.",
+     "sabias": "Foi preso em Chaimite, em Dezembro de 1895."
+    }
+   ]
+  },
+  {
+   "id": "ponta_ouro",
+   "nome": "Ponta do Ouro",
+   "etapa": "mocambique",
+   "zona": "Sul",
+   "onde": "Maputo Província",
+   "ordem": 6,
+   "lat": -26.84,
+   "lon": 32.88,
+   "imagem": "v_ouro.jpg",
+   "credito": "Hein Waschefort, CC BY-SA 3.0",
+   "factos": [
+    {
+     "destaque": "Sul",
+     "texto": "É a ponta mais a sul do país, junto à África do Sul."
+    },
+    {
+     "destaque": "2009",
+     "texto": "A reserva marinha foi criada neste ano."
+    },
+    {
+     "destaque": "Tartarugas",
+     "texto": "Duas espécies põem ovos na praia, entre Outubro e Fevereiro."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "ponta_ouro-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_ponta_ouro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Wisneyykarin, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Chá do Gurúè",
+      "Casa de Ferro",
+      "Ponta do Ouro",
+      "Chimanimani"
+     ],
+     "certa": 2,
+     "dica": "Fica na província de Maputo.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_ouro.jpg",
+      "credito": "Hein Waschefort, CC BY-SA 3.0"
+     }
+    },
+    {
+     "id": "ponta_ouro-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Ponta do Ouro.",
+     "imagens": [
+      {
+       "ficheiro": "v_gurue.jpg",
+       "x": 74,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Paulo Oliveira, domínio público"
+      },
+      {
+       "ficheiro": "v_ouro.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Hein Waschefort, CC BY-SA 3.0"
+      },
+      {
+       "ficheiro": "mz_ilha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Rosino, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_tofo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Erik Cleves Kristensen, CC BY 2.0"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica na província de Maputo.",
+     "sabias": null
+    },
+    {
+     "id": "ponta_ouro-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica a Ponta do Ouro?",
+     "imagem": {
+      "ficheiro": "v_ouro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Hein Waschefort, CC BY-SA 3.0"
+     },
+     "certa": "Maputo",
+     "dica": "No mapa, está na zona Sul.",
+     "sabias": "Fica na província de Maputo."
+    },
+    {
+     "id": "ponta_ouro-4",
+     "tipo": "facto",
+     "pergunta": "Que país fica logo a seguir à Ponta do Ouro?",
+     "imagem": {
+      "ficheiro": "v_ouro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Hein Waschefort, CC BY-SA 3.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "África do Sul",
+      "Tanzânia",
+      "Zâmbia",
+      "Malawi"
+     ],
+     "certa": 0,
+     "dica": "O nome do país diz para que lado fica.",
+     "sabias": "Do lado de lá fica a província de KwaZulu-Natal."
+    },
+    {
+     "id": "ponta_ouro-5",
+     "tipo": "facto",
+     "pergunta": "Que animais põem ovos nesta praia?",
+     "imagem": {
+      "ficheiro": "v_ouro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Hein Waschefort, CC BY-SA 3.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Tartarugas marinhas",
+      "Crocodilos",
+      "Avestruzes",
+      "Pinguins"
+     ],
+     "certa": 0,
+     "dica": "Têm carapaça.",
+     "sabias": "São duas espécies e põem os ovos entre Outubro e Fevereiro."
+    },
+    {
+     "id": "ponta_ouro-6",
+     "tipo": "facto",
+     "pergunta": "Em que ano foi criada a reserva marinha?",
+     "imagem": {
+      "ficheiro": "v_ouro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Hein Waschefort, CC BY-SA 3.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1909",
+      "1959",
+      "1999",
+      "2009"
+     ],
+     "certa": 3,
+     "dica": "Foi no ano antes do Mundial de Futebol na África do Sul.",
+     "sabias": "A reserva é de 2009 e protege também os golfinhos e os recifes."
+    }
+   ]
+  },
+  {
+   "id": "bilene",
+   "nome": "Praia do Bilene",
+   "etapa": "mocambique",
+   "zona": "Sul",
+   "onde": "Gaza",
+   "ordem": 7,
+   "lat": -25.28,
+   "lon": 33.25,
+   "imagem": "v_bilene.jpg",
+   "credito": "Meraj Chhaya, CC BY 2.0",
+   "factos": [
+    {
+     "destaque": "Lagoa",
+     "texto": "A água calma é de uma lagoa. O mar está do outro lado das dunas."
+    },
+    {
+     "destaque": "Salgada",
+     "texto": "A água da lagoa é salgada."
+    },
+    {
+     "destaque": "Uembje",
+     "texto": "É o nome da lagoa."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "bilene-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_bilene.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Meraj Chhaya, CC BY 2.0"
+     },
+     "opcoes": [
+      "Fortaleza de Maputo",
+      "Casa de Ferro",
+      "Praia do Bilene",
+      "Chimanimani"
+     ],
+     "certa": 2,
+     "dica": "Fica em Gaza.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_bilene.jpg",
+      "credito": "Meraj Chhaya, CC BY 2.0"
+     }
+    },
+    {
+     "id": "bilene-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Praia do Bilene.",
+     "imagens": [
+      {
+       "ficheiro": "v_gorongosa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Judy Gallagher, CC BY 2.0"
+      },
+      {
+       "ficheiro": "mz_beira.jpg",
+       "x": 34,
+       "y": 45,
+       "zoom": 1,
+       "credito": "mozmamavicki, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_bazaruto.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Tom Corser, CC BY-SA 3.0"
+      },
+      {
+       "ficheiro": "v_bilene.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Meraj Chhaya, CC BY 2.0"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica em Gaza.",
+     "sabias": null
+    },
+    {
+     "id": "bilene-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica a Praia do Bilene?",
+     "imagem": {
+      "ficheiro": "v_bilene.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Meraj Chhaya, CC BY 2.0"
+     },
+     "certa": "Gaza",
+     "dica": "No mapa, está na zona Sul.",
+     "sabias": "Fica em Gaza."
+    },
+    {
+     "id": "bilene-4",
+     "tipo": "facto",
+     "pergunta": "A praia do Bilene fica à beira de quê?",
+     "imagem": {
+      "ficheiro": "v_bilene.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Meraj Chhaya, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "De uma lagoa",
+      "De um rio",
+      "De uma barragem",
+      "De um pântano"
+     ],
+     "certa": 0,
+     "dica": "A água é calma, quase sem ondas.",
+     "sabias": "O mar está do outro lado das dunas."
+    },
+    {
+     "id": "bilene-5",
+     "tipo": "facto",
+     "pergunta": "Como é a água da lagoa?",
+     "imagem": {
+      "ficheiro": "v_bilene.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Meraj Chhaya, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Doce",
+      "Gasosa",
+      "Salgada",
+      "Gelada"
+     ],
+     "certa": 2,
+     "dica": "É como a do mar.",
+     "sabias": "É salgada, mesmo sem as ondas do mar."
+    },
+    {
+     "id": "bilene-6",
+     "tipo": "facto",
+     "pergunta": "Como se chama a lagoa?",
+     "imagem": {
+      "ficheiro": "v_bilene.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Meraj Chhaya, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Uembje",
+      "Chilwa",
+      "Niassa",
+      "Amaramba"
+     ],
+     "certa": 0,
+     "dica": "Começa por U.",
+     "sabias": "Fica na província de Gaza, separada do mar pelas dunas."
+    }
+   ]
+  },
+  {
+   "id": "tofo",
+   "nome": "Praia do Tofo",
+   "etapa": "mocambique",
+   "zona": "Sul",
+   "onde": "Inhambane",
+   "ordem": 8,
+   "lat": -23.85,
+   "lon": 35.55,
+   "imagem": "v_tofo.jpg",
+   "credito": "Erik Cleves Kristensen, CC BY 2.0",
+   "factos": [
+    {
+     "destaque": "12 m",
+     "texto": "É o tamanho a que chega o tubarão-baleia, que passa por aqui."
+    },
+    {
+     "destaque": "Plâncton",
+     "texto": "É o que ele come. Não ataca pessoas."
+    },
+    {
+     "destaque": "Peixe",
+     "texto": "É o maior peixe do mundo. A baleia é maior, mas é mamífero."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "tofo-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_tofo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Cornelius Kibelka, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "Parque da Gorongosa",
+      "Catedral de Maputo",
+      "Chá do Gurúè",
+      "Praia do Tofo"
+     ],
+     "certa": 3,
+     "dica": "Fica em Inhambane.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_tofo.jpg",
+      "credito": "Erik Cleves Kristensen, CC BY 2.0"
+     }
+    },
+    {
+     "id": "tofo-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Praia do Tofo.",
+     "imagens": [
+      {
+       "ficheiro": "v_tofo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Erik Cleves Kristensen, CC BY 2.0"
+      },
+      {
+       "ficheiro": "v_fortaleza.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_estacao.jpg",
+       "x": 62,
+       "y": 40,
+       "zoom": 1,
+       "credito": "Dumplestilskin, domínio público"
+      },
+      {
+       "ficheiro": "v_gorongosa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Judy Gallagher, CC BY 2.0"
+      }
+     ],
+     "certa": 0,
+     "dica": "Fica em Inhambane.",
+     "sabias": null
+    },
+    {
+     "id": "tofo-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica a Praia do Tofo?",
+     "imagem": {
+      "ficheiro": "v_tofo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Erik Cleves Kristensen, CC BY 2.0"
+     },
+     "certa": "Inhambane",
+     "dica": "No mapa, está na zona Sul.",
+     "sabias": "Fica em Inhambane."
+    },
+    {
+     "id": "tofo-4",
+     "tipo": "facto",
+     "pergunta": "Qual é o maior peixe do mundo?",
+     "imagem": {
+      "ficheiro": "v_tofo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Erik Cleves Kristensen, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Garoupa",
+      "Raia",
+      "Baleia-azul",
+      "Tubarão-baleia"
+     ],
+     "certa": 3,
+     "dica": "Cuidado: a baleia não é peixe.",
+     "sabias": "Chega aos 12 metros e passa por aqui."
+    },
+    {
+     "id": "tofo-5",
+     "tipo": "facto",
+     "pergunta": "O que come o tubarão-baleia?",
+     "imagem": {
+      "ficheiro": "v_tofo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Erik Cleves Kristensen, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Focas",
+      "Tartarugas",
+      "Outros tubarões",
+      "Plâncton"
+     ],
+     "certa": 3,
+     "dica": "São seres muito pequenos.",
+     "sabias": "São seres tão pequenos que mal se vêem. Ele não ataca pessoas."
+    },
+    {
+     "id": "tofo-6",
+     "tipo": "facto",
+     "pergunta": "A baleia é um peixe?",
+     "imagem": {
+      "ficheiro": "v_tofo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Erik Cleves Kristensen, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Não, é um réptil",
+      "Sim, mas só as pequenas",
+      "Sim, o maior",
+      "Não, é um mamífero"
+     ],
+     "certa": 3,
+     "dica": "Ela respira ar e dá leite às crias.",
+     "sabias": "Por isso o maior peixe é o tubarão-baleia."
+    }
+   ]
+  },
+  {
+   "id": "bazaruto",
+   "nome": "Bazaruto",
+   "etapa": "mocambique",
+   "zona": "Sul",
+   "onde": "Inhambane",
+   "ordem": 9,
+   "lat": -21.65,
+   "lon": 35.45,
+   "imagem": "v_bazaruto.jpg",
+   "credito": "Tom Corser, CC BY-SA 3.0",
+   "factos": [
+    {
+     "destaque": "1971",
+     "texto": "É parque nacional desde este ano. Foi o primeiro parque marinho do país."
+    },
+    {
+     "destaque": "5 ilhas",
+     "texto": "Bazaruto, Benguerra, Magaruque, Santa Carolina e Bangué."
+    },
+    {
+     "destaque": "Dugongo",
+     "texto": "Vive aqui. É um mamífero raro, que come ervas do fundo do mar."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "bazaruto-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_bazaruto.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Tom Corser, CC BY-SA 3.0"
+     },
+     "opcoes": [
+      "Praia do Bilene",
+      "Estação dos Caminhos de Ferro",
+      "Bazaruto",
+      "Chimanimani"
+     ],
+     "certa": 2,
+     "dica": "Fica em Inhambane.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_bazaruto.jpg",
+      "credito": "Tom Corser, CC BY-SA 3.0"
+     }
+    },
+    {
+     "id": "bazaruto-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Bazaruto.",
+     "imagens": [
+      {
+       "ficheiro": "v_ferro.jpg",
+       "x": 62,
+       "y": 45,
+       "zoom": 1,
+       "credito": "Ajamophotography, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "v_bazaruto.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Tom Corser, CC BY-SA 3.0"
+      },
+      {
+       "ficheiro": "v_pemba.jpg",
+       "x": 66,
+       "y": 45,
+       "zoom": 1,
+       "credito": "Ton Rulkens, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_tofo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Erik Cleves Kristensen, CC BY 2.0"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica em Inhambane.",
+     "sabias": null
+    },
+    {
+     "id": "bazaruto-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica Bazaruto?",
+     "imagem": {
+      "ficheiro": "v_bazaruto.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Tom Corser, CC BY-SA 3.0"
+     },
+     "certa": "Inhambane",
+     "dica": "No mapa, está na zona Sul.",
+     "sabias": "Fica em Inhambane."
+    },
+    {
+     "id": "bazaruto-4",
+     "tipo": "facto",
+     "pergunta": "Quantas ilhas tem o parque?",
+     "imagem": {
+      "ficheiro": "v_bazaruto.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Tom Corser, CC BY-SA 3.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "2",
+      "5",
+      "12",
+      "32"
+     ],
+     "certa": 1,
+     "dica": "Contam-se pelos dedos de uma mão.",
+     "sabias": "São Bazaruto, Benguerra, Magaruque, Santa Carolina e Bangué."
+    },
+    {
+     "id": "bazaruto-5",
+     "tipo": "facto",
+     "pergunta": "O que é um dugongo?",
+     "imagem": {
+      "ficheiro": "v_bazaruto.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Tom Corser, CC BY-SA 3.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Um peixe",
+      "Uma tartaruga",
+      "Um mamífero do mar",
+      "Uma ave"
+     ],
+     "certa": 2,
+     "dica": "Respira ar, como nós.",
+     "sabias": "Come ervas do fundo do mar e é muito raro."
+    },
+    {
+     "id": "bazaruto-6",
+     "tipo": "facto",
+     "pergunta": "Desde que ano é parque nacional?",
+     "imagem": {
+      "ficheiro": "v_bazaruto.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Tom Corser, CC BY-SA 3.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1901",
+      "1941",
+      "1971",
+      "2001"
+     ],
+     "certa": 2,
+     "dica": "Foi quatro anos antes da Independência.",
+     "sabias": "Foi o primeiro parque marinho do país."
+    }
+   ]
+  },
+  {
+   "id": "macuti",
+   "nome": "Farol do Macúti",
+   "etapa": "mocambique",
+   "zona": "Centro",
+   "onde": "Sofala",
+   "ordem": 10,
+   "lat": -19.85,
+   "lon": 34.9,
+   "imagem": "mz_beira.jpg",
+   "credito": "mozmamavicki, CC BY-SA 2.0",
+   "factos": [
+    {
+     "destaque": "1904",
+     "texto": "O farol está aqui desde este ano."
+    },
+    {
+     "destaque": "Navio",
+     "texto": "Em frente está encalhado um rebocador, também chamado Macúti."
+    },
+    {
+     "destaque": "2019",
+     "texto": "Em Março, o ciclone Idai atingiu a Beira."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "macuti-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_macuti.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "mozmamavicki, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "Ilha de Moçambique",
+      "Farol do Macúti",
+      "Ilha do Ibo",
+      "Bazaruto"
+     ],
+     "certa": 1,
+     "dica": "Fica em Sofala.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "mz_beira.jpg",
+      "credito": "mozmamavicki, CC BY-SA 2.0"
+     }
+    },
+    {
+     "id": "macuti-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Farol do Macúti.",
+     "imagens": [
+      {
+       "ficheiro": "v_tofo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Erik Cleves Kristensen, CC BY 2.0"
+      },
+      {
+       "ficheiro": "mz_beira.jpg",
+       "x": 34,
+       "y": 45,
+       "zoom": 1,
+       "credito": "mozmamavicki, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_meponda.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Sting Driver, domínio público"
+      },
+      {
+       "ficheiro": "v_bazaruto.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Tom Corser, CC BY-SA 3.0"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica em Sofala.",
+     "sabias": null
+    },
+    {
+     "id": "macuti-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica o Farol do Macúti?",
+     "imagem": {
+      "ficheiro": "mz_beira.jpg",
+      "x": 34,
+      "y": 45,
+      "zoom": 1,
+      "credito": "mozmamavicki, CC BY-SA 2.0"
+     },
+     "certa": "Sofala",
+     "dica": "No mapa, está na zona Centro.",
+     "sabias": "Fica em Sofala."
+    },
+    {
+     "id": "macuti-4",
+     "tipo": "facto",
+     "pergunta": "Que ciclone atingiu a Beira em 2019?",
+     "imagem": {
+      "ficheiro": "mz_beira.jpg",
+      "x": 34,
+      "y": 45,
+      "zoom": 1,
+      "credito": "mozmamavicki, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Freddy",
+      "Idai",
+      "Kenneth",
+      "Gombe"
+     ],
+     "certa": 1,
+     "dica": "Tem quatro letras.",
+     "sabias": "Foi em Março de 2019."
+    },
+    {
+     "id": "macuti-5",
+     "tipo": "facto",
+     "pergunta": "Em que ano foi construído o farol?",
+     "imagem": {
+      "ficheiro": "mz_beira.jpg",
+      "x": 34,
+      "y": 45,
+      "zoom": 1,
+      "credito": "mozmamavicki, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1804",
+      "1904",
+      "1954",
+      "2004"
+     ],
+     "certa": 1,
+     "dica": "Foi no começo do século XX.",
+     "sabias": "Continua no mesmo sítio, à beira da praia."
+    },
+    {
+     "id": "macuti-6",
+     "tipo": "facto",
+     "pergunta": "O que está encalhado em frente ao farol?",
+     "imagem": {
+      "ficheiro": "q_macuti_navio.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "mozmamavicki, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "Um avião",
+      "Um navio",
+      "Um comboio",
+      "Uma baleia"
+     ],
+     "certa": 1,
+     "dica": "Tem o mesmo nome do farol.",
+     "sabias": "É um rebocador e também se chama Macúti."
+    }
+   ]
+  },
+  {
+   "id": "chimanimani",
+   "nome": "Chimanimani",
+   "etapa": "mocambique",
+   "zona": "Centro",
+   "onde": "Manica",
+   "ordem": 11,
+   "lat": -19.8,
+   "lon": 33.1,
+   "imagem": "v_chimanimani.jpg",
+   "credito": "Ton Rulkens, CC BY-SA 2.0",
+   "factos": [
+    {
+     "destaque": "2 436 m",
+     "texto": "É a altura do Monte Binga, o mais alto do país."
+    },
+    {
+     "destaque": "Zimbabwe",
+     "texto": "As montanhas ficam na fronteira com este país."
+    },
+    {
+     "destaque": "Quartzito",
+     "texto": "É a rocha clara e dura destas montanhas."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "chimanimani-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_chimanimani.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "Ilha do Ibo",
+      "Chimanimani",
+      "Parque da Gorongosa",
+      "Meponda"
+     ],
+     "certa": 1,
+     "dica": "Fica em Manica.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_chimanimani.jpg",
+      "credito": "Ton Rulkens, CC BY-SA 2.0"
+     }
+    },
+    {
+     "id": "chimanimani-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Chimanimani.",
+     "imagens": [
+      {
+       "ficheiro": "v_chimanimani.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Ton Rulkens, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "mz_ilha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Rosino, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_gurue.jpg",
+       "x": 74,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Paulo Oliveira, domínio público"
+      },
+      {
+       "ficheiro": "v_ibo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Rosino, CC BY-SA 2.0"
+      }
+     ],
+     "certa": 0,
+     "dica": "Fica em Manica.",
+     "sabias": null
+    },
+    {
+     "id": "chimanimani-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica Chimanimani?",
+     "imagem": {
+      "ficheiro": "v_chimanimani.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0"
+     },
+     "certa": "Manica",
+     "dica": "No mapa, está na zona Centro.",
+     "sabias": "Fica em Manica."
+    },
+    {
+     "id": "chimanimani-4",
+     "tipo": "facto",
+     "pergunta": "Qual é o monte mais alto de Moçambique?",
+     "imagem": {
+      "ficheiro": "v_chimanimani.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Monte Namuli",
+      "Monte Binga",
+      "Monte Tumbine",
+      "Serra da Gorongosa"
+     ],
+     "certa": 1,
+     "dica": "Começa por B.",
+     "sabias": "Fica mesmo na fronteira, em Manica."
+    },
+    {
+     "id": "chimanimani-5",
+     "tipo": "facto",
+     "pergunta": "Com que país faz fronteira Chimanimani?",
+     "imagem": {
+      "ficheiro": "v_chimanimani.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Eswatini",
+      "Malawi",
+      "Tanzânia",
+      "Zimbabwe"
+     ],
+     "certa": 3,
+     "dica": "A capital é Harare.",
+     "sabias": "As montanhas passam de um país para o outro."
+    },
+    {
+     "id": "chimanimani-6",
+     "tipo": "facto",
+     "pergunta": "Que altura tem o Monte Binga?",
+     "imagem": {
+      "ficheiro": "v_chimanimani.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "5 895 metros",
+      "436 metros",
+      "2 436 metros",
+      "1 036 metros"
+     ],
+     "certa": 2,
+     "dica": "Passa dos dois mil, mas não chega aos três mil.",
+     "sabias": "O Namuli, na Zambézia, tem só menos 17 metros."
+    }
+   ]
+  },
+  {
+   "id": "gorongosa",
+   "nome": "Parque da Gorongosa",
+   "etapa": "mocambique",
+   "zona": "Centro",
+   "onde": "Sofala",
+   "ordem": 12,
+   "lat": -18.77,
+   "lon": 34.5,
+   "imagem": "v_gorongosa.jpg",
+   "credito": "Judy Gallagher, CC BY 2.0",
+   "factos": [
+    {
+     "destaque": "1960",
+     "texto": "É parque nacional desde este ano."
+    },
+    {
+     "destaque": "Rift",
+     "texto": "Fica na ponta sul do Grande Vale do Rift, que atravessa África."
+    },
+    {
+     "destaque": "110 mil",
+     "texto": "São os grandes mamíferos contados. A guerra tinha acabado com quase todos."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "gorongosa-1",
+     "tipo": "facto",
+     "pergunta": "Que animal é este?",
+     "imagem": {
+      "ficheiro": "p_gorongosa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Judy Gallagher, CC BY 2.0"
+     },
+     "opcoes": [
+      "Zebra",
+      "Girafa",
+      "Antílope",
+      "Búfalo"
+     ],
+     "certa": 2,
+     "dica": "É da família da impala e do cudu.",
+     "sabias": "Chama-se inhacoso. Em 2022 contaram-se mais de 63 mil na Gorongosa."
+    },
+    {
+     "id": "gorongosa-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Parque da Gorongosa.",
+     "imagens": [
+      {
+       "ficheiro": "v_cahora.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Martha Evans, domínio público"
+      },
+      {
+       "ficheiro": "v_chimanimani.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Ton Rulkens, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_gorongosa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Judy Gallagher, CC BY 2.0"
+      },
+      {
+       "ficheiro": "v_ferro.jpg",
+       "x": 62,
+       "y": 45,
+       "zoom": 1,
+       "credito": "Ajamophotography, CC BY-SA 4.0"
+      }
+     ],
+     "certa": 2,
+     "dica": "Fica em Sofala.",
+     "sabias": null
+    },
+    {
+     "id": "gorongosa-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica a Gorongosa?",
+     "imagem": {
+      "ficheiro": "v_gorongosa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Judy Gallagher, CC BY 2.0"
+     },
+     "certa": "Sofala",
+     "dica": "No mapa, está na zona Centro.",
+     "sabias": "Fica em Sofala."
+    },
+    {
+     "id": "gorongosa-4",
+     "tipo": "facto",
+     "pergunta": "Em que ano a Gorongosa passou a parque nacional?",
+     "imagem": {
+      "ficheiro": "v_gorongosa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Judy Gallagher, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1860",
+      "1960",
+      "1992",
+      "2010"
+     ],
+     "certa": 1,
+     "dica": "Foi quinze anos antes da Independência.",
+     "sabias": "Já antes era uma reserva de caça."
+    },
+    {
+     "id": "gorongosa-5",
+     "tipo": "facto",
+     "pergunta": "Em que vale fica o parque?",
+     "imagem": {
+      "ficheiro": "v_gorongosa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Judy Gallagher, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Vale do Nilo",
+      "Vale do Congo",
+      "Vale do Limpopo",
+      "Grande Vale do Rift"
+     ],
+     "certa": 3,
+     "dica": "É uma palavra de quatro letras.",
+     "sabias": "O vale atravessa África, e o parque fica na ponta sul."
+    },
+    {
+     "id": "gorongosa-6",
+     "tipo": "facto",
+     "pergunta": "Porque é que quase todos os animais tinham desaparecido?",
+     "imagem": {
+      "ficheiro": "v_gorongosa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Judy Gallagher, CC BY 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Por causa da neve",
+      "Por causa da guerra",
+      "Por causa de um vulcão",
+      "Fugiram para o mar"
+     ],
+     "certa": 1,
+     "dica": "Terminou em 1992.",
+     "sabias": "Hoje já se contam cerca de 110 mil animais grandes."
+    }
+   ]
+  },
+  {
+   "id": "cahora_bassa",
+   "nome": "Cahora Bassa",
+   "etapa": "mocambique",
+   "zona": "Centro",
+   "onde": "Tete",
+   "ordem": 13,
+   "lat": -15.6,
+   "lon": 32.7,
+   "imagem": "v_cahora.jpg",
+   "credito": "Martha Evans, domínio público",
+   "factos": [
+    {
+     "destaque": "Zambeze",
+     "texto": "É o rio que enche a barragem."
+    },
+    {
+     "destaque": "2007",
+     "texto": "Neste ano Moçambique passou a controlar a barragem."
+    },
+    {
+     "destaque": "4.º",
+     "texto": "É o quarto maior lago artificial de África."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "cahora_bassa-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_cahora_bassa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Martha Evans, domínio público"
+     },
+     "opcoes": [
+      "Praia do Bilene",
+      "Ilha do Ibo",
+      "Cahora Bassa",
+      "Ponta do Ouro"
+     ],
+     "certa": 2,
+     "dica": "Fica em Tete.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_cahora.jpg",
+      "credito": "Martha Evans, domínio público"
+     }
+    },
+    {
+     "id": "cahora_bassa-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Cahora Bassa.",
+     "imagens": [
+      {
+       "ficheiro": "v_bazaruto.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Tom Corser, CC BY-SA 3.0"
+      },
+      {
+       "ficheiro": "v_fortaleza.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_ferro.jpg",
+       "x": 62,
+       "y": 45,
+       "zoom": 1,
+       "credito": "Ajamophotography, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "v_cahora.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Martha Evans, domínio público"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica em Tete.",
+     "sabias": null
+    },
+    {
+     "id": "cahora_bassa-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica Cahora Bassa?",
+     "imagem": {
+      "ficheiro": "v_cahora.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Martha Evans, domínio público"
+     },
+     "certa": "Tete",
+     "dica": "No mapa, está na zona Centro.",
+     "sabias": "Fica em Tete."
+    },
+    {
+     "id": "cahora_bassa-4",
+     "tipo": "facto",
+     "pergunta": "Em que rio fica Cahora Bassa?",
+     "imagem": {
+      "ficheiro": "v_cahora.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Martha Evans, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Save",
+      "Limpopo",
+      "Rovuma",
+      "Zambeze"
+     ],
+     "certa": 3,
+     "dica": "É o rio que divide o país quase ao meio.",
+     "sabias": "O Zambeze nasce na Zâmbia e acaba no Índico."
+    },
+    {
+     "id": "cahora_bassa-5",
+     "tipo": "facto",
+     "pergunta": "Para que serve a barragem?",
+     "imagem": {
+      "ficheiro": "v_cahora.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Martha Evans, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Para produzir electricidade",
+      "Para guardar carvão",
+      "Para fazer comboios",
+      "Para tirar sal"
+     ],
+     "certa": 0,
+     "dica": "Acende as luzes de casa.",
+     "sabias": "É o quarto maior lago artificial de África."
+    },
+    {
+     "id": "cahora_bassa-6",
+     "tipo": "facto",
+     "pergunta": "Quando passou Moçambique a controlar a barragem?",
+     "imagem": {
+      "ficheiro": "v_cahora.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Martha Evans, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1957",
+      "1975",
+      "2007",
+      "2020"
+     ],
+     "certa": 2,
+     "dica": "Foi 32 anos depois da Independência.",
+     "sabias": "Antes, a maior parte era de Portugal."
+    }
+   ]
+  },
+  {
+   "id": "gurue",
+   "nome": "Chá do Gurúè",
+   "etapa": "mocambique",
+   "zona": "Centro",
+   "onde": "Zambézia",
+   "ordem": 14,
+   "lat": -15.47,
+   "lon": 36.98,
+   "imagem": "v_gurue.jpg",
+   "credito": "Paulo Oliveira, domínio público",
+   "factos": [
+    {
+     "destaque": "Chá",
+     "texto": "O Gurúè é a terra do chá em Moçambique."
+    },
+    {
+     "destaque": "Namuli",
+     "texto": "É o segundo monte mais alto do país e fica aqui perto."
+    },
+    {
+     "destaque": "2 419 m",
+     "texto": "É a altura do Namuli. Falta-lhe pouco para igualar o Binga."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "gurue-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_gurue.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Paulo Oliveira, domínio público"
+     },
+     "opcoes": [
+      "Ponte Maputo-Katembe",
+      "Cahora Bassa",
+      "Meponda",
+      "Chá do Gurúè"
+     ],
+     "certa": 3,
+     "dica": "Fica na Zambézia.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_gurue.jpg",
+      "credito": "Paulo Oliveira, domínio público"
+     }
+    },
+    {
+     "id": "gurue-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Chá do Gurúè.",
+     "imagens": [
+      {
+       "ficheiro": "v_fortaleza.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_gurue.jpg",
+       "x": 74,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Paulo Oliveira, domínio público"
+      },
+      {
+       "ficheiro": "v_bazaruto.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Tom Corser, CC BY-SA 3.0"
+      },
+      {
+       "ficheiro": "mz_beira.jpg",
+       "x": 34,
+       "y": 45,
+       "zoom": 1,
+       "credito": "mozmamavicki, CC BY-SA 2.0"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica na Zambézia.",
+     "sabias": null
+    },
+    {
+     "id": "gurue-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica o Gurúè?",
+     "imagem": {
+      "ficheiro": "v_gurue.jpg",
+      "x": 74,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Paulo Oliveira, domínio público"
+     },
+     "certa": "Zambézia",
+     "dica": "No mapa, está na zona Centro.",
+     "sabias": "Fica na Zambézia."
+    },
+    {
+     "id": "gurue-4",
+     "tipo": "facto",
+     "pergunta": "Que planta tornou o Gurúè conhecido?",
+     "imagem": {
+      "ficheiro": "v_gurue.jpg",
+      "x": 74,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Paulo Oliveira, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Cacau",
+      "Chá",
+      "Uva",
+      "Trigo"
+     ],
+     "certa": 1,
+     "dica": "Bebe-se quente, muitas vezes de manhã.",
+     "sabias": "As plantações sobem pelas encostas das montanhas."
+    },
+    {
+     "id": "gurue-5",
+     "tipo": "facto",
+     "pergunta": "Que monte fica perto do Gurúè?",
+     "imagem": {
+      "ficheiro": "v_gurue.jpg",
+      "x": 74,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Paulo Oliveira, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Namuli",
+      "Libombos",
+      "Binga",
+      "Kilimanjaro"
+     ],
+     "certa": 0,
+     "dica": "Começa por N.",
+     "sabias": "Tem 2 419 metros."
+    },
+    {
+     "id": "gurue-6",
+     "tipo": "facto",
+     "pergunta": "O Namuli é, em altura…",
+     "imagem": {
+      "ficheiro": "v_gurue.jpg",
+      "x": 74,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Paulo Oliveira, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "O décimo do país",
+      "O mais baixo do país",
+      "O segundo do país",
+      "O primeiro do país"
+     ],
+     "certa": 2,
+     "dica": "O primeiro fica em Manica.",
+     "sabias": "O primeiro é o Monte Binga, em Manica."
+    }
+   ]
+  },
+  {
+   "id": "ilha",
+   "nome": "Ilha de Moçambique",
+   "etapa": "mocambique",
+   "zona": "Norte",
+   "onde": "Nampula",
+   "ordem": 15,
+   "lat": -15.03,
+   "lon": 40.73,
+   "imagem": "mz_ilha.jpg",
+   "credito": "Rosino, CC BY-SA 2.0",
+   "factos": [
+    {
+     "destaque": "1898",
+     "texto": "Até este ano foi a capital. Depois passou a ser Maputo."
+    },
+    {
+     "destaque": "1991",
+     "texto": "A UNESCO declarou-a Património Mundial."
+    },
+    {
+     "destaque": "Emakhuwa",
+     "texto": "É a língua mais falada na província, e no país."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "ilha-1",
+     "tipo": "facto",
+     "pergunta": "Para que servia este canhão?",
+     "imagem": {
+      "ficheiro": "p_ilha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Stig Nygaard, CC BY 2.0"
+     },
+     "opcoes": [
+      "Para defender a ilha",
+      "Para dar as horas",
+      "Para chamar os barcos",
+      "Para pescar"
+     ],
+     "certa": 0,
+     "dica": "Está numa fortaleza, virado para o mar.",
+     "sabias": "É da Fortaleza de São Sebastião."
+    },
+    {
+     "id": "ilha-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Ilha de Moçambique.",
+     "imagens": [
+      {
+       "ficheiro": "mz_ilha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Rosino, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_estacao.jpg",
+       "x": 62,
+       "y": 40,
+       "zoom": 1,
+       "credito": "Dumplestilskin, domínio público"
+      },
+      {
+       "ficheiro": "v_catedral.jpg",
+       "x": 50,
+       "y": 24,
+       "zoom": 1,
+       "credito": "Themisterpaps, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "v_ponte.jpg",
+       "x": 50,
+       "y": 35,
+       "zoom": 1,
+       "credito": "Julia Grahl, CC BY-SA 4.0"
+      }
+     ],
+     "certa": 0,
+     "dica": "Fica em Nampula.",
+     "sabias": null
+    },
+    {
+     "id": "ilha-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica a Ilha de Moçambique?",
+     "imagem": {
+      "ficheiro": "mz_ilha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0"
+     },
+     "certa": "Nampula",
+     "dica": "No mapa, está na zona Norte.",
+     "sabias": "Fica em Nampula."
+    },
+    {
+     "id": "ilha-4",
+     "tipo": "facto",
+     "pergunta": "Em que ano a Ilha entrou no Património Mundial?",
+     "imagem": {
+      "ficheiro": "mz_ilha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1898",
+      "1975",
+      "1991",
+      "2004"
+     ],
+     "certa": 2,
+     "dica": "Foi um ano antes do Acordo de Paz de Roma.",
+     "sabias": "Foi o primeiro lugar do país a entrar na lista."
+    },
+    {
+     "id": "ilha-5",
+     "tipo": "facto",
+     "pergunta": "Até 1898, a Ilha era…",
+     "imagem": {
+      "ficheiro": "mz_ilha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Uma província da Tanzânia",
+      "A capital de Moçambique",
+      "Um parque nacional",
+      "A maior cidade de África"
+     ],
+     "certa": 1,
+     "dica": "Hoje esse lugar é de Maputo.",
+     "sabias": "Depois a capital passou a ser Maputo."
+    },
+    {
+     "id": "ilha-6",
+     "tipo": "facto",
+     "pergunta": "Que língua é a mais falada em Nampula?",
+     "imagem": {
+      "ficheiro": "mz_ilha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Cindau",
+      "Cisena",
+      "Xichangana",
+      "Emakhuwa"
+     ],
+     "certa": 3,
+     "dica": "Também é a mais falada do país.",
+     "sabias": "É também a mais falada no país."
+    }
+   ]
+  },
+  {
+   "id": "embondeiro",
+   "nome": "Embondeiro",
+   "etapa": "mocambique",
+   "zona": "Norte",
+   "onde": "Cabo Delgado",
+   "ordem": 16,
+   "lat": -12.97,
+   "lon": 40.5,
+   "imagem": "v_pemba.jpg",
+   "credito": "Ton Rulkens, CC BY-SA 2.0",
+   "factos": [
+    {
+     "destaque": "Água",
+     "texto": "O tronco guarda muita água para o tempo seco."
+    },
+    {
+     "destaque": "Malambe",
+     "texto": "É o fruto do embondeiro."
+    },
+    {
+     "destaque": "1 000 anos",
+     "texto": "Alguns embondeiros vivem mais do que isto."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "embondeiro-1",
+     "tipo": "facto",
+     "pergunta": "Que árvore é esta?",
+     "imagem": {
+      "ficheiro": "p_embondeiro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "Mangueira",
+      "Embondeiro",
+      "Coqueiro",
+      "Cajueiro"
+     ],
+     "certa": 1,
+     "dica": "O tronco é muito grosso.",
+     "sabias": "Também se chama baobá."
+    },
+    {
+     "id": "embondeiro-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Embondeiro.",
+     "imagens": [
+      {
+       "ficheiro": "v_ponte.jpg",
+       "x": 50,
+       "y": 35,
+       "zoom": 1,
+       "credito": "Julia Grahl, CC BY-SA 4.0"
+      },
+      {
+       "ficheiro": "v_fortaleza.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_estacao.jpg",
+       "x": 62,
+       "y": 40,
+       "zoom": 1,
+       "credito": "Dumplestilskin, domínio público"
+      },
+      {
+       "ficheiro": "v_pemba.jpg",
+       "x": 66,
+       "y": 45,
+       "zoom": 1,
+       "credito": "Ton Rulkens, CC BY-SA 2.0"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica em Cabo Delgado.",
+     "sabias": null
+    },
+    {
+     "id": "embondeiro-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica este embondeiro?",
+     "imagem": {
+      "ficheiro": "v_pemba.jpg",
+      "x": 66,
+      "y": 45,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0"
+     },
+     "certa": "Cabo Delgado",
+     "dica": "No mapa, está na zona Norte.",
+     "sabias": "Fica em Cabo Delgado."
+    },
+    {
+     "id": "embondeiro-4",
+     "tipo": "facto",
+     "pergunta": "Como se chama o fruto do embondeiro?",
+     "imagem": {
+      "ficheiro": "v_pemba.jpg",
+      "x": 66,
+      "y": 45,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Maçanica",
+      "Malambe",
+      "Caju",
+      "Mafurra"
+     ],
+     "certa": 1,
+     "dica": "Começa por M e faz-se sumo com ele.",
+     "sabias": "Come-se a polpa e faz-se sumo."
+    },
+    {
+     "id": "embondeiro-5",
+     "tipo": "facto",
+     "pergunta": "O que guarda o embondeiro no tronco?",
+     "imagem": {
+      "ficheiro": "v_pemba.jpg",
+      "x": 66,
+      "y": 45,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Água",
+      "Óleo",
+      "Mel",
+      "Areia"
+     ],
+     "certa": 0,
+     "dica": "Faz muita falta no tempo seco.",
+     "sabias": "Serve-lhe para aguentar o tempo seco."
+    },
+    {
+     "id": "embondeiro-6",
+     "tipo": "facto",
+     "pergunta": "Quanto tempo pode viver um embondeiro?",
+     "imagem": {
+      "ficheiro": "v_pemba.jpg",
+      "x": 66,
+      "y": 45,
+      "zoom": 1,
+      "credito": "Ton Rulkens, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Mais de 1 000 anos",
+      "Até 100 anos",
+      "Até 50 anos",
+      "Até 10 anos"
+     ],
+     "certa": 0,
+     "dica": "Muito mais do que uma pessoa.",
+     "sabias": "Já cá estavam antes dos teus bisavós."
+    }
+   ]
+  },
+  {
+   "id": "ibo",
+   "nome": "Ilha do Ibo",
+   "etapa": "mocambique",
+   "zona": "Norte",
+   "onde": "Cabo Delgado",
+   "ordem": 17,
+   "lat": -12.35,
+   "lon": 40.58,
+   "imagem": "v_ibo.jpg",
+   "credito": "Rosino, CC BY-SA 2.0",
+   "factos": [
+    {
+     "destaque": "Quirimbas",
+     "texto": "É o arquipélago a que o Ibo pertence."
+    },
+    {
+     "destaque": "1791",
+     "texto": "É a data da Fortaleza de São João, que tem forma de estrela."
+    },
+    {
+     "destaque": "Prata",
+     "texto": "Os ourives do Ibo fazem jóias de prata à mão."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "ibo-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_ibo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "Ilha de Moçambique",
+      "Praia do Bilene",
+      "Ilha do Ibo",
+      "Estação dos Caminhos de Ferro"
+     ],
+     "certa": 2,
+     "dica": "Fica em Cabo Delgado.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_ibo.jpg",
+      "credito": "Rosino, CC BY-SA 2.0"
+     }
+    },
+    {
+     "id": "ibo-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Ilha do Ibo.",
+     "imagens": [
+      {
+       "ficheiro": "v_ibo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Rosino, CC BY-SA 2.0"
+      },
+      {
+       "ficheiro": "v_estacao.jpg",
+       "x": 62,
+       "y": 40,
+       "zoom": 1,
+       "credito": "Dumplestilskin, domínio público"
+      },
+      {
+       "ficheiro": "v_gurue.jpg",
+       "x": 74,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Paulo Oliveira, domínio público"
+      },
+      {
+       "ficheiro": "v_ponte.jpg",
+       "x": 50,
+       "y": 35,
+       "zoom": 1,
+       "credito": "Julia Grahl, CC BY-SA 4.0"
+      }
+     ],
+     "certa": 0,
+     "dica": "Fica em Cabo Delgado.",
+     "sabias": null
+    },
+    {
+     "id": "ibo-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica a Ilha do Ibo?",
+     "imagem": {
+      "ficheiro": "v_ibo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0"
+     },
+     "certa": "Cabo Delgado",
+     "dica": "No mapa, está na zona Norte.",
+     "sabias": "Fica em Cabo Delgado."
+    },
+    {
+     "id": "ibo-4",
+     "tipo": "facto",
+     "pergunta": "A que arquipélago pertence o Ibo?",
+     "imagem": {
+      "ficheiro": "v_ibo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Quirimbas",
+      "Zanzibar",
+      "Comores",
+      "Bazaruto"
+     ],
+     "certa": 0,
+     "dica": "Fica em Cabo Delgado.",
+     "sabias": "São mais de trinta ilhas, em Cabo Delgado."
+    },
+    {
+     "id": "ibo-5",
+     "tipo": "facto",
+     "pergunta": "Que forma tem a Fortaleza de São João?",
+     "imagem": {
+      "ficheiro": "v_ibo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Triângulo",
+      "Círculo",
+      "Navio",
+      "Estrela"
+     ],
+     "certa": 3,
+     "dica": "Vê-se no céu à noite.",
+     "sabias": "A fortaleza é de 1791."
+    },
+    {
+     "id": "ibo-6",
+     "tipo": "facto",
+     "pergunta": "Com que metal trabalham os ourives do Ibo?",
+     "imagem": {
+      "ficheiro": "v_ibo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rosino, CC BY-SA 2.0",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Chumbo",
+      "Prata",
+      "Cobre",
+      "Ferro"
+     ],
+     "certa": 1,
+     "dica": "Nas medalhas, é o segundo lugar.",
+     "sabias": "Fazem jóias à mão."
+    }
+   ]
+  },
+  {
+   "id": "meponda",
+   "nome": "Meponda",
+   "etapa": "mocambique",
+   "zona": "Norte",
+   "onde": "Niassa",
+   "ordem": 18,
+   "lat": -13.4,
+   "lon": 34.87,
+   "imagem": "v_meponda.jpg",
+   "credito": "Sting Driver, domínio público",
+   "factos": [
+    {
+     "destaque": "Niassa",
+     "texto": "É o lago onde fica Meponda. É o terceiro maior de África."
+    },
+    {
+     "destaque": "3 países",
+     "texto": "Moçambique, Malawi e Tanzânia partilham o lago."
+    },
+    {
+     "destaque": "Peixes",
+     "texto": "Nenhum outro lago do mundo tem tantas espécies."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "meponda-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "v_meponda.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Sting Driver, domínio público"
+     },
+     "opcoes": [
+      "Parque da Gorongosa",
+      "Praia do Tofo",
+      "Ilha de Moçambique",
+      "Meponda"
+     ],
+     "certa": 3,
+     "dica": "Fica no Niassa.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_meponda.jpg",
+      "credito": "Sting Driver, domínio público"
+     }
+    },
+    {
+     "id": "meponda-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Meponda.",
+     "imagens": [
+      {
+       "ficheiro": "v_meponda.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Sting Driver, domínio público"
+      },
+      {
+       "ficheiro": "v_gorongosa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Judy Gallagher, CC BY 2.0"
+      },
+      {
+       "ficheiro": "v_bilene.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Meraj Chhaya, CC BY 2.0"
+      },
+      {
+       "ficheiro": "v_bazaruto.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Tom Corser, CC BY-SA 3.0"
+      }
+     ],
+     "certa": 0,
+     "dica": "Fica no Niassa.",
+     "sabias": null
+    },
+    {
+     "id": "meponda-3",
+     "tipo": "mapa",
+     "pergunta": "Onde fica Meponda?",
+     "imagem": {
+      "ficheiro": "v_meponda.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Sting Driver, domínio público"
+     },
+     "certa": "Niassa",
+     "dica": "No mapa, está na zona Norte.",
+     "sabias": "Fica no Niassa."
+    },
+    {
+     "id": "meponda-4",
+     "tipo": "facto",
+     "pergunta": "Em que lago fica Meponda?",
+     "imagem": {
+      "ficheiro": "v_meponda.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Sting Driver, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Lago Cariba",
+      "Lago Niassa",
+      "Lago Vitória",
+      "Lago Chade"
+     ],
+     "certa": 1,
+     "dica": "A província tem o mesmo nome.",
+     "sabias": "É o terceiro maior lago de África."
+    },
+    {
+     "id": "meponda-5",
+     "tipo": "facto",
+     "pergunta": "Quantos países partilham o lago?",
+     "imagem": {
+      "ficheiro": "v_meponda.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Sting Driver, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1",
+      "3",
+      "6",
+      "10"
+     ],
+     "certa": 1,
+     "dica": "Moçambique, Malawi e mais um.",
+     "sabias": "São Moçambique, Malawi e Tanzânia."
+    },
+    {
+     "id": "meponda-6",
+     "tipo": "facto",
+     "pergunta": "O que tem o lago mais do que qualquer outro?",
+     "imagem": {
+      "ficheiro": "v_meponda.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Sting Driver, domínio público",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Pontes",
+      "Ilhas",
+      "Espécies de peixes",
+      "Barcos"
+     ],
+     "certa": 2,
+     "dica": "Vivem dentro de água.",
+     "sabias": "Muitas só existem neste lago."
+    }
+   ]
+  },
+  {
+   "id": "mesa",
+   "nome": "Montanha da Mesa",
+   "etapa": "africa",
+   "zona": "África",
+   "onde": "África do Sul",
+   "ordem": 1,
+   "lat": -33.96,
+   "lon": 18.4,
+   "imagem": "v_cabo.jpg",
+   "credito": "Magnific, foto 14890480",
+   "factos": [
+    {
+     "destaque": "1 085 m",
+     "texto": "É a altura da montanha."
+    },
+    {
+     "destaque": "Mesa",
+     "texto": "O topo é tão plano que parece uma mesa."
+    },
+    {
+     "destaque": "Cabo",
+     "texto": "Fica por cima da Cidade do Cabo."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "mesa-1",
+     "tipo": "facto",
+     "pergunta": "Como se chama isto?",
+     "imagem": {
+      "ficheiro": "p_mesa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Dietmar Rabich, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Elevador",
+      "Balão",
+      "Helicóptero",
+      "Teleférico"
+     ],
+     "certa": 3,
+     "dica": "Anda pendurado num cabo.",
+     "sabias": "O chão da cabine roda enquanto sobe. Assim todos vêem a vista."
+    },
+    {
+     "id": "mesa-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Montanha da Mesa.",
+     "imagens": [
+      {
+       "ficheiro": "v_paris.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 29453537"
+      },
+      {
+       "ficheiro": "v_fuji.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10695384"
+      },
+      {
+       "ficheiro": "v_taj.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9990919"
+      },
+      {
+       "ficheiro": "v_cabo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 14890480"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica em África.",
+     "sabias": null
+    },
+    {
+     "id": "mesa-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_cabo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 14890480"
+     },
+     "bandeiras": [
+      {
+       "codigo": "br",
+       "pais": "Brasil"
+      },
+      {
+       "codigo": "za",
+       "pais": "África do Sul"
+      },
+      {
+       "codigo": "pt",
+       "pais": "Portugal"
+      },
+      {
+       "codigo": "in",
+       "pais": "Índia"
+      }
+     ],
+     "certa": 1,
+     "dica": "O país fica em África.",
+     "sabias": "A África do Sul fica em África."
+    },
+    {
+     "id": "mesa-4",
+     "tipo": "facto",
+     "pergunta": "Porque se chama Montanha da Mesa?",
+     "imagem": {
+      "ficheiro": "v_cabo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 14890480",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "É de madeira",
+      "Tem quatro pernas",
+      "Tem um restaurante",
+      "O topo é plano"
+     ],
+     "certa": 3,
+     "dica": "Pensa na forma.",
+     "sabias": "Às vezes, uma nuvem cobre o topo como uma toalha."
+    },
+    {
+     "id": "mesa-5",
+     "tipo": "facto",
+     "pergunta": "Que cidade fica ao pé da montanha?",
+     "imagem": {
+      "ficheiro": "v_cabo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 14890480",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Joanesburgo",
+      "Pretória",
+      "Cidade do Cabo",
+      "Durban"
+     ],
+     "certa": 2,
+     "dica": "O nome fala de um cabo.",
+     "sabias": "A montanha vê-se de quase toda a cidade."
+    },
+    {
+     "id": "mesa-6",
+     "tipo": "facto",
+     "pergunta": "Que altura tem?",
+     "imagem": {
+      "ficheiro": "v_cabo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 14890480",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "8 849 metros",
+      "85 metros",
+      "1 085 metros",
+      "3 085 metros"
+     ],
+     "certa": 2,
+     "dica": "Pouco mais de um quilómetro.",
+     "sabias": "São quase 18 torres da Catedral de Maputo, umas em cima das outras."
+    }
+   ]
+  },
+  {
+   "id": "zanzibar",
+   "nome": "Zanzibar",
+   "etapa": "africa",
+   "zona": "África",
+   "onde": "Tanzânia",
+   "ordem": 2,
+   "lat": -6.17,
+   "lon": 39.2,
+   "imagem": "v_zanzibar.jpg",
+   "credito": "Magnific, foto 17290271",
+   "factos": [
+    {
+     "destaque": "1964",
+     "texto": "Zanzibar juntou-se a Tanganyika. Assim nasceu a Tanzânia."
+    },
+    {
+     "destaque": "Cravinho",
+     "texto": "É a especiaria que deu fama à ilha."
+    },
+    {
+     "destaque": "Suaíli",
+     "texto": "É a língua da ilha. «Karibu» quer dizer bem-vindo."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "zanzibar-1",
+     "tipo": "facto",
+     "pergunta": "Que barco usa esta vela?",
+     "imagem": {
+      "ficheiro": "p_zanzibar.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Fanny Schertzer, CC BY 2.5"
+     },
+     "opcoes": [
+      "Dau",
+      "Lancha",
+      "Petroleiro",
+      "Submarino"
+     ],
+     "certa": 0,
+     "dica": "Também navega na Ilha de Moçambique e no Ibo.",
+     "sabias": "Os daus andam nesta costa há muitos séculos, só com o vento."
+    },
+    {
+     "id": "zanzibar-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Zanzibar.",
+     "imagens": [
+      {
+       "ficheiro": "pais_ke.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 13785214"
+      },
+      {
+       "ficheiro": "v_ny.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10480176"
+      },
+      {
+       "ficheiro": "v_machu.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10400933"
+      },
+      {
+       "ficheiro": "v_zanzibar.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 17290271"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica em África.",
+     "sabias": null
+    },
+    {
+     "id": "zanzibar-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_zanzibar.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 17290271"
+     },
+     "bandeiras": [
+      {
+       "codigo": "za",
+       "pais": "África do Sul"
+      },
+      {
+       "codigo": "jo",
+       "pais": "Jordânia"
+      },
+      {
+       "codigo": "ke",
+       "pais": "Quénia"
+      },
+      {
+       "codigo": "tz",
+       "pais": "Tanzânia"
+      }
+     ],
+     "certa": 3,
+     "dica": "O país fica em África.",
+     "sabias": "A Tanzânia fica em África."
+    },
+    {
+     "id": "zanzibar-4",
+     "tipo": "facto",
+     "pergunta": "Que país nasceu da união de Tanganyika com Zanzibar?",
+     "imagem": {
+      "ficheiro": "v_zanzibar.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 17290271",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Uganda",
+      "Quénia",
+      "Tanzânia",
+      "Madagáscar"
+     ],
+     "certa": 2,
+     "dica": "O nome junta as primeiras letras dos dois.",
+     "sabias": "Foi em 1964."
+    },
+    {
+     "id": "zanzibar-5",
+     "tipo": "facto",
+     "pergunta": "O que quer dizer «Karibu»?",
+     "imagem": {
+      "ficheiro": "v_zanzibar.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 17290271",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Adeus",
+      "Boa noite",
+      "Obrigado",
+      "Bem-vindo"
+     ],
+     "certa": 3,
+     "dica": "Diz-se a quem chega.",
+     "sabias": "É suaíli, a língua da ilha. Também se fala no norte de Moçambique."
+    },
+    {
+     "id": "zanzibar-6",
+     "tipo": "facto",
+     "pergunta": "Que especiaria deu fama a Zanzibar?",
+     "imagem": {
+      "ficheiro": "v_zanzibar.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 17290271",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Baunilha",
+      "Açafrão",
+      "Cravinho",
+      "Canela"
+     ],
+     "certa": 2,
+     "dica": "Parece um prego pequeno.",
+     "sabias": "A ilha é conhecida pelas especiarias."
+    }
+   ]
+  },
+  {
+   "id": "gize",
+   "nome": "Pirâmides de Gizé",
+   "etapa": "africa",
+   "zona": "África",
+   "onde": "Egipto",
+   "ordem": 3,
+   "lat": 29.98,
+   "lon": 31.13,
+   "imagem": "v_gize.jpg",
+   "credito": "Magnific, foto 13123084",
+   "factos": [
+    {
+     "destaque": "4 500 anos",
+     "texto": "É mais ou menos a idade das pirâmides."
+    },
+    {
+     "destaque": "Faraós",
+     "texto": "As pirâmides são os túmulos deles."
+    },
+    {
+     "destaque": "Maravilha",
+     "texto": "É a única das sete maravilhas do mundo antigo que ainda está de pé."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "gize-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_gize.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Warren LeMay, CC0"
+     },
+     "opcoes": [
+      "Zanzibar",
+      "Montanha da Mesa",
+      "Pirâmides de Gizé",
+      "Parque Tsavo"
+     ],
+     "certa": 2,
+     "dica": "Fica em África.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_gize.jpg",
+      "credito": "Magnific, foto 13123084"
+     }
+    },
+    {
+     "id": "gize-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Pirâmides de Gizé.",
+     "imagens": [
+      {
+       "ficheiro": "v_taj.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9990919"
+      },
+      {
+       "ficheiro": "v_lisboa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10585472"
+      },
+      {
+       "ficheiro": "v_roma.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 8981252"
+      },
+      {
+       "ficheiro": "v_gize.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 13123084"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica em África.",
+     "sabias": null
+    },
+    {
+     "id": "gize-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_gize.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 13123084"
+     },
+     "bandeiras": [
+      {
+       "codigo": "pe",
+       "pais": "Peru"
+      },
+      {
+       "codigo": "eg",
+       "pais": "Egipto"
+      },
+      {
+       "codigo": "cn",
+       "pais": "China"
+      },
+      {
+       "codigo": "za",
+       "pais": "África do Sul"
+      }
+     ],
+     "certa": 1,
+     "dica": "O país fica em África.",
+     "sabias": "O Egipto fica em África."
+    },
+    {
+     "id": "gize-4",
+     "tipo": "facto",
+     "pergunta": "Para que serviam as pirâmides?",
+     "imagem": {
+      "ficheiro": "v_gize.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 13123084",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Eram escolas",
+      "Eram celeiros",
+      "Eram fortalezas",
+      "Eram túmulos de faraós"
+     ],
+     "certa": 3,
+     "dica": "Lá dentro guardava-se um rei.",
+     "sabias": "Das sete maravilhas do mundo antigo, é a única que ainda está de pé."
+    },
+    {
+     "id": "gize-5",
+     "tipo": "facto",
+     "pergunta": "Que idade têm, mais ou menos?",
+     "imagem": {
+      "ficheiro": "v_gize.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 13123084",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "450 anos",
+      "1 000 anos",
+      "45 000 anos",
+      "4 500 anos"
+     ],
+     "certa": 3,
+     "dica": "São de antes de Cristo.",
+     "sabias": "A maior foi feita para o faraó Quéops."
+    },
+    {
+     "id": "gize-6",
+     "tipo": "facto",
+     "pergunta": "Que rio passa perto?",
+     "imagem": {
+      "ficheiro": "v_gize.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 13123084",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Nilo",
+      "Congo",
+      "Zambeze",
+      "Níger"
+     ],
+     "certa": 0,
+     "dica": "É um dos maiores rios do mundo e só tem quatro letras.",
+     "sabias": "É um dos rios mais compridos do mundo."
+    }
+   ]
+  },
+  {
+   "id": "tsavo",
+   "nome": "Parque Tsavo",
+   "etapa": "africa",
+   "zona": "África",
+   "onde": "Quénia",
+   "ordem": 4,
+   "lat": -3.36,
+   "lon": 38.6,
+   "imagem": "pais_ke.jpg",
+   "credito": "Magnific, foto 13785214",
+   "factos": [
+    {
+     "destaque": "Savana",
+     "texto": "É uma planície de capim com poucas árvores."
+    },
+    {
+     "destaque": "Vermelhos",
+     "texto": "Os elefantes do Tsavo parecem vermelhos por causa da poeira."
+    },
+    {
+     "destaque": "Riscas",
+     "texto": "Não há duas zebras com riscas iguais."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "tsavo-1",
+     "tipo": "facto",
+     "pergunta": "Porque se cobre de terra?",
+     "imagem": {
+      "ficheiro": "p_tsavo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Byrdyak, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Porque tem frio",
+      "Para se proteger do sol",
+      "Para parecer maior",
+      "Para assustar os leões"
+     ],
+     "certa": 1,
+     "dica": "Também o protege dos insectos.",
+     "sabias": "A terra do Tsavo é vermelha. É por isso que ele tem esta cor."
+    },
+    {
+     "id": "tsavo-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Parque Tsavo.",
+     "imagens": [
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      },
+      {
+       "ficheiro": "pais_ke.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 13785214"
+      },
+      {
+       "ficheiro": "v_cabo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 14890480"
+      },
+      {
+       "ficheiro": "v_ny.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10480176"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica em África.",
+     "sabias": null
+    },
+    {
+     "id": "tsavo-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "pais_ke.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 13785214"
+     },
+     "bandeiras": [
+      {
+       "codigo": "jo",
+       "pais": "Jordânia"
+      },
+      {
+       "codigo": "tz",
+       "pais": "Tanzânia"
+      },
+      {
+       "codigo": "ke",
+       "pais": "Quénia"
+      },
+      {
+       "codigo": "mx",
+       "pais": "México"
+      }
+     ],
+     "certa": 2,
+     "dica": "O país fica em África.",
+     "sabias": "O Quénia fica em África."
+    },
+    {
+     "id": "tsavo-4",
+     "tipo": "facto",
+     "pergunta": "Porque parecem vermelhos os elefantes do Tsavo?",
+     "imagem": {
+      "ficheiro": "q_tsavo_elefante.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Byrdyak, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Porque comem cenouras",
+      "Porque estão doentes",
+      "Nascem assim",
+      "Por causa da poeira"
+     ],
+     "certa": 3,
+     "dica": "Olha para a cor da terra.",
+     "sabias": "Eles atiram a terra para cima do corpo."
+    },
+    {
+     "id": "tsavo-5",
+     "tipo": "facto",
+     "pergunta": "Como se chama uma planície de capim com poucas árvores?",
+     "imagem": {
+      "ficheiro": "pais_ke.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 13785214",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Deserto",
+      "Floresta",
+      "Savana",
+      "Tundra"
+     ],
+     "certa": 2,
+     "dica": "Começa por S.",
+     "sabias": "Moçambique também tem, por exemplo na Gorongosa."
+    },
+    {
+     "id": "tsavo-6",
+     "tipo": "facto",
+     "pergunta": "As riscas de duas zebras são…",
+     "imagem": {
+      "ficheiro": "pais_ke.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 13785214",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Pintadas pelo sol",
+      "Sempre iguais",
+      "Iguais nas irmãs",
+      "Sempre diferentes"
+     ],
+     "certa": 3,
+     "dica": "É como a impressão digital.",
+     "sabias": "É como a tua impressão digital."
+    }
+   ]
+  },
+  {
+   "id": "coliseu",
+   "nome": "Coliseu",
+   "etapa": "europa",
+   "zona": "Europa",
+   "onde": "Itália",
+   "ordem": 1,
+   "lat": 41.89,
+   "lon": 12.49,
+   "imagem": "v_roma.jpg",
+   "credito": "Magnific, foto 8981252",
+   "factos": [
+    {
+     "destaque": "Roma",
+     "texto": "O Coliseu fica na capital de Itália."
+    },
+    {
+     "destaque": "Gladiadores",
+     "texto": "Lutavam na arena, para o povo ver."
+    },
+    {
+     "destaque": "Ano 80",
+     "texto": "O Coliseu abriu por volta deste ano, há quase dois mil anos."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "coliseu-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_coliseu.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Wilfredo Rodríguez, CC0"
+     },
+     "opcoes": [
+      "Big Ben",
+      "Coliseu",
+      "Torre Eiffel",
+      "Torre de Belém"
+     ],
+     "certa": 1,
+     "dica": "Fica na Europa.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_roma.jpg",
+      "credito": "Magnific, foto 8981252"
+     }
+    },
+    {
+     "id": "coliseu-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Coliseu.",
+     "imagens": [
+      {
+       "ficheiro": "v_chichen.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 17416789"
+      },
+      {
+       "ficheiro": "v_roma.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 8981252"
+      },
+      {
+       "ficheiro": "v_paris.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 29453537"
+      },
+      {
+       "ficheiro": "v_rio.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica na Europa.",
+     "sabias": null
+    },
+    {
+     "id": "coliseu-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_roma.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 8981252"
+     },
+     "bandeiras": [
+      {
+       "codigo": "it",
+       "pais": "Itália"
+      },
+      {
+       "codigo": "jp",
+       "pais": "Japão"
+      },
+      {
+       "codigo": "pe",
+       "pais": "Peru"
+      },
+      {
+       "codigo": "gb",
+       "pais": "Reino Unido"
+      }
+     ],
+     "certa": 0,
+     "dica": "O país fica na Europa.",
+     "sabias": "A Itália fica na Europa."
+    },
+    {
+     "id": "coliseu-4",
+     "tipo": "facto",
+     "pergunta": "Quem lutava no Coliseu?",
+     "imagem": {
+      "ficheiro": "v_roma.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 8981252",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Samurais",
+      "Cavaleiros",
+      "Piratas",
+      "Gladiadores"
+     ],
+     "certa": 3,
+     "dica": "A palavra começa por G.",
+     "sabias": "Lutavam na arena, para o povo ver."
+    },
+    {
+     "id": "coliseu-5",
+     "tipo": "facto",
+     "pergunta": "Em que cidade fica?",
+     "imagem": {
+      "ficheiro": "v_roma.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 8981252",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Veneza",
+      "Milão",
+      "Atenas",
+      "Roma"
+     ],
+     "certa": 3,
+     "dica": "Lida ao contrário, dá «amor».",
+     "sabias": "É a capital de Itália."
+    },
+    {
+     "id": "coliseu-6",
+     "tipo": "facto",
+     "pergunta": "Há quanto tempo foi construído?",
+     "imagem": {
+      "ficheiro": "v_roma.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 8981252",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Há 200 anos",
+      "Há 500 anos",
+      "Há quase 2 000 anos",
+      "Há 10 000 anos"
+     ],
+     "certa": 2,
+     "dica": "Foi no primeiro século.",
+     "sabias": "Abriu por volta do ano 80."
+    }
+   ]
+  },
+  {
+   "id": "eiffel",
+   "nome": "Torre Eiffel",
+   "etapa": "europa",
+   "zona": "Europa",
+   "onde": "França",
+   "ordem": 2,
+   "lat": 48.86,
+   "lon": 2.29,
+   "imagem": "v_paris.jpg",
+   "credito": "Magnific, foto 29453537",
+   "factos": [
+    {
+     "destaque": "1889",
+     "texto": "A torre abriu neste ano, para uma exposição mundial."
+    },
+    {
+     "destaque": "330 m",
+     "texto": "É a altura, com as antenas."
+    },
+    {
+     "destaque": "Ferro",
+     "texto": "No calor o ferro estica e a torre cresce alguns centímetros."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "eiffel-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_eiffel.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rijin S / Wikimedia Commons, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Torre Eiffel",
+      "Big Ben",
+      "Torre de Belém",
+      "Coliseu"
+     ],
+     "certa": 0,
+     "dica": "Fica na Europa.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_paris.jpg",
+      "credito": "Magnific, foto 29453537"
+     }
+    },
+    {
+     "id": "eiffel-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Torre Eiffel.",
+     "imagens": [
+      {
+       "ficheiro": "v_lisboa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10585472"
+      },
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      },
+      {
+       "ficheiro": "v_paris.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 29453537"
+      },
+      {
+       "ficheiro": "v_cabo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 14890480"
+      }
+     ],
+     "certa": 2,
+     "dica": "Fica na Europa.",
+     "sabias": null
+    },
+    {
+     "id": "eiffel-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_paris.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 29453537"
+     },
+     "bandeiras": [
+      {
+       "codigo": "ke",
+       "pais": "Quénia"
+      },
+      {
+       "codigo": "mx",
+       "pais": "México"
+      },
+      {
+       "codigo": "fr",
+       "pais": "França"
+      },
+      {
+       "codigo": "pe",
+       "pais": "Peru"
+      }
+     ],
+     "certa": 2,
+     "dica": "O país fica na Europa.",
+     "sabias": "A França fica na Europa."
+    },
+    {
+     "id": "eiffel-4",
+     "tipo": "facto",
+     "pergunta": "Em que cidade fica a Torre Eiffel?",
+     "imagem": {
+      "ficheiro": "v_paris.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 29453537",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Lisboa",
+      "Roma",
+      "Londres",
+      "Paris"
+     ],
+     "certa": 3,
+     "dica": "É a capital de França.",
+     "sabias": "É a capital de França."
+    },
+    {
+     "id": "eiffel-5",
+     "tipo": "facto",
+     "pergunta": "Porque cresce a torre no Verão?",
+     "imagem": {
+      "ficheiro": "v_paris.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 29453537",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "O ferro estica com o calor",
+      "Põem-lhe mais peças",
+      "O chão sobe",
+      "Chove muito"
+     ],
+     "certa": 0,
+     "dica": "Acontece também aos carris do comboio.",
+     "sabias": "São só alguns centímetros."
+    },
+    {
+     "id": "eiffel-6",
+     "tipo": "facto",
+     "pergunta": "Em que ano abriu?",
+     "imagem": {
+      "ficheiro": "q_eiffel_inteira.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Rijin S / Wikimedia Commons, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "1789",
+      "1889",
+      "1939",
+      "1989"
+     ],
+     "certa": 1,
+     "dica": "Foi cem anos depois da Revolução Francesa.",
+     "sabias": "Foi feita para uma exposição mundial."
+    }
+   ]
+  },
+  {
+   "id": "belem",
+   "nome": "Torre de Belém",
+   "etapa": "europa",
+   "zona": "Europa",
+   "onde": "Portugal",
+   "ordem": 3,
+   "lat": 38.69,
+   "lon": -9.22,
+   "imagem": "v_lisboa.jpg",
+   "credito": "Magnific, foto 10585472",
+   "factos": [
+    {
+     "destaque": "Tejo",
+     "texto": "A torre fica à beira deste rio, em Lisboa."
+    },
+    {
+     "destaque": "Século XVI",
+     "texto": "Foi construída há cerca de 500 anos."
+    },
+    {
+     "destaque": "Barcos",
+     "texto": "Daqui viam-se partir e chegar os navios."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "belem-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_belem.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Diego Delso, CC BY-SA 3.0"
+     },
+     "opcoes": [
+      "Big Ben",
+      "Torre Eiffel",
+      "Coliseu",
+      "Torre de Belém"
+     ],
+     "certa": 3,
+     "dica": "Fica na Europa.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_lisboa.jpg",
+      "credito": "Magnific, foto 10585472"
+     }
+    },
+    {
+     "id": "belem-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Torre de Belém.",
+     "imagens": [
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      },
+      {
+       "ficheiro": "v_lisboa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10585472"
+      },
+      {
+       "ficheiro": "v_rio.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+      },
+      {
+       "ficheiro": "pais_ke.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 13785214"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica na Europa.",
+     "sabias": null
+    },
+    {
+     "id": "belem-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_lisboa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10585472"
+     },
+     "bandeiras": [
+      {
+       "codigo": "it",
+       "pais": "Itália"
+      },
+      {
+       "codigo": "jo",
+       "pais": "Jordânia"
+      },
+      {
+       "codigo": "pt",
+       "pais": "Portugal"
+      },
+      {
+       "codigo": "br",
+       "pais": "Brasil"
+      }
+     ],
+     "certa": 2,
+     "dica": "O país fica na Europa.",
+     "sabias": "Portugal fica na Europa."
+    },
+    {
+     "id": "belem-4",
+     "tipo": "facto",
+     "pergunta": "À beira de que rio fica a torre?",
+     "imagem": {
+      "ficheiro": "q_belem_rio.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Diego Delso, CC BY-SA 3.0"
+     },
+     "opcoes": [
+      "Tamisa",
+      "Sena",
+      "Douro",
+      "Tejo"
+     ],
+     "certa": 3,
+     "dica": "Passa por Lisboa.",
+     "sabias": "Daqui viam-se partir e chegar os navios."
+    },
+    {
+     "id": "belem-5",
+     "tipo": "facto",
+     "pergunta": "Em que cidade fica?",
+     "imagem": {
+      "ficheiro": "v_lisboa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10585472",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Coimbra",
+      "Lisboa",
+      "Faro",
+      "Porto"
+     ],
+     "certa": 1,
+     "dica": "É a capital de Portugal.",
+     "sabias": "É a capital de Portugal."
+    },
+    {
+     "id": "belem-6",
+     "tipo": "facto",
+     "pergunta": "Em que século foi construída?",
+     "imagem": {
+      "ficheiro": "v_lisboa.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10585472",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Século X",
+      "Século I",
+      "Século XVI",
+      "Século XX"
+     ],
+     "certa": 2,
+     "dica": "Foi depois de Vasco da Gama passar por Moçambique, em 1498.",
+     "sabias": "Tem cerca de 500 anos."
+    }
+   ]
+  },
+  {
+   "id": "bigben",
+   "nome": "Big Ben",
+   "etapa": "europa",
+   "zona": "Europa",
+   "onde": "Inglaterra",
+   "ordem": 4,
+   "lat": 51.5,
+   "lon": -0.12,
+   "imagem": "v_londres.jpg",
+   "credito": "Magnific, foto 10589985",
+   "factos": [
+    {
+     "destaque": "Sino",
+     "texto": "Big Ben é, de verdade, o nome do sino grande."
+    },
+    {
+     "destaque": "1859",
+     "texto": "O sino tocou pela primeira vez neste ano."
+    },
+    {
+     "destaque": "Elizabeth",
+     "texto": "É o nome da torre desde 2012."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "bigben-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_bigben.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Colin / Wikimedia Commons, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Big Ben",
+      "Torre de Belém",
+      "Coliseu",
+      "Torre Eiffel"
+     ],
+     "certa": 0,
+     "dica": "Fica na Europa.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_londres.jpg",
+      "credito": "Magnific, foto 10589985"
+     }
+    },
+    {
+     "id": "bigben-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Big Ben.",
+     "imagens": [
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      },
+      {
+       "ficheiro": "v_lisboa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10585472"
+      },
+      {
+       "ficheiro": "v_gize.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 13123084"
+      },
+      {
+       "ficheiro": "v_londres.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10589985"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica na Europa.",
+     "sabias": null
+    },
+    {
+     "id": "bigben-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_londres.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10589985"
+     },
+     "bandeiras": [
+      {
+       "codigo": "mx",
+       "pais": "México"
+      },
+      {
+       "codigo": "gb",
+       "pais": "Reino Unido"
+      },
+      {
+       "codigo": "jp",
+       "pais": "Japão"
+      },
+      {
+       "codigo": "jo",
+       "pais": "Jordânia"
+      }
+     ],
+     "certa": 1,
+     "dica": "O país fica na Europa.",
+     "sabias": "O Reino Unido fica na Europa."
+    },
+    {
+     "id": "bigben-4",
+     "tipo": "facto",
+     "pergunta": "Big Ben é o nome de quê?",
+     "imagem": {
+      "ficheiro": "q_bigben_torre.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Colin / Wikimedia Commons, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Do arquitecto",
+      "Da ponte",
+      "Do sino",
+      "De um rei"
+     ],
+     "certa": 2,
+     "dica": "Faz barulho.",
+     "sabias": "Muita gente pensa que é o nome da torre."
+    },
+    {
+     "id": "bigben-5",
+     "tipo": "facto",
+     "pergunta": "Em que cidade fica?",
+     "imagem": {
+      "ficheiro": "v_londres.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10589985",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Bruxelas",
+      "Londres",
+      "Paris",
+      "Dublin"
+     ],
+     "certa": 1,
+     "dica": "É a capital de Inglaterra.",
+     "sabias": "É a capital de Inglaterra e do Reino Unido."
+    },
+    {
+     "id": "bigben-6",
+     "tipo": "facto",
+     "pergunta": "Como se chama a torre desde 2012?",
+     "imagem": {
+      "ficheiro": "v_londres.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10589985",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Torre Charles",
+      "Torre Diana",
+      "Torre Elizabeth",
+      "Torre Victoria"
+     ],
+     "certa": 2,
+     "dica": "Era o nome da rainha.",
+     "sabias": "O sino tocou pela primeira vez em 1859."
+    }
+   ]
+  },
+  {
+   "id": "fuji",
+   "nome": "Monte Fuji",
+   "etapa": "asia",
+   "zona": "Ásia",
+   "onde": "Japão",
+   "ordem": 1,
+   "lat": 35.36,
+   "lon": 138.73,
+   "imagem": "v_fuji.jpg",
+   "credito": "Magnific, foto 10695384",
+   "factos": [
+    {
+     "destaque": "3 776 m",
+     "texto": "É o monte mais alto do Japão."
+    },
+    {
+     "destaque": "Vulcão",
+     "texto": "A última erupção foi em 1707."
+    },
+    {
+     "destaque": "Pagode",
+     "texto": "É a torre vermelha da fotografia, com vários telhados."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "fuji-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_fuji.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Guilhem Vellut, CC BY 2.0"
+     },
+     "opcoes": [
+      "Petra",
+      "Taj Mahal",
+      "Grande Muralha",
+      "Monte Fuji"
+     ],
+     "certa": 3,
+     "dica": "Fica na Ásia.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_fuji.jpg",
+      "credito": "Magnific, foto 10695384"
+     }
+    },
+    {
+     "id": "fuji-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Monte Fuji.",
+     "imagens": [
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      },
+      {
+       "ficheiro": "v_cabo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 14890480"
+      },
+      {
+       "ficheiro": "v_roma.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 8981252"
+      },
+      {
+       "ficheiro": "v_fuji.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10695384"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica na Ásia.",
+     "sabias": null
+    },
+    {
+     "id": "fuji-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_fuji.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10695384"
+     },
+     "bandeiras": [
+      {
+       "codigo": "jp",
+       "pais": "Japão"
+      },
+      {
+       "codigo": "it",
+       "pais": "Itália"
+      },
+      {
+       "codigo": "za",
+       "pais": "África do Sul"
+      },
+      {
+       "codigo": "fr",
+       "pais": "França"
+      }
+     ],
+     "certa": 0,
+     "dica": "O país fica na Ásia.",
+     "sabias": "O Japão fica na Ásia."
+    },
+    {
+     "id": "fuji-4",
+     "tipo": "facto",
+     "pergunta": "O Monte Fuji é…",
+     "imagem": {
+      "ficheiro": "v_fuji.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10695384",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Uma ilha",
+      "Um vulcão",
+      "Um glaciar",
+      "Um deserto"
+     ],
+     "certa": 1,
+     "dica": "Já deitou lava.",
+     "sabias": "Está quieto, mas não está extinto."
+    },
+    {
+     "id": "fuji-5",
+     "tipo": "facto",
+     "pergunta": "Quando foi a última erupção?",
+     "imagem": {
+      "ficheiro": "v_fuji.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10695384",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "1207",
+      "1707",
+      "1907",
+      "2007"
+     ],
+     "certa": 1,
+     "dica": "Foi no século XVIII.",
+     "sabias": "Foi há mais de trezentos anos."
+    },
+    {
+     "id": "fuji-6",
+     "tipo": "facto",
+     "pergunta": "Como se chama a torre com vários telhados?",
+     "imagem": {
+      "ficheiro": "v_fuji.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10695384",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Castelo",
+      "Mesquita",
+      "Farol",
+      "Pagode"
+     ],
+     "certa": 3,
+     "dica": "Começa por P.",
+     "sabias": "É a torre vermelha desta fotografia."
+    }
+   ]
+  },
+  {
+   "id": "muralha",
+   "nome": "Grande Muralha",
+   "etapa": "asia",
+   "zona": "Ásia",
+   "onde": "China",
+   "ordem": 2,
+   "lat": 40.43,
+   "lon": 116.57,
+   "imagem": "v_muralha.jpg",
+   "credito": "Magnific, foto 9852826",
+   "factos": [
+    {
+     "destaque": "21 000 km",
+     "texto": "É o comprimento de todas as partes juntas."
+    },
+    {
+     "destaque": "Defesa",
+     "texto": "Servia para proteger o país de invasões."
+    },
+    {
+     "destaque": "Lua",
+     "texto": "Diz-se que se vê da Lua. Não é verdade."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "muralha-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_muralha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "CEphoto, Uwe Aranas, CC BY-SA 3.0"
+     },
+     "opcoes": [
+      "Taj Mahal",
+      "Grande Muralha",
+      "Monte Fuji",
+      "Petra"
+     ],
+     "certa": 1,
+     "dica": "Fica na Ásia.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_muralha.jpg",
+      "credito": "Magnific, foto 9852826"
+     }
+    },
+    {
+     "id": "muralha-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Grande Muralha.",
+     "imagens": [
+      {
+       "ficheiro": "v_cabo.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 14890480"
+      },
+      {
+       "ficheiro": "v_rio.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+      },
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      },
+      {
+       "ficheiro": "v_taj.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9990919"
+      }
+     ],
+     "certa": 2,
+     "dica": "Fica na Ásia.",
+     "sabias": null
+    },
+    {
+     "id": "muralha-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_muralha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 9852826"
+     },
+     "bandeiras": [
+      {
+       "codigo": "gb",
+       "pais": "Reino Unido"
+      },
+      {
+       "codigo": "cn",
+       "pais": "China"
+      },
+      {
+       "codigo": "eg",
+       "pais": "Egipto"
+      },
+      {
+       "codigo": "pt",
+       "pais": "Portugal"
+      }
+     ],
+     "certa": 1,
+     "dica": "O país fica na Ásia.",
+     "sabias": "A China fica na Ásia."
+    },
+    {
+     "id": "muralha-4",
+     "tipo": "facto",
+     "pergunta": "Vê-se a Grande Muralha da Lua, a olho nu?",
+     "imagem": {
+      "ficheiro": "v_muralha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 9852826",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Só no Inverno",
+      "Só de noite",
+      "Sim, sempre",
+      "Não"
+     ],
+     "certa": 3,
+     "dica": "É comprida, mas muito estreita.",
+     "sabias": "Muita gente acredita, mas é fina de mais para se ver de lá."
+    },
+    {
+     "id": "muralha-5",
+     "tipo": "facto",
+     "pergunta": "Para que servia?",
+     "imagem": {
+      "ficheiro": "v_muralha.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 9852826",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Para segurar o mar",
+      "Para guardar água",
+      "Para corridas",
+      "Para defender o país"
+     ],
+     "certa": 3,
+     "dica": "Tinha soldados e torres de vigia.",
+     "sabias": "Protegia o país de invasões."
+    },
+    {
+     "id": "muralha-6",
+     "tipo": "facto",
+     "pergunta": "Quanto medem todas as partes juntas?",
+     "imagem": {
+      "ficheiro": "q_muralha_vista.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "CEphoto, Uwe Aranas, CC BY-SA 3.0"
+     },
+     "opcoes": [
+      "210 quilómetros",
+      "210 000 quilómetros",
+      "2 100 quilómetros",
+      "21 000 quilómetros"
+     ],
+     "certa": 3,
+     "dica": "É cerca de metade da volta à Terra.",
+     "sabias": "Não é um só muro: são muitos, de várias épocas."
+    }
+   ]
+  },
+  {
+   "id": "petra",
+   "nome": "Petra",
+   "etapa": "asia",
+   "zona": "Ásia",
+   "onde": "Jordânia",
+   "ordem": 3,
+   "lat": 30.33,
+   "lon": 35.44,
+   "imagem": "v_petra.jpg",
+   "credito": "Magnific, foto 10399233",
+   "factos": [
+    {
+     "destaque": "Rocha",
+     "texto": "A cidade foi talhada na própria rocha."
+    },
+    {
+     "destaque": "Nabateus",
+     "texto": "Foi o povo que a construiu, há cerca de 2 000 anos."
+    },
+    {
+     "destaque": "Pedra",
+     "texto": "É o que quer dizer Petra, em grego."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "petra-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_petra.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10399233"
+     },
+     "opcoes": [
+      "Taj Mahal",
+      "Monte Fuji",
+      "Petra",
+      "Grande Muralha"
+     ],
+     "certa": 2,
+     "dica": "Fica na Ásia.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_petra.jpg",
+      "credito": "Magnific, foto 10399233"
+     }
+    },
+    {
+     "id": "petra-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Petra.",
+     "imagens": [
+      {
+       "ficheiro": "v_fuji.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10695384"
+      },
+      {
+       "ficheiro": "v_lisboa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10585472"
+      },
+      {
+       "ficheiro": "pais_ke.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 13785214"
+      },
+      {
+       "ficheiro": "v_petra.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10399233"
+      }
+     ],
+     "certa": 3,
+     "dica": "Fica na Ásia.",
+     "sabias": null
+    },
+    {
+     "id": "petra-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_petra.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10399233"
+     },
+     "bandeiras": [
+      {
+       "codigo": "jo",
+       "pais": "Jordânia"
+      },
+      {
+       "codigo": "in",
+       "pais": "Índia"
+      },
+      {
+       "codigo": "us",
+       "pais": "Estados Unidos"
+      },
+      {
+       "codigo": "pt",
+       "pais": "Portugal"
+      }
+     ],
+     "certa": 0,
+     "dica": "O país fica na Ásia.",
+     "sabias": "A Jordânia fica na Ásia."
+    },
+    {
+     "id": "petra-4",
+     "tipo": "facto",
+     "pergunta": "Como foi feita Petra?",
+     "imagem": {
+      "ficheiro": "v_petra.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10399233",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Talhada na rocha",
+      "Com madeira",
+      "Com tijolos",
+      "Com gelo"
+     ],
+     "certa": 0,
+     "dica": "Olha para as paredes na fotografia.",
+     "sabias": "Entra-se por uma passagem estreita entre as rochas."
+    },
+    {
+     "id": "petra-5",
+     "tipo": "facto",
+     "pergunta": "Que povo construiu Petra?",
+     "imagem": {
+      "ficheiro": "v_petra.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10399233",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Nabateus",
+      "Maias",
+      "Romanos",
+      "Vikings"
+     ],
+     "certa": 0,
+     "dica": "Começa por N.",
+     "sabias": "Viveram aqui há cerca de 2 000 anos."
+    },
+    {
+     "id": "petra-6",
+     "tipo": "facto",
+     "pergunta": "O que quer dizer «Petra»?",
+     "imagem": {
+      "ficheiro": "v_petra.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10399233",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Água",
+      "Estrela",
+      "Porta",
+      "Pedra"
+     ],
+     "certa": 3,
+     "dica": "Só muda uma letra.",
+     "sabias": "A palavra vem do grego."
+    }
+   ]
+  },
+  {
+   "id": "taj",
+   "nome": "Taj Mahal",
+   "etapa": "asia",
+   "zona": "Ásia",
+   "onde": "Índia",
+   "ordem": 4,
+   "lat": 27.17,
+   "lon": 78.04,
+   "imagem": "v_taj.jpg",
+   "credito": "Magnific, foto 9990919",
+   "factos": [
+    {
+     "destaque": "Mármore",
+     "texto": "É feito desta pedra branca."
+    },
+    {
+     "destaque": "Amor",
+     "texto": "O imperador Shah Jahan mandou-o fazer em memória da mulher."
+    },
+    {
+     "destaque": "20 anos",
+     "texto": "Foi mais ou menos o tempo que levou a construir."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "taj-1",
+     "tipo": "facto",
+     "pergunta": "De que são estas flores?",
+     "imagem": {
+      "ficheiro": "p_taj.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Adam Jones, CC BY-SA 2.0"
+     },
+     "opcoes": [
+      "De papel",
+      "De tinta",
+      "De pedra",
+      "De pano"
+     ],
+     "certa": 2,
+     "dica": "Estão encaixadas no mármore.",
+     "sabias": "Cada pétala é uma pedra de cor, cortada à mão."
+    },
+    {
+     "id": "taj-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Taj Mahal.",
+     "imagens": [
+      {
+       "ficheiro": "v_fuji.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10695384"
+      },
+      {
+       "ficheiro": "v_zanzibar.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 17290271"
+      },
+      {
+       "ficheiro": "v_taj.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9990919"
+      },
+      {
+       "ficheiro": "v_rio.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+      }
+     ],
+     "certa": 2,
+     "dica": "Fica na Ásia.",
+     "sabias": null
+    },
+    {
+     "id": "taj-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_taj.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 9990919"
+     },
+     "bandeiras": [
+      {
+       "codigo": "in",
+       "pais": "Índia"
+      },
+      {
+       "codigo": "za",
+       "pais": "África do Sul"
+      },
+      {
+       "codigo": "br",
+       "pais": "Brasil"
+      },
+      {
+       "codigo": "fr",
+       "pais": "França"
+      }
+     ],
+     "certa": 0,
+     "dica": "O país fica na Ásia.",
+     "sabias": "A Índia fica na Ásia."
+    },
+    {
+     "id": "taj-4",
+     "tipo": "facto",
+     "pergunta": "Porque foi construído o Taj Mahal?",
+     "imagem": {
+      "ficheiro": "v_taj.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 9990919",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Para receber turistas",
+      "Em memória da mulher do imperador",
+      "Para ser um mercado",
+      "Para guardar ouro"
+     ],
+     "certa": 1,
+     "dica": "É uma história de amor.",
+     "sabias": "Foi o imperador Shah Jahan que o mandou fazer."
+    },
+    {
+     "id": "taj-5",
+     "tipo": "facto",
+     "pergunta": "De que pedra é feito?",
+     "imagem": {
+      "ficheiro": "v_taj.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 9990919",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Calcário",
+      "Carvão",
+      "Mármore",
+      "Granito"
+     ],
+     "certa": 2,
+     "dica": "É branca e brilha.",
+     "sabias": "A cor parece mudar com a luz do dia."
+    },
+    {
+     "id": "taj-6",
+     "tipo": "facto",
+     "pergunta": "Quanto tempo levou a construir?",
+     "imagem": {
+      "ficheiro": "v_taj.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 9990919",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "20 dias",
+      "2 anos",
+      "20 anos",
+      "200 anos"
+     ],
+     "certa": 2,
+     "dica": "Quem era bebé no início já era adulto no fim.",
+     "sabias": "Trabalharam nele milhares de pessoas."
+    }
+   ]
+  },
+  {
+   "id": "machu",
+   "nome": "Machu Picchu",
+   "etapa": "america",
+   "zona": "América",
+   "onde": "Peru",
+   "ordem": 1,
+   "lat": -13.16,
+   "lon": -72.54,
+   "imagem": "v_machu.jpg",
+   "credito": "Magnific, foto 10400933",
+   "factos": [
+    {
+     "destaque": "Incas",
+     "texto": "Foi o povo que construiu esta cidade."
+    },
+    {
+     "destaque": "2 430 m",
+     "texto": "É a altitude: fica tão alto como o Monte Binga."
+    },
+    {
+     "destaque": "Andes",
+     "texto": "É a cordilheira onde fica."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "machu-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_machu.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Diego Delso, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Chichén Itzá",
+      "Estátua da Liberdade",
+      "Cristo Redentor",
+      "Machu Picchu"
+     ],
+     "certa": 3,
+     "dica": "Fica na América.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_machu.jpg",
+      "credito": "Magnific, foto 10400933"
+     }
+    },
+    {
+     "id": "machu-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Machu Picchu.",
+     "imagens": [
+      {
+       "ficheiro": "v_machu.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10400933"
+      },
+      {
+       "ficheiro": "pais_ke.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 13785214"
+      },
+      {
+       "ficheiro": "v_paris.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 29453537"
+      },
+      {
+       "ficheiro": "v_fuji.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10695384"
+      }
+     ],
+     "certa": 0,
+     "dica": "Fica na América.",
+     "sabias": null
+    },
+    {
+     "id": "machu-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_machu.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10400933"
+     },
+     "bandeiras": [
+      {
+       "codigo": "br",
+       "pais": "Brasil"
+      },
+      {
+       "codigo": "it",
+       "pais": "Itália"
+      },
+      {
+       "codigo": "pe",
+       "pais": "Peru"
+      },
+      {
+       "codigo": "tz",
+       "pais": "Tanzânia"
+      }
+     ],
+     "certa": 2,
+     "dica": "O país fica na América.",
+     "sabias": "O Peru fica na América."
+    },
+    {
+     "id": "machu-4",
+     "tipo": "facto",
+     "pergunta": "Que povo construiu Machu Picchu?",
+     "imagem": {
+      "ficheiro": "q_machu_muro.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Diego Delso, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Maias",
+      "Gregos",
+      "Incas",
+      "Nabateus"
+     ],
+     "certa": 2,
+     "dica": "Tem cinco letras.",
+     "sabias": "Construíram-na sem usar rodas para carregar as pedras."
+    },
+    {
+     "id": "machu-5",
+     "tipo": "facto",
+     "pergunta": "Em que cordilheira fica?",
+     "imagem": {
+      "ficheiro": "v_machu.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10400933",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Atlas",
+      "Himalaias",
+      "Alpes",
+      "Andes"
+     ],
+     "certa": 3,
+     "dica": "Atravessa a América do Sul.",
+     "sabias": "É a cordilheira mais comprida do mundo."
+    },
+    {
+     "id": "machu-6",
+     "tipo": "facto",
+     "pergunta": "A que altitude fica?",
+     "imagem": {
+      "ficheiro": "v_machu.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10400933",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "240 metros",
+      "2 430 metros",
+      "8 800 metros",
+      "Ao nível do mar"
+     ],
+     "certa": 1,
+     "dica": "É alto, mas não é o monte mais alto do mundo.",
+     "sabias": "É quase a altitude do Monte Binga."
+    }
+   ]
+  },
+  {
+   "id": "cristo",
+   "nome": "Cristo Redentor",
+   "etapa": "america",
+   "zona": "América",
+   "onde": "Brasil",
+   "ordem": 2,
+   "lat": -22.95,
+   "lon": -43.21,
+   "imagem": "v_rio.jpg",
+   "credito": "Arne Müseler, CC BY-SA 3.0 DE",
+   "factos": [
+    {
+     "destaque": "1931",
+     "texto": "A estátua foi inaugurada neste ano."
+    },
+    {
+     "destaque": "30 m",
+     "texto": "É a altura da estátua, sem o pedestal."
+    },
+    {
+     "destaque": "Corcovado",
+     "texto": "É o monte onde ela está, no Rio de Janeiro."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "cristo-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_cristo.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Emesbe, domínio público"
+     },
+     "opcoes": [
+      "Machu Picchu",
+      "Estátua da Liberdade",
+      "Cristo Redentor",
+      "Chichén Itzá"
+     ],
+     "certa": 2,
+     "dica": "Fica na América.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_rio.jpg",
+      "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+     }
+    },
+    {
+     "id": "cristo-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Cristo Redentor.",
+     "imagens": [
+      {
+       "ficheiro": "v_lisboa.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10585472"
+      },
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      },
+      {
+       "ficheiro": "v_rio.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+      },
+      {
+       "ficheiro": "v_roma.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 8981252"
+      }
+     ],
+     "certa": 2,
+     "dica": "Fica na América.",
+     "sabias": null
+    },
+    {
+     "id": "cristo-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_rio.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+     },
+     "bandeiras": [
+      {
+       "codigo": "cn",
+       "pais": "China"
+      },
+      {
+       "codigo": "jo",
+       "pais": "Jordânia"
+      },
+      {
+       "codigo": "br",
+       "pais": "Brasil"
+      },
+      {
+       "codigo": "pe",
+       "pais": "Peru"
+      }
+     ],
+     "certa": 2,
+     "dica": "O país fica na América.",
+     "sabias": "O Brasil fica na América."
+    },
+    {
+     "id": "cristo-4",
+     "tipo": "facto",
+     "pergunta": "Em que cidade fica o Cristo Redentor?",
+     "imagem": {
+      "ficheiro": "v_rio.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Arne Müseler, CC BY-SA 3.0 DE",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Salvador",
+      "Rio de Janeiro",
+      "Brasília",
+      "São Paulo"
+     ],
+     "certa": 1,
+     "dica": "É famosa pelo Carnaval.",
+     "sabias": "Já foi a capital do Brasil."
+    },
+    {
+     "id": "cristo-5",
+     "tipo": "facto",
+     "pergunta": "Em que monte está a estátua?",
+     "imagem": {
+      "ficheiro": "v_rio.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Arne Müseler, CC BY-SA 3.0 DE",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Corcovado",
+      "Everest",
+      "Fuji",
+      "Namuli"
+     ],
+     "certa": 0,
+     "dica": "O nome lembra uma corcunda.",
+     "sabias": "Sobe-se até lá de comboio ou de carro."
+    },
+    {
+     "id": "cristo-6",
+     "tipo": "facto",
+     "pergunta": "Que altura tem a estátua, sem o pedestal?",
+     "imagem": {
+      "ficheiro": "v_rio.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Arne Müseler, CC BY-SA 3.0 DE",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "300 metros",
+      "130 metros",
+      "3 metros",
+      "30 metros"
+     ],
+     "certa": 3,
+     "dica": "É como um prédio de dez andares.",
+     "sabias": "Foi inaugurada em 1931."
+    }
+   ]
+  },
+  {
+   "id": "liberdade",
+   "nome": "Estátua da Liberdade",
+   "etapa": "america",
+   "zona": "América",
+   "onde": "Estados Unidos",
+   "ordem": 3,
+   "lat": 40.69,
+   "lon": -74.04,
+   "imagem": "v_ny.jpg",
+   "credito": "Magnific, foto 10480176",
+   "factos": [
+    {
+     "destaque": "França",
+     "texto": "Ofereceu a estátua aos Estados Unidos."
+    },
+    {
+     "destaque": "1886",
+     "texto": "Foi inaugurada neste ano."
+    },
+    {
+     "destaque": "7 raios",
+     "texto": "É quantos tem a coroa."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "liberdade-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_liberdade.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Dietmar Rabich, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Machu Picchu",
+      "Estátua da Liberdade",
+      "Chichén Itzá",
+      "Cristo Redentor"
+     ],
+     "certa": 1,
+     "dica": "Fica na América.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_ny.jpg",
+      "credito": "Magnific, foto 10480176"
+     }
+    },
+    {
+     "id": "liberdade-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Estátua da Liberdade.",
+     "imagens": [
+      {
+       "ficheiro": "v_fuji.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10695384"
+      },
+      {
+       "ficheiro": "v_machu.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10400933"
+      },
+      {
+       "ficheiro": "v_ny.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10480176"
+      },
+      {
+       "ficheiro": "v_zanzibar.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 17290271"
+      }
+     ],
+     "certa": 2,
+     "dica": "Fica na América.",
+     "sabias": null
+    },
+    {
+     "id": "liberdade-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_ny.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10480176"
+     },
+     "bandeiras": [
+      {
+       "codigo": "eg",
+       "pais": "Egipto"
+      },
+      {
+       "codigo": "mx",
+       "pais": "México"
+      },
+      {
+       "codigo": "br",
+       "pais": "Brasil"
+      },
+      {
+       "codigo": "us",
+       "pais": "Estados Unidos"
+      }
+     ],
+     "certa": 3,
+     "dica": "O país fica na América.",
+     "sabias": "Os Estados Unidos ficam na América."
+    },
+    {
+     "id": "liberdade-4",
+     "tipo": "facto",
+     "pergunta": "Que país ofereceu a estátua?",
+     "imagem": {
+      "ficheiro": "v_ny.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10480176",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "França",
+      "Espanha",
+      "Portugal",
+      "Inglaterra"
+     ],
+     "certa": 0,
+     "dica": "É o país da Torre Eiffel.",
+     "sabias": "Veio de barco, em peças."
+    },
+    {
+     "id": "liberdade-5",
+     "tipo": "facto",
+     "pergunta": "Quantos raios tem a coroa?",
+     "imagem": {
+      "ficheiro": "v_ny.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10480176",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "3",
+      "7",
+      "12",
+      "50"
+     ],
+     "certa": 1,
+     "dica": "São tantos como os dias da semana.",
+     "sabias": "Costuma dizer-se que são os sete continentes."
+    },
+    {
+     "id": "liberdade-6",
+     "tipo": "facto",
+     "pergunta": "Em que cidade fica?",
+     "imagem": {
+      "ficheiro": "v_ny.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 10480176",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Miami",
+      "Chicago",
+      "Nova Iorque",
+      "Washington"
+     ],
+     "certa": 2,
+     "dica": "É a maior cidade dos Estados Unidos.",
+     "sabias": "Está numa ilha, à entrada do porto. Foi inaugurada em 1886."
+    }
+   ]
+  },
+  {
+   "id": "chichen",
+   "nome": "Chichén Itzá",
+   "etapa": "america",
+   "zona": "América",
+   "onde": "México",
+   "ordem": 4,
+   "lat": 20.68,
+   "lon": -88.57,
+   "imagem": "v_chichen.jpg",
+   "credito": "Magnific, foto 17416789",
+   "factos": [
+    {
+     "destaque": "Maias",
+     "texto": "Foi o povo que construiu esta pirâmide."
+    },
+    {
+     "destaque": "365",
+     "texto": "É o total de degraus: um por cada dia do ano."
+    },
+    {
+     "destaque": "Serpente",
+     "texto": "Duas vezes por ano, a sombra na escada parece uma serpente a descer."
+    }
+   ],
+   "revisto": false,
+   "perguntas": [
+    {
+     "id": "chichen-1",
+     "tipo": "perto",
+     "pergunta": "Que lugar é este?",
+     "imagem": {
+      "ficheiro": "p_chichen.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Daniel Schwen, CC BY-SA 4.0"
+     },
+     "opcoes": [
+      "Cristo Redentor",
+      "Estátua da Liberdade",
+      "Machu Picchu",
+      "Chichén Itzá"
+     ],
+     "certa": 3,
+     "dica": "Fica na América.",
+     "sabias": null,
+     "imagemCerta": {
+      "ficheiro": "v_chichen.jpg",
+      "credito": "Magnific, foto 17416789"
+     }
+    },
+    {
+     "id": "chichen-2",
+     "tipo": "escolhe",
+     "pergunta": "Encontra: Chichén Itzá.",
+     "imagens": [
+      {
+       "ficheiro": "v_ny.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10480176"
+      },
+      {
+       "ficheiro": "v_chichen.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 17416789"
+      },
+      {
+       "ficheiro": "v_machu.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 10400933"
+      },
+      {
+       "ficheiro": "v_muralha.jpg",
+       "x": 50,
+       "y": 50,
+       "zoom": 1,
+       "credito": "Magnific, foto 9852826"
+      }
+     ],
+     "certa": 1,
+     "dica": "Fica na América.",
+     "sabias": null
+    },
+    {
+     "id": "chichen-3",
+     "tipo": "bandeira",
+     "pergunta": "De que país é?",
+     "imagem": {
+      "ficheiro": "v_chichen.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 17416789"
+     },
+     "bandeiras": [
+      {
+       "codigo": "us",
+       "pais": "Estados Unidos"
+      },
+      {
+       "codigo": "mx",
+       "pais": "México"
+      },
+      {
+       "codigo": "it",
+       "pais": "Itália"
+      },
+      {
+       "codigo": "tz",
+       "pais": "Tanzânia"
+      }
+     ],
+     "certa": 1,
+     "dica": "O país fica na América.",
+     "sabias": "O México fica na América."
+    },
+    {
+     "id": "chichen-4",
+     "tipo": "facto",
+     "pergunta": "Quantos degraus tem a pirâmide, ao todo?",
+     "imagem": {
+      "ficheiro": "v_chichen.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 17416789",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "36",
+      "100",
+      "365",
+      "1 000"
+     ],
+     "certa": 2,
+     "dica": "Pensa no calendário.",
+     "sabias": "É um por cada dia do ano."
+    },
+    {
+     "id": "chichen-5",
+     "tipo": "facto",
+     "pergunta": "Que povo a construiu?",
+     "imagem": {
+      "ficheiro": "q_chichen_serpente.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Frank Kovalchek, CC BY 2.0"
+     },
+     "opcoes": [
+      "Maias",
+      "Egípcios",
+      "Romanos",
+      "Incas"
+     ],
+     "certa": 0,
+     "dica": "Começa por M.",
+     "sabias": "Conheciam bem o Sol e as estrelas."
+    },
+    {
+     "id": "chichen-6",
+     "tipo": "facto",
+     "pergunta": "Que animal parece descer a escada, com a sombra?",
+     "imagem": {
+      "ficheiro": "v_chichen.jpg",
+      "x": 50,
+      "y": 50,
+      "zoom": 1,
+      "credito": "Magnific, foto 17416789",
+      "falta_propria": true
+     },
+     "opcoes": [
+      "Uma serpente",
+      "Uma águia",
+      "Um leão",
+      "Um tubarão"
+     ],
+     "certa": 0,
+     "dica": "Não tem patas.",
+     "sabias": "Acontece duas vezes por ano."
+    }
+   ]
+  }
+ ]
+}

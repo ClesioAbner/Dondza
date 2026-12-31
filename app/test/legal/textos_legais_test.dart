@@ -20,10 +20,11 @@ void main() {
       File('../paginas/legal/$nome.html').readAsStringSync();
 
   /// O texto de uma página como se lê: sem estilo nem marcas, os espaços
-  /// por preencher entre `[ ]`.
+  /// por preencher entre `[ ]`. A quebra vale `<br>` ou `<br />` (como o
+  /// Prettier a escreve).
   String lida(String html) => html
       .replaceAll(RegExp(r'<style>.*?</style>', dotAll: true), '')
-      .replaceAll(RegExp(r'<br>'), ' ')
+      .replaceAll(RegExp(r'<br\s*/?>'), ' ')
       .replaceAll(RegExp(r'<[^>]*>'), '')
       .replaceAll('&amp;', '&')
       .replaceAll(RegExp(r'\s+'), ' ');
@@ -32,7 +33,7 @@ void main() {
   String frase(String texto) => texto
       .replaceAllMapped(RegExp(r'\[\[([^\]]*)\]\]'), (m) => '[${m[1]}]')
       .replaceAll('*', '')
-      .replaceAll(RegExp(r'<br>'), ' ')
+      .replaceAll(RegExp(r'<br\s*/?>'), ' ')
       .replaceAll(RegExp(r'<[^>]*>'), '')
       .replaceAll(RegExp(r'\s+'), ' ')
       .trim();

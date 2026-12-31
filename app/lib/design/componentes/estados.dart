@@ -7,7 +7,9 @@ import 'imagem.dart';
 /// Os estados de um ecrã com dados (regras do fluxo): a carregar e erro.
 /// Os estados vazios e sem rede de cada ecrã vêm com o seu desenho.
 
-/// A carregar: o círculo verde ao centro.
+/// A carregar: o círculo verde ao centro. Só para uma acção a meio (entrar
+/// numa sala com o código); um ecrã a carregar mostra o seu esqueleto
+/// ([ZonaEsqueleto]), com a forma do que vai aparecer.
 class ACarregar extends StatelessWidget {
   const ACarregar({super.key});
 

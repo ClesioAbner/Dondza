@@ -4,14 +4,59 @@
   "xp": 520,
   "lugarLiga": 12,
   "medalhas": [
-    { "nome": "Campeão", "imagem": "ic_trofeu.png", "como": "Fica em 1.º na turma numa semana", "ganha": true },
-    { "nome": "7 dias", "imagem": "ic_diario.png", "como": "Joga 7 dias seguidos", "ganha": true },
-    { "nome": "Duelista", "imagem": "ic_batalha.png", "como": "Ganha 10 duelos", "ganha": true },
-    { "nome": "Contas", "imagem": "ic_matematica.png", "como": "Acaba o nível Iniciante de Matemática", "ganha": true },
-    { "nome": "30 dias", "imagem": "ic_diario.png", "como": "Joga 30 dias seguidos", "ganha": false },
-    { "nome": "Sala cheia", "imagem": "ic_sala.png", "como": "Joga numa sala com 6 amigos", "ganha": false },
-    { "nome": "Diamante", "imagem": "ic_liga.png", "como": "Sobe para a Liga Diamante", "ganha": false },
-    { "nome": "Leitor", "imagem": "ic_portugues.png", "como": "Estuda 5 documentos", "ganha": false },
-    { "nome": "Cientista", "imagem": "ic_fisica.png", "como": "Acaba o nível Iniciante de Física", "ganha": false }
+    {
+      "nome": "Campeão",
+      "imagem": "ic_trofeu.png",
+      "como": "Fica em 1.º na turma numa semana",
+      "ganha": true
+    },
+    {
+      "nome": "7 dias",
+      "imagem": "ic_diario.png",
+      "como": "Joga 7 dias seguidos",
+      "ganha": true
+    },
+    {
+      "nome": "Duelista",
+      "imagem": "ic_batalha.png",
+      "como": "Ganha 10 duelos",
+      "ganha": true
+    },
+    {
+      "nome": "Contas",
+      "imagem": "ic_matematica.png",
+      "como": "Acaba o nível Iniciante de Matemática",
+      "ganha": true
+    },
+    {
+      "nome": "30 dias",
+      "imagem": "ic_diario.png",
+      "como": "Joga 30 dias seguidos",
+      "ganha": false
+    },
+    {
+      "nome": "Sala cheia",
+      "imagem": "ic_sala.png",
+      "como": "Joga numa sala com 6 amigos",
+      "ganha": false
+    },
+    {
+      "nome": "Diamante",
+      "imagem": "ic_liga.png",
+      "como": "Sobe para a Liga Diamante",
+      "ganha": false
+    },
+    {
+      "nome": "Leitor",
+      "imagem": "ic_portugues.png",
+      "como": "Estuda 5 documentos",
+      "ganha": false
+    },
+    {
+      "nome": "Cientista",
+      "imagem": "ic_fisica.png",
+      "como": "Acaba o nível Iniciante de Física",
+      "ganha": false
+    }
   ]
 }

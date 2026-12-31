@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../cores_tema.dart';
 import '../icones.dart';
+import 'esqueleto.dart';
 import 'tocavel.dart';
 
 /// Uma linha de [ListaFina]: o nome e, à direita, a seta (com [onTap]),
@@ -153,6 +154,44 @@ class _Linha extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A [ListaFina] a carregar: [linhas] linhas com o nome (e, com [fim], o
+/// texto da direita) em cinzento, com os mesmos separadores.
+class EsqueletoListaFina extends StatelessWidget {
+  const EsqueletoListaFina({super.key, required this.linhas, this.fim = false});
+
+  final int linhas;
+  final bool fim;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < linhas; i++) ...[
+          if (i > 0)
+            SizedBox(
+              height: 1,
+              child: ColoredBox(color: context.cores.separador),
+            ),
+          SizedBox(
+            height: ListaFina.alturaLinha,
+            child: Row(
+              children: [
+                Esqueleto.linha(
+                  largura: Esqueleto.larguraDe(i) * 0.6,
+                  altura: 16,
+                ),
+                const Spacer(),
+                if (fim) const Esqueleto.linha(largura: 84, altura: 14),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

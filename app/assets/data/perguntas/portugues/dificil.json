@@ -46,7 +46,12 @@
           "id": "por-dif-l1-q5",
           "tipo": "multipla",
           "enunciado": "Que narrador está fora da história e sabe o que todas as personagens pensam?",
-          "opcoes": ["omnisciente", "participante", "testemunha", "protagonista"],
+          "opcoes": [
+            "omnisciente",
+            "participante",
+            "testemunha",
+            "protagonista"
+          ],
           "correta": 0,
           "explicacao": "O narrador omnisciente não participa na ação e conhece os pensamentos de todas as personagens.",
           "revisto": true
@@ -62,7 +67,12 @@
           "id": "por-dif-l2-q1",
           "tipo": "multipla",
           "enunciado": "Quem escreveu o romance «Terra Sonâmbula»?",
-          "opcoes": ["Mia Couto", "José Craveirinha", "Paulina Chiziane", "Noémia de Sousa"],
+          "opcoes": [
+            "Mia Couto",
+            "José Craveirinha",
+            "Paulina Chiziane",
+            "Noémia de Sousa"
+          ],
           "correta": 0,
           "explicacao": "«Terra Sonâmbula» é o primeiro romance de Mia Couto, publicado em 1992.",
           "revisto": true
@@ -97,7 +107,12 @@
           "id": "por-dif-l2-q5",
           "tipo": "multipla",
           "enunciado": "Quem recebeu o Prémio Camões em 2021?",
-          "opcoes": ["Mia Couto", "Noémia de Sousa", "Lília Momplé", "Paulina Chiziane"],
+          "opcoes": [
+            "Mia Couto",
+            "Noémia de Sousa",
+            "Lília Momplé",
+            "Paulina Chiziane"
+          ],
           "correta": 3,
           "explicacao": "Paulina Chiziane, a primeira moçambicana a publicar um romance, venceu o Camões de 2021.",
           "revisto": true

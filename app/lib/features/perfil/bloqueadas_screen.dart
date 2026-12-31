@@ -136,26 +136,16 @@ class _Vazio extends StatelessWidget {
   }
 }
 
-/// A carregar: três linhas cinzentas.
+/// A carregar: três linhas com o nome e «Desbloquear» em cinzento.
 class _Esqueleto extends StatelessWidget {
   const _Esqueleto();
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: 'A carregar',
+    return const ZonaEsqueleto(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Margem.abas, 30, Margem.abas, 0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < 3; i++)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 30),
-                child: Esqueleto(largura: 200, altura: 20, raio: 8),
-              ),
-          ],
-        ),
+        padding: EdgeInsets.fromLTRB(Margem.abas, 16, Margem.abas, 0),
+        child: EsqueletoListaFina(linhas: 3, fim: true),
       ),
     );
   }

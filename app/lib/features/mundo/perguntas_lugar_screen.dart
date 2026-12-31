@@ -71,7 +71,12 @@ class EcraPerguntasLugar extends ConsumerWidget {
           onTentar: () => ref.invalidate(controladorLugarProvider(id)),
         ),
       ),
-      _ => const _Simples(child: ACarregar()),
+      _ => _Simples(
+        child: EsqueletoPergunta(
+          onSair: sair,
+          respostas: FormaRespostas.grelha,
+        ),
+      ),
     };
   }
 }
@@ -99,7 +104,8 @@ class _Fim extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final volta = ref.watch(voltaProvider).value;
-    if (volta == null) return const _Simples(child: ACarregar());
+    // A volta já se leu para abrir o lugar: só falta num instante.
+    if (volta == null) return const _Simples(child: SizedBox.shrink());
     return ecra(volta);
   }
 }

@@ -20,6 +20,7 @@ import 'data/repositorio_salas.dart';
 import 'domain/jogo_grupo.dart';
 import 'domain/sala.dart';
 import 'widgets/cartao_codigo_sala.dart';
+import 'widgets/esqueleto_sala.dart';
 import 'widgets/folha_jogo.dart';
 import 'widgets/lista_sala.dart';
 
@@ -137,53 +138,56 @@ class _EstadoSala extends ConsumerState<EcraSala> {
       AsyncData(:final value) => 'Sala de ${_nome(value.anfitriao, perfil)}',
       _ => 'Sala',
     };
+    final aCarregar = sala is AsyncLoading;
+    final ecra = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
+          child: Topo(
+            titulo: titulo,
+            grande: true,
+            rotulo: 'Sair da sala',
+            onVoltar: _sair,
+          ),
+        ),
+        Expanded(
+          child: switch (sala) {
+            AsyncData(:final value) => _corpo(value, perfil),
+            AsyncError(:final error) =>
+              error is SalaNaoEncontrada
+                  ? const _SalaFechada()
+                  : ErroCarregar(onTentar: () => ref.invalidate(provider)),
+            _ => const SingleChildScrollView(
+              physics: NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(Margem.abas, 0, Margem.abas, 24),
+              child: EsqueletoSala(),
+            ),
+          },
+        ),
+        if (sala case AsyncData(:final value))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
+            child: value.souAnfitriao
+                ? Botao(
+                    'Começar',
+                    onTap: value.podeComecar
+                        ? () =>
+                              _pedir(() => _repositorio.comecar(widget.codigo))
+                        : null,
+                  )
+                : _AEspera(_nome(value.anfitriao, perfil)),
+          )
+        else if (aCarregar)
+          const Padding(
+            padding: EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
+            child: Esqueleto.botao(),
+          ),
+      ],
+    );
     return Scaffold(
       backgroundColor: context.cores.fundo,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
-              child: Topo(
-                titulo: titulo,
-                grande: true,
-                rotulo: 'Sair da sala',
-                onVoltar: _sair,
-              ),
-            ),
-            Expanded(
-              child: switch (sala) {
-                AsyncData(:final value) => _corpo(value, perfil),
-                AsyncError(:final error) =>
-                  error is SalaNaoEncontrada
-                      ? const _SalaFechada()
-                      : ErroCarregar(onTentar: () => ref.invalidate(provider)),
-                _ => const ACarregar(),
-              },
-            ),
-            if (sala case AsyncData(:final value))
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  Margem.ecra,
-                  8,
-                  Margem.ecra,
-                  8,
-                ),
-                child: value.souAnfitriao
-                    ? Botao(
-                        'Começar',
-                        onTap: value.podeComecar
-                            ? () => _pedir(
-                                () => _repositorio.comecar(widget.codigo),
-                              )
-                            : null,
-                      )
-                    : _AEspera(_nome(value.anfitriao, perfil)),
-              ),
-          ],
-        ),
-      ),
+      body: SafeArea(child: aCarregar ? ZonaEsqueleto(child: ecra) : ecra),
     );
   }
 

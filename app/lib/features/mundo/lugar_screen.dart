@@ -32,7 +32,7 @@ class EcraLugar extends ConsumerWidget {
       AsyncError() => _Simples(
         child: ErroCarregar(onTentar: () => ref.invalidate(voltaProvider)),
       ),
-      _ => const _Simples(child: ACarregar()),
+      _ => const _Esqueleto(),
     };
   }
 }
@@ -61,6 +61,120 @@ class _Simples extends StatelessWidget {
               child: Topo(onVoltar: () => context.voltarOuIr(Rotas.mundo)),
             ),
             Expanded(child: child),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// O lugar a carregar: a fotografia, a folha com os três factos e o botão
+/// em cinzento; a seta fica.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto();
+
+  /// Os factos de cada lugar.
+  static const _factos = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final cimo = MediaQuery.paddingOf(context).top;
+    return Scaffold(
+      backgroundColor: context.cores.fundo,
+      body: ZonaEsqueleto(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  const Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: _Lugar._alturaFoto + Raio.folha,
+                    child: Esqueleto(altura: double.infinity, raio: 0),
+                  ),
+                  Positioned(
+                    top: cimo + 8,
+                    left: Margem.ecra - Topo.recuo,
+                    child: BotaoIcone(
+                      icone: Icones.voltar,
+                      rotulo: 'Voltar',
+                      onTap: () => context.voltarOuIr(Rotas.mundo),
+                    ),
+                  ),
+                  // A folha sobe por cima da foto, como no lugar a sério.
+                  Positioned(
+                    top: _Lugar._alturaFoto - Raio.folha,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(
+                        Margem.ecra,
+                        20,
+                        Margem.ecra,
+                        0,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.cores.fundo,
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(Raio.folha),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var i = 0; i < _factos; i++) ...[
+                            if (i > 0)
+                              Divider(height: 1, color: context.cores.linha),
+                            const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 18),
+                              child: Row(
+                                children: [
+                                  SizedBox(
+                                    width: _LinhaFacto._largura,
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Esqueleto.linha(
+                                        largura: 86,
+                                        altura: 22,
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Esqueleto.linha(altura: 12),
+                                        SizedBox(height: 8),
+                                        Esqueleto.linha(
+                                          largura: 110,
+                                          altura: 12,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SafeArea(
+              top: false,
+              minimum: EdgeInsets.only(bottom: 16),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 0),
+                child: Esqueleto.botao(),
+              ),
+            ),
           ],
         ),
       ),

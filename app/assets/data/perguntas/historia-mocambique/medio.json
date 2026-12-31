@@ -11,7 +11,12 @@
           "id": "his-med-l1-q1",
           "tipo": "multipla",
           "enunciado": "Quem foi o último soberano do Estado de Gaza, que resistiu à ocupação portuguesa?",
-          "opcoes": ["Mutota", "Gungunhana", "Samora Machel", "Eduardo Mondlane"],
+          "opcoes": [
+            "Mutota",
+            "Gungunhana",
+            "Samora Machel",
+            "Eduardo Mondlane"
+          ],
           "correta": 1,
           "explicacao": "Gungunhana governou o Estado de Gaza até ser capturado pelos portugueses, em 1895.",
           "revisto": true
@@ -28,7 +33,12 @@
           "id": "his-med-l1-q3",
           "tipo": "multipla",
           "enunciado": "Que conferência de 1884-1885 definiu regras para a partilha de África?",
-          "opcoes": ["Conferência de Lisboa", "Conferência de Paris", "Conferência de Berlim", "Conferência de Londres"],
+          "opcoes": [
+            "Conferência de Lisboa",
+            "Conferência de Paris",
+            "Conferência de Berlim",
+            "Conferência de Londres"
+          ],
           "correta": 2,
           "explicacao": "Na Conferência de Berlim, as potências europeias acordaram regras para ocupar territórios africanos.",
           "revisto": true
@@ -46,7 +56,12 @@
           "id": "his-med-l1-q5",
           "tipo": "multipla",
           "enunciado": "Como se chamavam as companhias, como a do Niassa, que administravam partes de Moçambique?",
-          "opcoes": ["nacionalizadas", "cooperativas", "municipais", "majestáticas"],
+          "opcoes": [
+            "nacionalizadas",
+            "cooperativas",
+            "municipais",
+            "majestáticas"
+          ],
           "correta": 3,
           "explicacao": "As companhias majestáticas, como a do Niassa e a de Moçambique, governavam territórios em nome de Portugal.",
           "revisto": true
@@ -62,7 +77,12 @@
           "id": "his-med-l2-q1",
           "tipo": "multipla",
           "enunciado": "Quem foi o primeiro presidente da FRELIMO?",
-          "opcoes": ["Eduardo Mondlane", "Samora Machel", "Joaquim Chissano", "Marcelino dos Santos"],
+          "opcoes": [
+            "Eduardo Mondlane",
+            "Samora Machel",
+            "Joaquim Chissano",
+            "Marcelino dos Santos"
+          ],
           "correta": 0,
           "explicacao": "Eduardo Mondlane liderou a FRELIMO desde a fundação, em 1962, até à sua morte, em 1969.",
           "revisto": true
@@ -97,7 +117,12 @@
           "id": "his-med-l2-q5",
           "tipo": "multipla",
           "enunciado": "Quem assumiu a presidência da FRELIMO em 1970, depois da morte de Mondlane?",
-          "opcoes": ["Joaquim Chissano", "Armando Guebuza", "Alberto Chipande", "Samora Machel"],
+          "opcoes": [
+            "Joaquim Chissano",
+            "Armando Guebuza",
+            "Alberto Chipande",
+            "Samora Machel"
+          ],
           "correta": 3,
           "explicacao": "Depois da morte de Mondlane, em 1969, Samora Machel tornou-se presidente da FRELIMO em 1970.",
           "revisto": true

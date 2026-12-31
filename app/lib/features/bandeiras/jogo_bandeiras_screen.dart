@@ -71,7 +71,13 @@ class _EstadoJogoBandeiras extends ConsumerState<EcraJogoBandeiras>
       ),
       _ => Scaffold(
         backgroundColor: context.cores.fundo,
-        body: const SafeArea(child: ACarregar()),
+        body: SafeArea(
+          child: EsqueletoPergunta(
+            onSair: _sair,
+            respostas: FormaRespostas.grelha,
+            comBotao: false,
+          ),
+        ),
       ),
     };
   }

@@ -1,1173 +1,830 @@
 {
- "disciplina": "portugues",
- "passos": [
-  {
-   "nivel": "Iniciante",
-   "passo": 1,
-   "assunto": "O mesmo e o contrário",
-   "dondo": "pensa",
-   "fala": "Sinónimo diz o mesmo. Antónimo diz o contrário.",
-   "perguntas": [
+  "disciplina": "portugues",
+  "passos": [
     {
-     "pergunta": "Qual é um sinónimo de «bonito»?",
-     "opcoes": [
-      "largo",
-      "belo",
-      "feio",
-      "velho"
-     ],
-     "certa": 1,
-     "explicacao": "«Feio» é o contrário.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 1,
+      "assunto": "O mesmo e o contrário",
+      "dondo": "pensa",
+      "fala": "Sinónimo diz o mesmo. Antónimo diz o contrário.",
+      "perguntas": [
+        {
+          "pergunta": "Qual é um sinónimo de «bonito»?",
+          "opcoes": ["largo", "belo", "feio", "velho"],
+          "certa": 1,
+          "explicacao": "«Feio» é o contrário.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o antónimo de «cheio»?",
+          "opcoes": ["pesado", "completo", "farto", "vazio"],
+          "certa": 3,
+          "explicacao": "Um copo cheio, um copo vazio.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é um sinónimo de «começar»?",
+          "opcoes": ["fugir", "acabar", "iniciar", "parar"],
+          "certa": 2,
+          "explicacao": "«Acabar» é o contrário.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o antónimo de «subir»?",
+          "opcoes": ["saltar", "descer", "trepar", "entrar"],
+          "certa": 1,
+          "explicacao": "«Trepar» é quase o mesmo que «subir».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o antónimo de «sempre»?",
+          "opcoes": ["às vezes", "agora", "muito", "nunca"],
+          "certa": 3,
+          "explicacao": "«Às vezes» fica a meio.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é um sinónimo de «casa»?",
+          "opcoes": ["habitação", "rua", "porta", "cidade"],
+          "certa": 0,
+          "explicacao": "É o sítio onde se habita.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o antónimo de «antigo»?",
+          "opcoes": ["moderno", "velho", "grande", "usado"],
+          "certa": 0,
+          "explicacao": "«Velho» é parecido com «antigo».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é um sinónimo de «ajudar»?",
+          "opcoes": ["pedir", "auxiliar", "largar", "atrapalhar"],
+          "certa": 1,
+          "explicacao": "«Atrapalhar» é o contrário.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o antónimo de «coragem»?",
+          "opcoes": ["valentia", "raiva", "medo", "força"],
+          "certa": 2,
+          "explicacao": "«Valentia» diz o mesmo que «coragem».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é um sinónimo de «zangado»?",
+          "opcoes": ["calmo", "feliz", "cansado", "irritado"],
+          "certa": 3,
+          "explicacao": "«Calmo» é o contrário.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que par é de antónimos?",
+          "opcoes": [
+            "medo e receio",
+            "falar e dizer",
+            "cedo e tarde",
+            "fim e final"
+          ],
+          "certa": 2,
+          "explicacao": "Os outros pares dizem o mesmo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que par é de sinónimos?",
+          "opcoes": [
+            "longe e distante",
+            "claro e escuro",
+            "perder e ganhar",
+            "dentro e fora"
+          ],
+          "certa": 0,
+          "explicacao": "Os outros pares dizem o contrário.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é um sinónimo de «escasso»?",
+          "opcoes": ["barato", "raro", "abundante", "escuro"],
+          "certa": 1,
+          "explicacao": "«Abundante» é o contrário.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual é o antónimo de «permitir»?",
+          "opcoes": ["proibir", "deixar", "pedir", "autorizar"],
+          "certa": 0,
+          "explicacao": "«Deixar» e «autorizar» dizem o mesmo que «permitir».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«O caminho é longo.» Que palavra diz o mesmo que «longo»?",
+          "opcoes": ["perigoso", "largo", "comprido", "curto"],
+          "certa": 2,
+          "explicacao": "«Largo» é outra coisa: é o contrário de estreito.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "alegre = contente",
+          "tamanho": "grande",
+          "destaque": "contente"
+        },
+        {
+          "texto": "sinónimos: dizem o mesmo",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "alegre ≠ triste",
+          "tamanho": "grande",
+          "destaque": "triste"
+        },
+        {
+          "texto": "antónimos: dizem o contrário",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Um sinónimo de «rápido» é {r}",
+        "opcoes": ["alto", "pesado", "veloz", "lento"],
+        "certa": 2,
+        "explicacao": "«Veloz» diz o mesmo que «rápido»."
+      }
     },
     {
-     "pergunta": "Qual é o antónimo de «cheio»?",
-     "opcoes": [
-      "pesado",
-      "completo",
-      "farto",
-      "vazio"
-     ],
-     "certa": 3,
-     "explicacao": "Um copo cheio, um copo vazio.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 2,
+      "assunto": "Nome, adjectivo e verbo",
+      "dondo": "boa",
+      "fala": "O nome diz quem ou o quê. O adjectivo diz como é. O verbo diz o que faz.",
+      "perguntas": [
+        {
+          "pergunta": "Qual destas palavras é um nome?",
+          "opcoes": ["depressa", "bonito", "correr", "livro"],
+          "certa": 3,
+          "explicacao": "É uma coisa.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destas palavras é um verbo?",
+          "opcoes": ["caneta", "escrever", "ontem", "azul"],
+          "certa": 1,
+          "explicacao": "É uma acção.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destas palavras é um adjectivo?",
+          "opcoes": ["cansado", "cama", "cansaço", "cansar"],
+          "certa": 0,
+          "explicacao": "Diz como alguém está.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Em «O Nelson comprou pão», qual é o verbo?",
+          "opcoes": ["comprou", "Nelson", "O", "pão"],
+          "certa": 0,
+          "explicacao": "É o que o Nelson fez.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destes é um nome próprio?",
+          "opcoes": ["rio", "cidade", "Nampula", "praia"],
+          "certa": 2,
+          "explicacao": "É o nome de uma só cidade. Leva maiúscula.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Em «A sopa quente queimou a língua», qual é o adjectivo?",
+          "opcoes": ["sopa", "língua", "quente", "queimou"],
+          "certa": 2,
+          "explicacao": "Diz como está a sopa.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destes é um nome comum?",
+          "opcoes": ["Maputo", "Célia", "Zambeze", "escola"],
+          "certa": 3,
+          "explicacao": "Serve para qualquer escola.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «animal»?",
+          "opcoes": ["animals", "animais", "animales", "animaes"],
+          "certa": 1,
+          "explicacao": "As palavras em -al fazem -ais.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «pão»?",
+          "opcoes": ["pãoes", "pães", "pões", "pãos"],
+          "certa": 1,
+          "explicacao": "Como «cão», que faz «cães».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o feminino de «actor»?",
+          "opcoes": ["actora", "actoa", "actoriz", "actriz"],
+          "certa": 3,
+          "explicacao": "O actor, a actriz.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«As raparigas estão ___.»",
+          "opcoes": ["contentes", "contentas", "contente", "contento"],
+          "certa": 0,
+          "explicacao": "«As raparigas» é plural.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Em «Ela chegou cedo», que palavra está no lugar de um nome?",
+          "opcoes": ["cedo", "nenhuma", "Ela", "chegou"],
+          "certa": 2,
+          "explicacao": "«Ela» é um pronome.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Um cardume é um conjunto de...",
+          "opcoes": ["peixes", "abelhas", "livros", "árvores"],
+          "certa": 0,
+          "explicacao": "«Cardume» é um nome colectivo.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Um enxame é um conjunto de...",
+          "opcoes": ["cabras", "peixes", "ilhas", "abelhas"],
+          "certa": 3,
+          "explicacao": "«Enxame» é um nome colectivo.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Em «um dia lindo», a palavra «lindo» diz...",
+          "opcoes": [
+            "onde foi o dia",
+            "como foi o dia",
+            "quem fez o dia",
+            "quando foi o dia"
+          ],
+          "certa": 1,
+          "explicacao": "É um adjectivo.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "O menino alto corre.",
+          "tamanho": "grande"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "menino: é o nome",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "alto: é o adjectivo",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "corre: é o verbo",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Em «A Mércia canta», o verbo é {r}",
+        "opcoes": ["nenhum", "A", "canta", "Mércia"],
+        "certa": 2,
+        "explicacao": "É o que a Mércia faz."
+      }
     },
     {
-     "pergunta": "Qual é um sinónimo de «começar»?",
-     "opcoes": [
-      "fugir",
-      "acabar",
-      "iniciar",
-      "parar"
-     ],
-     "certa": 2,
-     "explicacao": "«Acabar» é o contrário.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 3,
+      "assunto": "Há ou à?",
+      "dondo": "boa",
+      "fala": "«Há» é do verbo haver. Se já passou, escreve com H!",
+      "perguntas": [
+        {
+          "pergunta": "«___ dois anos que moro em Maputo.»",
+          "opcoes": ["Ah", "Á", "Há", "À"],
+          "certa": 2,
+          "explicacao": "É tempo que já passou.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Vou ___ escola a pé.»",
+          "opcoes": ["a", "há", "à", "ah"],
+          "certa": 2,
+          "explicacao": "É um sítio para onde vais: a + a.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Não chove ___ uma semana.»",
+          "opcoes": ["há", "à", "às", "a"],
+          "certa": 0,
+          "explicacao": "É tempo que já passou.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Fui ___ praia no domingo.»",
+          "opcoes": ["há", "ah", "às", "à"],
+          "certa": 3,
+          "explicacao": "É um sítio para onde foste: a + a.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Cheguei ___ pouco.»",
+          "opcoes": ["há", "à", "às", "a"],
+          "certa": 0,
+          "explicacao": "É tempo que já passou.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«___ muita gente na paragem.»",
+          "opcoes": ["À", "Há", "Às", "Ah"],
+          "certa": 1,
+          "explicacao": "«Há» quer dizer que existe.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«O teste é ___ dez horas.»",
+          "opcoes": ["à", "há", "às", "as"],
+          "certa": 2,
+          "explicacao": "Nas horas usa-se «às»: às dez, às onze.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "De que verbo vem «há»?",
+          "opcoes": ["andar", "ser", "ir", "haver"],
+          "certa": 3,
+          "explicacao": "Por isso leva H.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "A palavra «à» junta...",
+          "opcoes": ["a + a", "há + a", "a + e", "a + o"],
+          "certa": 0,
+          "explicacao": "A preposição «a» com o artigo «a».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destas frases está certa?",
+          "opcoes": [
+            "Estou aqui a uma hora.",
+            "Estou aqui há uma hora.",
+            "Estou aqui à uma hora.",
+            "Estou aqui ah uma hora."
+          ],
+          "certa": 1,
+          "explicacao": "É tempo que já passou.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Nesta turma ___ trinta alunos.»",
+          "opcoes": ["há", "à", "a", "hão"],
+          "certa": 0,
+          "explicacao": "«Há» quer dizer que existem. Nunca é «hão».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Daqui ___ dois dias temos teste.»",
+          "opcoes": ["às", "a", "há", "à"],
+          "certa": 1,
+          "explicacao": "É tempo que ainda vai passar.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Que frase está bem escrita?",
+          "opcoes": [
+            "Dei o livro há professora.",
+            "Dei o livro às professora.",
+            "Dei o livro à professora.",
+            "Dei o livro ah professora."
+          ],
+          "certa": 2,
+          "explicacao": "Dei a + a professora.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«Moro ___ cinco minutos da escola.»",
+          "opcoes": ["às", "à", "há", "a"],
+          "certa": 3,
+          "explicacao": "É distância, não é tempo que passou.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Podes trocar «há» por «faz» quando...",
+          "opcoes": [
+            "é uma pessoa",
+            "é um sítio",
+            "é uma hora marcada",
+            "é tempo que já passou"
+          ],
+          "certa": 3,
+          "explicacao": "Há dois anos, faz dois anos.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro": "quadro_portugues.png",
+      "descricao_do_quadro": "«Há dois anos»: tempo que já passou. «Vou à escola»: a + a, um sítio para onde vais.",
+      "experimenta": {
+        "nome": "Gramática",
+        "texto": "{r} três dias que não estudo.",
+        "opcoes": ["Há", "À"],
+        "certa": 0,
+        "explicacao": "«Há» marca tempo que já passou."
+      },
+      "visual": "caderno_linhas"
     },
     {
-     "pergunta": "Qual é o antónimo de «subir»?",
-     "opcoes": [
-      "saltar",
-      "descer",
-      "trepar",
-      "entrar"
-     ],
-     "certa": 1,
-     "explicacao": "«Trepar» é quase o mesmo que «subir».",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 4,
+      "assunto": "A sílaba mais forte",
+      "dondo": "ola",
+      "fala": "Diz a palavra como se chamasses alguém ao longe. A sílaba que gritas é a tónica.",
+      "perguntas": [
+        {
+          "pergunta": "Qual é a sílaba tónica de «escola»?",
+          "opcoes": ["la", "es", "esc", "co"],
+          "certa": 3,
+          "explicacao": "es-CO-la.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é a sílaba tónica de «janela»?",
+          "opcoes": ["ne", "la", "ja", "jan"],
+          "certa": 0,
+          "explicacao": "ja-NE-la.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é a sílaba tónica de «feliz»?",
+          "opcoes": ["fel", "iz", "liz", "fe"],
+          "certa": 2,
+          "explicacao": "fe-LIZ.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é a sílaba tónica de «música»?",
+          "opcoes": ["si", "mú", "sica", "ca"],
+          "certa": 1,
+          "explicacao": "MÚ-si-ca.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destas palavras está sem o acento que devia ter?",
+          "opcoes": ["caderno", "mesa", "livro", "cafe"],
+          "certa": 3,
+          "explicacao": "Escreve-se «café».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quantas sílabas tem «computador»?",
+          "opcoes": ["6", "3", "5", "4"],
+          "certa": 3,
+          "explicacao": "com-pu-ta-dor.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Se a última sílaba é a mais forte, a palavra é...",
+          "opcoes": ["aguda", "grave", "átona", "esdrúxula"],
+          "certa": 0,
+          "explicacao": "Como em «café» e «jornal».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Se a penúltima sílaba é a mais forte, a palavra é...",
+          "opcoes": ["esdrúxula", "aguda", "átona", "grave"],
+          "certa": 3,
+          "explicacao": "Como em «cadeira» e «lápis».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destas palavras é aguda?",
+          "opcoes": ["pássaro", "jornal", "lápis", "mesa"],
+          "certa": 1,
+          "explicacao": "jor-NAL: a última é a mais forte.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destas palavras é grave?",
+          "opcoes": ["avó", "papel", "cadeira", "sábado"],
+          "certa": 2,
+          "explicacao": "ca-DEI-ra: a penúltima é a mais forte.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual está bem escrita?",
+          "opcoes": ["médico", "medico", "medíco", "medicó"],
+          "certa": 0,
+          "explicacao": "É esdrúxula: MÉ-di-co.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Em qual destas palavras a primeira sílaba é a mais forte?",
+          "opcoes": ["amigo", "árvore", "jardim", "comida"],
+          "certa": 1,
+          "explicacao": "ÁR-vo-re.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destas palavras é esdrúxula?",
+          "opcoes": ["amor", "matemática", "café", "caderno"],
+          "certa": 1,
+          "explicacao": "ma-te-MÁ-ti-ca: a antepenúltima é a mais forte.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "As palavras esdrúxulas levam acento...",
+          "opcoes": ["só no plural", "nunca", "sempre", "só nos nomes"],
+          "certa": 2,
+          "explicacao": "Médico, sábado, árvore: levam sempre.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "O que muda entre «avó» e «avô»?",
+          "opcoes": [
+            "O som da última vogal",
+            "Não muda nada",
+            "O número de sílabas",
+            "A sílaba tónica"
+          ],
+          "certa": 0,
+          "explicacao": "«Avó» tem o som aberto e «avô» tem o som fechado.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "ca-FÉ",
+          "tamanho": "grande",
+          "destaque": "FÉ"
+        },
+        {
+          "texto": "aguda, a última",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "ca-DEI-ra",
+          "tamanho": "grande",
+          "destaque": "DEI"
+        },
+        {
+          "texto": "grave, a penúltima",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "MÉ-di-co",
+          "tamanho": "grande",
+          "destaque": "MÉ"
+        },
+        {
+          "texto": "esdrúxula, a antepenúltima",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Em «caderno», a sílaba mais forte é {r}",
+        "opcoes": ["cad", "no", "der", "ca"],
+        "certa": 2,
+        "explicacao": "ca-DER-no."
+      }
     },
     {
-     "pergunta": "Qual é o antónimo de «sempre»?",
-     "opcoes": [
-      "às vezes",
-      "agora",
-      "muito",
-      "nunca"
-     ],
-     "certa": 3,
-     "explicacao": "«Às vezes» fica a meio.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é um sinónimo de «casa»?",
-     "opcoes": [
-      "habitação",
-      "rua",
-      "porta",
-      "cidade"
-     ],
-     "certa": 0,
-     "explicacao": "É o sítio onde se habita.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o antónimo de «antigo»?",
-     "opcoes": [
-      "moderno",
-      "velho",
-      "grande",
-      "usado"
-     ],
-     "certa": 0,
-     "explicacao": "«Velho» é parecido com «antigo».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é um sinónimo de «ajudar»?",
-     "opcoes": [
-      "pedir",
-      "auxiliar",
-      "largar",
-      "atrapalhar"
-     ],
-     "certa": 1,
-     "explicacao": "«Atrapalhar» é o contrário.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o antónimo de «coragem»?",
-     "opcoes": [
-      "valentia",
-      "raiva",
-      "medo",
-      "força"
-     ],
-     "certa": 2,
-     "explicacao": "«Valentia» diz o mesmo que «coragem».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é um sinónimo de «zangado»?",
-     "opcoes": [
-      "calmo",
-      "feliz",
-      "cansado",
-      "irritado"
-     ],
-     "certa": 3,
-     "explicacao": "«Calmo» é o contrário.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que par é de antónimos?",
-     "opcoes": [
-      "medo e receio",
-      "falar e dizer",
-      "cedo e tarde",
-      "fim e final"
-     ],
-     "certa": 2,
-     "explicacao": "Os outros pares dizem o mesmo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que par é de sinónimos?",
-     "opcoes": [
-      "longe e distante",
-      "claro e escuro",
-      "perder e ganhar",
-      "dentro e fora"
-     ],
-     "certa": 0,
-     "explicacao": "Os outros pares dizem o contrário.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é um sinónimo de «escasso»?",
-     "opcoes": [
-      "barato",
-      "raro",
-      "abundante",
-      "escuro"
-     ],
-     "certa": 1,
-     "explicacao": "«Abundante» é o contrário.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual é o antónimo de «permitir»?",
-     "opcoes": [
-      "proibir",
-      "deixar",
-      "pedir",
-      "autorizar"
-     ],
-     "certa": 0,
-     "explicacao": "«Deixar» e «autorizar» dizem o mesmo que «permitir».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«O caminho é longo.» Que palavra diz o mesmo que «longo»?",
-     "opcoes": [
-      "perigoso",
-      "largo",
-      "comprido",
-      "curto"
-     ],
-     "certa": 2,
-     "explicacao": "«Largo» é outra coisa: é o contrário de estreito.",
-     "revisto": true,
-     "dificuldade": 3
+      "nivel": "Iniciante",
+      "passo": 5,
+      "assunto": "Sujeito e predicado",
+      "dondo": "le",
+      "fala": "Pergunta quem faz. A resposta é o sujeito. O resto é o predicado.",
+      "perguntas": [
+        {
+          "pergunta": "«O Ivan perdeu o chapa.» Qual é o sujeito?",
+          "opcoes": ["o chapa", "O Ivan", "perdeu o chapa", "perdeu"],
+          "certa": 1,
+          "explicacao": "Quem perdeu? O Ivan.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que pergunta ajuda a encontrar o sujeito?",
+          "opcoes": ["Quando?", "Porquê?", "Quem faz?", "Onde?"],
+          "certa": 2,
+          "explicacao": "A resposta é o sujeito.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«A Célia e o Nelson estudam juntos.» Qual é o sujeito?",
+          "opcoes": ["A Célia", "juntos", "o Nelson", "A Célia e o Nelson"],
+          "certa": 3,
+          "explicacao": "São os dois que estudam.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destas frases está certa?",
+          "opcoes": [
+            "Os rapazes correm.",
+            "O rapazes correm.",
+            "Os rapazes corre.",
+            "Os rapaz correm."
+          ],
+          "certa": 0,
+          "explicacao": "O verbo vai para o plural com o sujeito.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Tu ___ muito bem.»",
+          "opcoes": ["cantam", "cantas", "canto", "canta"],
+          "certa": 1,
+          "explicacao": "Eu canto, tu cantas, ele canta.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«A minha avó faz matapa.» Qual é o predicado?",
+          "opcoes": ["faz matapa", "matapa", "avó faz", "A minha avó"],
+          "certa": 0,
+          "explicacao": "É o verbo e o que vem com ele.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Eu e tu ___ amigos.»",
+          "opcoes": ["sou", "és", "somos", "são"],
+          "certa": 2,
+          "explicacao": "Eu e tu somos nós.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«As chuvas ___ tarde este ano.»",
+          "opcoes": ["chegámos", "chegaram", "chegaste", "chegou"],
+          "certa": 1,
+          "explicacao": "«As chuvas» é plural: elas chegaram.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O predicado tem sempre...",
+          "opcoes": [
+            "um número",
+            "um nome próprio",
+            "um adjectivo",
+            "um verbo"
+          ],
+          "certa": 3,
+          "explicacao": "É o verbo que diz o que se faz.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«O cão da vizinha ladra à noite.» Qual é o sujeito?",
+          "opcoes": ["O cão da vizinha", "a vizinha", "à noite", "ladra"],
+          "certa": 0,
+          "explicacao": "Quem ladra? O cão da vizinha.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«O autocarro azul parou na ponte.» Qual é o predicado?",
+          "opcoes": [
+            "na ponte",
+            "parou na ponte",
+            "O autocarro azul",
+            "azul parou"
+          ],
+          "certa": 1,
+          "explicacao": "É o verbo e o que vem com ele.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Chegaram os meus primos.» Qual é o sujeito?",
+          "opcoes": ["não tem sujeito", "meus", "Chegaram", "os meus primos"],
+          "certa": 3,
+          "explicacao": "Quem chegou? Os meus primos. O sujeito pode vir no fim.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«Comemos xima ao almoço.» Quem é o sujeito?",
+          "opcoes": ["tu", "nós", "eles", "a xima"],
+          "certa": 1,
+          "explicacao": "O verbo «comemos» mostra que somos nós.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«Choveu muito ontem.» Esta frase...",
+          "opcoes": [
+            "tem o sujeito «muito»",
+            "tem o sujeito «ontem»",
+            "não tem sujeito",
+            "tem o sujeito «nós»"
+          ],
+          "certa": 2,
+          "explicacao": "Ninguém faz a acção de chover.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«A gente ___ ao mercado.»",
+          "opcoes": ["vamos", "vão", "vou", "vai"],
+          "certa": 3,
+          "explicacao": "«A gente» pede o verbo no singular.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "A Mércia lê um livro.",
+          "tamanho": "grande",
+          "destaque": "A Mércia"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "Quem lê? A Mércia: o sujeito",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "O que faz? Lê um livro: o predicado",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Em «Os alunos jogam», o sujeito é {r}",
+        "opcoes": ["jogam", "nenhum", "alunos jogam", "Os alunos"],
+        "certa": 3,
+        "explicacao": "Quem joga? Os alunos."
+      }
     }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "alegre = contente",
-     "tamanho": "grande",
-     "destaque": "contente"
-    },
-    {
-     "texto": "sinónimos: dizem o mesmo",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "alegre ≠ triste",
-     "tamanho": "grande",
-     "destaque": "triste"
-    },
-    {
-     "texto": "antónimos: dizem o contrário",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Um sinónimo de «rápido» é {r}",
-    "opcoes": [
-     "alto",
-     "pesado",
-     "veloz",
-     "lento"
-    ],
-    "certa": 2,
-    "explicacao": "«Veloz» diz o mesmo que «rápido»."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 2,
-   "assunto": "Nome, adjectivo e verbo",
-   "dondo": "boa",
-   "fala": "O nome diz quem ou o quê. O adjectivo diz como é. O verbo diz o que faz.",
-   "perguntas": [
-    {
-     "pergunta": "Qual destas palavras é um nome?",
-     "opcoes": [
-      "depressa",
-      "bonito",
-      "correr",
-      "livro"
-     ],
-     "certa": 3,
-     "explicacao": "É uma coisa.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destas palavras é um verbo?",
-     "opcoes": [
-      "caneta",
-      "escrever",
-      "ontem",
-      "azul"
-     ],
-     "certa": 1,
-     "explicacao": "É uma acção.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destas palavras é um adjectivo?",
-     "opcoes": [
-      "cansado",
-      "cama",
-      "cansaço",
-      "cansar"
-     ],
-     "certa": 0,
-     "explicacao": "Diz como alguém está.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Em «O Nelson comprou pão», qual é o verbo?",
-     "opcoes": [
-      "comprou",
-      "Nelson",
-      "O",
-      "pão"
-     ],
-     "certa": 0,
-     "explicacao": "É o que o Nelson fez.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destes é um nome próprio?",
-     "opcoes": [
-      "rio",
-      "cidade",
-      "Nampula",
-      "praia"
-     ],
-     "certa": 2,
-     "explicacao": "É o nome de uma só cidade. Leva maiúscula.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Em «A sopa quente queimou a língua», qual é o adjectivo?",
-     "opcoes": [
-      "sopa",
-      "língua",
-      "quente",
-      "queimou"
-     ],
-     "certa": 2,
-     "explicacao": "Diz como está a sopa.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destes é um nome comum?",
-     "opcoes": [
-      "Maputo",
-      "Célia",
-      "Zambeze",
-      "escola"
-     ],
-     "certa": 3,
-     "explicacao": "Serve para qualquer escola.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «animal»?",
-     "opcoes": [
-      "animals",
-      "animais",
-      "animales",
-      "animaes"
-     ],
-     "certa": 1,
-     "explicacao": "As palavras em -al fazem -ais.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «pão»?",
-     "opcoes": [
-      "pãoes",
-      "pães",
-      "pões",
-      "pãos"
-     ],
-     "certa": 1,
-     "explicacao": "Como «cão», que faz «cães».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o feminino de «actor»?",
-     "opcoes": [
-      "actora",
-      "actoa",
-      "actoriz",
-      "actriz"
-     ],
-     "certa": 3,
-     "explicacao": "O actor, a actriz.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«As raparigas estão ___.»",
-     "opcoes": [
-      "contentes",
-      "contentas",
-      "contente",
-      "contento"
-     ],
-     "certa": 0,
-     "explicacao": "«As raparigas» é plural.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Em «Ela chegou cedo», que palavra está no lugar de um nome?",
-     "opcoes": [
-      "cedo",
-      "nenhuma",
-      "Ela",
-      "chegou"
-     ],
-     "certa": 2,
-     "explicacao": "«Ela» é um pronome.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Um cardume é um conjunto de...",
-     "opcoes": [
-      "peixes",
-      "abelhas",
-      "livros",
-      "árvores"
-     ],
-     "certa": 0,
-     "explicacao": "«Cardume» é um nome colectivo.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Um enxame é um conjunto de...",
-     "opcoes": [
-      "cabras",
-      "peixes",
-      "ilhas",
-      "abelhas"
-     ],
-     "certa": 3,
-     "explicacao": "«Enxame» é um nome colectivo.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Em «um dia lindo», a palavra «lindo» diz...",
-     "opcoes": [
-      "onde foi o dia",
-      "como foi o dia",
-      "quem fez o dia",
-      "quando foi o dia"
-     ],
-     "certa": 1,
-     "explicacao": "É um adjectivo.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "O menino alto corre.",
-     "tamanho": "grande"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "menino: é o nome",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "alto: é o adjectivo",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "corre: é o verbo",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Em «A Mércia canta», o verbo é {r}",
-    "opcoes": [
-     "nenhum",
-     "A",
-     "canta",
-     "Mércia"
-    ],
-    "certa": 2,
-    "explicacao": "É o que a Mércia faz."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 3,
-   "assunto": "Há ou à?",
-   "dondo": "boa",
-   "fala": "«Há» é do verbo haver. Se já passou, escreve com H!",
-   "perguntas": [
-    {
-     "pergunta": "«___ dois anos que moro em Maputo.»",
-     "opcoes": [
-      "Ah",
-      "Á",
-      "Há",
-      "À"
-     ],
-     "certa": 2,
-     "explicacao": "É tempo que já passou.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Vou ___ escola a pé.»",
-     "opcoes": [
-      "a",
-      "há",
-      "à",
-      "ah"
-     ],
-     "certa": 2,
-     "explicacao": "É um sítio para onde vais: a + a.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Não chove ___ uma semana.»",
-     "opcoes": [
-      "há",
-      "à",
-      "às",
-      "a"
-     ],
-     "certa": 0,
-     "explicacao": "É tempo que já passou.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Fui ___ praia no domingo.»",
-     "opcoes": [
-      "há",
-      "ah",
-      "às",
-      "à"
-     ],
-     "certa": 3,
-     "explicacao": "É um sítio para onde foste: a + a.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Cheguei ___ pouco.»",
-     "opcoes": [
-      "há",
-      "à",
-      "às",
-      "a"
-     ],
-     "certa": 0,
-     "explicacao": "É tempo que já passou.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«___ muita gente na paragem.»",
-     "opcoes": [
-      "À",
-      "Há",
-      "Às",
-      "Ah"
-     ],
-     "certa": 1,
-     "explicacao": "«Há» quer dizer que existe.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«O teste é ___ dez horas.»",
-     "opcoes": [
-      "à",
-      "há",
-      "às",
-      "as"
-     ],
-     "certa": 2,
-     "explicacao": "Nas horas usa-se «às»: às dez, às onze.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "De que verbo vem «há»?",
-     "opcoes": [
-      "andar",
-      "ser",
-      "ir",
-      "haver"
-     ],
-     "certa": 3,
-     "explicacao": "Por isso leva H.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "A palavra «à» junta...",
-     "opcoes": [
-      "a + a",
-      "há + a",
-      "a + e",
-      "a + o"
-     ],
-     "certa": 0,
-     "explicacao": "A preposição «a» com o artigo «a».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destas frases está certa?",
-     "opcoes": [
-      "Estou aqui a uma hora.",
-      "Estou aqui há uma hora.",
-      "Estou aqui à uma hora.",
-      "Estou aqui ah uma hora."
-     ],
-     "certa": 1,
-     "explicacao": "É tempo que já passou.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Nesta turma ___ trinta alunos.»",
-     "opcoes": [
-      "há",
-      "à",
-      "a",
-      "hão"
-     ],
-     "certa": 0,
-     "explicacao": "«Há» quer dizer que existem. Nunca é «hão».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Daqui ___ dois dias temos teste.»",
-     "opcoes": [
-      "às",
-      "a",
-      "há",
-      "à"
-     ],
-     "certa": 1,
-     "explicacao": "É tempo que ainda vai passar.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Que frase está bem escrita?",
-     "opcoes": [
-      "Dei o livro há professora.",
-      "Dei o livro às professora.",
-      "Dei o livro à professora.",
-      "Dei o livro ah professora."
-     ],
-     "certa": 2,
-     "explicacao": "Dei a + a professora.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«Moro ___ cinco minutos da escola.»",
-     "opcoes": [
-      "às",
-      "à",
-      "há",
-      "a"
-     ],
-     "certa": 3,
-     "explicacao": "É distância, não é tempo que passou.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Podes trocar «há» por «faz» quando...",
-     "opcoes": [
-      "é uma pessoa",
-      "é um sítio",
-      "é uma hora marcada",
-      "é tempo que já passou"
-     ],
-     "certa": 3,
-     "explicacao": "Há dois anos, faz dois anos.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro": "quadro_portugues.png",
-   "descricao_do_quadro": "«Há dois anos»: tempo que já passou. «Vou à escola»: a + a, um sítio para onde vais.",
-   "experimenta": {
-    "nome": "Gramática",
-    "texto": "{r} três dias que não estudo.",
-    "opcoes": [
-     "Há",
-     "À"
-    ],
-    "certa": 0,
-    "explicacao": "«Há» marca tempo que já passou."
-   },
-   "visual": "caderno_linhas"
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 4,
-   "assunto": "A sílaba mais forte",
-   "dondo": "ola",
-   "fala": "Diz a palavra como se chamasses alguém ao longe. A sílaba que gritas é a tónica.",
-   "perguntas": [
-    {
-     "pergunta": "Qual é a sílaba tónica de «escola»?",
-     "opcoes": [
-      "la",
-      "es",
-      "esc",
-      "co"
-     ],
-     "certa": 3,
-     "explicacao": "es-CO-la.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é a sílaba tónica de «janela»?",
-     "opcoes": [
-      "ne",
-      "la",
-      "ja",
-      "jan"
-     ],
-     "certa": 0,
-     "explicacao": "ja-NE-la.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é a sílaba tónica de «feliz»?",
-     "opcoes": [
-      "fel",
-      "iz",
-      "liz",
-      "fe"
-     ],
-     "certa": 2,
-     "explicacao": "fe-LIZ.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é a sílaba tónica de «música»?",
-     "opcoes": [
-      "si",
-      "mú",
-      "sica",
-      "ca"
-     ],
-     "certa": 1,
-     "explicacao": "MÚ-si-ca.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destas palavras está sem o acento que devia ter?",
-     "opcoes": [
-      "caderno",
-      "mesa",
-      "livro",
-      "cafe"
-     ],
-     "certa": 3,
-     "explicacao": "Escreve-se «café».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quantas sílabas tem «computador»?",
-     "opcoes": [
-      "6",
-      "3",
-      "5",
-      "4"
-     ],
-     "certa": 3,
-     "explicacao": "com-pu-ta-dor.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Se a última sílaba é a mais forte, a palavra é...",
-     "opcoes": [
-      "aguda",
-      "grave",
-      "átona",
-      "esdrúxula"
-     ],
-     "certa": 0,
-     "explicacao": "Como em «café» e «jornal».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Se a penúltima sílaba é a mais forte, a palavra é...",
-     "opcoes": [
-      "esdrúxula",
-      "aguda",
-      "átona",
-      "grave"
-     ],
-     "certa": 3,
-     "explicacao": "Como em «cadeira» e «lápis».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destas palavras é aguda?",
-     "opcoes": [
-      "pássaro",
-      "jornal",
-      "lápis",
-      "mesa"
-     ],
-     "certa": 1,
-     "explicacao": "jor-NAL: a última é a mais forte.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destas palavras é grave?",
-     "opcoes": [
-      "avó",
-      "papel",
-      "cadeira",
-      "sábado"
-     ],
-     "certa": 2,
-     "explicacao": "ca-DEI-ra: a penúltima é a mais forte.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual está bem escrita?",
-     "opcoes": [
-      "médico",
-      "medico",
-      "medíco",
-      "medicó"
-     ],
-     "certa": 0,
-     "explicacao": "É esdrúxula: MÉ-di-co.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Em qual destas palavras a primeira sílaba é a mais forte?",
-     "opcoes": [
-      "amigo",
-      "árvore",
-      "jardim",
-      "comida"
-     ],
-     "certa": 1,
-     "explicacao": "ÁR-vo-re.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destas palavras é esdrúxula?",
-     "opcoes": [
-      "amor",
-      "matemática",
-      "café",
-      "caderno"
-     ],
-     "certa": 1,
-     "explicacao": "ma-te-MÁ-ti-ca: a antepenúltima é a mais forte.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "As palavras esdrúxulas levam acento...",
-     "opcoes": [
-      "só no plural",
-      "nunca",
-      "sempre",
-      "só nos nomes"
-     ],
-     "certa": 2,
-     "explicacao": "Médico, sábado, árvore: levam sempre.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "O que muda entre «avó» e «avô»?",
-     "opcoes": [
-      "O som da última vogal",
-      "Não muda nada",
-      "O número de sílabas",
-      "A sílaba tónica"
-     ],
-     "certa": 0,
-     "explicacao": "«Avó» tem o som aberto e «avô» tem o som fechado.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "ca-FÉ",
-     "tamanho": "grande",
-     "destaque": "FÉ"
-    },
-    {
-     "texto": "aguda, a última",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "ca-DEI-ra",
-     "tamanho": "grande",
-     "destaque": "DEI"
-    },
-    {
-     "texto": "grave, a penúltima",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "MÉ-di-co",
-     "tamanho": "grande",
-     "destaque": "MÉ"
-    },
-    {
-     "texto": "esdrúxula, a antepenúltima",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Em «caderno», a sílaba mais forte é {r}",
-    "opcoes": [
-     "cad",
-     "no",
-     "der",
-     "ca"
-    ],
-    "certa": 2,
-    "explicacao": "ca-DER-no."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 5,
-   "assunto": "Sujeito e predicado",
-   "dondo": "le",
-   "fala": "Pergunta quem faz. A resposta é o sujeito. O resto é o predicado.",
-   "perguntas": [
-    {
-     "pergunta": "«O Ivan perdeu o chapa.» Qual é o sujeito?",
-     "opcoes": [
-      "o chapa",
-      "O Ivan",
-      "perdeu o chapa",
-      "perdeu"
-     ],
-     "certa": 1,
-     "explicacao": "Quem perdeu? O Ivan.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que pergunta ajuda a encontrar o sujeito?",
-     "opcoes": [
-      "Quando?",
-      "Porquê?",
-      "Quem faz?",
-      "Onde?"
-     ],
-     "certa": 2,
-     "explicacao": "A resposta é o sujeito.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«A Célia e o Nelson estudam juntos.» Qual é o sujeito?",
-     "opcoes": [
-      "A Célia",
-      "juntos",
-      "o Nelson",
-      "A Célia e o Nelson"
-     ],
-     "certa": 3,
-     "explicacao": "São os dois que estudam.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destas frases está certa?",
-     "opcoes": [
-      "Os rapazes correm.",
-      "O rapazes correm.",
-      "Os rapazes corre.",
-      "Os rapaz correm."
-     ],
-     "certa": 0,
-     "explicacao": "O verbo vai para o plural com o sujeito.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Tu ___ muito bem.»",
-     "opcoes": [
-      "cantam",
-      "cantas",
-      "canto",
-      "canta"
-     ],
-     "certa": 1,
-     "explicacao": "Eu canto, tu cantas, ele canta.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«A minha avó faz matapa.» Qual é o predicado?",
-     "opcoes": [
-      "faz matapa",
-      "matapa",
-      "avó faz",
-      "A minha avó"
-     ],
-     "certa": 0,
-     "explicacao": "É o verbo e o que vem com ele.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Eu e tu ___ amigos.»",
-     "opcoes": [
-      "sou",
-      "és",
-      "somos",
-      "são"
-     ],
-     "certa": 2,
-     "explicacao": "Eu e tu somos nós.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«As chuvas ___ tarde este ano.»",
-     "opcoes": [
-      "chegámos",
-      "chegaram",
-      "chegaste",
-      "chegou"
-     ],
-     "certa": 1,
-     "explicacao": "«As chuvas» é plural: elas chegaram.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O predicado tem sempre...",
-     "opcoes": [
-      "um número",
-      "um nome próprio",
-      "um adjectivo",
-      "um verbo"
-     ],
-     "certa": 3,
-     "explicacao": "É o verbo que diz o que se faz.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«O cão da vizinha ladra à noite.» Qual é o sujeito?",
-     "opcoes": [
-      "O cão da vizinha",
-      "a vizinha",
-      "à noite",
-      "ladra"
-     ],
-     "certa": 0,
-     "explicacao": "Quem ladra? O cão da vizinha.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«O autocarro azul parou na ponte.» Qual é o predicado?",
-     "opcoes": [
-      "na ponte",
-      "parou na ponte",
-      "O autocarro azul",
-      "azul parou"
-     ],
-     "certa": 1,
-     "explicacao": "É o verbo e o que vem com ele.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Chegaram os meus primos.» Qual é o sujeito?",
-     "opcoes": [
-      "não tem sujeito",
-      "meus",
-      "Chegaram",
-      "os meus primos"
-     ],
-     "certa": 3,
-     "explicacao": "Quem chegou? Os meus primos. O sujeito pode vir no fim.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«Comemos xima ao almoço.» Quem é o sujeito?",
-     "opcoes": [
-      "tu",
-      "nós",
-      "eles",
-      "a xima"
-     ],
-     "certa": 1,
-     "explicacao": "O verbo «comemos» mostra que somos nós.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«Choveu muito ontem.» Esta frase...",
-     "opcoes": [
-      "tem o sujeito «muito»",
-      "tem o sujeito «ontem»",
-      "não tem sujeito",
-      "tem o sujeito «nós»"
-     ],
-     "certa": 2,
-     "explicacao": "Ninguém faz a acção de chover.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«A gente ___ ao mercado.»",
-     "opcoes": [
-      "vamos",
-      "vão",
-      "vou",
-      "vai"
-     ],
-     "certa": 3,
-     "explicacao": "«A gente» pede o verbo no singular.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "A Mércia lê um livro.",
-     "tamanho": "grande",
-     "destaque": "A Mércia"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "Quem lê? A Mércia: o sujeito",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "O que faz? Lê um livro: o predicado",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Em «Os alunos jogam», o sujeito é {r}",
-    "opcoes": [
-     "jogam",
-     "nenhum",
-     "alunos jogam",
-     "Os alunos"
-    ],
-    "certa": 3,
-    "explicacao": "Quem joga? Os alunos."
-   }
-  }
- ]
+  ]
 }

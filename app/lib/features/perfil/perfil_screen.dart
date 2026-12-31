@@ -23,7 +23,8 @@ import 'widgets/notas_do_mes.dart';
 /// o avatar (tocar nele muda-o), o nome, a classe, a cidade e a escola; o
 /// cartão dos números a sobrepor o verde (dias seguidos, passos feitos e
 /// batalhas ganhas); as notas do mês; e o Relatório do dia, as Definições
-/// e a Ajuda. Enquanto os números chegam, os blocos cinzentos.
+/// e a Ajuda. Enquanto os números chegam, o cartão deles fica
+/// em cinzento.
 class EcraPerfil extends ConsumerWidget {
   const EcraPerfil({super.key});
 
@@ -39,7 +40,8 @@ class EcraPerfil extends ConsumerWidget {
           onTentar: () => ref.invalidate(numerosPerfilProvider),
         ),
       ),
-      _ => const _Esqueleto(),
+      // SkPerfil: o mesmo ecrã, com os números em cinzento.
+      _ => ZonaEsqueleto(child: _Conteudo(perfil: perfil, numeros: null)),
     };
   }
 }
@@ -48,13 +50,16 @@ class _Conteudo extends ConsumerWidget {
   const _Conteudo({required this.perfil, required this.numeros});
 
   final Perfil perfil;
-  final NumerosPerfil numeros;
+
+  /// `null`: ainda a chegar.
+  final NumerosPerfil? numeros;
 
   /// O cartão dos números sobe 38 para dentro do topo verde.
   static const _sobreposicao = 38.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final numeros = this.numeros;
     final passos = ref.watch(passosFeitosProvider);
     final boletim = Boletim.de(
       ref.watch(registoProvider),
@@ -74,14 +79,17 @@ class _Conteudo extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    CartaoNumeros([
-                      ('${numeros.diasSeguidos}', numeros.rotuloDias),
-                      (
-                        '$passos',
-                        passos == 1 ? 'passo feito' : 'passos feitos',
-                      ),
-                      ('${numeros.batalhasGanhas}', numeros.rotuloBatalhas),
-                    ]).entrar(context, atraso: _atraso(0.1)),
+                    if (numeros == null)
+                      const EsqueletoCartaoNumeros(3)
+                    else
+                      CartaoNumeros([
+                        ('${numeros.diasSeguidos}', numeros.rotuloDias),
+                        (
+                          '$passos',
+                          passos == 1 ? 'passo feito' : 'passos feitos',
+                        ),
+                        ('${numeros.batalhasGanhas}', numeros.rotuloBatalhas),
+                      ]).entrar(context, atraso: _atraso(0.1)),
                     // Com menos de duas disciplinas com nota, desaparece.
                     if (boletim != null && boletim.notas.length >= 2) ...[
                       const SizedBox(height: 18),
@@ -289,42 +297,3 @@ String escolaCurta(String escola) => escola
     .replaceFirst(RegExp(r'^Escola Secundária\s+'), 'E. S. ')
     .replaceFirst(RegExp(r'^Escola Primária\s+'), 'E. P. ')
     .replaceFirst(RegExp(r'^Escola Básica\s+'), 'E. B. ');
-
-/// SkPerfil: os blocos do Perfil enquanto os números chegam.
-class _Esqueleto extends StatelessWidget {
-  const _Esqueleto();
-
-  /// Altura e raio de cada bloco, de cima para baixo.
-  static const _blocos = [
-    (154.0, Raio.cartaoFoto),
-    (78.0, Raio.cartaoFoto),
-    (24.0, Raio.campo),
-    (116.0, Raio.cartao),
-    (188.0, Raio.cartaoFoto),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: Semantics(
-        label: 'A carregar',
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Margem.abas,
-            vertical: 8,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final (i, (altura, raio)) in _blocos.indexed) ...[
-                if (i > 0) const SizedBox(height: 14),
-                Esqueleto(altura: altura, raio: raio),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}

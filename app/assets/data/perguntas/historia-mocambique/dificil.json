@@ -11,7 +11,12 @@
           "id": "his-dif-l1-q1",
           "tipo": "multipla",
           "enunciado": "Em que dia Moçambique se tornou independente?",
-          "opcoes": ["25 de setembro de 1964", "25 de junho de 1975", "7 de setembro de 1974", "4 de outubro de 1992"],
+          "opcoes": [
+            "25 de setembro de 1964",
+            "25 de junho de 1975",
+            "7 de setembro de 1974",
+            "4 de outubro de 1992"
+          ],
           "correta": 1,
           "explicacao": "A independência foi proclamada a 25 de junho de 1975, no Estádio da Machava.",
           "revisto": true
@@ -79,7 +84,12 @@
           "id": "his-dif-l2-q3",
           "tipo": "multipla",
           "enunciado": "Quem assinou o Acordo Geral de Paz em nome da RENAMO?",
-          "opcoes": ["Joaquim Chissano", "Afonso Dhlakama", "Samora Machel", "Armando Guebuza"],
+          "opcoes": [
+            "Joaquim Chissano",
+            "Afonso Dhlakama",
+            "Samora Machel",
+            "Armando Guebuza"
+          ],
           "correta": 1,
           "explicacao": "O Acordo foi assinado por Joaquim Chissano, pelo governo, e por Afonso Dhlakama, pela RENAMO.",
           "revisto": true

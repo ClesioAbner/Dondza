@@ -15,7 +15,7 @@ class EcraCreditos extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final creditos = ref.watch(creditosProvider);
-    return EcraPasso(
+    final ecra = EcraPasso(
       titulo: 'Créditos das fotografias',
       onVoltar: () => context.voltarOuIr(Rotas.privacidade),
       filhos: [
@@ -26,10 +26,11 @@ class EcraCreditos extends ConsumerWidget {
               onTentar: () => ref.invalidate(creditosProvider),
             ),
           ),
-          _ => const Expanded(child: ACarregar()),
+          _ => const _Lista(null),
         },
       ],
     );
+    return creditos is AsyncLoading ? ZonaEsqueleto(child: ecra) : ecra;
   }
 }
 
@@ -37,10 +38,15 @@ class EcraCreditos extends ConsumerWidget {
 class _Lista extends StatelessWidget {
   const _Lista(this.creditos);
 
-  final List<CreditoFoto> creditos;
+  /// `null`: a carregar (as linhas em cinzento).
+  final List<CreditoFoto>? creditos;
+
+  /// As linhas em cinzento, as que cabem num ecrã.
+  static const _linhasEsqueleto = 9;
 
   @override
   Widget build(BuildContext context) {
+    final creditos = this.creditos;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -60,30 +66,58 @@ class _Lista extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final (i, credito) in creditos.indexed) ...[
-                if (i > 0) Divider(height: 1, color: context.cores.linha),
-                MergeSemantics(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(credito.lugar, style: context.letra.botao),
-                        const SizedBox(height: 2),
-                        Text(
-                          credito.credito,
-                          style: context.letra.apoio.copyWith(fontSize: 14),
-                        ),
-                      ],
+              if (creditos == null)
+                for (var i = 0; i < _linhasEsqueleto; i++) ...[
+                  if (i > 0) Divider(height: 1, color: context.cores.linha),
+                  _EsqueletoLinha(i),
+                ]
+              else
+                for (final (i, credito) in creditos.indexed) ...[
+                  if (i > 0) Divider(height: 1, color: context.cores.linha),
+                  MergeSemantics(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(credito.lugar, style: context.letra.botao),
+                          const SizedBox(height: 2),
+                          Text(
+                            credito.credito,
+                            style: context.letra.apoio.copyWith(fontSize: 14),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
             ],
           ),
         ),
         const SizedBox(height: 16),
       ],
+    );
+  }
+}
+
+/// Uma linha a carregar: o lugar e o autor em cinzento.
+class _EsqueletoLinha extends StatelessWidget {
+  const _EsqueletoLinha(this.indice);
+
+  final int indice;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Esqueleto.linha(largura: Esqueleto.larguraDe(indice), altura: 15),
+          const SizedBox(height: 8),
+          Esqueleto.linha(largura: Esqueleto.larguraDe(indice + 2), altura: 12),
+        ],
+      ),
     );
   }
 }

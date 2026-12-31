@@ -1,539 +1,500 @@
 [
- {
-  "id": "privacidade",
-  "titulo": "Política de privacidade",
-  "cor": "verde",
-  "dondo": "dondo3d_pensa.png",
-  "minutos": 4,
-  "vigor": "[[DATA]]",
-  "importa": [
-   "*Não vendemos os teus dados.*",
-   "A tua fotografia só aparece aos teus amigos.",
-   "Podes apagar tudo quando quiseres."
-  ],
-  "pontos": [
-   {
-    "titulo": "Quem somos",
-    "blocos": [
-     [
-      "p",
-      "O Dondza é uma app para estudantes, feita em Moçambique. Quem responde pelos teus dados é [[NOME OU EMPRESA RESPONSÁVEL]]."
-     ],
-     [
-      "p",
-      "Esta política vale para a app e para as páginas do Dondza na internet."
-     ]
+  {
+    "id": "privacidade",
+    "titulo": "Política de privacidade",
+    "cor": "verde",
+    "dondo": "dondo3d_pensa.png",
+    "minutos": 4,
+    "vigor": "[[DATA]]",
+    "importa": [
+      "*Não vendemos os teus dados.*",
+      "A tua fotografia só aparece aos teus amigos.",
+      "Podes apagar tudo quando quiseres."
+    ],
+    "pontos": [
+      {
+        "titulo": "Quem somos",
+        "blocos": [
+          [
+            "p",
+            "O Dondza é uma app para estudantes, feita em Moçambique. Quem responde pelos teus dados é [[NOME OU EMPRESA RESPONSÁVEL]]."
+          ],
+          [
+            "p",
+            "Esta política vale para a app e para as páginas do Dondza na internet."
+          ]
+        ]
+      },
+      {
+        "titulo": "O que guardamos",
+        "blocos": [
+          ["forte", "Não pedimos a tua localização nem os teus contactos."],
+          [
+            "linhas",
+            [
+              ["Conta", "O teu nome e o teu e-mail."],
+              [
+                "Se quiseres",
+                "Avatar, fotografia, escola, classe e cidade. Podes deixar tudo em branco."
+              ],
+              [
+                "Estudo",
+                "As tuas respostas, os passos que passaste, as batalhas e as notas do mês."
+              ],
+              [
+                "Apontamentos",
+                "Os ficheiros que escolhes enviar e as perguntas feitas a partir deles. Só vemos os que tu escolhes."
+              ],
+              [
+                "Amigos",
+                "Quem tens na lista, quem bloqueaste e as denúncias que fizeste."
+              ],
+              [
+                "Telemóvel",
+                "Modelo, versão do sistema e erros da app, para a corrigirmos. Se ligares os avisos, também o código que os faz chegar ao teu telemóvel."
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Para que serve",
+        "blocos": [
+          [
+            "lista",
+            [
+              "Entrares na tua conta e não perderes o que já fizeste.",
+              "Escolher as perguntas certas para ti.",
+              "Fazer perguntas a partir dos teus apontamentos.",
+              "Mandar o lembrete, se o pediste.",
+              "Encontrar e corrigir erros."
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Quem mais trata os dados",
+        "blocos": [
+          ["forte", "Não vendemos os teus dados."],
+          [
+            "p",
+            "Trabalhamos com outras empresas. Só lhes passamos o que precisam, e não podem usar os teus dados para mais nada."
+          ],
+          [
+            "linhas",
+            [
+              [
+                "Google (Firebase)",
+                "Guarda os dados e os ficheiros da app, em servidores na África do Sul. Trata também da entrada na conta, do código por e-mail, dos avisos e do registo de erros."
+              ],
+              [
+                "Google ou Facebook",
+                "Só se escolheres entrar com eles. Recebemos o teu nome e e-mail."
+              ],
+              [
+                "[[SERVIÇO DE INTELIGÊNCIA ARTIFICIAL]]",
+                "Lê os documentos que envias, para fazer as perguntas. Só depois de dizeres que sim. Não recebe o teu nome nem o teu e-mail. Podes desligar em Definições, Privacidade e termos."
+              ],
+              [
+                "[[EMPRESA DO SERVIDOR]]",
+                "Tem o computador onde o nosso programa corre. Os dados passam por lá."
+              ]
+            ]
+          ],
+          [
+            "p",
+            "Alguns destes serviços ficam fora de Moçambique, em [[PAÍSES]]."
+          ]
+        ]
+      },
+      {
+        "titulo": "O que os outros vêem",
+        "blocos": [
+          [
+            "linhas",
+            [
+              [
+                "Numa batalha ou sala",
+                "O teu nome, o teu avatar e o teu resultado."
+              ],
+              ["Os teus amigos", "Também a tua fotografia, se a puseste."],
+              ["Ninguém", "O teu e-mail e os teus apontamentos."]
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Quanto tempo guardamos",
+        "blocos": [
+          [
+            "linhas",
+            [
+              ["Com conta", "Enquanto a tiveres."],
+              [
+                "Conta parada",
+                "Há mais de [[24]] meses: avisamos-te e, se não voltares, apagamos."
+              ],
+              [
+                "Documento",
+                "Quando o apagas, apagamos o ficheiro e as perguntas dele."
+              ],
+              [
+                "Conta apagada",
+                "Apagamos tudo em até [[30]] dias, menos o que a lei nos obrigar a guardar."
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Os teus direitos",
+        "blocos": [
+          [
+            "linhas",
+            [
+              ["Ver e corrigir", "Em Perfil, Editar."],
+              [
+                "Apagar",
+                "Em Perfil, Definições, Privacidade e termos, Apagar a conta. Se já não tens a app, vê <a href=\"apagar-conta.html\">como apagar a conta</a>."
+              ],
+              [
+                "Pedir uma cópia",
+                "No mesmo sítio, ou por [[E-MAIL DE APOIO]]."
+              ],
+              [
+                "Mudar de ideias",
+                "Podes desligar a leitura dos documentos por IA quando quiseres."
+              ]
+            ]
+          ],
+          [
+            "p",
+            "Respondemos em até [[20]] dias úteis. Se não ficares satisfeito, podes queixar-te à autoridade que fiscaliza os dados em Moçambique."
+          ]
+        ]
+      },
+      {
+        "titulo": "Se tens menos de 18 anos",
+        "blocos": [
+          ["forte", "Precisas da autorização do teu encarregado de educação."],
+          [
+            "p",
+            "Mostra-lhe esta política antes de criares conta. Há uma página feita para ele: <a href=\"encarregados.html\">Para o encarregado de educação</a>."
+          ],
+          [
+            "p",
+            "Ele pode pedir-nos, em qualquer altura, para ver ou apagar os teus dados. O Dondza não se destina a menores de [[13]] anos."
+          ]
+        ]
+      },
+      {
+        "titulo": "Como protegemos os dados",
+        "blocos": [
+          [
+            "lista",
+            [
+              "Entre o telemóvel e o nosso servidor, os dados vão cifrados.",
+              "Não guardamos palavras-passe: entras com o Google, o Facebook ou um código enviado para o teu e-mail.",
+              "Só quem trabalha no Dondza e precisa mesmo deles pode ver os dados.",
+              "Se houver uma falha que te afecte, avisamos-te na app e avisamos a autoridade."
+            ]
+          ],
+          [
+            "p",
+            "Nenhum sistema é perfeito. Se vires alguma coisa estranha na tua conta, escreve-nos logo."
+          ]
+        ]
+      },
+      {
+        "titulo": "Mudanças e contacto",
+        "blocos": [
+          [
+            "p",
+            "Se esta política mudar, avisamos na app antes de a mudança começar a valer."
+          ],
+          [
+            "p",
+            "[[NOME OU EMPRESA RESPONSÁVEL]]<br>[[MORADA]], Moçambique<br>[[E-MAIL DE APOIO]]"
+          ]
+        ]
+      }
     ]
-   },
-   {
-    "titulo": "O que guardamos",
-    "blocos": [
-     [
-      "forte",
-      "Não pedimos a tua localização nem os teus contactos."
-     ],
-     [
-      "linhas",
-      [
-       [
-        "Conta",
-        "O teu nome e o teu e-mail."
-       ],
-       [
-        "Se quiseres",
-        "Avatar, fotografia, escola, classe e cidade. Podes deixar tudo em branco."
-       ],
-       [
-        "Estudo",
-        "As tuas respostas, os passos que passaste, as batalhas e as notas do mês."
-       ],
-       [
-        "Apontamentos",
-        "Os ficheiros que escolhes enviar e as perguntas feitas a partir deles. Só vemos os que tu escolhes."
-       ],
-       [
-        "Amigos",
-        "Quem tens na lista, quem bloqueaste e as denúncias que fizeste."
-       ],
-       [
-        "Telemóvel",
-        "Modelo, versão do sistema e erros da app, para a corrigirmos. Se ligares os avisos, também o código que os faz chegar ao teu telemóvel."
-       ]
-      ]
-     ]
+  },
+  {
+    "id": "termos",
+    "titulo": "Termos de uso",
+    "cor": "menta",
+    "dondo": "dondo3d_le.png",
+    "minutos": 3,
+    "vigor": "[[DATA]]",
+    "importa": [
+      "O Dondza é grátis.",
+      "*Os teus apontamentos são sempre teus.*",
+      "Confirma com o professor e com o manual."
+    ],
+    "pontos": [
+      {
+        "titulo": "A tua conta",
+        "blocos": [
+          [
+            "p",
+            "Ao criares conta, aceitas estes termos. O Dondza é de [[NOME OU EMPRESA RESPONSÁVEL]]."
+          ],
+          [
+            "lista",
+            [
+              "Usa o teu nome ou um nome que não engane os outros.",
+              "Não emprestes a conta. És responsável pelo que se faz com ela.",
+              "Se tens menos de 18 anos, precisas da autorização do teu encarregado de educação."
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "O que não podes fazer",
+        "blocos": [
+          [
+            "lista",
+            [
+              "Insultar, ameaçar ou incomodar outras pessoas.",
+              "Usar programas para responder por ti.",
+              "Enviar ficheiros que não tens o direito de usar.",
+              "Tentar entrar na conta de outra pessoa ou estragar o serviço."
+            ]
+          ],
+          [
+            "p",
+            "Vê as <a href=\"regras-da-comunidade.html\">regras para jogar com os outros</a>. Se não cumprires, podemos suspender a conta. Se achares que nos enganámos, escreve para [[E-MAIL DE APOIO]]."
+          ]
+        ]
+      },
+      {
+        "titulo": "Os teus apontamentos",
+        "blocos": [
+          ["forte", "Continuam a ser teus."],
+          [
+            "p",
+            "Só os usamos para fazer as tuas perguntas. Não os mostramos a ninguém."
+          ]
+        ]
+      },
+      {
+        "titulo": "As perguntas e as notas",
+        "blocos": [
+          [
+            "p",
+            "Trabalhamos para que as perguntas estejam certas, mas podem ter erros. Confirma sempre com o professor e com o manual, sobretudo as que são feitas a partir dos teus apontamentos. Se vires um erro, avisa-nos."
+          ],
+          [
+            "p",
+            "O Dondza ajuda-te a estudar. Não substitui as aulas, não dá diplomas e as notas da app não contam para a escola. Não pertence ao Ministério da Educação."
+          ]
+        ]
+      },
+      {
+        "titulo": "O que é nosso e o que é de outros",
+        "blocos": [
+          [
+            "p",
+            "O nome Dondza, o Dondo, os desenhos e as perguntas da app são nossos. Podes usá-los para estudar. Não os podes copiar para outra app nem vender."
+          ],
+          [
+            "p",
+            "Algumas fotografias e imagens vêm do Magnific: Designed by Magnific, <a href=\"https://www.magnific.com\">www.magnific.com</a>. Outras são de fotógrafos que as deixam usar com licenças Creative Commons. Continuam a ser dos seus autores. A lista completa está em <a href=\"creditos.html\">Créditos</a>."
+          ]
+        ]
+      },
+      {
+        "titulo": "Preço",
+        "blocos": [
+          [
+            "p",
+            "A app é grátis. A internet que gastas é cobrada pela tua operadora."
+          ]
+        ]
+      },
+      {
+        "titulo": "Até onde respondemos",
+        "blocos": [
+          [
+            "p",
+            "Fazemos tudo para a app funcionar bem, mas pode falhar, parar ou ter erros. Não respondemos por uma nota na escola nem pela internet que gastaste."
+          ],
+          ["forte", "Nada nestes termos te tira direitos que a lei te dá."]
+        ]
+      },
+      {
+        "titulo": "Se isto mudar ou acabar",
+        "blocos": [
+          [
+            "linhas",
+            [
+              ["Tu", "Podes apagar a conta quando quiseres."],
+              [
+                "Os termos",
+                "Se mudarem, avisamos na app com [[15]] dias de antecedência. Se não concordares, podes apagar a conta."
+              ],
+              [
+                "O serviço",
+                "Se um dia o fecharmos, avisamos com [[30]] dias de antecedência."
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Lei e contacto",
+        "blocos": [
+          [
+            "p",
+            "Valem as leis da República de Moçambique. Vê também a <a href=\"privacidade.html\">política de privacidade</a>."
+          ],
+          ["p", "[[NOME OU EMPRESA RESPONSÁVEL]]<br>[[E-MAIL DE APOIO]]"]
+        ]
+      }
     ]
-   },
-   {
-    "titulo": "Para que serve",
-    "blocos": [
-     [
-      "lista",
-      [
-       "Entrares na tua conta e não perderes o que já fizeste.",
-       "Escolher as perguntas certas para ti.",
-       "Fazer perguntas a partir dos teus apontamentos.",
-       "Mandar o lembrete, se o pediste.",
-       "Encontrar e corrigir erros."
-      ]
-     ]
+  },
+  {
+    "id": "regras-da-comunidade",
+    "titulo": "Jogar com os outros",
+    "cor": "laranja",
+    "dondo": "dondo3d_festa.png",
+    "minutos": 1,
+    "vigor": "[[DATA]]",
+    "importa": [
+      "Podes desafiar, ganhar e pedir desforra.",
+      "*Não gozes com ninguém.*",
+      "Quem denuncia não é revelado."
+    ],
+    "pontos": [
+      {
+        "titulo": "Podes",
+        "blocos": [
+          [
+            "p",
+            "O Dondza é para marrar e para jogar. Para todos se sentirem bem, estas regras valem para toda a gente."
+          ],
+          [
+            "lista",
+            [
+              "Desafiar, ganhar, perder e pedir desforra.",
+              "Usar o teu nome ou uma alcunha que não ofenda.",
+              "Bloquear quem quiseres, sem dar explicações."
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Não podes",
+        "blocos": [
+          [
+            "lista",
+            [
+              "Pôr um nome ou uma fotografia com insultos, violência ou nudez.",
+              "Gozar com alguém por causa da cor, da língua, da religião, da província, do corpo ou das notas.",
+              "Fazer-te passar por outra pessoa, por um professor ou por alguém do Dondza.",
+              "Pôr a fotografia de outra pessoa sem ela deixar.",
+              "Usar programas para responder por ti."
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Se alguém não cumprir",
+        "blocos": [
+          [
+            "p",
+            "Carrega na pessoa e escolhe «Denunciar». Quem denunciou não é revelado. Vemos em até [[48]] horas."
+          ],
+          [
+            "linhas",
+            [
+              [
+                "À primeira",
+                "Tiramos o nome ou a fotografia e avisamos a pessoa."
+              ],
+              [
+                "À segunda",
+                "Fica [[7]] dias sem jogar com os outros. Continua a poder marrar."
+              ],
+              ["Casos graves", "Fechamos a conta logo."]
+            ]
+          ],
+          [
+            "p",
+            "Se achares que nos enganámos, escreve para [[E-MAIL DE APOIO]]."
+          ]
+        ]
+      }
     ]
-   },
-   {
-    "titulo": "Quem mais trata os dados",
-    "blocos": [
-     [
-      "forte",
-      "Não vendemos os teus dados."
-     ],
-     [
-      "p",
-      "Trabalhamos com outras empresas. Só lhes passamos o que precisam, e não podem usar os teus dados para mais nada."
-     ],
-     [
-      "linhas",
-      [
-       [
-        "Google (Firebase)",
-        "Guarda os dados e os ficheiros da app, em servidores na África do Sul. Trata também da entrada na conta, do código por e-mail, dos avisos e do registo de erros."
-       ],
-       [
-        "Google ou Facebook",
-        "Só se escolheres entrar com eles. Recebemos o teu nome e e-mail."
-       ],
-       [
-        "[[SERVIÇO DE INTELIGÊNCIA ARTIFICIAL]]",
-        "Lê os documentos que envias, para fazer as perguntas. Só depois de dizeres que sim. Não recebe o teu nome nem o teu e-mail. Podes desligar em Definições, Privacidade e termos."
-       ],
-       [
-        "[[EMPRESA DO SERVIDOR]]",
-        "Tem o computador onde o nosso programa corre. Os dados passam por lá."
-       ]
-      ]
-     ],
-     [
-      "p",
-      "Alguns destes serviços ficam fora de Moçambique, em [[PAÍSES]]."
-     ]
+  },
+  {
+    "id": "encarregados",
+    "titulo": "Para o encarregado de educação",
+    "cor": "escura",
+    "dondo": "dondo3d_boa.png",
+    "minutos": 1,
+    "vigor": "[[DATA]]",
+    "importa": [
+      "*Não há conversas na app.*",
+      "Não há compras nem publicidade.",
+      "Pode pedir para ver ou apagar os dados."
+    ],
+    "pontos": [
+      {
+        "titulo": "O que é",
+        "blocos": [
+          [
+            "p",
+            "O seu educando usa o Dondza para estudar. É uma app moçambicana de perguntas por disciplina, com passos do mais simples ao mais complexo."
+          ],
+          [
+            "p",
+            "Ajuda a estudar. Não substitui a escola nem pertence ao Ministério da Educação."
+          ]
+        ]
+      },
+      {
+        "titulo": "Com quem fala",
+        "blocos": [
+          [
+            "lista",
+            [
+              "Não há conversas na app.",
+              "Nas batalhas só se mandam frases já escritas por nós.",
+              "Quem não é amigo vê apenas o nome, o avatar e o resultado. Nunca a fotografia, o e-mail ou a escola.",
+              "Pode bloquear e denunciar qualquer pessoa."
+            ]
+          ]
+        ]
+      },
+      {
+        "titulo": "Quanto custa",
+        "blocos": [
+          [
+            "p",
+            "Nada. Não há compras nem publicidade. A internet é cobrada pela operadora."
+          ]
+        ]
+      },
+      {
+        "titulo": "Que dados guardamos",
+        "blocos": [
+          [
+            "p",
+            "Os que estão na <a href=\"privacidade.html\">política de privacidade</a>. Pode pedir para ver ou apagar os dados do seu educando: escreva para [[E-MAIL DE APOIO]]."
+          ]
+        ]
+      },
+      {
+        "titulo": "Idade",
+        "blocos": [
+          [
+            "p",
+            "O Dondza não se destina a menores de [[13]] anos. Quem tem menos de 18 precisa da sua autorização."
+          ]
+        ]
+      }
     ]
-   },
-   {
-    "titulo": "O que os outros vêem",
-    "blocos": [
-     [
-      "linhas",
-      [
-       [
-        "Numa batalha ou sala",
-        "O teu nome, o teu avatar e o teu resultado."
-       ],
-       [
-        "Os teus amigos",
-        "Também a tua fotografia, se a puseste."
-       ],
-       [
-        "Ninguém",
-        "O teu e-mail e os teus apontamentos."
-       ]
-      ]
-     ]
-    ]
-   },
-   {
-    "titulo": "Quanto tempo guardamos",
-    "blocos": [
-     [
-      "linhas",
-      [
-       [
-        "Com conta",
-        "Enquanto a tiveres."
-       ],
-       [
-        "Conta parada",
-        "Há mais de [[24]] meses: avisamos-te e, se não voltares, apagamos."
-       ],
-       [
-        "Documento",
-        "Quando o apagas, apagamos o ficheiro e as perguntas dele."
-       ],
-       [
-        "Conta apagada",
-        "Apagamos tudo em até [[30]] dias, menos o que a lei nos obrigar a guardar."
-       ]
-      ]
-     ]
-    ]
-   },
-   {
-    "titulo": "Os teus direitos",
-    "blocos": [
-     [
-      "linhas",
-      [
-       [
-        "Ver e corrigir",
-        "Em Perfil, Editar."
-       ],
-       [
-        "Apagar",
-        "Em Perfil, Definições, Privacidade e termos, Apagar a conta. Se já não tens a app, vê <a href=\"apagar-conta.html\">como apagar a conta</a>."
-       ],
-       [
-        "Pedir uma cópia",
-        "No mesmo sítio, ou por [[E-MAIL DE APOIO]]."
-       ],
-       [
-        "Mudar de ideias",
-        "Podes desligar a leitura dos documentos por IA quando quiseres."
-       ]
-      ]
-     ],
-     [
-      "p",
-      "Respondemos em até [[20]] dias úteis. Se não ficares satisfeito, podes queixar-te à autoridade que fiscaliza os dados em Moçambique."
-     ]
-    ]
-   },
-   {
-    "titulo": "Se tens menos de 18 anos",
-    "blocos": [
-     [
-      "forte",
-      "Precisas da autorização do teu encarregado de educação."
-     ],
-     [
-      "p",
-      "Mostra-lhe esta política antes de criares conta. Há uma página feita para ele: <a href=\"encarregados.html\">Para o encarregado de educação</a>."
-     ],
-     [
-      "p",
-      "Ele pode pedir-nos, em qualquer altura, para ver ou apagar os teus dados. O Dondza não se destina a menores de [[13]] anos."
-     ]
-    ]
-   },
-   {
-    "titulo": "Como protegemos os dados",
-    "blocos": [
-     [
-      "lista",
-      [
-       "Entre o telemóvel e o nosso servidor, os dados vão cifrados.",
-       "Não guardamos palavras-passe: entras com o Google, o Facebook ou um código enviado para o teu e-mail.",
-       "Só quem trabalha no Dondza e precisa mesmo deles pode ver os dados.",
-       "Se houver uma falha que te afecte, avisamos-te na app e avisamos a autoridade."
-      ]
-     ],
-     [
-      "p",
-      "Nenhum sistema é perfeito. Se vires alguma coisa estranha na tua conta, escreve-nos logo."
-     ]
-    ]
-   },
-   {
-    "titulo": "Mudanças e contacto",
-    "blocos": [
-     [
-      "p",
-      "Se esta política mudar, avisamos na app antes de a mudança começar a valer."
-     ],
-     [
-      "p",
-      "[[NOME OU EMPRESA RESPONSÁVEL]]<br>[[MORADA]], Moçambique<br>[[E-MAIL DE APOIO]]"
-     ]
-    ]
-   }
-  ]
- },
- {
-  "id": "termos",
-  "titulo": "Termos de uso",
-  "cor": "menta",
-  "dondo": "dondo3d_le.png",
-  "minutos": 3,
-  "vigor": "[[DATA]]",
-  "importa": [
-   "O Dondza é grátis.",
-   "*Os teus apontamentos são sempre teus.*",
-   "Confirma com o professor e com o manual."
-  ],
-  "pontos": [
-   {
-    "titulo": "A tua conta",
-    "blocos": [
-     [
-      "p",
-      "Ao criares conta, aceitas estes termos. O Dondza é de [[NOME OU EMPRESA RESPONSÁVEL]]."
-     ],
-     [
-      "lista",
-      [
-       "Usa o teu nome ou um nome que não engane os outros.",
-       "Não emprestes a conta. És responsável pelo que se faz com ela.",
-       "Se tens menos de 18 anos, precisas da autorização do teu encarregado de educação."
-      ]
-     ]
-    ]
-   },
-   {
-    "titulo": "O que não podes fazer",
-    "blocos": [
-     [
-      "lista",
-      [
-       "Insultar, ameaçar ou incomodar outras pessoas.",
-       "Usar programas para responder por ti.",
-       "Enviar ficheiros que não tens o direito de usar.",
-       "Tentar entrar na conta de outra pessoa ou estragar o serviço."
-      ]
-     ],
-     [
-      "p",
-      "Vê as <a href=\"regras-da-comunidade.html\">regras para jogar com os outros</a>. Se não cumprires, podemos suspender a conta. Se achares que nos enganámos, escreve para [[E-MAIL DE APOIO]]."
-     ]
-    ]
-   },
-   {
-    "titulo": "Os teus apontamentos",
-    "blocos": [
-     [
-      "forte",
-      "Continuam a ser teus."
-     ],
-     [
-      "p",
-      "Só os usamos para fazer as tuas perguntas. Não os mostramos a ninguém."
-     ]
-    ]
-   },
-   {
-    "titulo": "As perguntas e as notas",
-    "blocos": [
-     [
-      "p",
-      "Trabalhamos para que as perguntas estejam certas, mas podem ter erros. Confirma sempre com o professor e com o manual, sobretudo as que são feitas a partir dos teus apontamentos. Se vires um erro, avisa-nos."
-     ],
-     [
-      "p",
-      "O Dondza ajuda-te a estudar. Não substitui as aulas, não dá diplomas e as notas da app não contam para a escola. Não pertence ao Ministério da Educação."
-     ]
-    ]
-   },
-   {
-    "titulo": "O que é nosso e o que é de outros",
-    "blocos": [
-     [
-      "p",
-      "O nome Dondza, o Dondo, os desenhos e as perguntas da app são nossos. Podes usá-los para estudar. Não os podes copiar para outra app nem vender."
-     ],
-     [
-      "p",
-      "Algumas fotografias e imagens vêm do Magnific: Designed by Magnific, <a href=\"https://www.magnific.com\">www.magnific.com</a>. Outras são de fotógrafos que as deixam usar com licenças Creative Commons. Continuam a ser dos seus autores. A lista completa está em <a href=\"creditos.html\">Créditos</a>."
-     ]
-    ]
-   },
-   {
-    "titulo": "Preço",
-    "blocos": [
-     [
-      "p",
-      "A app é grátis. A internet que gastas é cobrada pela tua operadora."
-     ]
-    ]
-   },
-   {
-    "titulo": "Até onde respondemos",
-    "blocos": [
-     [
-      "p",
-      "Fazemos tudo para a app funcionar bem, mas pode falhar, parar ou ter erros. Não respondemos por uma nota na escola nem pela internet que gastaste."
-     ],
-     [
-      "forte",
-      "Nada nestes termos te tira direitos que a lei te dá."
-     ]
-    ]
-   },
-   {
-    "titulo": "Se isto mudar ou acabar",
-    "blocos": [
-     [
-      "linhas",
-      [
-       [
-        "Tu",
-        "Podes apagar a conta quando quiseres."
-       ],
-       [
-        "Os termos",
-        "Se mudarem, avisamos na app com [[15]] dias de antecedência. Se não concordares, podes apagar a conta."
-       ],
-       [
-        "O serviço",
-        "Se um dia o fecharmos, avisamos com [[30]] dias de antecedência."
-       ]
-      ]
-     ]
-    ]
-   },
-   {
-    "titulo": "Lei e contacto",
-    "blocos": [
-     [
-      "p",
-      "Valem as leis da República de Moçambique. Vê também a <a href=\"privacidade.html\">política de privacidade</a>."
-     ],
-     [
-      "p",
-      "[[NOME OU EMPRESA RESPONSÁVEL]]<br>[[E-MAIL DE APOIO]]"
-     ]
-    ]
-   }
-  ]
- },
- {
-  "id": "regras-da-comunidade",
-  "titulo": "Jogar com os outros",
-  "cor": "laranja",
-  "dondo": "dondo3d_festa.png",
-  "minutos": 1,
-  "vigor": "[[DATA]]",
-  "importa": [
-   "Podes desafiar, ganhar e pedir desforra.",
-   "*Não gozes com ninguém.*",
-   "Quem denuncia não é revelado."
-  ],
-  "pontos": [
-   {
-    "titulo": "Podes",
-    "blocos": [
-     [
-      "p",
-      "O Dondza é para marrar e para jogar. Para todos se sentirem bem, estas regras valem para toda a gente."
-     ],
-     [
-      "lista",
-      [
-       "Desafiar, ganhar, perder e pedir desforra.",
-       "Usar o teu nome ou uma alcunha que não ofenda.",
-       "Bloquear quem quiseres, sem dar explicações."
-      ]
-     ]
-    ]
-   },
-   {
-    "titulo": "Não podes",
-    "blocos": [
-     [
-      "lista",
-      [
-       "Pôr um nome ou uma fotografia com insultos, violência ou nudez.",
-       "Gozar com alguém por causa da cor, da língua, da religião, da província, do corpo ou das notas.",
-       "Fazer-te passar por outra pessoa, por um professor ou por alguém do Dondza.",
-       "Pôr a fotografia de outra pessoa sem ela deixar.",
-       "Usar programas para responder por ti."
-      ]
-     ]
-    ]
-   },
-   {
-    "titulo": "Se alguém não cumprir",
-    "blocos": [
-     [
-      "p",
-      "Carrega na pessoa e escolhe «Denunciar». Quem denunciou não é revelado. Vemos em até [[48]] horas."
-     ],
-     [
-      "linhas",
-      [
-       [
-        "À primeira",
-        "Tiramos o nome ou a fotografia e avisamos a pessoa."
-       ],
-       [
-        "À segunda",
-        "Fica [[7]] dias sem jogar com os outros. Continua a poder marrar."
-       ],
-       [
-        "Casos graves",
-        "Fechamos a conta logo."
-       ]
-      ]
-     ],
-     [
-      "p",
-      "Se achares que nos enganámos, escreve para [[E-MAIL DE APOIO]]."
-     ]
-    ]
-   }
-  ]
- },
- {
-  "id": "encarregados",
-  "titulo": "Para o encarregado de educação",
-  "cor": "escura",
-  "dondo": "dondo3d_boa.png",
-  "minutos": 1,
-  "vigor": "[[DATA]]",
-  "importa": [
-   "*Não há conversas na app.*",
-   "Não há compras nem publicidade.",
-   "Pode pedir para ver ou apagar os dados."
-  ],
-  "pontos": [
-   {
-    "titulo": "O que é",
-    "blocos": [
-     [
-      "p",
-      "O seu educando usa o Dondza para estudar. É uma app moçambicana de perguntas por disciplina, com passos do mais simples ao mais complexo."
-     ],
-     [
-      "p",
-      "Ajuda a estudar. Não substitui a escola nem pertence ao Ministério da Educação."
-     ]
-    ]
-   },
-   {
-    "titulo": "Com quem fala",
-    "blocos": [
-     [
-      "lista",
-      [
-       "Não há conversas na app.",
-       "Nas batalhas só se mandam frases já escritas por nós.",
-       "Quem não é amigo vê apenas o nome, o avatar e o resultado. Nunca a fotografia, o e-mail ou a escola.",
-       "Pode bloquear e denunciar qualquer pessoa."
-      ]
-     ]
-    ]
-   },
-   {
-    "titulo": "Quanto custa",
-    "blocos": [
-     [
-      "p",
-      "Nada. Não há compras nem publicidade. A internet é cobrada pela operadora."
-     ]
-    ]
-   },
-   {
-    "titulo": "Que dados guardamos",
-    "blocos": [
-     [
-      "p",
-      "Os que estão na <a href=\"privacidade.html\">política de privacidade</a>. Pode pedir para ver ou apagar os dados do seu educando: escreva para [[E-MAIL DE APOIO]]."
-     ]
-    ]
-   },
-   {
-    "titulo": "Idade",
-    "blocos": [
-     [
-      "p",
-      "O Dondza não se destina a menores de [[13]] anos. Quem tem menos de 18 precisa da sua autorização."
-     ]
-    ]
-   }
-  ]
- }
+  }
 ]

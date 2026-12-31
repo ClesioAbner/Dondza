@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../cores_tema.dart';
 import '../icones.dart';
 import '../medidas.dart';
+import 'esqueleto.dart';
 import 'tocavel.dart';
 
 /// Topo dos ecrãs sem abas: 52 de altura, a seta «Voltar» de 48 (10 dp
@@ -174,6 +175,46 @@ class TopoTitulo extends StatelessWidget {
                 style: context.letra.tituloAba.copyWith(fontSize: 28),
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// O [Topo] de um ecrã cujo título ainda não chegou: a seta, que já volta,
+/// e o título em cinzento.
+class EsqueletoTopo extends StatelessWidget {
+  const EsqueletoTopo({
+    super.key,
+    required this.onVoltar,
+    this.grande = false,
+    this.icone = Icones.voltar,
+    this.rotulo = 'Voltar',
+  });
+
+  final VoidCallback onVoltar;
+  final bool grande;
+  final String icone;
+  final String rotulo;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: grande ? Altura.topoGrande : Altura.topo,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          if (grande)
+            const Positioned(
+              left: Topo._inicioTituloGrande,
+              child: Esqueleto.linha(largura: 150, altura: 24),
+            )
+          else
+            const Esqueleto.linha(largura: 120, altura: 14),
+          Positioned(
+            left: -Topo.recuo,
+            child: BotaoIcone(icone: icone, rotulo: rotulo, onTap: onVoltar),
           ),
         ],
       ),

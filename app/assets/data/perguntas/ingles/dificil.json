@@ -62,7 +62,12 @@
           "id": "ing-dif-l2-q1",
           "tipo": "multipla",
           "enunciado": "«Ana lives in Nampula. She works in a hospital as a nurse.» What is Ana's job?",
-          "opcoes": ["She is a teacher.", "She is a doctor.", "She is a nurse.", "She is a farmer."],
+          "opcoes": [
+            "She is a teacher.",
+            "She is a doctor.",
+            "She is a nurse.",
+            "She is a farmer."
+          ],
           "correta": 2,
           "explicacao": "O texto diz «as a nurse»: a Ana é enfermeira.",
           "revisto": true
@@ -97,7 +102,12 @@
           "id": "ing-dif-l2-q5",
           "tipo": "multipla",
           "enunciado": "«Zainabo saved money for months, then she bought a radio.» What happened first?",
-          "opcoes": ["She bought a radio.", "She sold a radio.", "She lost money.", "She saved money."],
+          "opcoes": [
+            "She bought a radio.",
+            "She sold a radio.",
+            "She lost money.",
+            "She saved money."
+          ],
           "correta": 3,
           "explicacao": "«Then» indica a ordem: primeiro poupou durante meses e só depois comprou o rádio.",
           "revisto": true

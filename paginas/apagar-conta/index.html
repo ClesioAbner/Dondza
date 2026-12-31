@@ -1,130 +1,245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dondza · Pedir a eliminação da conta</title>
-<!--
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dondza · Pedir a eliminação da conta</title>
+    <!--
   WebApagar: a página para apagar a conta de quem já
   desinstalou a app (a Google Play pede-a). Funciona sozinha, sem ficheiros
   externos. O pedido vai para ENDERECO (o servidor da Dondza, ainda por
   fazer): o servidor envia um código e só apaga depois de o confirmar.
 -->
-<style>
-  :root {
-    --verde: #336A4C; --verde-escuro: #245C3F; --verde-noite: #1F4632;
-    --laranja: #EA580C; --texto: #1F2A22; --secundario: #566058;
-    --contorno: #C3CCC4; --perigo: #BA1A1A;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; background: #FFFFFF; color: var(--texto);
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  main {
-    max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 40px 24px;
-    display: flex; flex-direction: column;
-  }
-  .marca { display: flex; align-items: center; gap: 10px; }
-  .marca span { font-size: 26px; font-weight: 800; letter-spacing: -.045em; }
-  h1 {
-    margin: 32px 0 0; font-size: 28px; line-height: 1.18; font-weight: 800;
-    letter-spacing: -.025em;
-  }
-  .apoio { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--secundario); }
-  label { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; }
-  input {
-    display: block; width: 100%; height: 52px; margin-top: 6px; padding: 0 16px;
-    border: 1.5px solid var(--contorno); border-radius: 16px; background: #FFFFFF;
-    font: 500 16px Inter, system-ui, sans-serif; color: var(--texto);
-  }
-  input:focus { outline: none; border: 2px solid var(--verde); padding: 0 15.5px; }
-  .nota { font-size: 13px; line-height: 1.5; color: var(--secundario); }
-  .estado { min-height: 20px; font-size: 14px; line-height: 1.5; font-weight: 600; }
-  .estado.erro { color: var(--perigo); }
-  .estado.certo { color: var(--verde-escuro); }
-  .espaco { flex: 1; }
-  button {
-    height: 56px; border: 0; border-radius: 18px; background: var(--verde);
-    color: #FFFFFF; font: 700 16px Inter, system-ui, sans-serif; cursor: pointer;
-    box-shadow: 0 4px 0 var(--verde-noite);
-  }
-  button:disabled { opacity: .45; cursor: default; }
-  button:active:not(:disabled) { transform: scale(.97); }
-  button:focus-visible, input:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
-</style>
-</head>
-<body>
-<main>
-  <div class="marca">
-    <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="18" fill="#336A4C"></rect>
-      <path d="M16 13h15c12 0 21 8 21 19s-9 19-21 19H16z" fill="#FFFFFF"></path>
-      <path d="M22 43h8v-8h8v-8h7" fill="none" stroke="#336A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-      <circle cx="26" cy="23" r="4.5" fill="#EA580C"></circle>
-    </svg>
-    <span>dondza</span>
-  </div>
+    <style>
+      :root {
+        --verde: #336a4c;
+        --verde-escuro: #245c3f;
+        --verde-noite: #1f4632;
+        --laranja: #ea580c;
+        --texto: #1f2a22;
+        --secundario: #566058;
+        --contorno: #c3ccc4;
+        --perigo: #ba1a1a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        color: var(--texto);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 480px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 40px 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .marca {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .marca span {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+      }
+      h1 {
+        margin: 32px 0 0;
+        font-size: 28px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      .apoio {
+        margin: 10px 0 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--secundario);
+      }
+      label {
+        display: block;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      input {
+        display: block;
+        width: 100%;
+        height: 52px;
+        margin-top: 6px;
+        padding: 0 16px;
+        border: 1.5px solid var(--contorno);
+        border-radius: 16px;
+        background: #ffffff;
+        font:
+          500 16px Inter,
+          system-ui,
+          sans-serif;
+        color: var(--texto);
+      }
+      input:focus {
+        outline: none;
+        border: 2px solid var(--verde);
+        padding: 0 15.5px;
+      }
+      .nota {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--secundario);
+      }
+      .estado {
+        min-height: 20px;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 600;
+      }
+      .estado.erro {
+        color: var(--perigo);
+      }
+      .estado.certo {
+        color: var(--verde-escuro);
+      }
+      .espaco {
+        flex: 1;
+      }
+      button {
+        height: 56px;
+        border: 0;
+        border-radius: 18px;
+        background: var(--verde);
+        color: #ffffff;
+        font:
+          700 16px Inter,
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+        box-shadow: 0 4px 0 var(--verde-noite);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--verde);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="marca">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#336A4C"></rect>
+          <path
+            d="M16 13h15c12 0 21 8 21 19s-9 19-21 19H16z"
+            fill="#FFFFFF"
+          ></path>
+          <path
+            d="M22 43h8v-8h8v-8h7"
+            fill="none"
+            stroke="#336A4C"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <circle cx="26" cy="23" r="4.5" fill="#EA580C"></circle>
+        </svg>
+        <span>dondza</span>
+      </div>
 
-  <h1>Pedir a eliminação da conta</h1>
-  <p class="apoio">Para quem já desinstalou a app. Enviamos um código para confirmar que a conta é tua.</p>
+      <h1>Pedir a eliminação da conta</h1>
+      <p class="apoio">
+        Para quem já desinstalou a app. Enviamos um código para confirmar que a
+        conta é tua.
+      </p>
 
-  <form id="pedido" novalidate>
-    <label for="conta">Número ou e-mail da conta</label>
-    <input id="conta" name="conta" autocomplete="username" inputmode="email" required>
-    <p class="nota">São apagados o perfil, o progresso e os documentos.</p>
-    <p class="estado" id="estado" role="status" aria-live="polite"></p>
-  </form>
+      <form id="pedido" novalidate>
+        <label for="conta">Número ou e-mail da conta</label>
+        <input
+          id="conta"
+          name="conta"
+          autocomplete="username"
+          inputmode="email"
+          required
+        />
+        <p class="nota">São apagados o perfil, o progresso e os documentos.</p>
+        <p class="estado" id="estado" role="status" aria-live="polite"></p>
+      </form>
 
-  <div class="espaco"></div>
-  <button type="submit" form="pedido" id="enviar">Enviar código</button>
-</main>
+      <div class="espaco"></div>
+      <button type="submit" form="pedido" id="enviar">Enviar código</button>
+    </main>
 
-<script>
-  // O servidor da Dondza. Enquanto não existe, o pedido falha e a página
-  // diz para tentar mais tarde.
-  const ENDERECO = '/api/apagar-conta';
+    <script>
+      // O servidor da Dondza. Enquanto não existe, o pedido falha e a página
+      // diz para tentar mais tarde.
+      const ENDERECO = "/api/apagar-conta";
 
-  const formulario = document.getElementById('pedido');
-  const campo = document.getElementById('conta');
-  const estado = document.getElementById('estado');
-  const botao = document.getElementById('enviar');
+      const formulario = document.getElementById("pedido");
+      const campo = document.getElementById("conta");
+      const estado = document.getElementById("estado");
+      const botao = document.getElementById("enviar");
 
-  function mostrar(texto, tipo) {
-    estado.textContent = texto;
-    estado.className = 'estado ' + (tipo || '');
-  }
+      function mostrar(texto, tipo) {
+        estado.textContent = texto;
+        estado.className = "estado " + (tipo || "");
+      }
 
-  // Um número de Moçambique (9 algarismos, começa por 8) ou um e-mail.
-  function valida(texto) {
-    const numero = texto.replace(/\D/g, '').replace(/^258/, '');
-    return /^8[2-7]\d{7}$/.test(numero) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto);
-  }
+      // Um número de Moçambique (9 algarismos, começa por 8) ou um e-mail.
+      function valida(texto) {
+        const numero = texto.replace(/\D/g, "").replace(/^258/, "");
+        return (
+          /^8[2-7]\d{7}$/.test(numero) ||
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto)
+        );
+      }
 
-  formulario.addEventListener('submit', async (evento) => {
-    evento.preventDefault();
-    const conta = campo.value.trim();
-    if (!valida(conta)) {
-      mostrar('Escreve o número de telemóvel ou o e-mail da conta.', 'erro');
-      campo.focus();
-      return;
-    }
-    botao.disabled = true;
-    mostrar('A enviar…');
-    try {
-      const resposta = await fetch(ENDERECO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ conta }),
+      formulario.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        const conta = campo.value.trim();
+        if (!valida(conta)) {
+          mostrar(
+            "Escreve o número de telemóvel ou o e-mail da conta.",
+            "erro",
+          );
+          campo.focus();
+          return;
+        }
+        botao.disabled = true;
+        mostrar("A enviar…");
+        try {
+          const resposta = await fetch(ENDERECO, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ conta }),
+          });
+          if (!resposta.ok) throw new Error(resposta.status);
+          mostrar(
+            "Se a conta existir, enviámos um código. Segue as instruções que recebeste.",
+            "certo",
+          );
+        } catch (_) {
+          mostrar("Não foi possível enviar agora. Tenta mais tarde.", "erro");
+        } finally {
+          botao.disabled = false;
+        }
       });
-      if (!resposta.ok) throw new Error(resposta.status);
-      mostrar('Se a conta existir, enviámos um código. Segue as instruções que recebeste.', 'certo');
-    } catch (_) {
-      mostrar('Não foi possível enviar agora. Tenta mais tarde.', 'erro');
-    } finally {
-      botao.disabled = false;
-    }
-  });
-</script>
-</body>
+    </script>
+  </body>
 </html>

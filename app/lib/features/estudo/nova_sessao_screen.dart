@@ -90,7 +90,8 @@ class _EstadoNovaSessao extends ConsumerState<EcraNovaSessao> {
                 ultima: ultimo?.quantidade,
               );
 
-    return EcraPasso(
+    final aLer = maximo == null || quantidade == null;
+    final ecra = EcraPasso(
       titulo: 'Nova sessão',
       onVoltar: () => context.voltarOuIr(Rotas.estudar),
       filhos: [
@@ -104,9 +105,16 @@ class _EstadoNovaSessao extends ConsumerState<EcraNovaSessao> {
           ),
         ).entrar(context),
         const SizedBox(height: 32),
-        if (maximo == null || quantidade == null) ...[
-          const Spacer(),
-          const ACarregar(),
+        const _Titulo('Quantas perguntas queres?', tamanho: 26),
+        const SizedBox(height: 18),
+        if (aLer) ...[
+          // A ler o documento: os títulos ficam; o número, a régua e as
+          // maneiras de responder vão em cinzento.
+          const _EsqueletoQuantas(),
+          const SizedBox(height: 36),
+          const _Titulo('Como respondes', tamanho: 22),
+          const SizedBox(height: 14),
+          const EsqueletoSegmentos(3, claro: true),
           const Spacer(),
         ] else ...[
           _Quantas(
@@ -136,11 +144,51 @@ class _EstadoNovaSessao extends ConsumerState<EcraNovaSessao> {
               ),
       ),
     );
+    return aLer ? ZonaEsqueleto(child: ecra) : ecra;
   }
 }
 
-/// «Quantas perguntas queres?»: o número grande entre − e +, o tempo e a
-/// régua.
+/// O número, os botões − e +, o tempo e a régua a carregar.
+class _EsqueletoQuantas extends StatelessWidget {
+  const _EsqueletoQuantas();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      children: [
+        SizedBox(
+          height: 132,
+          child: Row(
+            children: [
+              Esqueleto(
+                largura: _BotaoPasso._lado,
+                altura: _BotaoPasso._lado,
+                raio: Raio.cartao,
+              ),
+              Expanded(
+                child: Center(
+                  child: Esqueleto(largura: 130, altura: 104, raio: 24),
+                ),
+              ),
+              Esqueleto(
+                largura: _BotaoPasso._lado,
+                altura: _BotaoPasso._lado,
+                raio: Raio.cartao,
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 12),
+        Esqueleto.linha(largura: 150),
+        SizedBox(height: 22),
+        Esqueleto(altura: 76, raio: Raio.cartao),
+      ],
+    );
+  }
+}
+
+/// Por baixo de «Quantas perguntas queres?»: o número grande entre − e +,
+/// o tempo e a régua.
 class _Quantas extends StatelessWidget {
   const _Quantas({
     required this.valor,
@@ -157,8 +205,6 @@ class _Quantas extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _Titulo('Quantas perguntas queres?', tamanho: 26),
-        const SizedBox(height: 18),
         Row(
           children: [
             _BotaoPasso(

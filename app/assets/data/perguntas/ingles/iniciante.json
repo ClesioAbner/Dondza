@@ -46,7 +46,12 @@
           "id": "ing-ini-l1-q5",
           "tipo": "multipla",
           "enunciado": "Lurdes has 30 meticais and spends 12. How much money is left?",
-          "opcoes": ["eighty meticais", "eighteen meticais", "twelve meticais", "forty-two meticais"],
+          "opcoes": [
+            "eighty meticais",
+            "eighteen meticais",
+            "twelve meticais",
+            "forty-two meticais"
+          ],
           "correta": 1,
           "explicacao": "30 − 12 = 18, que em inglês é «eighteen»; «eighty» é 80.",
           "revisto": true
@@ -79,7 +84,12 @@
           "id": "ing-ini-l2-q3",
           "tipo": "multipla",
           "enunciado": "Which question is correct?",
-          "opcoes": ["Does you live in Beira?", "Are you live in Beira?", "Do you live in Beira?", "Live you in Beira?"],
+          "opcoes": [
+            "Does you live in Beira?",
+            "Are you live in Beira?",
+            "Do you live in Beira?",
+            "Live you in Beira?"
+          ],
           "correta": 2,
           "explicacao": "No present simple, as perguntas com «you» fazem-se com «do»: Do you live…?",
           "revisto": true
@@ -97,7 +107,12 @@
           "id": "ing-ini-l2-q5",
           "tipo": "multipla",
           "enunciado": "Which sentence has the correct word order?",
-          "opcoes": ["I eat always xima at lunch.", "Always I eat xima at lunch.", "I eat xima always at lunch.", "I always eat xima at lunch."],
+          "opcoes": [
+            "I eat always xima at lunch.",
+            "Always I eat xima at lunch.",
+            "I eat xima always at lunch.",
+            "I always eat xima at lunch."
+          ],
           "correta": 3,
           "explicacao": "Os advérbios de frequência, como «always», vêm antes do verbo principal.",
           "revisto": true

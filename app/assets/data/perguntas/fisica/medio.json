@@ -46,7 +46,12 @@
           "id": "fis-med-l1-q5",
           "tipo": "multipla",
           "enunciado": "Quando um chapa trava de repente, os passageiros vão para a frente. Que lei explica isto?",
-          "opcoes": ["1.ª lei (inércia)", "2.ª lei (F = m × a)", "3.ª lei (ação-reação)", "lei da gravitação"],
+          "opcoes": [
+            "1.ª lei (inércia)",
+            "2.ª lei (F = m × a)",
+            "3.ª lei (ação-reação)",
+            "lei da gravitação"
+          ],
           "correta": 0,
           "explicacao": "Por inércia, o corpo dos passageiros tende a continuar em movimento quando o chapa trava.",
           "revisto": true

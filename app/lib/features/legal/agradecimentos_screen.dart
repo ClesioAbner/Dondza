@@ -7,6 +7,7 @@ import '../../design/design.dart';
 import 'agradecimentos.dart';
 import 'documento_legal_screen.dart';
 import 'widgets/capa_legal.dart';
+import 'widgets/esqueleto_pagina_legal.dart';
 import 'widgets/pagina_com_capa.dart';
 import 'widgets/partes_legais.dart';
 
@@ -45,7 +46,7 @@ class _EstadoAgradecimentos extends ConsumerState<EcraAgradecimentos> {
           onTentar: () => ref.invalidate(agradecimentosProvider),
         ),
       ),
-      _ => PaginaSimples(onVoltar: _voltar, child: const ACarregar()),
+      _ => EsqueletoPaginaLegal.agradecimentos(onVoltar: _voltar),
     };
   }
 

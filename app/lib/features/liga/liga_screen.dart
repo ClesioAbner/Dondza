@@ -26,7 +26,7 @@ class _EstadoLiga extends ConsumerState<EcraLiga> {
   Widget build(BuildContext context) {
     final liga = ref.watch(ligaProvider);
     final lugares = ref.watch(classificacaoProvider(_ambito));
-    return EcraPasso(
+    final ecra = EcraPasso(
       titulo: 'Liga',
       onVoltar: () => context.voltarOuIr(Rotas.perfil),
       filhos: [
@@ -44,11 +44,34 @@ class _EstadoLiga extends ConsumerState<EcraLiga> {
               child: ErroCarregar(onTentar: () => ref.invalidate(ligaProvider)),
             ),
           ],
-          _ => [const Expanded(child: ACarregar())],
+          _ => _esqueleto(),
         },
       ],
     );
+    final aCarregar = !liga.hasError && (!liga.hasValue || lugares == null);
+    return aCarregar ? ZonaEsqueleto(child: ecra) : ecra;
   }
+
+  /// A carregar: o cartão da liga e as linhas, em cinzento.
+  List<Widget> _esqueleto() => [
+    if (_ambito == Ambito.liga) ...[
+      const _EsqueletoCartaoLiga(),
+      const SizedBox(height: 12),
+    ],
+    Cartao(
+      sombra: Sombra.suave,
+      padding: const EdgeInsets.all(6),
+      child: Column(
+        children: [
+          for (var i = 0; i < _linhasEsqueleto; i++)
+            EsqueletoLinhaLiga(indice: i, foto: _ambito != Ambito.escola),
+        ],
+      ),
+    ),
+  ];
+
+  /// As que cabem num ecrã.
+  static const _linhasEsqueleto = 8;
 
   List<Widget> _lista(Liga liga, List<Lugar> lugares) {
     final sobem = _ambito == Ambito.liga ? liga.sobem : 0;
@@ -116,6 +139,37 @@ class _CartaoLiga extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// O [_CartaoLiga] a carregar: o escudo, o nome e a frase em cinzento.
+class _EsqueletoCartaoLiga extends StatelessWidget {
+  const _EsqueletoCartaoLiga();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Cartao(
+      sombra: Sombra.suave,
+      padding: EdgeInsets.fromLTRB(12, 12, 16, 12),
+      child: Row(
+        children: [
+          Esqueleto.circulo(64),
+          SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Esqueleto.linha(largura: 110, altura: 18),
+                SizedBox(height: 10),
+                Esqueleto.linha(altura: 11),
+                SizedBox(height: 6),
+                Esqueleto.linha(largura: 120, altura: 11),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

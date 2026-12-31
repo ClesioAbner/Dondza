@@ -64,6 +64,9 @@ class _EstadoRecebido extends ConsumerState<EcraDesafioRecebido> {
     avisarFalha(context, 'Sem internet. Tenta outra vez.');
   }
 
+  /// O avatar de quem desafia.
+  static const _avatar = 136.0;
+
   @override
   Widget build(BuildContext context) {
     final recebidos = ref.watch(desafiosRecebidosProvider);
@@ -84,29 +87,59 @@ class _EstadoRecebido extends ConsumerState<EcraDesafioRecebido> {
         ],
       );
     }
+    if (desafio == null && recebidos.isLoading) {
+      // A carregar: o avatar, o nome, a frase e os botões em cinzento.
+      return ZonaEsqueleto(
+        child: EcraPasso(
+          onVoltar: _fechar,
+          iconeTopo: Icones.fechar,
+          rotuloTopo: 'Fechar',
+          filhos: const [
+            SizedBox(height: 66),
+            Center(child: Esqueleto.circulo(_avatar)),
+            SizedBox(height: 30),
+            Center(child: Esqueleto.linha(largura: 150, altura: 32)),
+            SizedBox(height: 10),
+            Center(child: Esqueleto.linha(largura: 190, altura: 32)),
+            SizedBox(height: 22),
+            Center(child: Esqueleto.linha(largura: 220, altura: 18)),
+            SizedBox(height: 18),
+            Center(child: Esqueleto.linha(largura: 180)),
+            SizedBox(height: 8),
+            Center(child: Esqueleto.linha(largura: 150)),
+            Spacer(),
+          ],
+          rodape: const Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Esqueleto.botao(),
+              SizedBox(height: 6),
+              SizedBox(
+                height: Altura.toque,
+                child: Center(child: Esqueleto.linha(largura: 90)),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (desafio == null) {
-      final aCarregar = recebidos.isLoading;
       return EcraPasso(
         onVoltar: _fechar,
         iconeTopo: Icones.fechar,
         rotuloTopo: 'Fechar',
-        filhos: [
-          if (aCarregar)
-            const Expanded(child: ACarregar())
-          else ...[
-            const Spacer(),
-            const TituloEcra('Este desafio já acabou', centrado: true),
-            const SizedBox(height: 8),
-            const SubtituloEcra(
-              'Passaram as 24 horas ou já respondeste.',
-              centrado: true,
-            ),
-            const Spacer(),
-          ],
+        filhos: const [
+          Spacer(),
+          TituloEcra('Este desafio já acabou', centrado: true),
+          SizedBox(height: 8),
+          SubtituloEcra(
+            'Passaram as 24 horas ou já respondeste.',
+            centrado: true,
+          ),
+          Spacer(),
         ],
-        rodape: aCarregar
-            ? null
-            : Botao('Voltar a Jogar', onTap: () => context.go(Rotas.jogar)),
+        rodape: Botao('Voltar a Jogar', onTap: () => context.go(Rotas.jogar)),
       );
     }
 
@@ -118,7 +151,7 @@ class _EstadoRecebido extends ConsumerState<EcraDesafioRecebido> {
       rotuloTopo: 'Fechar',
       filhos: [
         const SizedBox(height: 66),
-        Center(child: AvatarJogador(desafio.amigo, tamanho: 136)),
+        Center(child: AvatarJogador(desafio.amigo, tamanho: _avatar)),
         const SizedBox(height: 26),
         Semantics(
           header: true,

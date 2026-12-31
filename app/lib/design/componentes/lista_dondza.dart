@@ -5,6 +5,7 @@ import '../cores_tema.dart';
 import '../icones.dart';
 import '../medidas.dart';
 import '../movimento.dart';
+import 'esqueleto.dart';
 import 'tocavel.dart';
 
 /// Uma linha da [ListaDondza].
@@ -239,6 +240,125 @@ class _Linha extends StatelessWidget {
       rotulo:
           linha.rotulo ?? [linha.titulo, ?linha.subtitulo, ?direita].join(', '),
       child: conteudo,
+    );
+  }
+}
+
+/// A [ListaDondza] a carregar: o mesmo bloco, com [linhas] linhas em
+/// cinzento (o ícone, o nome, com [subtitulo] a linha de baixo, e a seta).
+class EsqueletoLista extends StatelessWidget {
+  const EsqueletoLista({
+    super.key,
+    required this.linhas,
+    this.alturaLinha = Altura.linha,
+    this.tamanhoIcone = ListaDondza.tamanhoIconeOmissao,
+    this.icone = true,
+    this.iconeRedondo = false,
+    this.subtitulo = false,
+    this.direita = false,
+    this.seta = true,
+    this.marca = false,
+  });
+
+  final int linhas;
+  final double alturaLinha;
+  final double tamanhoIcone;
+
+  /// Com o ícone à esquerda; [iconeRedondo] nas pessoas (avatares).
+  final bool icone;
+  final bool iconeRedondo;
+
+  /// Com a linha cinzenta por baixo do nome.
+  final bool subtitulo;
+
+  /// Com o texto curto à direita («3 de 5», «Criou a sala»).
+  final bool direita;
+  final bool seta;
+
+  /// Com a marca redonda da [ListaEscolha] no lugar da seta.
+  final bool marca;
+
+  /// O lado da marca redonda.
+  static const _marca = 24.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final margem = tamanhoIcone > ListaDondza.tamanhoIconeOmissao
+        ? 16.0
+        : ListaDondza._margem;
+    final inicioTexto = icone
+        ? margem + tamanhoIcone + ListaDondza._entreIconeTexto
+        : ListaDondza._margem + 4;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
+        borderRadius: BorderRadius.circular(Raio.lista),
+        border: Border.all(color: context.cores.contornoBloco),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < linhas; i++) ...[
+            if (i > 0)
+              Padding(
+                padding: EdgeInsets.only(left: inicioTexto),
+                child: SizedBox(
+                  height: 1,
+                  width: double.infinity,
+                  child: ColoredBox(color: context.cores.separador),
+                ),
+              ),
+            Container(
+              constraints: BoxConstraints(minHeight: alturaLinha),
+              padding: EdgeInsets.symmetric(horizontal: margem, vertical: 6),
+              child: Row(
+                children: [
+                  if (icone) ...[
+                    Esqueleto(
+                      largura: tamanhoIcone,
+                      altura: tamanhoIcone,
+                      raio: iconeRedondo ? tamanhoIcone / 2 : 10,
+                    ),
+                    const SizedBox(width: ListaDondza._entreIconeTexto),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Esqueleto.linha(
+                          largura: Esqueleto.larguraDe(i),
+                          altura: 16,
+                        ),
+                        if (subtitulo) ...[
+                          const SizedBox(height: 8),
+                          Esqueleto.linha(
+                            largura: Esqueleto.larguraDe(i + 3) * 0.7,
+                            altura: 12,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (direita) ...[
+                    const SizedBox(width: 8),
+                    const Esqueleto.linha(largura: 56, altura: 12),
+                  ],
+                  if (marca) ...[
+                    const SizedBox(width: 14),
+                    const Esqueleto.circulo(_marca),
+                  ] else if (seta) ...[
+                    const SizedBox(width: 6),
+                    Icone(
+                      Icones.seguinte,
+                      cor: context.cores.esqueleto,
+                      tamanho: 20,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

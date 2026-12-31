@@ -1,34 +1,34 @@
 {
- "id": "agradecimentos",
- "titulo": "Khanimambo",
- "frase": "O Dondza fez-se com a ajuda destas pessoas.",
- "grupos": [
-  {
-   "nome": "Quem fez",
-   "pessoas": [
+  "id": "agradecimentos",
+  "titulo": "Khanimambo",
+  "frase": "O Dondza fez-se com a ajuda destas pessoas.",
+  "grupos": [
     {
-     "nome": "Clesio Pembelane",
-     "texto": "Teve a ideia, desenhou a app e programou-a em Maputo."
+      "nome": "Quem fez",
+      "pessoas": [
+        {
+          "nome": "Clesio Pembelane",
+          "texto": "Teve a ideia, desenhou a app e programou-a em Maputo."
+        }
+      ]
+    },
+    {
+      "nome": "Professores que reviram as perguntas",
+      "pessoas": []
+    },
+    {
+      "nome": "Os primeiros a experimentar",
+      "pessoas": []
+    },
+    {
+      "nome": "Línguas, lugares e culturas",
+      "pessoas": []
+    },
+    {
+      "nome": "Quem deu a cara nos vídeos",
+      "pessoas": []
     }
-   ]
-  },
-  {
-   "nome": "Professores que reviram as perguntas",
-   "pessoas": []
-  },
-  {
-   "nome": "Os primeiros a experimentar",
-   "pessoas": []
-  },
-  {
-   "nome": "Línguas, lugares e culturas",
-   "pessoas": []
-  },
-  {
-   "nome": "Quem deu a cara nos vídeos",
-   "pessoas": []
-  }
- ],
- "fim": "E tu, que estás a marrar.",
- "nota": "Cada pessoa tem nome e texto: uma frase, até 90 letras, a dizer o que fez. Só entra quem disser que sim, por escrito. Um grupo sem pessoas não aparece na app."
+  ],
+  "fim": "E tu, que estás a marrar.",
+  "nota": "Cada pessoa tem nome e texto: uma frase, até 90 letras, a dizer o que fez. Só entra quem disser que sim, por escrito. Um grupo sem pessoas não aparece na app."
 }

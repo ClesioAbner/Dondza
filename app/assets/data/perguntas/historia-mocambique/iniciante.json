@@ -79,7 +79,12 @@
           "id": "his-ini-l2-q3",
           "tipo": "multipla",
           "enunciado": "Que navegador português passou pela Ilha de Moçambique em 1498?",
-          "opcoes": ["Bartolomeu Dias", "Pedro Álvares Cabral", "Vasco da Gama", "Fernão de Magalhães"],
+          "opcoes": [
+            "Bartolomeu Dias",
+            "Pedro Álvares Cabral",
+            "Vasco da Gama",
+            "Fernão de Magalhães"
+          ],
           "correta": 2,
           "explicacao": "Vasco da Gama passou pela ilha em 1498, na viagem que abriu o caminho marítimo para a Índia.",
           "revisto": true
@@ -97,7 +102,12 @@
           "id": "his-ini-l2-q5",
           "tipo": "multipla",
           "enunciado": "Como se chama a grande fortaleza no norte da Ilha de Moçambique?",
-          "opcoes": ["Fortaleza de São Sebastião", "Fortaleza de Jesus", "Fortaleza de São Caetano", "Fortaleza da Mina"],
+          "opcoes": [
+            "Fortaleza de São Sebastião",
+            "Fortaleza de Jesus",
+            "Fortaleza de São Caetano",
+            "Fortaleza da Mina"
+          ],
           "correta": 0,
           "explicacao": "A Fortaleza de São Sebastião foi construída pelos portugueses no século XVI e domina o norte da ilha.",
           "revisto": true

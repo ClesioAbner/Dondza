@@ -13,6 +13,7 @@ import 'domain/aula.dart';
 import 'domain/tentativa.dart';
 import 'guarda_passo.dart';
 import 'widgets/cartao_aquecimento.dart';
+import 'widgets/esqueleto_aula.dart';
 import 'widgets/lacuna.dart';
 import 'widgets/miolo_aquecimento.dart';
 
@@ -76,7 +77,10 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta>
           AsyncValue(value: final aula?) when aula.aquecimentos.isNotEmpty =>
             _conteudo(aula, regras),
           AsyncValue(hasValue: true) => _porEscrever(),
-          AsyncValue(isLoading: true) => const ACarregar(),
+          AsyncValue(isLoading: true) => EsqueletoAula(
+            passo: PassoDisciplina.experimenta,
+            onVoltar: _voltarAoQuadro,
+          ),
           _ => Column(
             children: [
               Padding(
@@ -103,7 +107,8 @@ class _EcraExperimentaState extends ConsumerState<EcraExperimenta>
   /// Um passo por escrever (ou sem aquecimento) não abre aqui.
   Widget _porEscrever() {
     irParaCaminho();
-    return const ACarregar();
+    // Já vai a caminho do Caminho: o fundo, sem nada por cima.
+    return const SizedBox.shrink();
   }
 
   Widget _conteudo(Aula aula, RegrasPassos regras) {

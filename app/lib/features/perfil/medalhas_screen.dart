@@ -34,10 +34,22 @@ class EcraMedalhas extends ConsumerWidget {
           ),
         ],
       ),
-      _ => EcraPasso(
-        titulo: 'Medalhas',
-        onVoltar: voltar,
-        filhos: const [Expanded(child: ACarregar())],
+      // A carregar: a contagem e uma grelha, em cinzento.
+      _ => ZonaEsqueleto(
+        child: EcraPasso(
+          titulo: 'Medalhas',
+          onVoltar: voltar,
+          filhos: const [
+            SizedBox(height: 8),
+            _EsqueletoContagem(),
+            SizedBox(height: 18),
+            Padding(
+              padding: EdgeInsets.only(left: 4, bottom: 10),
+              child: Esqueleto.linha(largura: 80, altura: 16),
+            ),
+            EsqueletoGrelhaMedalhas(linhas: 3),
+          ],
+        ),
       ),
     };
   }
@@ -107,6 +119,27 @@ class _Contagem extends StatelessWidget {
             rotulo: texto,
             altura: 8,
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A [_Contagem] a carregar: o número e a barra em cinzento.
+class _EsqueletoContagem extends StatelessWidget {
+  const _EsqueletoContagem();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Cartao(
+      sombra: Sombra.suave,
+      padding: EdgeInsets.fromLTRB(18, 16, 18, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Esqueleto.linha(largura: 130, altura: 24),
+          SizedBox(height: 14),
+          Esqueleto.linha(altura: 8),
         ],
       ),
     );

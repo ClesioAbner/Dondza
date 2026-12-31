@@ -1,1174 +1,784 @@
 {
- "disciplina": "matematica",
- "passos": [
-  {
-   "nivel": "Iniciante",
-   "passo": 1,
-   "assunto": "A ordem das contas",
-   "dondo": "boa",
-   "fala": "Vezes e dividir primeiro. Mais e menos depois.",
-   "perguntas": [
+  "disciplina": "matematica",
+  "passos": [
     {
-     "pergunta": "Quanto é 5 + 2 × 3?",
-     "opcoes": [
-      "21",
-      "11",
-      "10",
-      "13"
-     ],
-     "certa": 1,
-     "explicacao": "2 × 3 = 6, e 5 + 6 = 11.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 1,
+      "assunto": "A ordem das contas",
+      "dondo": "boa",
+      "fala": "Vezes e dividir primeiro. Mais e menos depois.",
+      "perguntas": [
+        {
+          "pergunta": "Quanto é 5 + 2 × 3?",
+          "opcoes": ["21", "11", "10", "13"],
+          "certa": 1,
+          "explicacao": "2 × 3 = 6, e 5 + 6 = 11.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é (5 + 2) × 3?",
+          "opcoes": ["21", "13", "17", "11"],
+          "certa": 0,
+          "explicacao": "Primeiro o parêntese: 7 × 3 = 21.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 20 − 4 × 2?",
+          "opcoes": ["28", "14", "12", "32"],
+          "certa": 2,
+          "explicacao": "4 × 2 = 8, e 20 − 8 = 12.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 18 ÷ 3 + 3?",
+          "opcoes": ["9", "12", "6", "3"],
+          "certa": 0,
+          "explicacao": "18 ÷ 3 = 6, e 6 + 3 = 9.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 2 × (8 − 3)?",
+          "opcoes": ["16", "13", "10", "5"],
+          "certa": 2,
+          "explicacao": "Primeiro o parêntese: 2 × 5 = 10.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que conta fazes primeiro em 7 + 12 ÷ 4?",
+          "opcoes": ["7 + 12", "7 + 4", "7 ÷ 4", "12 ÷ 4"],
+          "certa": 3,
+          "explicacao": "Dividir vem antes de somar.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 18 ÷ (3 + 3)?",
+          "opcoes": ["12", "6", "3", "9"],
+          "certa": 2,
+          "explicacao": "Primeiro o parêntese: 18 ÷ 6 = 3.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 30 − (10 + 5)?",
+          "opcoes": ["35", "15", "20", "25"],
+          "certa": 1,
+          "explicacao": "Primeiro o parêntese: 30 − 15 = 15.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 6 + 6 ÷ 6?",
+          "opcoes": ["2", "7", "12", "1"],
+          "certa": 1,
+          "explicacao": "6 ÷ 6 = 1, e 6 + 1 = 7.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 100 − 10 × 10?",
+          "opcoes": ["0", "90", "80", "900"],
+          "certa": 0,
+          "explicacao": "10 × 10 = 100, e 100 − 100 = 0.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 15 − 5 + 3?",
+          "opcoes": ["23", "13", "7", "10"],
+          "certa": 1,
+          "explicacao": "Da esquerda para a direita: 10 + 3 = 13.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 4 × 5 − 6 ÷ 2?",
+          "opcoes": ["7", "10", "14", "17"],
+          "certa": 3,
+          "explicacao": "20 − 3 = 17.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é 3 × 4 + 2 × 5?",
+          "opcoes": ["70", "34", "60", "22"],
+          "certa": 3,
+          "explicacao": "12 + 10 = 22.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Compras 3 pães a 10 MT cada e um sumo de 25 MT. Qual é a conta certa?",
+          "opcoes": [
+            "3 × 10 + 25",
+            "3 × (10 + 25)",
+            "3 + 10 × 25",
+            "3 + 10 + 25"
+          ],
+          "certa": 0,
+          "explicacao": "30 dos pães mais 25 do sumo: 55 MT.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é 48 ÷ 8 × 2?",
+          "opcoes": ["4", "24", "12", "3"],
+          "certa": 2,
+          "explicacao": "Da esquerda para a direita: 6 × 2 = 12.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "2 + 3 × 4",
+          "tamanho": "grande",
+          "destaque": "3 × 4"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "primeiro o vezes",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "2 + 12 = 14",
+          "tamanho": "grande",
+          "destaque": "14"
+        },
+        {
+          "texto": "Os parênteses vêm antes de tudo.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "10 − 2 × 3 = {r}",
+        "opcoes": ["8", "24", "16", "4"],
+        "certa": 3,
+        "explicacao": "2 × 3 = 6, e 10 − 6 = 4."
+      }
     },
     {
-     "pergunta": "Quanto é (5 + 2) × 3?",
-     "opcoes": [
-      "21",
-      "13",
-      "17",
-      "11"
-     ],
-     "certa": 0,
-     "explicacao": "Primeiro o parêntese: 7 × 3 = 21.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 2,
+      "assunto": "Números negativos",
+      "dondo": "pensa",
+      "fala": "Pensa na temperatura: −3 é mais frio do que 0.",
+      "perguntas": [
+        {
+          "pergunta": "Quanto é −2 + 7?",
+          "opcoes": ["−9", "−5", "5", "9"],
+          "certa": 2,
+          "explicacao": "Parte de −2 e anda 7 para a frente.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 3 − 8?",
+          "opcoes": ["−5", "11", "5", "−11"],
+          "certa": 0,
+          "explicacao": "Tiras 3 e chegas a 0. Faltam tirar 5.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o número maior?",
+          "opcoes": ["−10", "−5", "−1", "−3"],
+          "certa": 2,
+          "explicacao": "É o que está mais perto de zero.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o número menor?",
+          "opcoes": ["−9", "−2", "0", "−4"],
+          "certa": 0,
+          "explicacao": "É o que está mais longe, abaixo de zero.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é −6 + 6?",
+          "opcoes": ["−12", "6", "12", "0"],
+          "certa": 3,
+          "explicacao": "Um número mais o seu simétrico dá zero.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é −4 − 3?",
+          "opcoes": ["−1", "−7", "7", "1"],
+          "certa": 1,
+          "explicacao": "Já estavas abaixo de zero e desces mais 3.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 5 − (−3)?",
+          "opcoes": ["−2", "8", "−8", "2"],
+          "certa": 1,
+          "explicacao": "Menos com menos dá mais: 5 + 3 = 8.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é −3 × 4?",
+          "opcoes": ["1", "−12", "−7", "12"],
+          "certa": 1,
+          "explicacao": "Sinais diferentes: o resultado é negativo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Estavam −2 graus e a temperatura subiu 9. Quantos graus estão agora?",
+          "opcoes": ["−11", "11", "−7", "7"],
+          "certa": 3,
+          "explicacao": "−2 + 9 = 7.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o simétrico de −8?",
+          "opcoes": ["0", "8", "−8", "18"],
+          "certa": 1,
+          "explicacao": "Está à mesma distância do zero, do outro lado.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que número está entre −3 e −1?",
+          "opcoes": ["−2", "0", "2", "−4"],
+          "certa": 0,
+          "explicacao": "A ordem é −3, −2, −1.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é −5 × (−2)?",
+          "opcoes": ["−10", "7", "10", "−7"],
+          "certa": 2,
+          "explicacao": "Sinais iguais: o resultado é positivo.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é −20 ÷ 4?",
+          "opcoes": ["−5", "5", "−24", "−16"],
+          "certa": 0,
+          "explicacao": "Sinais diferentes: o resultado é negativo.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Deves 50 MT e pagas 30 MT. Como se escreve o que ainda deves?",
+          "opcoes": ["20", "80", "−80", "−20"],
+          "certa": 3,
+          "explicacao": "−50 + 30 = −20.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é −1 − (−1)?",
+          "opcoes": ["−2", "2", "0", "1"],
+          "certa": 2,
+          "explicacao": "Menos com menos dá mais: −1 + 1 = 0.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "−3 + 5 = 2",
+          "tamanho": "grande",
+          "destaque": "2"
+        },
+        {
+          "texto": "Parte de −3 e anda 5 para a frente.",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "4 − (−2) = 6",
+          "tamanho": "grande",
+          "destaque": "6"
+        },
+        {
+          "texto": "Menos com menos dá mais.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "−4 + 6 = {r}",
+        "opcoes": ["−10", "−2", "10", "2"],
+        "certa": 3,
+        "explicacao": "Parte de −4 e anda 6 para a frente."
+      }
     },
     {
-     "pergunta": "Quanto é 20 − 4 × 2?",
-     "opcoes": [
-      "28",
-      "14",
-      "12",
-      "32"
-     ],
-     "certa": 2,
-     "explicacao": "4 × 2 = 8, e 20 − 8 = 12.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 3,
+      "assunto": "Ao quadrado",
+      "dondo": "boa",
+      "fala": "É o número vezes ele próprio. Dá mesmo para desenhar um quadrado!",
+      "perguntas": [
+        {
+          "pergunta": "Quanto é 5²?",
+          "opcoes": ["10", "7", "52", "25"],
+          "certa": 3,
+          "explicacao": "5 × 5 = 25.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 7²?",
+          "opcoes": ["49", "42", "14", "77"],
+          "certa": 0,
+          "explicacao": "7 × 7 = 49.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 10²?",
+          "opcoes": ["1000", "100", "20", "110"],
+          "certa": 1,
+          "explicacao": "10 × 10 = 100.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 1²?",
+          "opcoes": ["0", "2", "11", "1"],
+          "certa": 3,
+          "explicacao": "1 × 1 = 1.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que quer dizer 8²?",
+          "opcoes": ["82", "8 + 2", "8 × 8", "8 × 2"],
+          "certa": 2,
+          "explicacao": "É o 8 vezes ele próprio.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 0²?",
+          "opcoes": ["1", "0", "2", "10"],
+          "certa": 1,
+          "explicacao": "0 × 0 = 0.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é 12²?",
+          "opcoes": ["122", "24", "144", "124"],
+          "certa": 2,
+          "explicacao": "12 × 12 = 144.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 2² + 3²?",
+          "opcoes": ["25", "13", "12", "10"],
+          "certa": 1,
+          "explicacao": "4 + 9 = 13.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Um quadrado tem 6 cm de lado. Qual é a área?",
+          "opcoes": ["12 cm²", "24 cm²", "18 cm²", "36 cm²"],
+          "certa": 3,
+          "explicacao": "6 × 6 = 36.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destes é um quadrado perfeito?",
+          "opcoes": ["72", "64", "90", "50"],
+          "certa": 1,
+          "explicacao": "8 × 8 = 64.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 9² − 1?",
+          "opcoes": ["80", "17", "82", "64"],
+          "certa": 0,
+          "explicacao": "81 − 1 = 80.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é (2 + 3)²?",
+          "opcoes": ["25", "10", "36", "13"],
+          "certa": 0,
+          "explicacao": "Primeiro o parêntese: 5² = 25.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é (−4)²?",
+          "opcoes": ["8", "−8", "16", "−16"],
+          "certa": 2,
+          "explicacao": "−4 × (−4) = 16. Sinais iguais dão mais.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é 3 × 2²?",
+          "opcoes": ["18", "36", "12", "24"],
+          "certa": 2,
+          "explicacao": "Primeiro o quadrado: 3 × 4 = 12.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Uma machamba quadrada tem 20 m de lado. Qual é a área?",
+          "opcoes": ["80 m²", "200 m²", "40 m²", "400 m²"],
+          "certa": 3,
+          "explicacao": "20 × 20 = 400.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro": "quadro_matematica.png",
+      "descricao_do_quadro": "Nove quadradinhos em três filas de três. 3² = 3 × 3 = 9.",
+      "experimenta": {
+        "texto": "3² + 4² = {r}",
+        "opcoes": ["12", "49", "25", "14"],
+        "certa": 2,
+        "explicacao": "9 + 16 = 25"
+      },
+      "visual": "papel_quadriculado"
     },
     {
-     "pergunta": "Quanto é 18 ÷ 3 + 3?",
-     "opcoes": [
-      "9",
-      "12",
-      "6",
-      "3"
-     ],
-     "certa": 0,
-     "explicacao": "18 ÷ 3 = 6, e 6 + 3 = 9.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 4,
+      "assunto": "A raiz quadrada",
+      "dondo": "boa",
+      "fala": "Pergunta sempre: que número vezes ele próprio dá este?",
+      "perguntas": [
+        {
+          "pergunta": "Quanto é √81?",
+          "opcoes": ["40", "9", "8", "18"],
+          "certa": 1,
+          "explicacao": "9 × 9 = 81.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é √100?",
+          "opcoes": ["25", "20", "10", "50"],
+          "certa": 2,
+          "explicacao": "10 × 10 = 100.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é √36?",
+          "opcoes": ["18", "9", "12", "6"],
+          "certa": 3,
+          "explicacao": "6 × 6 = 36.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é √1?",
+          "opcoes": ["1", "0", "2", "11"],
+          "certa": 0,
+          "explicacao": "1 × 1 = 1.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é √0?",
+          "opcoes": ["1", "10", "2", "0"],
+          "certa": 3,
+          "explicacao": "0 × 0 = 0.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto é √144?",
+          "opcoes": ["11", "14", "12", "72"],
+          "certa": 2,
+          "explicacao": "12 × 12 = 144.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é √16 + √9?",
+          "opcoes": ["12", "7", "25", "5"],
+          "certa": 1,
+          "explicacao": "4 + 3 = 7.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Um quadrado tem 64 m² de área. Quanto mede o lado?",
+          "opcoes": ["8 m", "4 m", "32 m", "16 m"],
+          "certa": 0,
+          "explicacao": "8 × 8 = 64.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é 2 × √9?",
+          "opcoes": ["3", "18", "9", "6"],
+          "certa": 3,
+          "explicacao": "√9 = 3, e 2 × 3 = 6.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que número tem raiz quadrada 11?",
+          "opcoes": ["121", "22", "112", "111"],
+          "certa": 0,
+          "explicacao": "11 × 11 = 121.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é √64 − √4?",
+          "opcoes": ["10", "60", "6", "8"],
+          "certa": 2,
+          "explicacao": "8 − 2 = 6.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto é √(16 + 9)?",
+          "opcoes": ["7", "25", "12", "5"],
+          "certa": 3,
+          "explicacao": "Primeiro o parêntese: √25 = 5.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "√50 fica entre que números?",
+          "opcoes": ["6 e 7", "7 e 8", "8 e 9", "24 e 26"],
+          "certa": 1,
+          "explicacao": "7² = 49 e 8² = 64.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é √400?",
+          "opcoes": ["40", "100", "20", "200"],
+          "certa": 2,
+          "explicacao": "20 × 20 = 400.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto é √(5²)?",
+          "opcoes": ["50", "5", "10", "25"],
+          "certa": 1,
+          "explicacao": "A raiz desfaz o quadrado.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "√25 = 5",
+          "tamanho": "grande",
+          "destaque": "5"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "porque",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "5 × 5 = 25",
+          "tamanho": "grande",
+          "destaque": "5 × 5 = 25"
+        },
+        {
+          "texto": "É o contrário de «ao quadrado».",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "√49 = {r}",
+        "opcoes": ["7", "5", "6", "9"],
+        "certa": 0,
+        "explicacao": "7 × 7 = 49."
+      }
     },
     {
-     "pergunta": "Quanto é 2 × (8 − 3)?",
-     "opcoes": [
-      "16",
-      "13",
-      "10",
-      "5"
-     ],
-     "certa": 2,
-     "explicacao": "Primeiro o parêntese: 2 × 5 = 10.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que conta fazes primeiro em 7 + 12 ÷ 4?",
-     "opcoes": [
-      "7 + 12",
-      "7 + 4",
-      "7 ÷ 4",
-      "12 ÷ 4"
-     ],
-     "certa": 3,
-     "explicacao": "Dividir vem antes de somar.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é 18 ÷ (3 + 3)?",
-     "opcoes": [
-      "12",
-      "6",
-      "3",
-      "9"
-     ],
-     "certa": 2,
-     "explicacao": "Primeiro o parêntese: 18 ÷ 6 = 3.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 30 − (10 + 5)?",
-     "opcoes": [
-      "35",
-      "15",
-      "20",
-      "25"
-     ],
-     "certa": 1,
-     "explicacao": "Primeiro o parêntese: 30 − 15 = 15.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 6 + 6 ÷ 6?",
-     "opcoes": [
-      "2",
-      "7",
-      "12",
-      "1"
-     ],
-     "certa": 1,
-     "explicacao": "6 ÷ 6 = 1, e 6 + 1 = 7.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 100 − 10 × 10?",
-     "opcoes": [
-      "0",
-      "90",
-      "80",
-      "900"
-     ],
-     "certa": 0,
-     "explicacao": "10 × 10 = 100, e 100 − 100 = 0.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 15 − 5 + 3?",
-     "opcoes": [
-      "23",
-      "13",
-      "7",
-      "10"
-     ],
-     "certa": 1,
-     "explicacao": "Da esquerda para a direita: 10 + 3 = 13.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 4 × 5 − 6 ÷ 2?",
-     "opcoes": [
-      "7",
-      "10",
-      "14",
-      "17"
-     ],
-     "certa": 3,
-     "explicacao": "20 − 3 = 17.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é 3 × 4 + 2 × 5?",
-     "opcoes": [
-      "70",
-      "34",
-      "60",
-      "22"
-     ],
-     "certa": 3,
-     "explicacao": "12 + 10 = 22.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Compras 3 pães a 10 MT cada e um sumo de 25 MT. Qual é a conta certa?",
-     "opcoes": [
-      "3 × 10 + 25",
-      "3 × (10 + 25)",
-      "3 + 10 × 25",
-      "3 + 10 + 25"
-     ],
-     "certa": 0,
-     "explicacao": "30 dos pães mais 25 do sumo: 55 MT.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é 48 ÷ 8 × 2?",
-     "opcoes": [
-      "4",
-      "24",
-      "12",
-      "3"
-     ],
-     "certa": 2,
-     "explicacao": "Da esquerda para a direita: 6 × 2 = 12.",
-     "revisto": true,
-     "dificuldade": 3
+      "nivel": "Iniciante",
+      "passo": 5,
+      "assunto": "Descobrir o x",
+      "dondo": "le",
+      "fala": "O x é um número escondido. Desfaz as contas até ele ficar sozinho.",
+      "perguntas": [
+        {
+          "pergunta": "Quanto vale x em x + 5 = 12?",
+          "opcoes": ["7", "17", "60", "5"],
+          "certa": 0,
+          "explicacao": "12 − 5 = 7.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto vale x em x − 3 = 9?",
+          "opcoes": ["27", "3", "12", "6"],
+          "certa": 2,
+          "explicacao": "9 + 3 = 12.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto vale x em 2x = 18?",
+          "opcoes": ["16", "9", "20", "36"],
+          "certa": 1,
+          "explicacao": "18 ÷ 2 = 9.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto vale x em 5x = 0?",
+          "opcoes": ["0", "−5", "5", "1"],
+          "certa": 0,
+          "explicacao": "Só zero vezes 5 dá zero.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Pensei num número, multipliquei por 3 e deu 21. Que número era?",
+          "opcoes": ["18", "7", "63", "24"],
+          "certa": 1,
+          "explicacao": "21 ÷ 3 = 7.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O dobro da idade da Célia é 32. Que idade tem ela?",
+          "opcoes": ["30", "34", "64", "16"],
+          "certa": 3,
+          "explicacao": "32 ÷ 2 = 16.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quanto vale x em x ÷ 4 = 5?",
+          "opcoes": ["9", "16", "1", "20"],
+          "certa": 3,
+          "explicacao": "5 × 4 = 20.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto vale x em 3x + 5 = 17?",
+          "opcoes": ["3", "6", "12", "4"],
+          "certa": 3,
+          "explicacao": "3x = 12, por isso x = 4.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto vale x em 2x − 1 = 9?",
+          "opcoes": ["4", "5", "8", "10"],
+          "certa": 1,
+          "explicacao": "2x = 10, por isso x = 5.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto vale x em x + 8 = 3?",
+          "opcoes": ["11", "5", "−5", "−11"],
+          "certa": 2,
+          "explicacao": "3 − 8 = −5.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o primeiro passo em 2x + 6 = 14?",
+          "opcoes": [
+            "Tirar 6 dos dois lados",
+            "Dividir só o 14 por 2",
+            "Somar 6 dos dois lados",
+            "Multiplicar tudo por 2"
+          ],
+          "certa": 0,
+          "explicacao": "Fica 2x = 8, e depois x = 4.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto vale x em 10 − x = 4?",
+          "opcoes": ["6", "14", "40", "−6"],
+          "certa": 0,
+          "explicacao": "10 − 6 = 4.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quanto vale x em 2(x + 1) = 10?",
+          "opcoes": ["6", "9", "4", "5"],
+          "certa": 2,
+          "explicacao": "x + 1 = 5, por isso x = 4.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quanto vale x em 4x = 2x + 10?",
+          "opcoes": ["10", "20", "2", "5"],
+          "certa": 3,
+          "explicacao": "Tiras 2x dos dois lados: 2x = 10.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Em qual destas equações x é 3?",
+          "opcoes": ["x − 3 = 3", "2x + 1 = 7", "3x = 6", "x + 3 = 0"],
+          "certa": 1,
+          "explicacao": "2 × 3 + 1 = 7.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "x + 3 = 10",
+          "tamanho": "grande"
+        },
+        {
+          "texto": "tira 3 dos dois lados",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "x = 10 − 3",
+          "tamanho": "grande"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "x = 7",
+          "tamanho": "grande",
+          "destaque": "x = 7"
+        }
+      ],
+      "experimenta": {
+        "texto": "x − 4 = 6. O x é {r}",
+        "opcoes": ["10", "24", "2", "−2"],
+        "certa": 0,
+        "explicacao": "Somas 4 dos dois lados: 6 + 4 = 10."
+      }
     }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "2 + 3 × 4",
-     "tamanho": "grande",
-     "destaque": "3 × 4"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "primeiro o vezes",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "2 + 12 = 14",
-     "tamanho": "grande",
-     "destaque": "14"
-    },
-    {
-     "texto": "Os parênteses vêm antes de tudo.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "10 − 2 × 3 = {r}",
-    "opcoes": [
-     "8",
-     "24",
-     "16",
-     "4"
-    ],
-    "certa": 3,
-    "explicacao": "2 × 3 = 6, e 10 − 6 = 4."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 2,
-   "assunto": "Números negativos",
-   "dondo": "pensa",
-   "fala": "Pensa na temperatura: −3 é mais frio do que 0.",
-   "perguntas": [
-    {
-     "pergunta": "Quanto é −2 + 7?",
-     "opcoes": [
-      "−9",
-      "−5",
-      "5",
-      "9"
-     ],
-     "certa": 2,
-     "explicacao": "Parte de −2 e anda 7 para a frente.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é 3 − 8?",
-     "opcoes": [
-      "−5",
-      "11",
-      "5",
-      "−11"
-     ],
-     "certa": 0,
-     "explicacao": "Tiras 3 e chegas a 0. Faltam tirar 5.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é o número maior?",
-     "opcoes": [
-      "−10",
-      "−5",
-      "−1",
-      "−3"
-     ],
-     "certa": 2,
-     "explicacao": "É o que está mais perto de zero.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é o número menor?",
-     "opcoes": [
-      "−9",
-      "−2",
-      "0",
-      "−4"
-     ],
-     "certa": 0,
-     "explicacao": "É o que está mais longe, abaixo de zero.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é −6 + 6?",
-     "opcoes": [
-      "−12",
-      "6",
-      "12",
-      "0"
-     ],
-     "certa": 3,
-     "explicacao": "Um número mais o seu simétrico dá zero.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é −4 − 3?",
-     "opcoes": [
-      "−1",
-      "−7",
-      "7",
-      "1"
-     ],
-     "certa": 1,
-     "explicacao": "Já estavas abaixo de zero e desces mais 3.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 5 − (−3)?",
-     "opcoes": [
-      "−2",
-      "8",
-      "−8",
-      "2"
-     ],
-     "certa": 1,
-     "explicacao": "Menos com menos dá mais: 5 + 3 = 8.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é −3 × 4?",
-     "opcoes": [
-      "1",
-      "−12",
-      "−7",
-      "12"
-     ],
-     "certa": 1,
-     "explicacao": "Sinais diferentes: o resultado é negativo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Estavam −2 graus e a temperatura subiu 9. Quantos graus estão agora?",
-     "opcoes": [
-      "−11",
-      "11",
-      "−7",
-      "7"
-     ],
-     "certa": 3,
-     "explicacao": "−2 + 9 = 7.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o simétrico de −8?",
-     "opcoes": [
-      "0",
-      "8",
-      "−8",
-      "18"
-     ],
-     "certa": 1,
-     "explicacao": "Está à mesma distância do zero, do outro lado.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que número está entre −3 e −1?",
-     "opcoes": [
-      "−2",
-      "0",
-      "2",
-      "−4"
-     ],
-     "certa": 0,
-     "explicacao": "A ordem é −3, −2, −1.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é −5 × (−2)?",
-     "opcoes": [
-      "−10",
-      "7",
-      "10",
-      "−7"
-     ],
-     "certa": 2,
-     "explicacao": "Sinais iguais: o resultado é positivo.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é −20 ÷ 4?",
-     "opcoes": [
-      "−5",
-      "5",
-      "−24",
-      "−16"
-     ],
-     "certa": 0,
-     "explicacao": "Sinais diferentes: o resultado é negativo.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Deves 50 MT e pagas 30 MT. Como se escreve o que ainda deves?",
-     "opcoes": [
-      "20",
-      "80",
-      "−80",
-      "−20"
-     ],
-     "certa": 3,
-     "explicacao": "−50 + 30 = −20.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é −1 − (−1)?",
-     "opcoes": [
-      "−2",
-      "2",
-      "0",
-      "1"
-     ],
-     "certa": 2,
-     "explicacao": "Menos com menos dá mais: −1 + 1 = 0.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "−3 + 5 = 2",
-     "tamanho": "grande",
-     "destaque": "2"
-    },
-    {
-     "texto": "Parte de −3 e anda 5 para a frente.",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "4 − (−2) = 6",
-     "tamanho": "grande",
-     "destaque": "6"
-    },
-    {
-     "texto": "Menos com menos dá mais.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "−4 + 6 = {r}",
-    "opcoes": [
-     "−10",
-     "−2",
-     "10",
-     "2"
-    ],
-    "certa": 3,
-    "explicacao": "Parte de −4 e anda 6 para a frente."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 3,
-   "assunto": "Ao quadrado",
-   "dondo": "boa",
-   "fala": "É o número vezes ele próprio. Dá mesmo para desenhar um quadrado!",
-   "perguntas": [
-    {
-     "pergunta": "Quanto é 5²?",
-     "opcoes": [
-      "10",
-      "7",
-      "52",
-      "25"
-     ],
-     "certa": 3,
-     "explicacao": "5 × 5 = 25.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é 7²?",
-     "opcoes": [
-      "49",
-      "42",
-      "14",
-      "77"
-     ],
-     "certa": 0,
-     "explicacao": "7 × 7 = 49.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é 10²?",
-     "opcoes": [
-      "1000",
-      "100",
-      "20",
-      "110"
-     ],
-     "certa": 1,
-     "explicacao": "10 × 10 = 100.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é 1²?",
-     "opcoes": [
-      "0",
-      "2",
-      "11",
-      "1"
-     ],
-     "certa": 3,
-     "explicacao": "1 × 1 = 1.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que quer dizer 8²?",
-     "opcoes": [
-      "82",
-      "8 + 2",
-      "8 × 8",
-      "8 × 2"
-     ],
-     "certa": 2,
-     "explicacao": "É o 8 vezes ele próprio.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é 0²?",
-     "opcoes": [
-      "1",
-      "0",
-      "2",
-      "10"
-     ],
-     "certa": 1,
-     "explicacao": "0 × 0 = 0.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é 12²?",
-     "opcoes": [
-      "122",
-      "24",
-      "144",
-      "124"
-     ],
-     "certa": 2,
-     "explicacao": "12 × 12 = 144.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 2² + 3²?",
-     "opcoes": [
-      "25",
-      "13",
-      "12",
-      "10"
-     ],
-     "certa": 1,
-     "explicacao": "4 + 9 = 13.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Um quadrado tem 6 cm de lado. Qual é a área?",
-     "opcoes": [
-      "12 cm²",
-      "24 cm²",
-      "18 cm²",
-      "36 cm²"
-     ],
-     "certa": 3,
-     "explicacao": "6 × 6 = 36.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destes é um quadrado perfeito?",
-     "opcoes": [
-      "72",
-      "64",
-      "90",
-      "50"
-     ],
-     "certa": 1,
-     "explicacao": "8 × 8 = 64.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 9² − 1?",
-     "opcoes": [
-      "80",
-      "17",
-      "82",
-      "64"
-     ],
-     "certa": 0,
-     "explicacao": "81 − 1 = 80.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é (2 + 3)²?",
-     "opcoes": [
-      "25",
-      "10",
-      "36",
-      "13"
-     ],
-     "certa": 0,
-     "explicacao": "Primeiro o parêntese: 5² = 25.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é (−4)²?",
-     "opcoes": [
-      "8",
-      "−8",
-      "16",
-      "−16"
-     ],
-     "certa": 2,
-     "explicacao": "−4 × (−4) = 16. Sinais iguais dão mais.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é 3 × 2²?",
-     "opcoes": [
-      "18",
-      "36",
-      "12",
-      "24"
-     ],
-     "certa": 2,
-     "explicacao": "Primeiro o quadrado: 3 × 4 = 12.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Uma machamba quadrada tem 20 m de lado. Qual é a área?",
-     "opcoes": [
-      "80 m²",
-      "200 m²",
-      "40 m²",
-      "400 m²"
-     ],
-     "certa": 3,
-     "explicacao": "20 × 20 = 400.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro": "quadro_matematica.png",
-   "descricao_do_quadro": "Nove quadradinhos em três filas de três. 3² = 3 × 3 = 9.",
-   "experimenta": {
-    "texto": "3² + 4² = {r}",
-    "opcoes": [
-     "12",
-     "49",
-     "25",
-     "14"
-    ],
-    "certa": 2,
-    "explicacao": "9 + 16 = 25"
-   },
-   "visual": "papel_quadriculado"
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 4,
-   "assunto": "A raiz quadrada",
-   "dondo": "boa",
-   "fala": "Pergunta sempre: que número vezes ele próprio dá este?",
-   "perguntas": [
-    {
-     "pergunta": "Quanto é √81?",
-     "opcoes": [
-      "40",
-      "9",
-      "8",
-      "18"
-     ],
-     "certa": 1,
-     "explicacao": "9 × 9 = 81.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é √100?",
-     "opcoes": [
-      "25",
-      "20",
-      "10",
-      "50"
-     ],
-     "certa": 2,
-     "explicacao": "10 × 10 = 100.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é √36?",
-     "opcoes": [
-      "18",
-      "9",
-      "12",
-      "6"
-     ],
-     "certa": 3,
-     "explicacao": "6 × 6 = 36.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é √1?",
-     "opcoes": [
-      "1",
-      "0",
-      "2",
-      "11"
-     ],
-     "certa": 0,
-     "explicacao": "1 × 1 = 1.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é √0?",
-     "opcoes": [
-      "1",
-      "10",
-      "2",
-      "0"
-     ],
-     "certa": 3,
-     "explicacao": "0 × 0 = 0.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto é √144?",
-     "opcoes": [
-      "11",
-      "14",
-      "12",
-      "72"
-     ],
-     "certa": 2,
-     "explicacao": "12 × 12 = 144.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é √16 + √9?",
-     "opcoes": [
-      "12",
-      "7",
-      "25",
-      "5"
-     ],
-     "certa": 1,
-     "explicacao": "4 + 3 = 7.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Um quadrado tem 64 m² de área. Quanto mede o lado?",
-     "opcoes": [
-      "8 m",
-      "4 m",
-      "32 m",
-      "16 m"
-     ],
-     "certa": 0,
-     "explicacao": "8 × 8 = 64.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é 2 × √9?",
-     "opcoes": [
-      "3",
-      "18",
-      "9",
-      "6"
-     ],
-     "certa": 3,
-     "explicacao": "√9 = 3, e 2 × 3 = 6.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que número tem raiz quadrada 11?",
-     "opcoes": [
-      "121",
-      "22",
-      "112",
-      "111"
-     ],
-     "certa": 0,
-     "explicacao": "11 × 11 = 121.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é √64 − √4?",
-     "opcoes": [
-      "10",
-      "60",
-      "6",
-      "8"
-     ],
-     "certa": 2,
-     "explicacao": "8 − 2 = 6.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto é √(16 + 9)?",
-     "opcoes": [
-      "7",
-      "25",
-      "12",
-      "5"
-     ],
-     "certa": 3,
-     "explicacao": "Primeiro o parêntese: √25 = 5.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "√50 fica entre que números?",
-     "opcoes": [
-      "6 e 7",
-      "7 e 8",
-      "8 e 9",
-      "24 e 26"
-     ],
-     "certa": 1,
-     "explicacao": "7² = 49 e 8² = 64.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é √400?",
-     "opcoes": [
-      "40",
-      "100",
-      "20",
-      "200"
-     ],
-     "certa": 2,
-     "explicacao": "20 × 20 = 400.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto é √(5²)?",
-     "opcoes": [
-      "50",
-      "5",
-      "10",
-      "25"
-     ],
-     "certa": 1,
-     "explicacao": "A raiz desfaz o quadrado.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "√25 = 5",
-     "tamanho": "grande",
-     "destaque": "5"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "porque",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "5 × 5 = 25",
-     "tamanho": "grande",
-     "destaque": "5 × 5 = 25"
-    },
-    {
-     "texto": "É o contrário de «ao quadrado».",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "√49 = {r}",
-    "opcoes": [
-     "7",
-     "5",
-     "6",
-     "9"
-    ],
-    "certa": 0,
-    "explicacao": "7 × 7 = 49."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 5,
-   "assunto": "Descobrir o x",
-   "dondo": "le",
-   "fala": "O x é um número escondido. Desfaz as contas até ele ficar sozinho.",
-   "perguntas": [
-    {
-     "pergunta": "Quanto vale x em x + 5 = 12?",
-     "opcoes": [
-      "7",
-      "17",
-      "60",
-      "5"
-     ],
-     "certa": 0,
-     "explicacao": "12 − 5 = 7.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto vale x em x − 3 = 9?",
-     "opcoes": [
-      "27",
-      "3",
-      "12",
-      "6"
-     ],
-     "certa": 2,
-     "explicacao": "9 + 3 = 12.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto vale x em 2x = 18?",
-     "opcoes": [
-      "16",
-      "9",
-      "20",
-      "36"
-     ],
-     "certa": 1,
-     "explicacao": "18 ÷ 2 = 9.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto vale x em 5x = 0?",
-     "opcoes": [
-      "0",
-      "−5",
-      "5",
-      "1"
-     ],
-     "certa": 0,
-     "explicacao": "Só zero vezes 5 dá zero.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Pensei num número, multipliquei por 3 e deu 21. Que número era?",
-     "opcoes": [
-      "18",
-      "7",
-      "63",
-      "24"
-     ],
-     "certa": 1,
-     "explicacao": "21 ÷ 3 = 7.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O dobro da idade da Célia é 32. Que idade tem ela?",
-     "opcoes": [
-      "30",
-      "34",
-      "64",
-      "16"
-     ],
-     "certa": 3,
-     "explicacao": "32 ÷ 2 = 16.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quanto vale x em x ÷ 4 = 5?",
-     "opcoes": [
-      "9",
-      "16",
-      "1",
-      "20"
-     ],
-     "certa": 3,
-     "explicacao": "5 × 4 = 20.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto vale x em 3x + 5 = 17?",
-     "opcoes": [
-      "3",
-      "6",
-      "12",
-      "4"
-     ],
-     "certa": 3,
-     "explicacao": "3x = 12, por isso x = 4.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto vale x em 2x − 1 = 9?",
-     "opcoes": [
-      "4",
-      "5",
-      "8",
-      "10"
-     ],
-     "certa": 1,
-     "explicacao": "2x = 10, por isso x = 5.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto vale x em x + 8 = 3?",
-     "opcoes": [
-      "11",
-      "5",
-      "−5",
-      "−11"
-     ],
-     "certa": 2,
-     "explicacao": "3 − 8 = −5.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o primeiro passo em 2x + 6 = 14?",
-     "opcoes": [
-      "Tirar 6 dos dois lados",
-      "Dividir só o 14 por 2",
-      "Somar 6 dos dois lados",
-      "Multiplicar tudo por 2"
-     ],
-     "certa": 0,
-     "explicacao": "Fica 2x = 8, e depois x = 4.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto vale x em 10 − x = 4?",
-     "opcoes": [
-      "6",
-      "14",
-      "40",
-      "−6"
-     ],
-     "certa": 0,
-     "explicacao": "10 − 6 = 4.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quanto vale x em 2(x + 1) = 10?",
-     "opcoes": [
-      "6",
-      "9",
-      "4",
-      "5"
-     ],
-     "certa": 2,
-     "explicacao": "x + 1 = 5, por isso x = 4.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quanto vale x em 4x = 2x + 10?",
-     "opcoes": [
-      "10",
-      "20",
-      "2",
-      "5"
-     ],
-     "certa": 3,
-     "explicacao": "Tiras 2x dos dois lados: 2x = 10.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Em qual destas equações x é 3?",
-     "opcoes": [
-      "x − 3 = 3",
-      "2x + 1 = 7",
-      "3x = 6",
-      "x + 3 = 0"
-     ],
-     "certa": 1,
-     "explicacao": "2 × 3 + 1 = 7.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "x + 3 = 10",
-     "tamanho": "grande"
-    },
-    {
-     "texto": "tira 3 dos dois lados",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "x = 10 − 3",
-     "tamanho": "grande"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "x = 7",
-     "tamanho": "grande",
-     "destaque": "x = 7"
-    }
-   ],
-   "experimenta": {
-    "texto": "x − 4 = 6. O x é {r}",
-    "opcoes": [
-     "10",
-     "24",
-     "2",
-     "−2"
-    ],
-    "certa": 0,
-    "explicacao": "Somas 4 dos dois lados: 6 + 4 = 10."
-   }
-  }
- ]
+  ]
 }

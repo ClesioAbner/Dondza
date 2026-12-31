@@ -1,857 +1,647 @@
 {
- "disciplina": "biologia",
- "passos": [
-  {
-   "nivel": "Iniciante",
-   "passo": 1,
-   "assunto": "Quem come quem",
-   "dondo": "pensa",
-   "fala": "A energia passa de uns para os outros. Tudo começa na planta.",
-   "perguntas": [
+  "disciplina": "biologia",
+  "passos": [
     {
-     "pergunta": "Como se chama a ligação entre quem come e quem é comido?",
-     "opcoes": [
-      "Fotossíntese",
-      "Respiração",
-      "Cadeia alimentar",
-      "Ciclo da água"
-     ],
-     "certa": 2,
-     "explicacao": "Mostra por onde passa a energia.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 1,
+      "assunto": "Quem come quem",
+      "dondo": "pensa",
+      "fala": "A energia passa de uns para os outros. Tudo começa na planta.",
+      "perguntas": [
+        {
+          "pergunta": "Como se chama a ligação entre quem come e quem é comido?",
+          "opcoes": [
+            "Fotossíntese",
+            "Respiração",
+            "Cadeia alimentar",
+            "Ciclo da água"
+          ],
+          "certa": 2,
+          "explicacao": "Mostra por onde passa a energia.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Um animal que só come plantas é...",
+          "opcoes": ["insectívoro", "carnívoro", "omnívoro", "herbívoro"],
+          "certa": 3,
+          "explicacao": "Como a impala e a cabra.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Um animal que come outros animais é...",
+          "opcoes": ["produtor", "carnívoro", "herbívoro", "decompositor"],
+          "certa": 1,
+          "explicacao": "Como o leão.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Como se chama um ser vivo que faz o seu próprio alimento?",
+          "opcoes": ["Produtor", "Consumidor", "Predador", "Decompositor"],
+          "certa": 0,
+          "explicacao": "Quase sempre é uma planta.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Um animal que come plantas e animais é...",
+          "opcoes": ["carnívoro", "herbívoro", "omnívoro", "produtor"],
+          "certa": 2,
+          "explicacao": "Como o porco e as pessoas.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "De onde vem a energia que chega às plantas?",
+          "opcoes": ["Das raízes", "Da Lua", "Do Sol", "Do vento"],
+          "certa": 2,
+          "explicacao": "É o começo de quase todas as cadeias.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Milho, rato, cobra, águia. Quem come o rato?",
+          "opcoes": ["O milho", "A cobra", "O rato", "Ninguém"],
+          "certa": 1,
+          "explicacao": "A seta vai do rato para a cobra.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que seres desfazem os restos de plantas e animais mortos?",
+          "opcoes": [
+            "Os produtores",
+            "Os herbívoros",
+            "Os predadores",
+            "Os decompositores"
+          ],
+          "certa": 3,
+          "explicacao": "Fungos e bactérias devolvem os nutrientes à terra.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Se as cobras desaparecerem, o que pode acontecer aos ratos?",
+          "opcoes": [
+            "Aumentam",
+            "Ficam iguais",
+            "Passam a voar",
+            "Desaparecem logo"
+          ],
+          "certa": 0,
+          "explicacao": "Ninguém os come, e comem mais milho.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "O pangolim come sobretudo...",
+          "opcoes": ["peixe", "formigas e térmitas", "frutos", "capim"],
+          "certa": 1,
+          "explicacao": "Apanha-as com a língua comprida.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "capim → impala",
+          "tamanho": "grande",
+          "destaque": "impala"
+        },
+        {
+          "texto": "impala → leão",
+          "tamanho": "grande",
+          "destaque": "leão"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "A seta aponta para quem come.",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "Tudo começa numa planta.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Capim, impala, leão. O produtor é {r}",
+        "opcoes": ["o capim", "o leão", "a impala", "nenhum"],
+        "certa": 0,
+        "explicacao": "Faz o seu próprio alimento."
+      }
     },
     {
-     "pergunta": "Um animal que só come plantas é...",
-     "opcoes": [
-      "insectívoro",
-      "carnívoro",
-      "omnívoro",
-      "herbívoro"
-     ],
-     "certa": 3,
-     "explicacao": "Como a impala e a cabra.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 2,
+      "assunto": "A fotossíntese",
+      "dondo": "boa",
+      "fala": "A folha faz o alimento da planta com luz, água e ar. E ainda solta oxigénio!",
+      "perguntas": [
+        {
+          "pergunta": "Em que parte da planta se faz quase toda a fotossíntese?",
+          "opcoes": ["Nas flores", "Nas raízes", "Nas folhas", "Nas sementes"],
+          "certa": 2,
+          "explicacao": "É nas folhas que há mais clorofila.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que substância dá a cor verde às folhas?",
+          "opcoes": ["Clorofila", "Amido", "Açúcar", "Água"],
+          "certa": 0,
+          "explicacao": "É ela que apanha a luz do Sol.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "De onde vem a energia para a fotossíntese?",
+          "opcoes": ["Do vento", "Da chuva", "Da luz", "Do solo"],
+          "certa": 2,
+          "explicacao": "Quase sempre, da luz do Sol.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Por onde entra quase toda a água na planta?",
+          "opcoes": ["Pela semente", "Pela raiz", "Pelo fruto", "Pela flor"],
+          "certa": 1,
+          "explicacao": "Depois sobe pelo caule até às folhas.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que gás é que a planta tira do ar para fazer o seu alimento?",
+          "opcoes": ["Hidrogénio", "Dióxido de carbono", "Hélio", "Azoto"],
+          "certa": 1,
+          "explicacao": "Entra pelas folhas.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que é que a planta produz para se alimentar?",
+          "opcoes": ["Açúcar", "Cálcio", "Sal", "Ferro"],
+          "certa": 0,
+          "explicacao": "Produz glicose, que é um açúcar.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que acontece à fotossíntese quando não há luz?",
+          "opcoes": [
+            "Fica mais rápida",
+            "Pára",
+            "Não muda",
+            "Dá mais oxigénio"
+          ],
+          "certa": 1,
+          "explicacao": "Sem luz não há energia.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Em que parte da célula se faz a fotossíntese?",
+          "opcoes": ["Ribossoma", "Mitocôndria", "Núcleo", "Cloroplasto"],
+          "certa": 3,
+          "explicacao": "É lá que está a clorofila.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Como se chamam os orifícios da folha por onde passam os gases?",
+          "opcoes": ["Nervuras", "Pétalas", "Espinhos", "Estomas"],
+          "certa": 3,
+          "explicacao": "Abrem e fecham.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual destes seres vivos faz fotossíntese?",
+          "opcoes": ["A cabra", "A minhoca", "A alga", "O cogumelo"],
+          "certa": 2,
+          "explicacao": "As algas também têm clorofila.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro": "quadro_biologia.png",
+      "descricao_do_quadro": "Uma folha recebe luz, água e dióxido de carbono do ar, e produz oxigénio e açúcar, que é o alimento da planta.",
+      "experimenta": {
+        "texto": "Que gás sai das folhas durante o dia? {r}",
+        "opcoes": ["Azoto", "Oxigénio", "Hidrogénio", "Hélio"],
+        "certa": 1,
+        "explicacao": "É o gás que nós respiramos."
+      },
+      "visual": "planta"
     },
     {
-     "pergunta": "Um animal que come outros animais é...",
-     "opcoes": [
-      "produtor",
-      "carnívoro",
-      "herbívoro",
-      "decompositor"
-     ],
-     "certa": 1,
-     "explicacao": "Como o leão.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 3,
+      "assunto": "A digestão",
+      "dondo": "le",
+      "fala": "A comida faz uma viagem longa. Pelo caminho, o corpo tira o que precisa.",
+      "perguntas": [
+        {
+          "pergunta": "Onde começa a digestão?",
+          "opcoes": ["No intestino", "Na boca", "No fígado", "No estômago"],
+          "certa": 1,
+          "explicacao": "A saliva começa logo a trabalhar.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que líquido da boca ajuda a digerir o pão e a xima?",
+          "opcoes": ["O sangue", "A bílis", "A saliva", "A urina"],
+          "certa": 2,
+          "explicacao": "Começa a desfazer o amido.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Para que servem os dentes na digestão?",
+          "opcoes": [
+            "Matar micróbios",
+            "Partir a comida em pedaços",
+            "Absorver nutrientes",
+            "Fazer a saliva"
+          ],
+          "certa": 1,
+          "explicacao": "Pedaços pequenos digerem-se melhor.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que tubo leva a comida da boca ao estômago?",
+          "opcoes": ["O esófago", "A artéria", "A traqueia", "A uretra"],
+          "certa": 0,
+          "explicacao": "Pela traqueia passa o ar.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Onde passam para o sangue quase todos os nutrientes?",
+          "opcoes": [
+            "No esófago",
+            "Na boca",
+            "No intestino delgado",
+            "No estômago"
+          ],
+          "certa": 2,
+          "explicacao": "É muito comprido e está todo dobrado.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que alimento é rico em proteínas?",
+          "opcoes": ["Feijão", "Açúcar", "Óleo", "Laranja"],
+          "certa": 0,
+          "explicacao": "As proteínas ajudam a construir o corpo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que alimento é rico em vitamina C?",
+          "opcoes": ["Pão", "Óleo", "Ovo", "Laranja"],
+          "certa": 3,
+          "explicacao": "O caju e a goiaba também têm muita.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que faz sobretudo o intestino grosso?",
+          "opcoes": [
+            "Mastiga",
+            "Faz a saliva",
+            "Bombeia o sangue",
+            "Tira a água dos restos"
+          ],
+          "certa": 3,
+          "explicacao": "O que sobra são as fezes.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Que órgão produz a bílis?",
+          "opcoes": ["O fígado", "O pulmão", "O coração", "O rim"],
+          "certa": 0,
+          "explicacao": "Ajuda a digerir as gorduras.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Que alimento dá sobretudo energia?",
+          "opcoes": ["Alface", "Arroz", "Sal", "Água"],
+          "certa": 1,
+          "explicacao": "O arroz é rico em amido.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "boca",
+          "tamanho": "grande",
+          "destaque": "boca"
+        },
+        {
+          "texto": "mastigar e juntar saliva",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "estômago",
+          "tamanho": "grande",
+          "destaque": "estômago"
+        },
+        {
+          "texto": "misturar com o suco gástrico",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "intestino",
+          "tamanho": "grande",
+          "destaque": "intestino"
+        },
+        {
+          "texto": "passar os nutrientes para o sangue",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Os nutrientes passam para o sangue no {r}",
+        "opcoes": ["fígado", "esófago", "estômago", "intestino delgado"],
+        "certa": 3,
+        "explicacao": "É aí que a maior parte é absorvida."
+      }
     },
     {
-     "pergunta": "Como se chama um ser vivo que faz o seu próprio alimento?",
-     "opcoes": [
-      "Produtor",
-      "Consumidor",
-      "Predador",
-      "Decompositor"
-     ],
-     "certa": 0,
-     "explicacao": "Quase sempre é uma planta.",
-     "revisto": true,
-     "dificuldade": 2
+      "nivel": "Iniciante",
+      "passo": 4,
+      "assunto": "O coração e o sangue",
+      "dondo": "boa",
+      "fala": "Fecha a mão: o teu coração é mais ou menos desse tamanho. E nunca pára.",
+      "perguntas": [
+        {
+          "pergunta": "Que órgão bombeia o sangue?",
+          "opcoes": ["O rim", "O pulmão", "O coração", "O cérebro"],
+          "certa": 2,
+          "explicacao": "É um músculo.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Onde é que o sangue recebe oxigénio?",
+          "opcoes": ["No fígado", "No estômago", "Nos pulmões", "Nos rins"],
+          "certa": 2,
+          "explicacao": "O oxigénio vem do ar que respiras.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que acontece ao coração quando corres?",
+          "opcoes": [
+            "Bate mais devagar",
+            "Pára",
+            "Fica igual",
+            "Bate mais depressa"
+          ],
+          "certa": 3,
+          "explicacao": "Os músculos precisam de mais oxigénio.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que vasos trazem o sangue de volta ao coração?",
+          "opcoes": ["As veias", "Os nervos", "As artérias", "Os tendões"],
+          "certa": 0,
+          "explicacao": "As artérias levam-no.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quantas cavidades tem o coração humano?",
+          "opcoes": ["2", "3", "6", "4"],
+          "certa": 3,
+          "explicacao": "Duas aurículas e dois ventrículos.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que células do sangue levam o oxigénio?",
+          "opcoes": [
+            "As plaquetas",
+            "Os glóbulos vermelhos",
+            "Os glóbulos brancos",
+            "Os neurónios"
+          ],
+          "certa": 1,
+          "explicacao": "É a hemoglobina que o transporta.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que células do sangue defendem o corpo?",
+          "opcoes": [
+            "As plaquetas",
+            "Os glóbulos vermelhos",
+            "As células da pele",
+            "Os glóbulos brancos"
+          ],
+          "certa": 3,
+          "explicacao": "Atacam os micróbios.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que ajuda o sangue a parar num corte?",
+          "opcoes": ["O ar", "As plaquetas", "O açúcar", "Os glóbulos brancos"],
+          "certa": 1,
+          "explicacao": "Formam um coágulo.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Que órgãos filtram o sangue e fazem a urina?",
+          "opcoes": ["Os rins", "Os pulmões", "Os olhos", "Os intestinos"],
+          "certa": 0,
+          "explicacao": "Quase todas as pessoas têm dois.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Como se chamam os vasos mais finos do corpo?",
+          "opcoes": ["Artérias", "Capilares", "Brônquios", "Veias"],
+          "certa": 1,
+          "explicacao": "Ligam as artérias às veias.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "coração",
+          "tamanho": "grande",
+          "destaque": "coração"
+        },
+        {
+          "texto": "empurra o sangue para todo o corpo",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "artérias: levam o sangue do coração",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "veias: trazem o sangue ao coração",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Os vasos que levam o sangue do coração são {r}",
+        "opcoes": ["os músculos", "as veias", "as artérias", "os nervos"],
+        "certa": 2,
+        "explicacao": "As veias fazem o caminho de volta."
+      }
     },
     {
-     "pergunta": "Um animal que come plantas e animais é...",
-     "opcoes": [
-      "carnívoro",
-      "herbívoro",
-      "omnívoro",
-      "produtor"
-     ],
-     "certa": 2,
-     "explicacao": "Como o porco e as pessoas.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "De onde vem a energia que chega às plantas?",
-     "opcoes": [
-      "Das raízes",
-      "Da Lua",
-      "Do Sol",
-      "Do vento"
-     ],
-     "certa": 2,
-     "explicacao": "É o começo de quase todas as cadeias.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Milho, rato, cobra, águia. Quem come o rato?",
-     "opcoes": [
-      "O milho",
-      "A cobra",
-      "O rato",
-      "Ninguém"
-     ],
-     "certa": 1,
-     "explicacao": "A seta vai do rato para a cobra.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que seres desfazem os restos de plantas e animais mortos?",
-     "opcoes": [
-      "Os produtores",
-      "Os herbívoros",
-      "Os predadores",
-      "Os decompositores"
-     ],
-     "certa": 3,
-     "explicacao": "Fungos e bactérias devolvem os nutrientes à terra.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Se as cobras desaparecerem, o que pode acontecer aos ratos?",
-     "opcoes": [
-      "Aumentam",
-      "Ficam iguais",
-      "Passam a voar",
-      "Desaparecem logo"
-     ],
-     "certa": 0,
-     "explicacao": "Ninguém os come, e comem mais milho.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "O pangolim come sobretudo...",
-     "opcoes": [
-      "peixe",
-      "formigas e térmitas",
-      "frutos",
-      "capim"
-     ],
-     "certa": 1,
-     "explicacao": "Apanha-as com a língua comprida.",
-     "revisto": true,
-     "dificuldade": 3
+      "nivel": "Iniciante",
+      "passo": 5,
+      "assunto": "A célula",
+      "dondo": "pensa",
+      "fala": "És feito de milhões de milhões delas. Cada parte tem o seu trabalho.",
+      "perguntas": [
+        {
+          "pergunta": "O que é uma célula?",
+          "opcoes": [
+            "Um tipo de osso",
+            "Uma doença",
+            "A unidade mais pequena da vida",
+            "Um órgão"
+          ],
+          "certa": 2,
+          "explicacao": "Todos os seres vivos são feitos de células.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Como se chama um ser vivo feito de uma só célula?",
+          "opcoes": [
+            "Invertebrado",
+            "Vertebrado",
+            "Pluricelular",
+            "Unicelular"
+          ],
+          "certa": 3,
+          "explicacao": "«Uni» quer dizer um.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que aparelho usamos para ver as células?",
+          "opcoes": ["Telescópio", "Microscópio", "Termómetro", "Binóculos"],
+          "certa": 1,
+          "explicacao": "Quase todas são pequenas demais para os nossos olhos.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que parte da célula controla o que entra e sai?",
+          "opcoes": ["A membrana", "O núcleo", "O ribossoma", "O cromossoma"],
+          "certa": 0,
+          "explicacao": "Funciona como uma porta.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que parte da célula produz energia?",
+          "opcoes": ["A parede", "O núcleo", "A mitocôndria", "A membrana"],
+          "certa": 2,
+          "explicacao": "Usa o açúcar e o oxigénio.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Onde está quase todo o ADN de uma célula animal?",
+          "opcoes": [
+            "No núcleo",
+            "Fora da célula",
+            "Na membrana",
+            "No citoplasma"
+          ],
+          "certa": 0,
+          "explicacao": "São as instruções do corpo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destes seres vivos tem uma só célula?",
+          "opcoes": ["O peixe", "O coqueiro", "A formiga", "A bactéria"],
+          "certa": 3,
+          "explicacao": "A bactéria é unicelular.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que tem a célula vegetal que a célula animal não tem?",
+          "opcoes": ["Membrana", "Parede celular", "Mitocôndrias", "Núcleo"],
+          "certa": 1,
+          "explicacao": "Tem também cloroplastos.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Um conjunto de células parecidas, com o mesmo trabalho, forma...",
+          "opcoes": ["um órgão", "um sistema", "um tecido", "um organismo"],
+          "certa": 2,
+          "explicacao": "A ordem é célula, tecido, órgão, sistema.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "O que enche a célula à volta do núcleo?",
+          "opcoes": ["O citoplasma", "O ar", "O sangue", "A seiva"],
+          "certa": 0,
+          "explicacao": "É lá que estão as mitocôndrias.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "célula",
+          "tamanho": "grande"
+        },
+        {
+          "texto": "a peça mais pequena de um ser vivo",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "núcleo: guarda as instruções",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "membrana: decide o que entra",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "mitocôndria: dá energia",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "A parte que guarda as instruções da célula é {r}",
+        "opcoes": ["a mitocôndria", "o núcleo", "o citoplasma", "a membrana"],
+        "certa": 1,
+        "explicacao": "É lá que está o ADN."
+      }
     }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "capim → impala",
-     "tamanho": "grande",
-     "destaque": "impala"
-    },
-    {
-     "texto": "impala → leão",
-     "tamanho": "grande",
-     "destaque": "leão"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "A seta aponta para quem come.",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "Tudo começa numa planta.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Capim, impala, leão. O produtor é {r}",
-    "opcoes": [
-     "o capim",
-     "o leão",
-     "a impala",
-     "nenhum"
-    ],
-    "certa": 0,
-    "explicacao": "Faz o seu próprio alimento."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 2,
-   "assunto": "A fotossíntese",
-   "dondo": "boa",
-   "fala": "A folha faz o alimento da planta com luz, água e ar. E ainda solta oxigénio!",
-   "perguntas": [
-    {
-     "pergunta": "Em que parte da planta se faz quase toda a fotossíntese?",
-     "opcoes": [
-      "Nas flores",
-      "Nas raízes",
-      "Nas folhas",
-      "Nas sementes"
-     ],
-     "certa": 2,
-     "explicacao": "É nas folhas que há mais clorofila.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que substância dá a cor verde às folhas?",
-     "opcoes": [
-      "Clorofila",
-      "Amido",
-      "Açúcar",
-      "Água"
-     ],
-     "certa": 0,
-     "explicacao": "É ela que apanha a luz do Sol.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "De onde vem a energia para a fotossíntese?",
-     "opcoes": [
-      "Do vento",
-      "Da chuva",
-      "Da luz",
-      "Do solo"
-     ],
-     "certa": 2,
-     "explicacao": "Quase sempre, da luz do Sol.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Por onde entra quase toda a água na planta?",
-     "opcoes": [
-      "Pela semente",
-      "Pela raiz",
-      "Pelo fruto",
-      "Pela flor"
-     ],
-     "certa": 1,
-     "explicacao": "Depois sobe pelo caule até às folhas.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que gás é que a planta tira do ar para fazer o seu alimento?",
-     "opcoes": [
-      "Hidrogénio",
-      "Dióxido de carbono",
-      "Hélio",
-      "Azoto"
-     ],
-     "certa": 1,
-     "explicacao": "Entra pelas folhas.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que é que a planta produz para se alimentar?",
-     "opcoes": [
-      "Açúcar",
-      "Cálcio",
-      "Sal",
-      "Ferro"
-     ],
-     "certa": 0,
-     "explicacao": "Produz glicose, que é um açúcar.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que acontece à fotossíntese quando não há luz?",
-     "opcoes": [
-      "Fica mais rápida",
-      "Pára",
-      "Não muda",
-      "Dá mais oxigénio"
-     ],
-     "certa": 1,
-     "explicacao": "Sem luz não há energia.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Em que parte da célula se faz a fotossíntese?",
-     "opcoes": [
-      "Ribossoma",
-      "Mitocôndria",
-      "Núcleo",
-      "Cloroplasto"
-     ],
-     "certa": 3,
-     "explicacao": "É lá que está a clorofila.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Como se chamam os orifícios da folha por onde passam os gases?",
-     "opcoes": [
-      "Nervuras",
-      "Pétalas",
-      "Espinhos",
-      "Estomas"
-     ],
-     "certa": 3,
-     "explicacao": "Abrem e fecham.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual destes seres vivos faz fotossíntese?",
-     "opcoes": [
-      "A cabra",
-      "A minhoca",
-      "A alga",
-      "O cogumelo"
-     ],
-     "certa": 2,
-     "explicacao": "As algas também têm clorofila.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro": "quadro_biologia.png",
-   "descricao_do_quadro": "Uma folha recebe luz, água e dióxido de carbono do ar, e produz oxigénio e açúcar, que é o alimento da planta.",
-   "experimenta": {
-    "texto": "Que gás sai das folhas durante o dia? {r}",
-    "opcoes": [
-     "Azoto",
-     "Oxigénio",
-     "Hidrogénio",
-     "Hélio"
-    ],
-    "certa": 1,
-    "explicacao": "É o gás que nós respiramos."
-   },
-   "visual": "planta"
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 3,
-   "assunto": "A digestão",
-   "dondo": "le",
-   "fala": "A comida faz uma viagem longa. Pelo caminho, o corpo tira o que precisa.",
-   "perguntas": [
-    {
-     "pergunta": "Onde começa a digestão?",
-     "opcoes": [
-      "No intestino",
-      "Na boca",
-      "No fígado",
-      "No estômago"
-     ],
-     "certa": 1,
-     "explicacao": "A saliva começa logo a trabalhar.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que líquido da boca ajuda a digerir o pão e a xima?",
-     "opcoes": [
-      "O sangue",
-      "A bílis",
-      "A saliva",
-      "A urina"
-     ],
-     "certa": 2,
-     "explicacao": "Começa a desfazer o amido.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Para que servem os dentes na digestão?",
-     "opcoes": [
-      "Matar micróbios",
-      "Partir a comida em pedaços",
-      "Absorver nutrientes",
-      "Fazer a saliva"
-     ],
-     "certa": 1,
-     "explicacao": "Pedaços pequenos digerem-se melhor.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que tubo leva a comida da boca ao estômago?",
-     "opcoes": [
-      "O esófago",
-      "A artéria",
-      "A traqueia",
-      "A uretra"
-     ],
-     "certa": 0,
-     "explicacao": "Pela traqueia passa o ar.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Onde passam para o sangue quase todos os nutrientes?",
-     "opcoes": [
-      "No esófago",
-      "Na boca",
-      "No intestino delgado",
-      "No estômago"
-     ],
-     "certa": 2,
-     "explicacao": "É muito comprido e está todo dobrado.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que alimento é rico em proteínas?",
-     "opcoes": [
-      "Feijão",
-      "Açúcar",
-      "Óleo",
-      "Laranja"
-     ],
-     "certa": 0,
-     "explicacao": "As proteínas ajudam a construir o corpo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que alimento é rico em vitamina C?",
-     "opcoes": [
-      "Pão",
-      "Óleo",
-      "Ovo",
-      "Laranja"
-     ],
-     "certa": 3,
-     "explicacao": "O caju e a goiaba também têm muita.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que faz sobretudo o intestino grosso?",
-     "opcoes": [
-      "Mastiga",
-      "Faz a saliva",
-      "Bombeia o sangue",
-      "Tira a água dos restos"
-     ],
-     "certa": 3,
-     "explicacao": "O que sobra são as fezes.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Que órgão produz a bílis?",
-     "opcoes": [
-      "O fígado",
-      "O pulmão",
-      "O coração",
-      "O rim"
-     ],
-     "certa": 0,
-     "explicacao": "Ajuda a digerir as gorduras.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Que alimento dá sobretudo energia?",
-     "opcoes": [
-      "Alface",
-      "Arroz",
-      "Sal",
-      "Água"
-     ],
-     "certa": 1,
-     "explicacao": "O arroz é rico em amido.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "boca",
-     "tamanho": "grande",
-     "destaque": "boca"
-    },
-    {
-     "texto": "mastigar e juntar saliva",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "estômago",
-     "tamanho": "grande",
-     "destaque": "estômago"
-    },
-    {
-     "texto": "misturar com o suco gástrico",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "intestino",
-     "tamanho": "grande",
-     "destaque": "intestino"
-    },
-    {
-     "texto": "passar os nutrientes para o sangue",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Os nutrientes passam para o sangue no {r}",
-    "opcoes": [
-     "fígado",
-     "esófago",
-     "estômago",
-     "intestino delgado"
-    ],
-    "certa": 3,
-    "explicacao": "É aí que a maior parte é absorvida."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 4,
-   "assunto": "O coração e o sangue",
-   "dondo": "boa",
-   "fala": "Fecha a mão: o teu coração é mais ou menos desse tamanho. E nunca pára.",
-   "perguntas": [
-    {
-     "pergunta": "Que órgão bombeia o sangue?",
-     "opcoes": [
-      "O rim",
-      "O pulmão",
-      "O coração",
-      "O cérebro"
-     ],
-     "certa": 2,
-     "explicacao": "É um músculo.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Onde é que o sangue recebe oxigénio?",
-     "opcoes": [
-      "No fígado",
-      "No estômago",
-      "Nos pulmões",
-      "Nos rins"
-     ],
-     "certa": 2,
-     "explicacao": "O oxigénio vem do ar que respiras.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que acontece ao coração quando corres?",
-     "opcoes": [
-      "Bate mais devagar",
-      "Pára",
-      "Fica igual",
-      "Bate mais depressa"
-     ],
-     "certa": 3,
-     "explicacao": "Os músculos precisam de mais oxigénio.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que vasos trazem o sangue de volta ao coração?",
-     "opcoes": [
-      "As veias",
-      "Os nervos",
-      "As artérias",
-      "Os tendões"
-     ],
-     "certa": 0,
-     "explicacao": "As artérias levam-no.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quantas cavidades tem o coração humano?",
-     "opcoes": [
-      "2",
-      "3",
-      "6",
-      "4"
-     ],
-     "certa": 3,
-     "explicacao": "Duas aurículas e dois ventrículos.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que células do sangue levam o oxigénio?",
-     "opcoes": [
-      "As plaquetas",
-      "Os glóbulos vermelhos",
-      "Os glóbulos brancos",
-      "Os neurónios"
-     ],
-     "certa": 1,
-     "explicacao": "É a hemoglobina que o transporta.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que células do sangue defendem o corpo?",
-     "opcoes": [
-      "As plaquetas",
-      "Os glóbulos vermelhos",
-      "As células da pele",
-      "Os glóbulos brancos"
-     ],
-     "certa": 3,
-     "explicacao": "Atacam os micróbios.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que ajuda o sangue a parar num corte?",
-     "opcoes": [
-      "O ar",
-      "As plaquetas",
-      "O açúcar",
-      "Os glóbulos brancos"
-     ],
-     "certa": 1,
-     "explicacao": "Formam um coágulo.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Que órgãos filtram o sangue e fazem a urina?",
-     "opcoes": [
-      "Os rins",
-      "Os pulmões",
-      "Os olhos",
-      "Os intestinos"
-     ],
-     "certa": 0,
-     "explicacao": "Quase todas as pessoas têm dois.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Como se chamam os vasos mais finos do corpo?",
-     "opcoes": [
-      "Artérias",
-      "Capilares",
-      "Brônquios",
-      "Veias"
-     ],
-     "certa": 1,
-     "explicacao": "Ligam as artérias às veias.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "coração",
-     "tamanho": "grande",
-     "destaque": "coração"
-    },
-    {
-     "texto": "empurra o sangue para todo o corpo",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "artérias: levam o sangue do coração",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "veias: trazem o sangue ao coração",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Os vasos que levam o sangue do coração são {r}",
-    "opcoes": [
-     "os músculos",
-     "as veias",
-     "as artérias",
-     "os nervos"
-    ],
-    "certa": 2,
-    "explicacao": "As veias fazem o caminho de volta."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 5,
-   "assunto": "A célula",
-   "dondo": "pensa",
-   "fala": "És feito de milhões de milhões delas. Cada parte tem o seu trabalho.",
-   "perguntas": [
-    {
-     "pergunta": "O que é uma célula?",
-     "opcoes": [
-      "Um tipo de osso",
-      "Uma doença",
-      "A unidade mais pequena da vida",
-      "Um órgão"
-     ],
-     "certa": 2,
-     "explicacao": "Todos os seres vivos são feitos de células.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Como se chama um ser vivo feito de uma só célula?",
-     "opcoes": [
-      "Invertebrado",
-      "Vertebrado",
-      "Pluricelular",
-      "Unicelular"
-     ],
-     "certa": 3,
-     "explicacao": "«Uni» quer dizer um.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que aparelho usamos para ver as células?",
-     "opcoes": [
-      "Telescópio",
-      "Microscópio",
-      "Termómetro",
-      "Binóculos"
-     ],
-     "certa": 1,
-     "explicacao": "Quase todas são pequenas demais para os nossos olhos.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que parte da célula controla o que entra e sai?",
-     "opcoes": [
-      "A membrana",
-      "O núcleo",
-      "O ribossoma",
-      "O cromossoma"
-     ],
-     "certa": 0,
-     "explicacao": "Funciona como uma porta.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que parte da célula produz energia?",
-     "opcoes": [
-      "A parede",
-      "O núcleo",
-      "A mitocôndria",
-      "A membrana"
-     ],
-     "certa": 2,
-     "explicacao": "Usa o açúcar e o oxigénio.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Onde está quase todo o ADN de uma célula animal?",
-     "opcoes": [
-      "No núcleo",
-      "Fora da célula",
-      "Na membrana",
-      "No citoplasma"
-     ],
-     "certa": 0,
-     "explicacao": "São as instruções do corpo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destes seres vivos tem uma só célula?",
-     "opcoes": [
-      "O peixe",
-      "O coqueiro",
-      "A formiga",
-      "A bactéria"
-     ],
-     "certa": 3,
-     "explicacao": "A bactéria é unicelular.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que tem a célula vegetal que a célula animal não tem?",
-     "opcoes": [
-      "Membrana",
-      "Parede celular",
-      "Mitocôndrias",
-      "Núcleo"
-     ],
-     "certa": 1,
-     "explicacao": "Tem também cloroplastos.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Um conjunto de células parecidas, com o mesmo trabalho, forma...",
-     "opcoes": [
-      "um órgão",
-      "um sistema",
-      "um tecido",
-      "um organismo"
-     ],
-     "certa": 2,
-     "explicacao": "A ordem é célula, tecido, órgão, sistema.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "O que enche a célula à volta do núcleo?",
-     "opcoes": [
-      "O citoplasma",
-      "O ar",
-      "O sangue",
-      "A seiva"
-     ],
-     "certa": 0,
-     "explicacao": "É lá que estão as mitocôndrias.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "célula",
-     "tamanho": "grande"
-    },
-    {
-     "texto": "a peça mais pequena de um ser vivo",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "núcleo: guarda as instruções",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "membrana: decide o que entra",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "mitocôndria: dá energia",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "A parte que guarda as instruções da célula é {r}",
-    "opcoes": [
-     "a mitocôndria",
-     "o núcleo",
-     "o citoplasma",
-     "a membrana"
-    ],
-    "certa": 1,
-    "explicacao": "É lá que está o ADN."
-   }
-  }
- ]
+  ]
 }

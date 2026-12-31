@@ -191,7 +191,12 @@ class _EstadoJogoGrupo extends ConsumerState<EcraJogoGrupo>
         child: ErroCarregar(onTentar: () => _tentarOutraVez(origem)),
       );
     }
-    if (_aComecar) return const _Moldura(child: ACarregar());
+    if (_aComecar) {
+      return Scaffold(
+        backgroundColor: context.cores.fundo,
+        body: SafeArea(child: EsqueletoPergunta(onSair: _sair)),
+      );
+    }
     if (partida == null || partida.terminada) {
       return const Redirecionar(Rotas.jogar);
     }

@@ -20,12 +20,20 @@ class EcraGeografia extends ConsumerWidget {
     final resumo = ref.watch(geografiaProvider);
     void jogar(ModoGeo modo) => context.push(Rotas.jogoGeo(modo.caminho));
 
-    return EcraPasso(
+    final ecra = EcraPasso(
       onVoltar: () => context.voltarOuIr(Rotas.disciplinas),
       titulo: 'Geografia',
       margem: Margem.abas,
       filhos: switch (resumo) {
-        AsyncData(:final value) => [
+        AsyncError() => [
+          Expanded(
+            child: ErroCarregar(
+              onTentar: () => ref.invalidate(geografiaProvider),
+            ),
+          ),
+        ],
+        // A carregar, o ecrã é o mesmo: só os números ficam em cinzento.
+        _ => [
           Text(
             'Aprende o mundo a olhar para ele.',
             textAlign: TextAlign.center,
@@ -42,7 +50,10 @@ class EcraGeografia extends ConsumerWidget {
             cartoes: [
               CartaoModoGeo(
                 titulo: 'Que bandeira é?',
-                detalhe: '${value.paises} países',
+                detalhe: switch (resumo.value) {
+                  final valor? => '${valor.paises} países',
+                  null => null,
+                },
                 arte: const ArteBandeirasEmpilhadas(),
                 onTap: () => jogar(ModoGeo.bandeira),
               ),
@@ -69,7 +80,11 @@ class EcraGeografia extends ConsumerWidget {
           const SizedBox(height: 10),
           CartaoLinha(
             titulo: 'Capitais, rios e montanhas',
-            detalhe: '${value.perguntas} perguntas',
+            detalhe: switch (resumo.value) {
+              final valor? => '${valor.perguntas} perguntas',
+              null => null,
+            },
+            aCarregar: resumo.value == null,
             alturaMinima: 64,
             seta: true,
             inicio: const Imagem('ic_cultura.png', largura: 40, altura: 40),
@@ -80,16 +95,9 @@ class EcraGeografia extends ConsumerWidget {
           const Spacer(),
           CartaoDuelo(onTap: () => context.push(Rotas.bandeiras)),
         ],
-        AsyncError() => [
-          Expanded(
-            child: ErroCarregar(
-              onTentar: () => ref.invalidate(geografiaProvider),
-            ),
-          ),
-        ],
-        _ => [const Expanded(child: ACarregar())],
       },
     );
+    return resumo is AsyncLoading ? ZonaEsqueleto(child: ecra) : ecra;
   }
 }
 

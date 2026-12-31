@@ -66,24 +66,24 @@ test/
 
 ### Áreas (`lib/features/`)
 
-| Área | O quê |
-|---|---|
-| `entrada` | Splash e Capa (com a folha «Cria a tua conta») |
-| `conta` | Email, código de 6 números, nome; sair e apagar conta |
-| `abas` | A estrutura das 5 abas (Início, Estudar, Jogar, Progresso, Perfil) |
-| `inicio` | O Início: continuar, disciplinas, sala da turma |
-| `aprender` | Experimenta e «Percebe» (explicação antes das perguntas) |
-| `disciplinas` | As 12 disciplinas, o quiz e os jogos de Geografia |
-| `caminho` | O caminho por níveis, a lição, o resultado e «Subiu» |
-| `estudo` | Estudar com documentos: enviar, régua, a criar, perguntas, fim |
-| `jogar` | Duelos 1 contra 1: procurar, duelo, fim |
-| `salas` | Sala da turma, jogo em grupo, pódio |
-| `mundo` | Volta ao mundo: mapa, lugares, passaporte |
-| `liga` | A liga semanal e o lugar de cada um |
-| `progresso` | Registo de 7 e 30 dias |
-| `perfil` | Perfil, editar, definições, medalhas, relatório, créditos |
-| `lembretes` | O lembrete diário e o pedido de permissão |
-| `legal` | Termos e privacidade |
+| Área          | O quê                                                              |
+| ------------- | ------------------------------------------------------------------ |
+| `entrada`     | Splash e Capa (com a folha «Cria a tua conta»)                     |
+| `conta`       | Email, código de 6 números, nome; sair e apagar conta              |
+| `abas`        | A estrutura das 5 abas (Início, Estudar, Jogar, Progresso, Perfil) |
+| `inicio`      | O Início: continuar, disciplinas, sala da turma                    |
+| `aprender`    | Experimenta e «Percebe» (explicação antes das perguntas)           |
+| `disciplinas` | As 12 disciplinas, o quiz e os jogos de Geografia                  |
+| `caminho`     | O caminho por níveis, a lição, o resultado e «Subiu»               |
+| `estudo`      | Estudar com documentos: enviar, régua, a criar, perguntas, fim     |
+| `jogar`       | Duelos 1 contra 1: procurar, duelo, fim                            |
+| `salas`       | Sala da turma, jogo em grupo, pódio                                |
+| `mundo`       | Volta ao mundo: mapa, lugares, passaporte                          |
+| `liga`        | A liga semanal e o lugar de cada um                                |
+| `progresso`   | Registo de 7 e 30 dias                                             |
+| `perfil`      | Perfil, editar, definições, medalhas, relatório, créditos          |
+| `lembretes`   | O lembrete diário e o pedido de permissão                          |
+| `legal`       | Termos e privacidade                                               |
 
 ## Regras rápidas
 

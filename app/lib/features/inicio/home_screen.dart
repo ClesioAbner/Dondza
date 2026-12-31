@@ -14,7 +14,6 @@ import 'domain/resumo_inicio.dart';
 import 'widgets/aviso_termos.dart';
 import 'widgets/cabecalho_inicio.dart';
 import 'widgets/cartao_sala.dart';
-import 'widgets/esqueleto_inicio.dart';
 
 /// Início (design → 1-inicio): a raiz da aba Início. O menu
 /// de baixo vem das abas (`EstruturaAbas`); este ecrã desenha só o
@@ -27,22 +26,30 @@ class EcraInicio extends ConsumerWidget {
     final perfil = ref.watch(contaProvider.select((conta) => conta.perfil));
     if (perfil == null) return const SizedBox.shrink();
     final resumo = ref.watch(resumoInicioProvider);
+    final cabecalho = CabecalhoInicio(
+      perfil: perfil,
+      onPerfil: () => context.go(Rotas.perfil),
+    );
     return SafeArea(
       bottom: false,
       child: switch (resumo) {
         AsyncValue(:final value?) => _Conteudo(
           resumo: value,
           avisoTermos: perfil.termosMudaram,
-          cabecalho: CabecalhoInicio(
-            perfil: perfil,
-            onPerfil: () => context.go(Rotas.perfil),
-          ),
+          cabecalho: cabecalho,
         ),
         // Tenta ler outra vez o catálogo; o resto recalcula-se a partir dele.
         AsyncError() => ErroCarregar(
           onTentar: () => ref.invalidate(disciplinasProvider),
         ),
-        _ => const EsqueletoInicio(),
+        // SkHome: o mesmo ecrã, com o cartão e as disciplinas em cinzento.
+        _ => ZonaEsqueleto(
+          child: _Conteudo(
+            resumo: null,
+            avisoTermos: perfil.termosMudaram,
+            cabecalho: cabecalho,
+          ),
+        ),
       },
     );
   }
@@ -55,7 +62,8 @@ class _Conteudo extends ConsumerWidget {
     required this.avisoTermos,
   });
 
-  final ResumoInicio resumo;
+  /// `null`: ainda a carregar.
+  final ResumoInicio? resumo;
   final Widget cabecalho;
 
   /// Os Termos mudaram desde que a pessoa os aceitou.
@@ -65,7 +73,8 @@ class _Conteudo extends ConsumerWidget {
   static const _atrasoCartao = Duration(milliseconds: 80);
   static const _atrasoBaixo = Duration(milliseconds: 160);
 
-  /// As três linhas das disciplinas têm 62.
+  /// O cartão verde tem 224; as três linhas das disciplinas, 62.
+  static const _alturaFoco = 224.0;
   static const _alturaLinha = 62.0;
 
   /// Tocar numa disciplina abre sempre o caminho dela.
@@ -83,6 +92,7 @@ class _Conteudo extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final resumo = this.resumo;
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         Margem.abas,
@@ -105,10 +115,13 @@ class _Conteudo extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
           ],
-          _Foco(
-            caderno: resumo.atual,
-            onTap: () => _continuar(context, ref, resumo.atual),
-          ).entrar(context, atraso: _atrasoCartao),
+          if (resumo == null)
+            const EsqueletoCartaoFoco(altura: _alturaFoco, progresso: true)
+          else
+            _Foco(
+              caderno: resumo.atual,
+              onTap: () => _continuar(context, ref, resumo.atual),
+            ).entrar(context, atraso: _atrasoCartao),
           // O título tem 48 de altura por causa do toque em «Ver todas».
           const SizedBox(height: 12),
           CabecalhoSeccao(
@@ -116,23 +129,26 @@ class _Conteudo extends ConsumerWidget {
             acao: 'Ver todas',
             onAcao: () => context.push(Rotas.disciplinas),
           ),
-          ListaDondza(
-            alturaLinha: _alturaLinha,
-            linhas: [
-              for (final caderno in resumo.seguintes)
-                LinhaLista(
-                  titulo: caderno.nome,
-                  icone: Imagem(
-                    caderno.disciplina.capa,
-                    largura: ListaDondza.tamanhoIconeOmissao,
-                    altura: ListaDondza.tamanhoIconeOmissao,
+          if (resumo == null)
+            const EsqueletoLista(linhas: 3, alturaLinha: _alturaLinha)
+          else
+            ListaDondza(
+              alturaLinha: _alturaLinha,
+              linhas: [
+                for (final caderno in resumo.seguintes)
+                  LinhaLista(
+                    titulo: caderno.nome,
+                    icone: Imagem(
+                      caderno.disciplina.capa,
+                      largura: ListaDondza.tamanhoIconeOmissao,
+                      altura: ListaDondza.tamanhoIconeOmissao,
+                    ),
+                    // O passo em curso, só se já começou.
+                    direita: caderno.comecado ? caderno.textoLicao : null,
+                    onTap: () => _abrir(context, caderno),
                   ),
-                  // O passo em curso, só se já começou.
-                  direita: caderno.comecado ? caderno.textoLicao : null,
-                  onTap: () => _abrir(context, caderno),
-                ),
-            ],
-          ),
+              ],
+            ),
           const SizedBox(height: 22),
           CartaoSala(onTap: () => context.push(Rotas.criarSala))
               .entrar(context, atraso: _atrasoBaixo),
@@ -159,7 +175,7 @@ class _Foco extends StatelessWidget {
       progresso: caderno.feitas / RegrasCaminho.passosPorNivel,
       botao: caderno.comecado ? 'Continuar a marrar' : 'Começar',
       pose: PoseDondo.boa,
-      altura: 224,
+      altura: _Conteudo._alturaFoco,
       onTap: onTap,
     );
   }

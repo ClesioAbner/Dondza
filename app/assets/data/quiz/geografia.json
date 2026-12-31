@@ -66,5 +66,12 @@
     { "imagem": "mk_taj.svg", "nome": "Índia" },
     { "imagem": "mk_torii.svg", "nome": "Japão" }
   ],
-  "distractores": ["Alemanha", "Itália", "México", "Quénia", "China", "Portugal"]
+  "distractores": [
+    "Alemanha",
+    "Itália",
+    "México",
+    "Quénia",
+    "China",
+    "Portugal"
+  ]
 }

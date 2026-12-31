@@ -14,11 +14,20 @@
           { "id": "equacoes-do-1-grau", "nome": "Equações do 1.º grau" }
         ],
         "medio": [
-          { "id": "funcoes-linear-e-quadratica", "nome": "Funções linear e quadrática" },
-          { "id": "trigonometria", "nome": "Trigonometria no triângulo retângulo" }
+          {
+            "id": "funcoes-linear-e-quadratica",
+            "nome": "Funções linear e quadrática"
+          },
+          {
+            "id": "trigonometria",
+            "nome": "Trigonometria no triângulo retângulo"
+          }
         ],
         "dificil": [
-          { "id": "exponenciais-e-logaritmos", "nome": "Exponenciais e logaritmos" },
+          {
+            "id": "exponenciais-e-logaritmos",
+            "nome": "Exponenciais e logaritmos"
+          },
           { "id": "probabilidades", "nome": "Probabilidades" }
         ]
       }
@@ -58,7 +67,10 @@
           { "id": "present-simple", "nome": "Present simple" }
         ],
         "medio": [
-          { "id": "past-simple-and-continuous", "nome": "Past simple and continuous" },
+          {
+            "id": "past-simple-and-continuous",
+            "nome": "Past simple and continuous"
+          },
           { "id": "prepositions", "nome": "Prepositions" }
         ],
         "dificil": [
@@ -76,7 +88,10 @@
       "sinonimos": [],
       "niveis": {
         "iniciante": [
-          { "id": "grandezas-e-unidades-si", "nome": "Grandezas e unidades SI" },
+          {
+            "id": "grandezas-e-unidades-si",
+            "nome": "Grandezas e unidades SI"
+          },
           { "id": "movimento-uniforme", "nome": "Movimento uniforme" }
         ],
         "medio": [
@@ -84,7 +99,10 @@
           { "id": "trabalho-e-energia", "nome": "Trabalho e energia" }
         ],
         "dificil": [
-          { "id": "eletricidade-e-lei-de-ohm", "nome": "Eletricidade e lei de Ohm" },
+          {
+            "id": "eletricidade-e-lei-de-ohm",
+            "nome": "Eletricidade e lei de Ohm"
+          },
           { "id": "ondas-e-otica", "nome": "Ondas e ótica" }
         ]
       }
@@ -120,7 +138,10 @@
       "sinonimos": [],
       "niveis": {
         "iniciante": [
-          { "id": "provincias-e-capitais", "nome": "Províncias e capitais de Moçambique" },
+          {
+            "id": "provincias-e-capitais",
+            "nome": "Províncias e capitais de Moçambique"
+          },
           { "id": "rios-e-lagos", "nome": "Rios e lagos" }
         ],
         "medio": [
@@ -128,8 +149,14 @@
           { "id": "africa-e-sadc", "nome": "África e a SADC" }
         ],
         "dificil": [
-          { "id": "populacao-e-recursos", "nome": "População e recursos naturais" },
-          { "id": "ciclones-queimadas-ambiente", "nome": "Ciclones, queimadas e ambiente" }
+          {
+            "id": "populacao-e-recursos",
+            "nome": "População e recursos naturais"
+          },
+          {
+            "id": "ciclones-queimadas-ambiente",
+            "nome": "Ciclones, queimadas e ambiente"
+          }
         ]
       }
     },
@@ -146,11 +173,17 @@
           { "id": "ilha-de-mocambique", "nome": "Ilha de Moçambique" }
         ],
         "medio": [
-          { "id": "colonizacao-e-resistencia", "nome": "Colonização e resistência" },
+          {
+            "id": "colonizacao-e-resistencia",
+            "nome": "Colonização e resistência"
+          },
           { "id": "luta-de-libertacao", "nome": "Luta de libertação" }
         ],
         "dificil": [
-          { "id": "independencia", "nome": "Independência e pós-independência" },
+          {
+            "id": "independencia",
+            "nome": "Independência e pós-independência"
+          },
           { "id": "acordo-geral-de-paz", "nome": "Acordo Geral de Paz de 1992" }
         ]
       }

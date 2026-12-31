@@ -97,7 +97,12 @@
           "id": "qui-dif-l2-q5",
           "tipo": "multipla",
           "enunciado": "Qual destas substâncias é uma base?",
-          "opcoes": ["ácido clorídrico", "ácido sulfúrico", "cloreto de sódio", "hidróxido de sódio"],
+          "opcoes": [
+            "ácido clorídrico",
+            "ácido sulfúrico",
+            "cloreto de sódio",
+            "hidróxido de sódio"
+          ],
           "correta": 3,
           "explicacao": "O hidróxido de sódio (NaOH) liberta iões OH⁻ na água, por isso é uma base.",
           "revisto": true

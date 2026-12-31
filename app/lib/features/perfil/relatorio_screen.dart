@@ -16,7 +16,7 @@ class EcraRelatorio extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final relatorio = ref.watch(relatorioDiaProvider);
-    return EcraPasso(
+    final ecra = EcraPasso(
       titulo: 'Relatório do dia',
       onVoltar: () => context.voltarOuIr(Rotas.perfil),
       filhos: switch (relatorio) {
@@ -32,11 +32,28 @@ class EcraRelatorio extends ConsumerWidget {
             ),
           ),
         ],
-        _ => [const Expanded(child: ACarregar())],
+        _ => _esqueleto,
       },
       rodape: Botao('Ver a semana', onTap: () => context.go(Rotas.progresso)),
     );
+    return relatorio is AsyncLoading ? ZonaEsqueleto(child: ecra) : ecra;
   }
+
+  /// A carregar: a meta, as disciplinas e a dica, em cinzento.
+  static final List<Widget> _esqueleto = [
+    const SizedBox(height: 8),
+    const _EsqueletoMeta(),
+    for (var i = 0; i < 3; i++)
+      const Padding(
+        padding: EdgeInsets.only(top: 10),
+        child: EsqueletoCartaoLinha(fim: true),
+      ),
+    const SizedBox(height: 18),
+    const Esqueleto.linha(altura: 12),
+    const SizedBox(height: 8),
+    const Esqueleto.linha(largura: 180, altura: 12),
+    const Spacer(),
+  ];
 
   List<Widget> _conteudo(BuildContext context, RelatorioDia relatorio) => [
     const SizedBox(height: 8),
@@ -99,6 +116,29 @@ class _Meta extends StatelessWidget {
 
   /// A altura de uma linha de texto de 16.
   static const _linha16 = 16 * Letra.alturaNormal;
+}
+
+/// A [_Meta] a carregar.
+class _EsqueletoMeta extends StatelessWidget {
+  const _EsqueletoMeta();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Cartao(
+      sombra: Sombra.suave,
+      padding: EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Esqueleto.linha(largura: 100, altura: 11),
+          SizedBox(height: 14),
+          Esqueleto.linha(largura: 170, altura: 54),
+          SizedBox(height: 14),
+          Esqueleto.linha(largura: 120, altura: 12),
+        ],
+      ),
+    );
+  }
 }
 
 /// Uma disciplina: a imagem, o nome, as perguntas e «Muito bem» ou

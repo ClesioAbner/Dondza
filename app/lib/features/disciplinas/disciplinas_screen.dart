@@ -76,18 +76,21 @@ class _Lista extends ConsumerWidget {
 
   final List<Caderno> cadernos;
 
+  static const margens = EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24);
+  static const entreVoltaELista = 14.0;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final regras = ref.watch(regrasPassosProvider).value;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 24),
+      padding: margens,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Pedido do utilizador: a Volta ao mundo fica por cima das
           // disciplinas, mesmo antes da fase 2.
           const CartaoVolta(),
-          const SizedBox(height: 14),
+          const SizedBox(height: entreVoltaELista),
           ListaDondza(
             linhas: [
               for (final caderno in cadernos)
@@ -131,38 +134,26 @@ class _Lista extends ConsumerWidget {
   }
 }
 
-/// A lista a carregar: o bloco com as linhas em cinzento.
+/// A lista a carregar: a Volta ao mundo, que não depende dos dados, e as
+/// linhas das disciplinas em cinzento.
 class _Esqueleto extends StatelessWidget {
   const _Esqueleto();
 
-  static const _linhas = 8;
+  /// As que cabem num ecrã; as outras ficariam por baixo.
+  static const _linhas = 10;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: 'A carregar',
-      container: true,
-      excludeSemantics: true,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(Margem.abas, 4, Margem.abas, 0),
+    return const ZonaEsqueleto(
+      child: SingleChildScrollView(
+        physics: NeverScrollableScrollPhysics(),
+        padding: _Lista.margens,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (var i = 0; i < _linhas; i++)
-              const SizedBox(
-                height: Altura.linha,
-                child: Row(
-                  children: [
-                    SizedBox(width: 14),
-                    Esqueleto(
-                      largura: ListaDondza.tamanhoIconeOmissao,
-                      altura: ListaDondza.tamanhoIconeOmissao,
-                      raio: 10,
-                    ),
-                    SizedBox(width: 14),
-                    Esqueleto(largura: 150, altura: 16, raio: 8),
-                  ],
-                ),
-              ),
+            CartaoVolta(),
+            SizedBox(height: _Lista.entreVoltaELista),
+            EsqueletoLista(linhas: _linhas),
           ],
         ),
       ),

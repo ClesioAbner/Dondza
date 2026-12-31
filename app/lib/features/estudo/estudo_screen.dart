@@ -130,7 +130,7 @@ class _EstadoEstudo extends ConsumerState<EcraEstudo> {
           AsyncError() => ErroCarregar(
             onTentar: () => ref.invalidate(controladorEstudoProvider(_pedido)),
           ),
-          _ => const ACarregar(),
+          _ => EsqueletoPergunta(onSair: _sair),
         },
       ),
     );
@@ -330,5 +330,6 @@ class _EstadoAcabar extends State<_Acabar> {
   }
 
   @override
-  Widget build(BuildContext context) => const ACarregar();
+  // Já vai para o resultado: o fundo, sem nada por cima.
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }

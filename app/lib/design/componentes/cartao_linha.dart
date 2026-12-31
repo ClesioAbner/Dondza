@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../cores_tema.dart';
 import '../icones.dart';
 import '../medidas.dart';
+import 'esqueleto.dart';
 import 'tocavel.dart';
 
 /// Cartão branco de uma linha: título à esquerda e valor a verde à direita
@@ -20,6 +21,7 @@ class CartaoLinha extends StatelessWidget {
     this.tamanhoSeta = 20,
     this.fim,
     this.espacoDetalhe = 0,
+    this.aCarregar = false,
   });
 
   final String titulo;
@@ -45,6 +47,9 @@ class CartaoLinha extends StatelessWidget {
   /// Entre o título e o detalhe: o `margin-top:2px` dos HTML. Os ecrãs das
   /// etapas 1 a 5 ainda usam 0 (as capturas deles foram aprovadas assim).
   final double espacoDetalhe;
+
+  /// O [detalhe] ainda não chegou: uma linha cinzenta no lugar dele.
+  final bool aCarregar;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +77,9 @@ class CartaoLinha extends StatelessWidget {
                 if (detalhe != null) ...[
                   SizedBox(height: espacoDetalhe),
                   Text(detalhe, style: context.letra.apoio),
+                ] else if (aCarregar) ...[
+                  SizedBox(height: espacoDetalhe + 6),
+                  const Esqueleto.linha(largura: 90, altura: 12),
                 ],
               ],
             ),
@@ -102,6 +110,66 @@ class CartaoLinha extends StatelessWidget {
       onTap: onTap,
       rotulo: [titulo, ?valor].join(', '),
       child: cartao,
+    );
+  }
+}
+
+/// O [CartaoLinha] a carregar: o mesmo cartão, com a imagem (sem [inicio],
+/// nenhuma), o título, o [detalhe] e o [fim] em cinzento.
+class EsqueletoCartaoLinha extends StatelessWidget {
+  const EsqueletoCartaoLinha({
+    super.key,
+    this.alturaMinima = 64,
+    this.inicio = 40,
+    this.detalhe = true,
+    this.fim = false,
+    this.larguraTitulo = 140,
+  });
+
+  final double alturaMinima;
+
+  /// O lado da imagem à esquerda; `0`, sem imagem.
+  final double inicio;
+  final bool detalhe;
+
+  /// Com o texto curto à direita («Muito bem»).
+  final bool fim;
+  final double larguraTitulo;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: BoxConstraints(minHeight: alturaMinima),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
+        borderRadius: BorderRadius.circular(Raio.cartao),
+        boxShadow: Sombra.suave,
+      ),
+      child: Row(
+        children: [
+          if (inicio > 0) ...[
+            Esqueleto(largura: inicio, altura: inicio, raio: 10),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Esqueleto.linha(largura: larguraTitulo, altura: 16),
+                if (detalhe) ...[
+                  const SizedBox(height: 8),
+                  const Esqueleto.linha(largura: 90, altura: 12),
+                ],
+              ],
+            ),
+          ),
+          if (fim) ...[
+            const SizedBox(width: 12),
+            const Esqueleto.linha(largura: 64, altura: 12),
+          ],
+        ],
+      ),
     );
   }
 }

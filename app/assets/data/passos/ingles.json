@@ -1,1182 +1,847 @@
 {
- "disciplina": "ingles",
- "passos": [
-  {
-   "nivel": "Iniciante",
-   "passo": 1,
-   "assunto": "O verbo «to be»",
-   "dondo": "ola",
-   "fala": "«To be» é ser ou estar. Muda conforme a pessoa: I am, you are.",
-   "perguntas": [
+  "disciplina": "ingles",
+  "passos": [
     {
-     "pergunta": "«She ___ my sister.»",
-     "opcoes": [
-      "are",
-      "am",
-      "is",
-      "be"
-     ],
-     "certa": 2,
-     "explicacao": "He, she, it: is.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 1,
+      "assunto": "O verbo «to be»",
+      "dondo": "ola",
+      "fala": "«To be» é ser ou estar. Muda conforme a pessoa: I am, you are.",
+      "perguntas": [
+        {
+          "pergunta": "«She ___ my sister.»",
+          "opcoes": ["are", "am", "is", "be"],
+          "certa": 2,
+          "explicacao": "He, she, it: is.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«They ___ at school.»",
+          "opcoes": ["are", "be", "is", "am"],
+          "certa": 0,
+          "explicacao": "We, you, they: are.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«I ___ from Mozambique.»",
+          "opcoes": ["am", "be", "is", "are"],
+          "certa": 0,
+          "explicacao": "Com «I» é sempre «am».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«We ___ ready.»",
+          "opcoes": ["be", "are", "is", "am"],
+          "certa": 1,
+          "explicacao": "We, you, they: are.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«It ___ hot today.»",
+          "opcoes": ["am", "be", "are", "is"],
+          "certa": 3,
+          "explicacao": "He, she, it: is.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«My name ___ Ayrton.»",
+          "opcoes": ["am", "is", "are", "be"],
+          "certa": 1,
+          "explicacao": "O nome é uma coisa: it is.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«You're» é o mesmo que...",
+          "opcoes": ["you am", "your", "you are", "you is"],
+          "certa": 2,
+          "explicacao": "O apóstrofo está no lugar do «a».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Ela está cansada.» Como se diz?",
+          "opcoes": [
+            "She am tired.",
+            "He is tired.",
+            "She are tired.",
+            "She is tired."
+          ],
+          "certa": 3,
+          "explicacao": "«She» é ela. «He» é ele.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Eles são alunos.» Como se diz?",
+          "opcoes": [
+            "They are students.",
+            "He is a student.",
+            "We are students.",
+            "They is students."
+          ],
+          "certa": 0,
+          "explicacao": "«They» é eles ou elas.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«I ___ hungry.» Qual destas serve para a frase negativa?",
+          "opcoes": ["not am", "am not", "are not", "is not"],
+          "certa": 1,
+          "explicacao": "O «not» vem depois do verbo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«___ you tired?»",
+          "opcoes": ["Am", "Is", "Are", "Be"],
+          "certa": 2,
+          "explicacao": "Na pergunta, o verbo passa para a frente.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Nelson and Célia ___ friends.»",
+          "opcoes": ["are", "am", "be", "is"],
+          "certa": 0,
+          "explicacao": "São dois: they are.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Is he your brother?» Que resposta está certa?",
+          "opcoes": [
+            "Yes, is he.",
+            "Yes, he are.",
+            "Yes, he is.",
+            "Yes, I am."
+          ],
+          "certa": 2,
+          "explicacao": "Repete-se a pessoa e o verbo.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«Isn't» é o mesmo que...",
+          "opcoes": ["are not", "am not", "it not", "is not"],
+          "certa": 3,
+          "explicacao": "O apóstrofo está no lugar do «o».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«How old ___ you?»",
+          "opcoes": ["is", "do", "are", "have"],
+          "certa": 2,
+          "explicacao": "Em inglês a idade diz-se com «to be»: I am sixteen.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro": "quadro_ingles.png",
+      "descricao_do_quadro": "I am, you are, he e she is, we are, they are.",
+      "experimenta": {
+        "texto": "I {r} a student.",
+        "opcoes": ["is", "be", "am", "are"],
+        "certa": 2,
+        "explicacao": "I am, you are, she is."
+      },
+      "visual": "balao"
     },
     {
-     "pergunta": "«They ___ at school.»",
-     "opcoes": [
-      "are",
-      "be",
-      "is",
-      "am"
-     ],
-     "certa": 0,
-     "explicacao": "We, you, they: are.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 2,
+      "assunto": "Um ou mais?",
+      "dondo": "boa",
+      "fala": "Quase sempre basta um S. Há uns teimosos que mudam por completo: esses aprendes de cor.",
+      "perguntas": [
+        {
+          "pergunta": "Qual é o plural de «cat»?",
+          "opcoes": ["cats", "cates", "caties", "cat"],
+          "certa": 0,
+          "explicacao": "Basta um S.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«There are three ___.»",
+          "opcoes": ["book", "bookes", "a book", "books"],
+          "certa": 3,
+          "explicacao": "São três: plural.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«I have two ___.»",
+          "opcoes": ["a brother", "brothers", "brotheres", "brother"],
+          "certa": 1,
+          "explicacao": "São dois: plural.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que quer dizer «people»?",
+          "opcoes": ["pessoa", "pessoas", "papel", "praia"],
+          "certa": 1,
+          "explicacao": "É o plural mais usado de «person».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual é o plural de «box»?",
+          "opcoes": ["box", "boxs", "boxies", "boxes"],
+          "certa": 3,
+          "explicacao": "Depois de X entra ES.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «city»?",
+          "opcoes": ["cities", "cityes", "citys", "city"],
+          "certa": 0,
+          "explicacao": "Consoante e Y: sai o Y, entra IES.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «man»?",
+          "opcoes": ["mens", "manes", "men", "mans"],
+          "certa": 2,
+          "explicacao": "É um dos teimosos.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «child»?",
+          "opcoes": ["childes", "childrens", "childs", "children"],
+          "certa": 3,
+          "explicacao": "É um dos teimosos.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «bus»?",
+          "opcoes": ["busies", "buss", "bus", "buses"],
+          "certa": 3,
+          "explicacao": "Depois de S entra ES.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «boy»?",
+          "opcoes": ["boy", "boys", "boies", "boyes"],
+          "certa": 1,
+          "explicacao": "Vogal e Y: basta um S.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «baby»?",
+          "opcoes": ["babies", "babys", "babyes", "baby"],
+          "certa": 0,
+          "explicacao": "Consoante e Y: sai o Y, entra IES.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o plural de «woman»?",
+          "opcoes": ["womens", "women", "womanes", "womans"],
+          "certa": 1,
+          "explicacao": "Como «man», que faz «men».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual é o plural de «foot»?",
+          "opcoes": ["feet", "foots", "feets", "footes"],
+          "certa": 0,
+          "explicacao": "O OO passa a EE.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual é o plural de «tooth»?",
+          "opcoes": ["toothes", "tooths", "teeth", "teeths"],
+          "certa": 2,
+          "explicacao": "O OO passa a EE, como em «feet».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual é o plural de «knife»?",
+          "opcoes": ["knive", "knifs", "knives", "knifes"],
+          "certa": 2,
+          "explicacao": "O F passa a V.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "book → books",
+          "tamanho": "grande",
+          "destaque": "books"
+        },
+        {
+          "texto": "box → boxes",
+          "tamanho": "grande",
+          "destaque": "boxes"
+        },
+        {
+          "texto": "city → cities",
+          "tamanho": "grande",
+          "destaque": "cities"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "man → men",
+          "tamanho": "grande",
+          "destaque": "man → men"
+        },
+        {
+          "texto": "Este é teimoso.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "One book, two {r}",
+        "opcoes": ["bookies", "books", "book", "bookes"],
+        "certa": 1,
+        "explicacao": "Quase sempre basta um S."
+      }
     },
     {
-     "pergunta": "«I ___ from Mozambique.»",
-     "opcoes": [
-      "am",
-      "be",
-      "is",
-      "are"
-     ],
-     "certa": 0,
-     "explicacao": "Com «I» é sempre «am».",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 3,
+      "assunto": "He works",
+      "dondo": "le",
+      "fala": "Com he, she e it o verbo leva um S no fim.",
+      "perguntas": [
+        {
+          "pergunta": "«He ___ in a bank.»",
+          "opcoes": ["works", "working", "work", "workes"],
+          "certa": 0,
+          "explicacao": "Com «he» o verbo leva S.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«I ___ English.»",
+          "opcoes": ["studying", "studies", "studys", "study"],
+          "certa": 3,
+          "explicacao": "Com «I» o verbo não muda.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«My mother ___ rice.»",
+          "opcoes": ["cookes", "cook", "cooks", "cooking"],
+          "certa": 2,
+          "explicacao": "«My mother» é «she».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«They ___ near the school.»",
+          "opcoes": ["live", "living", "livs", "lives"],
+          "certa": 0,
+          "explicacao": "Com «they» o verbo não muda.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«We ___ football on Sundays.»",
+          "opcoes": ["playing", "plaies", "plays", "play"],
+          "certa": 3,
+          "explicacao": "Com «we» o verbo não muda.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«You ___ very well.»",
+          "opcoes": ["singing", "singes", "sings", "sing"],
+          "certa": 3,
+          "explicacao": "Com «you» o verbo não muda.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«She ___ to school by bus.»",
+          "opcoes": ["going", "go", "gos", "goes"],
+          "certa": 3,
+          "explicacao": "«Go» faz «goes».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«He ___ TV at night.»",
+          "opcoes": ["watch", "watches", "watchs", "watching"],
+          "certa": 1,
+          "explicacao": "Depois de CH entra ES.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Como fica «have» com «he»?",
+          "opcoes": ["haves", "have", "has", "hases"],
+          "certa": 2,
+          "explicacao": "He has, she has, it has.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Ele gosta de música.» Como se diz?",
+          "opcoes": [
+            "He likes music.",
+            "He is like music.",
+            "He liking music.",
+            "He like music."
+          ],
+          "certa": 0,
+          "explicacao": "Com «he» o verbo leva S.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«The dog ___ fast.»",
+          "opcoes": ["runes", "runs", "run", "running"],
+          "certa": 1,
+          "explicacao": "«The dog» é «it».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que quer dizer «every day»?",
+          "opcoes": ["às vezes", "ontem", "um dia", "todos os dias"],
+          "certa": 3,
+          "explicacao": "«Every» é cada ou todos.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Como fica «study» com «she»?",
+          "opcoes": ["study", "studies", "studyes", "studys"],
+          "certa": 1,
+          "explicacao": "Consoante e Y: sai o Y, entra IES.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«The sun ___ in the east.»",
+          "opcoes": ["rises", "risies", "rise", "rising"],
+          "certa": 0,
+          "explicacao": "«The sun» é «it».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Esta forma usa-se para coisas que...",
+          "opcoes": [
+            "acabaram ontem",
+            "vão ser amanhã",
+            "fazemos muitas vezes",
+            "nunca acontecem"
+          ],
+          "certa": 2,
+          "explicacao": "I study every day: estudo todos os dias.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "I work",
+          "tamanho": "grande"
+        },
+        {
+          "texto": "You work",
+          "tamanho": "grande"
+        },
+        {
+          "texto": "He works",
+          "tamanho": "grande",
+          "destaque": "works"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "Com he, she e it entra um S.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "She {r} football.",
+        "opcoes": ["play", "playing", "plays", "plaies"],
+        "certa": 2,
+        "explicacao": "Com «she» o verbo leva S."
+      }
     },
     {
-     "pergunta": "«We ___ ready.»",
-     "opcoes": [
-      "be",
-      "are",
-      "is",
-      "am"
-     ],
-     "certa": 1,
-     "explicacao": "We, you, they: are.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 4,
+      "assunto": "Do ou does?",
+      "dondo": "pensa",
+      "fala": "Quando entra o «does», o verbo perde o S: Does he like, e não likes.",
+      "perguntas": [
+        {
+          "pergunta": "«___ you speak English?»",
+          "opcoes": ["Does", "Do", "Are", "Is"],
+          "certa": 1,
+          "explicacao": "Com «you» é «do».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«___ he work here?»",
+          "opcoes": ["Is", "Do", "Does", "Are"],
+          "certa": 2,
+          "explicacao": "Com «he» é «does».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«___ they play chess?»",
+          "opcoes": ["Are", "Is", "Do", "Does"],
+          "certa": 2,
+          "explicacao": "Com «they» é «do».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«I ___ like coffee.»",
+          "opcoes": ["isn't", "don't", "doesn't", "am not"],
+          "certa": 1,
+          "explicacao": "Com «I» é «don't».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«We ___ have class today.»",
+          "opcoes": ["don't", "isn't", "aren't", "doesn't"],
+          "certa": 0,
+          "explicacao": "Com «we» é «don't».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Doesn't» é o mesmo que...",
+          "opcoes": ["did not", "does not", "is not", "do not"],
+          "certa": 1,
+          "explicacao": "O apóstrofo está no lugar do «o».",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«She ___ eat meat.»",
+          "opcoes": ["isn't", "aren't", "don't", "doesn't"],
+          "certa": 3,
+          "explicacao": "Com «she» é «doesn't».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Do you live in Beira?» Que resposta está certa?",
+          "opcoes": [
+            "Yes, I does.",
+            "Yes, I do.",
+            "Yes, I am.",
+            "Yes, I live do."
+          ],
+          "certa": 1,
+          "explicacao": "Pergunta com «do», resposta com «do».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Does he play football?» Que resposta está certa?",
+          "opcoes": [
+            "No, he isn't.",
+            "No, he not.",
+            "No, he doesn't.",
+            "No, he don't."
+          ],
+          "certa": 2,
+          "explicacao": "Pergunta com «does», resposta com «doesn't».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Where ___ you live?»",
+          "opcoes": ["do", "is", "does", "are"],
+          "certa": 0,
+          "explicacao": "Com «you» é «do».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«What ___ she want?»",
+          "opcoes": ["do", "is", "does", "are"],
+          "certa": 2,
+          "explicacao": "Com «she» é «does».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«Não percebo.» Como se diz?",
+          "opcoes": [
+            "I am not understand.",
+            "I not understand.",
+            "I doesn't understand.",
+            "I don't understand."
+          ],
+          "certa": 3,
+          "explicacao": "Com «I» é «don't».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destas perguntas está certa?",
+          "opcoes": [
+            "Does she like music?",
+            "Do she like music?",
+            "Does she likes music?",
+            "Is she like music?"
+          ],
+          "certa": 0,
+          "explicacao": "O S já está no «does».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual destas frases está certa?",
+          "opcoes": [
+            "He doesn't knows.",
+            "He not know.",
+            "He don't know.",
+            "He doesn't know."
+          ],
+          "certa": 3,
+          "explicacao": "O S já está no «doesn't».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "«___ your parents work in Maputo?»",
+          "opcoes": ["Does", "Do", "Is", "Are"],
+          "certa": 1,
+          "explicacao": "«Your parents» é «they».",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "Do you like tea?",
+          "tamanho": "grande",
+          "destaque": "Do"
+        },
+        {
+          "texto": "Does he like tea?",
+          "tamanho": "grande",
+          "destaque": "Does"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "I don't know.",
+          "tamanho": "grande",
+          "destaque": "don't"
+        },
+        {
+          "texto": "Com he, she e it: does.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "{r} she live here?",
+        "opcoes": ["Does", "Are", "Is", "Do"],
+        "certa": 0,
+        "explicacao": "Com «she» é «does»."
+      }
     },
     {
-     "pergunta": "«It ___ hot today.»",
-     "opcoes": [
-      "am",
-      "be",
-      "are",
-      "is"
-     ],
-     "certa": 3,
-     "explicacao": "He, she, it: is.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«My name ___ Ayrton.»",
-     "opcoes": [
-      "am",
-      "is",
-      "are",
-      "be"
-     ],
-     "certa": 1,
-     "explicacao": "O nome é uma coisa: it is.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«You're» é o mesmo que...",
-     "opcoes": [
-      "you am",
-      "your",
-      "you are",
-      "you is"
-     ],
-     "certa": 2,
-     "explicacao": "O apóstrofo está no lugar do «a».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Ela está cansada.» Como se diz?",
-     "opcoes": [
-      "She am tired.",
-      "He is tired.",
-      "She are tired.",
-      "She is tired."
-     ],
-     "certa": 3,
-     "explicacao": "«She» é ela. «He» é ele.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Eles são alunos.» Como se diz?",
-     "opcoes": [
-      "They are students.",
-      "He is a student.",
-      "We are students.",
-      "They is students."
-     ],
-     "certa": 0,
-     "explicacao": "«They» é eles ou elas.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«I ___ hungry.» Qual destas serve para a frase negativa?",
-     "opcoes": [
-      "not am",
-      "am not",
-      "are not",
-      "is not"
-     ],
-     "certa": 1,
-     "explicacao": "O «not» vem depois do verbo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«___ you tired?»",
-     "opcoes": [
-      "Am",
-      "Is",
-      "Are",
-      "Be"
-     ],
-     "certa": 2,
-     "explicacao": "Na pergunta, o verbo passa para a frente.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Nelson and Célia ___ friends.»",
-     "opcoes": [
-      "are",
-      "am",
-      "be",
-      "is"
-     ],
-     "certa": 0,
-     "explicacao": "São dois: they are.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Is he your brother?» Que resposta está certa?",
-     "opcoes": [
-      "Yes, is he.",
-      "Yes, he are.",
-      "Yes, he is.",
-      "Yes, I am."
-     ],
-     "certa": 2,
-     "explicacao": "Repete-se a pessoa e o verbo.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«Isn't» é o mesmo que...",
-     "opcoes": [
-      "are not",
-      "am not",
-      "it not",
-      "is not"
-     ],
-     "certa": 3,
-     "explicacao": "O apóstrofo está no lugar do «o».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«How old ___ you?»",
-     "opcoes": [
-      "is",
-      "do",
-      "are",
-      "have"
-     ],
-     "certa": 2,
-     "explicacao": "Em inglês a idade diz-se com «to be»: I am sixteen.",
-     "revisto": true,
-     "dificuldade": 3
+      "nivel": "Iniciante",
+      "passo": 5,
+      "assunto": "Ontem",
+      "dondo": "ola",
+      "fala": "Quase todos levam ED. Os mais usados mudam por completo: go, went.",
+      "perguntas": [
+        {
+          "pergunta": "«We ___ a film yesterday.»",
+          "opcoes": ["watched", "watches", "watch", "watching"],
+          "certa": 0,
+          "explicacao": "No passado, «watch» leva ED.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«I ___ at home last night.»",
+          "opcoes": ["is", "were", "am", "was"],
+          "certa": 3,
+          "explicacao": "I was, he was, she was.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que quer dizer «yesterday»?",
+          "opcoes": ["ontem", "amanhã", "agora", "hoje"],
+          "certa": 0,
+          "explicacao": "«Today» é hoje e «tomorrow» é amanhã.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Eu estava cansado.» Como se diz?",
+          "opcoes": [
+            "I did tired.",
+            "I were tired.",
+            "I was tired.",
+            "I am tired."
+          ],
+          "certa": 2,
+          "explicacao": "I was, he was, she was.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que quer dizer «last week»?",
+          "opcoes": [
+            "hoje",
+            "na próxima semana",
+            "todas as semanas",
+            "na semana passada"
+          ],
+          "certa": 3,
+          "explicacao": "«Next week» é na próxima semana.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "«Yesterday she ___ to the market.»",
+          "opcoes": ["goes", "goed", "went", "go"],
+          "certa": 2,
+          "explicacao": "O passado de «go» é «went».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«They ___ tired yesterday.»",
+          "opcoes": ["are", "was", "were", "is"],
+          "certa": 2,
+          "explicacao": "We were, you were, they were.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o passado de «eat»?",
+          "opcoes": ["eated", "ate", "eats", "eating"],
+          "certa": 1,
+          "explicacao": "É um dos que mudam por completo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o passado de «have»?",
+          "opcoes": ["had", "having", "has", "haved"],
+          "certa": 0,
+          "explicacao": "É um dos que mudam por completo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o passado de «see»?",
+          "opcoes": ["seeing", "seed", "saw", "sees"],
+          "certa": 2,
+          "explicacao": "É um dos que mudam por completo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«___ you see the game yesterday?»",
+          "opcoes": ["Do", "Did", "Does", "Was"],
+          "certa": 1,
+          "explicacao": "No passado, a pergunta começa por «did».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "«I ___ go to school yesterday.»",
+          "opcoes": ["doesn't", "wasn't", "don't", "didn't"],
+          "certa": 3,
+          "explicacao": "No passado, a negativa é «didn't».",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual é o passado de «study»?",
+          "opcoes": ["studing", "studyed", "studies", "studied"],
+          "certa": 3,
+          "explicacao": "Consoante e Y: sai o Y, entra IED.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual destas perguntas está certa?",
+          "opcoes": [
+            "Does she called you?",
+            "Did she call you?",
+            "Did she calls you?",
+            "Did she called you?"
+          ],
+          "certa": 1,
+          "explicacao": "O passado já está no «did».",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Qual é o passado de «buy»?",
+          "opcoes": ["bought", "buys", "buyed", "brought"],
+          "certa": 0,
+          "explicacao": "«Brought» é o passado de «bring».",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "play → played",
+          "tamanho": "grande",
+          "destaque": "played"
+        },
+        {
+          "texto": "go → went",
+          "tamanho": "grande",
+          "destaque": "go → went"
+        },
+        {
+          "texto": "is → was",
+          "tamanho": "grande",
+          "destaque": "is → was"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "Yesterday: ontem",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Yesterday I {r} football.",
+        "opcoes": ["plays", "playing", "play", "played"],
+        "certa": 3,
+        "explicacao": "No passado, «play» leva ED."
+      }
     }
-   ],
-   "quadro": "quadro_ingles.png",
-   "descricao_do_quadro": "I am, you are, he e she is, we are, they are.",
-   "experimenta": {
-    "texto": "I {r} a student.",
-    "opcoes": [
-     "is",
-     "be",
-     "am",
-     "are"
-    ],
-    "certa": 2,
-    "explicacao": "I am, you are, she is."
-   },
-   "visual": "balao"
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 2,
-   "assunto": "Um ou mais?",
-   "dondo": "boa",
-   "fala": "Quase sempre basta um S. Há uns teimosos que mudam por completo: esses aprendes de cor.",
-   "perguntas": [
-    {
-     "pergunta": "Qual é o plural de «cat»?",
-     "opcoes": [
-      "cats",
-      "cates",
-      "caties",
-      "cat"
-     ],
-     "certa": 0,
-     "explicacao": "Basta um S.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«There are three ___.»",
-     "opcoes": [
-      "book",
-      "bookes",
-      "a book",
-      "books"
-     ],
-     "certa": 3,
-     "explicacao": "São três: plural.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«I have two ___.»",
-     "opcoes": [
-      "a brother",
-      "brothers",
-      "brotheres",
-      "brother"
-     ],
-     "certa": 1,
-     "explicacao": "São dois: plural.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que quer dizer «people»?",
-     "opcoes": [
-      "pessoa",
-      "pessoas",
-      "papel",
-      "praia"
-     ],
-     "certa": 1,
-     "explicacao": "É o plural mais usado de «person».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual é o plural de «box»?",
-     "opcoes": [
-      "box",
-      "boxs",
-      "boxies",
-      "boxes"
-     ],
-     "certa": 3,
-     "explicacao": "Depois de X entra ES.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «city»?",
-     "opcoes": [
-      "cities",
-      "cityes",
-      "citys",
-      "city"
-     ],
-     "certa": 0,
-     "explicacao": "Consoante e Y: sai o Y, entra IES.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «man»?",
-     "opcoes": [
-      "mens",
-      "manes",
-      "men",
-      "mans"
-     ],
-     "certa": 2,
-     "explicacao": "É um dos teimosos.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «child»?",
-     "opcoes": [
-      "childes",
-      "childrens",
-      "childs",
-      "children"
-     ],
-     "certa": 3,
-     "explicacao": "É um dos teimosos.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «bus»?",
-     "opcoes": [
-      "busies",
-      "buss",
-      "bus",
-      "buses"
-     ],
-     "certa": 3,
-     "explicacao": "Depois de S entra ES.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «boy»?",
-     "opcoes": [
-      "boy",
-      "boys",
-      "boies",
-      "boyes"
-     ],
-     "certa": 1,
-     "explicacao": "Vogal e Y: basta um S.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «baby»?",
-     "opcoes": [
-      "babies",
-      "babys",
-      "babyes",
-      "baby"
-     ],
-     "certa": 0,
-     "explicacao": "Consoante e Y: sai o Y, entra IES.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o plural de «woman»?",
-     "opcoes": [
-      "womens",
-      "women",
-      "womanes",
-      "womans"
-     ],
-     "certa": 1,
-     "explicacao": "Como «man», que faz «men».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual é o plural de «foot»?",
-     "opcoes": [
-      "feet",
-      "foots",
-      "feets",
-      "footes"
-     ],
-     "certa": 0,
-     "explicacao": "O OO passa a EE.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual é o plural de «tooth»?",
-     "opcoes": [
-      "toothes",
-      "tooths",
-      "teeth",
-      "teeths"
-     ],
-     "certa": 2,
-     "explicacao": "O OO passa a EE, como em «feet».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual é o plural de «knife»?",
-     "opcoes": [
-      "knive",
-      "knifs",
-      "knives",
-      "knifes"
-     ],
-     "certa": 2,
-     "explicacao": "O F passa a V.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "book → books",
-     "tamanho": "grande",
-     "destaque": "books"
-    },
-    {
-     "texto": "box → boxes",
-     "tamanho": "grande",
-     "destaque": "boxes"
-    },
-    {
-     "texto": "city → cities",
-     "tamanho": "grande",
-     "destaque": "cities"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "man → men",
-     "tamanho": "grande",
-     "destaque": "man → men"
-    },
-    {
-     "texto": "Este é teimoso.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "One book, two {r}",
-    "opcoes": [
-     "bookies",
-     "books",
-     "book",
-     "bookes"
-    ],
-    "certa": 1,
-    "explicacao": "Quase sempre basta um S."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 3,
-   "assunto": "He works",
-   "dondo": "le",
-   "fala": "Com he, she e it o verbo leva um S no fim.",
-   "perguntas": [
-    {
-     "pergunta": "«He ___ in a bank.»",
-     "opcoes": [
-      "works",
-      "working",
-      "work",
-      "workes"
-     ],
-     "certa": 0,
-     "explicacao": "Com «he» o verbo leva S.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«I ___ English.»",
-     "opcoes": [
-      "studying",
-      "studies",
-      "studys",
-      "study"
-     ],
-     "certa": 3,
-     "explicacao": "Com «I» o verbo não muda.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«My mother ___ rice.»",
-     "opcoes": [
-      "cookes",
-      "cook",
-      "cooks",
-      "cooking"
-     ],
-     "certa": 2,
-     "explicacao": "«My mother» é «she».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«They ___ near the school.»",
-     "opcoes": [
-      "live",
-      "living",
-      "livs",
-      "lives"
-     ],
-     "certa": 0,
-     "explicacao": "Com «they» o verbo não muda.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«We ___ football on Sundays.»",
-     "opcoes": [
-      "playing",
-      "plaies",
-      "plays",
-      "play"
-     ],
-     "certa": 3,
-     "explicacao": "Com «we» o verbo não muda.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«You ___ very well.»",
-     "opcoes": [
-      "singing",
-      "singes",
-      "sings",
-      "sing"
-     ],
-     "certa": 3,
-     "explicacao": "Com «you» o verbo não muda.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«She ___ to school by bus.»",
-     "opcoes": [
-      "going",
-      "go",
-      "gos",
-      "goes"
-     ],
-     "certa": 3,
-     "explicacao": "«Go» faz «goes».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«He ___ TV at night.»",
-     "opcoes": [
-      "watch",
-      "watches",
-      "watchs",
-      "watching"
-     ],
-     "certa": 1,
-     "explicacao": "Depois de CH entra ES.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Como fica «have» com «he»?",
-     "opcoes": [
-      "haves",
-      "have",
-      "has",
-      "hases"
-     ],
-     "certa": 2,
-     "explicacao": "He has, she has, it has.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Ele gosta de música.» Como se diz?",
-     "opcoes": [
-      "He likes music.",
-      "He is like music.",
-      "He liking music.",
-      "He like music."
-     ],
-     "certa": 0,
-     "explicacao": "Com «he» o verbo leva S.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«The dog ___ fast.»",
-     "opcoes": [
-      "runes",
-      "runs",
-      "run",
-      "running"
-     ],
-     "certa": 1,
-     "explicacao": "«The dog» é «it».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que quer dizer «every day»?",
-     "opcoes": [
-      "às vezes",
-      "ontem",
-      "um dia",
-      "todos os dias"
-     ],
-     "certa": 3,
-     "explicacao": "«Every» é cada ou todos.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Como fica «study» com «she»?",
-     "opcoes": [
-      "study",
-      "studies",
-      "studyes",
-      "studys"
-     ],
-     "certa": 1,
-     "explicacao": "Consoante e Y: sai o Y, entra IES.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«The sun ___ in the east.»",
-     "opcoes": [
-      "rises",
-      "risies",
-      "rise",
-      "rising"
-     ],
-     "certa": 0,
-     "explicacao": "«The sun» é «it».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Esta forma usa-se para coisas que...",
-     "opcoes": [
-      "acabaram ontem",
-      "vão ser amanhã",
-      "fazemos muitas vezes",
-      "nunca acontecem"
-     ],
-     "certa": 2,
-     "explicacao": "I study every day: estudo todos os dias.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "I work",
-     "tamanho": "grande"
-    },
-    {
-     "texto": "You work",
-     "tamanho": "grande"
-    },
-    {
-     "texto": "He works",
-     "tamanho": "grande",
-     "destaque": "works"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "Com he, she e it entra um S.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "She {r} football.",
-    "opcoes": [
-     "play",
-     "playing",
-     "plays",
-     "plaies"
-    ],
-    "certa": 2,
-    "explicacao": "Com «she» o verbo leva S."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 4,
-   "assunto": "Do ou does?",
-   "dondo": "pensa",
-   "fala": "Quando entra o «does», o verbo perde o S: Does he like, e não likes.",
-   "perguntas": [
-    {
-     "pergunta": "«___ you speak English?»",
-     "opcoes": [
-      "Does",
-      "Do",
-      "Are",
-      "Is"
-     ],
-     "certa": 1,
-     "explicacao": "Com «you» é «do».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«___ he work here?»",
-     "opcoes": [
-      "Is",
-      "Do",
-      "Does",
-      "Are"
-     ],
-     "certa": 2,
-     "explicacao": "Com «he» é «does».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«___ they play chess?»",
-     "opcoes": [
-      "Are",
-      "Is",
-      "Do",
-      "Does"
-     ],
-     "certa": 2,
-     "explicacao": "Com «they» é «do».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«I ___ like coffee.»",
-     "opcoes": [
-      "isn't",
-      "don't",
-      "doesn't",
-      "am not"
-     ],
-     "certa": 1,
-     "explicacao": "Com «I» é «don't».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«We ___ have class today.»",
-     "opcoes": [
-      "don't",
-      "isn't",
-      "aren't",
-      "doesn't"
-     ],
-     "certa": 0,
-     "explicacao": "Com «we» é «don't».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Doesn't» é o mesmo que...",
-     "opcoes": [
-      "did not",
-      "does not",
-      "is not",
-      "do not"
-     ],
-     "certa": 1,
-     "explicacao": "O apóstrofo está no lugar do «o».",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«She ___ eat meat.»",
-     "opcoes": [
-      "isn't",
-      "aren't",
-      "don't",
-      "doesn't"
-     ],
-     "certa": 3,
-     "explicacao": "Com «she» é «doesn't».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Do you live in Beira?» Que resposta está certa?",
-     "opcoes": [
-      "Yes, I does.",
-      "Yes, I do.",
-      "Yes, I am.",
-      "Yes, I live do."
-     ],
-     "certa": 1,
-     "explicacao": "Pergunta com «do», resposta com «do».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Does he play football?» Que resposta está certa?",
-     "opcoes": [
-      "No, he isn't.",
-      "No, he not.",
-      "No, he doesn't.",
-      "No, he don't."
-     ],
-     "certa": 2,
-     "explicacao": "Pergunta com «does», resposta com «doesn't».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Where ___ you live?»",
-     "opcoes": [
-      "do",
-      "is",
-      "does",
-      "are"
-     ],
-     "certa": 0,
-     "explicacao": "Com «you» é «do».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«What ___ she want?»",
-     "opcoes": [
-      "do",
-      "is",
-      "does",
-      "are"
-     ],
-     "certa": 2,
-     "explicacao": "Com «she» é «does».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«Não percebo.» Como se diz?",
-     "opcoes": [
-      "I am not understand.",
-      "I not understand.",
-      "I doesn't understand.",
-      "I don't understand."
-     ],
-     "certa": 3,
-     "explicacao": "Com «I» é «don't».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destas perguntas está certa?",
-     "opcoes": [
-      "Does she like music?",
-      "Do she like music?",
-      "Does she likes music?",
-      "Is she like music?"
-     ],
-     "certa": 0,
-     "explicacao": "O S já está no «does».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual destas frases está certa?",
-     "opcoes": [
-      "He doesn't knows.",
-      "He not know.",
-      "He don't know.",
-      "He doesn't know."
-     ],
-     "certa": 3,
-     "explicacao": "O S já está no «doesn't».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "«___ your parents work in Maputo?»",
-     "opcoes": [
-      "Does",
-      "Do",
-      "Is",
-      "Are"
-     ],
-     "certa": 1,
-     "explicacao": "«Your parents» é «they».",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "Do you like tea?",
-     "tamanho": "grande",
-     "destaque": "Do"
-    },
-    {
-     "texto": "Does he like tea?",
-     "tamanho": "grande",
-     "destaque": "Does"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "I don't know.",
-     "tamanho": "grande",
-     "destaque": "don't"
-    },
-    {
-     "texto": "Com he, she e it: does.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "{r} she live here?",
-    "opcoes": [
-     "Does",
-     "Are",
-     "Is",
-     "Do"
-    ],
-    "certa": 0,
-    "explicacao": "Com «she» é «does»."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 5,
-   "assunto": "Ontem",
-   "dondo": "ola",
-   "fala": "Quase todos levam ED. Os mais usados mudam por completo: go, went.",
-   "perguntas": [
-    {
-     "pergunta": "«We ___ a film yesterday.»",
-     "opcoes": [
-      "watched",
-      "watches",
-      "watch",
-      "watching"
-     ],
-     "certa": 0,
-     "explicacao": "No passado, «watch» leva ED.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«I ___ at home last night.»",
-     "opcoes": [
-      "is",
-      "were",
-      "am",
-      "was"
-     ],
-     "certa": 3,
-     "explicacao": "I was, he was, she was.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que quer dizer «yesterday»?",
-     "opcoes": [
-      "ontem",
-      "amanhã",
-      "agora",
-      "hoje"
-     ],
-     "certa": 0,
-     "explicacao": "«Today» é hoje e «tomorrow» é amanhã.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Eu estava cansado.» Como se diz?",
-     "opcoes": [
-      "I did tired.",
-      "I were tired.",
-      "I was tired.",
-      "I am tired."
-     ],
-     "certa": 2,
-     "explicacao": "I was, he was, she was.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que quer dizer «last week»?",
-     "opcoes": [
-      "hoje",
-      "na próxima semana",
-      "todas as semanas",
-      "na semana passada"
-     ],
-     "certa": 3,
-     "explicacao": "«Next week» é na próxima semana.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "«Yesterday she ___ to the market.»",
-     "opcoes": [
-      "goes",
-      "goed",
-      "went",
-      "go"
-     ],
-     "certa": 2,
-     "explicacao": "O passado de «go» é «went».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«They ___ tired yesterday.»",
-     "opcoes": [
-      "are",
-      "was",
-      "were",
-      "is"
-     ],
-     "certa": 2,
-     "explicacao": "We were, you were, they were.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o passado de «eat»?",
-     "opcoes": [
-      "eated",
-      "ate",
-      "eats",
-      "eating"
-     ],
-     "certa": 1,
-     "explicacao": "É um dos que mudam por completo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o passado de «have»?",
-     "opcoes": [
-      "had",
-      "having",
-      "has",
-      "haved"
-     ],
-     "certa": 0,
-     "explicacao": "É um dos que mudam por completo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o passado de «see»?",
-     "opcoes": [
-      "seeing",
-      "seed",
-      "saw",
-      "sees"
-     ],
-     "certa": 2,
-     "explicacao": "É um dos que mudam por completo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«___ you see the game yesterday?»",
-     "opcoes": [
-      "Do",
-      "Did",
-      "Does",
-      "Was"
-     ],
-     "certa": 1,
-     "explicacao": "No passado, a pergunta começa por «did».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "«I ___ go to school yesterday.»",
-     "opcoes": [
-      "doesn't",
-      "wasn't",
-      "don't",
-      "didn't"
-     ],
-     "certa": 3,
-     "explicacao": "No passado, a negativa é «didn't».",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual é o passado de «study»?",
-     "opcoes": [
-      "studing",
-      "studyed",
-      "studies",
-      "studied"
-     ],
-     "certa": 3,
-     "explicacao": "Consoante e Y: sai o Y, entra IED.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual destas perguntas está certa?",
-     "opcoes": [
-      "Does she called you?",
-      "Did she call you?",
-      "Did she calls you?",
-      "Did she called you?"
-     ],
-     "certa": 1,
-     "explicacao": "O passado já está no «did».",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Qual é o passado de «buy»?",
-     "opcoes": [
-      "bought",
-      "buys",
-      "buyed",
-      "brought"
-     ],
-     "certa": 0,
-     "explicacao": "«Brought» é o passado de «bring».",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "play → played",
-     "tamanho": "grande",
-     "destaque": "played"
-    },
-    {
-     "texto": "go → went",
-     "tamanho": "grande",
-     "destaque": "go → went"
-    },
-    {
-     "texto": "is → was",
-     "tamanho": "grande",
-     "destaque": "is → was"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "Yesterday: ontem",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Yesterday I {r} football.",
-    "opcoes": [
-     "plays",
-     "playing",
-     "play",
-     "played"
-    ],
-    "certa": 3,
-    "explicacao": "No passado, «play» leva ED."
-   }
-  }
- ]
+  ]
 }

@@ -10,6 +10,7 @@ import '../caminho/data/repositorio_passos.dart';
 import 'data/repositorio_aulas.dart';
 import 'domain/aula.dart';
 import 'guarda_passo.dart';
+import 'widgets/esqueleto_aula.dart';
 import 'widgets/quadro_texto.dart';
 
 /// Percebe (design → 3-explicacao): o assunto de um passo explicado no
@@ -72,7 +73,10 @@ class _EstadoPercebe extends ConsumerState<EcraPercebe>
             onPercebi: () => _percebi(value),
           ),
           AsyncValue(hasValue: true) => _porEscrever(),
-          AsyncValue(isLoading: true) => const ACarregar(),
+          AsyncValue(isLoading: true) => EsqueletoAula(
+            passo: PassoDisciplina.percebe,
+            onVoltar: _voltar,
+          ),
           _ => Column(
             children: [
               Padding(
@@ -99,7 +103,8 @@ class _EstadoPercebe extends ConsumerState<EcraPercebe>
   /// Um passo que ainda não está escrito não abre: volta ao caminho.
   Widget _porEscrever() {
     irParaCaminho();
-    return const ACarregar();
+    // Já vai a caminho do Caminho: o fundo, sem nada por cima.
+    return const SizedBox.shrink();
   }
 }
 

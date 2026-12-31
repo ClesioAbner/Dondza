@@ -27,6 +27,7 @@ export 'componentes/chama_dias.dart';
 export 'componentes/dondo_reaccao.dart';
 export 'componentes/ecra_passo.dart';
 export 'componentes/esqueleto.dart';
+export 'componentes/esqueleto_pergunta.dart';
 export 'componentes/estados.dart';
 export 'componentes/folha.dart';
 export 'componentes/folha_confirmar.dart';

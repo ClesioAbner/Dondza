@@ -130,3 +130,44 @@ class _Medalha extends StatelessWidget {
     );
   }
 }
+
+/// A [GrelhaMedalhas] a carregar: o mesmo cartão, com [linhas] linhas de
+/// três medalhas (a imagem e o nome) em cinzento.
+class EsqueletoGrelhaMedalhas extends StatelessWidget {
+  const EsqueletoGrelhaMedalhas({super.key, this.linhas = 2});
+
+  final int linhas;
+
+  @override
+  Widget build(BuildContext context) {
+    return Cartao(
+      sombra: Sombra.suave,
+      padding: const EdgeInsets.fromLTRB(10, 16, 10, 8),
+      child: Column(
+        children: [
+          for (var i = 0; i < linhas; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                children: [
+                  for (var c = 0; c < GrelhaMedalhas._colunas; c++) ...[
+                    if (c > 0) const SizedBox(width: GrelhaMedalhas._espaco),
+                    const Expanded(
+                      child: Column(
+                        children: [
+                          Esqueleto.circulo(_Medalha._imagem),
+                          SizedBox(height: 10),
+                          Esqueleto.linha(largura: 60, altura: 12),
+                          SizedBox(height: 6),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

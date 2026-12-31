@@ -11,7 +11,12 @@
           "id": "mat-ini-l1-q1",
           "tipo": "multipla",
           "enunciado": "Quanto é metade de 50 meticais?",
-          "opcoes": ["25 meticais", "20 meticais", "30 meticais", "15 meticais"],
+          "opcoes": [
+            "25 meticais",
+            "20 meticais",
+            "30 meticais",
+            "15 meticais"
+          ],
           "correta": 0,
           "explicacao": "Metade é dividir por 2: 50 ÷ 2 = 25.",
           "revisto": true
@@ -46,7 +51,12 @@
           "id": "mat-ini-l1-q5",
           "tipo": "multipla",
           "enunciado": "A Neusa gastou 3/5 de 500 meticais na feira. Quanto gastou?",
-          "opcoes": ["200 meticais", "250 meticais", "300 meticais", "350 meticais"],
+          "opcoes": [
+            "200 meticais",
+            "250 meticais",
+            "300 meticais",
+            "350 meticais"
+          ],
           "correta": 2,
           "explicacao": "Um quinto de 500 é 100, e três quintos são 3 × 100 = 300.",
           "revisto": true

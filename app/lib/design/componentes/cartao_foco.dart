@@ -5,6 +5,7 @@ import '../cores_tema.dart';
 import '../medidas.dart';
 import 'botao.dart';
 import 'dondo_reaccao.dart';
+import 'esqueleto.dart';
 import 'imagem.dart';
 
 /// O cartão verde do que se faz a seguir (Jogar: «Batalha rápida»): fundo
@@ -155,6 +156,64 @@ class _Barra extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// O [CartaoFoco] a carregar: um cartão claro do mesmo tamanho, com o
+/// título, a frase, a barra (com [progresso]), o Dondo e o botão em
+/// cinzento.
+class EsqueletoCartaoFoco extends StatelessWidget {
+  const EsqueletoCartaoFoco({
+    super.key,
+    this.altura = 234,
+    this.progresso = false,
+  });
+
+  final double altura;
+  final bool progresso;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: altura,
+      decoration: BoxDecoration(
+        color: context.cores.cartao,
+        borderRadius: BorderRadius.circular(Raio.foco),
+        border: Border.all(color: context.cores.contornoBloco),
+      ),
+      child: Stack(
+        children: [
+          const Positioned(
+            top: 22,
+            right: 30,
+            child: Esqueleto(largura: 120, altura: 104, raio: 52),
+          ),
+          Positioned(
+            left: 22,
+            top: 24,
+            width: CartaoFoco._larguraTexto,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Esqueleto.linha(largura: 150, altura: 28),
+                const SizedBox(height: 10),
+                const Esqueleto.linha(largura: 104),
+                if (progresso) ...[
+                  const SizedBox(height: 16),
+                  const Esqueleto.linha(altura: 6),
+                ],
+              ],
+            ),
+          ),
+          const Positioned(
+            left: CartaoFoco._margem,
+            right: CartaoFoco._margem,
+            bottom: CartaoFoco._margem,
+            child: Esqueleto.botao(),
+          ),
+        ],
       ),
     );
   }

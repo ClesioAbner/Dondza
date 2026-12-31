@@ -1,855 +1,645 @@
 {
- "disciplina": "fisica",
- "passos": [
-  {
-   "nivel": "Iniciante",
-   "passo": 1,
-   "assunto": "O que é uma força?",
-   "dondo": "pensa",
-   "fala": "Empurrar ou puxar: isso é força. Mede-se numa unidade com o nome de Isaac Newton.",
-   "perguntas": [
+  "disciplina": "fisica",
+  "passos": [
     {
-     "pergunta": "O que é uma força?",
-     "opcoes": [
-      "Um empurrão ou um puxão",
-      "Uma temperatura",
-      "Uma cor",
-      "Um comprimento"
-     ],
-     "certa": 0,
-     "explicacao": "Pode mudar o movimento ou a forma de um corpo.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 1,
+      "assunto": "O que é uma força?",
+      "dondo": "pensa",
+      "fala": "Empurrar ou puxar: isso é força. Mede-se numa unidade com o nome de Isaac Newton.",
+      "perguntas": [
+        {
+          "pergunta": "O que é uma força?",
+          "opcoes": [
+            "Um empurrão ou um puxão",
+            "Uma temperatura",
+            "Uma cor",
+            "Um comprimento"
+          ],
+          "certa": 0,
+          "explicacao": "Pode mudar o movimento ou a forma de um corpo.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Em que unidade se mede a força?",
+          "opcoes": ["Joule", "Newton", "Watt", "Pascal"],
+          "certa": 1,
+          "explicacao": "O símbolo é N.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que força puxa os corpos para a Terra?",
+          "opcoes": ["O atrito", "O magnetismo", "A impulsão", "A gravidade"],
+          "certa": 3,
+          "explicacao": "É por isso que tudo cai.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que aparelho mede a força?",
+          "opcoes": ["Termómetro", "Régua", "Dinamómetro", "Cronómetro"],
+          "certa": 2,
+          "explicacao": "Tem uma mola que estica.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Empurras com 10 N e um amigo ajuda com 5 N para o mesmo lado. Qual é a força total?",
+          "opcoes": ["15 N", "2 N", "5 N", "50 N"],
+          "certa": 0,
+          "explicacao": "Para o mesmo lado, somam-se.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Dois amigos puxam uma corda para lados opostos, cada um com 20 N. Qual é a força total?",
+          "opcoes": ["40 N", "20 N", "400 N", "0 N"],
+          "certa": 3,
+          "explicacao": "Para lados opostos, uma anula a outra.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que força trava uma bola que rola na areia?",
+          "opcoes": ["O atrito", "A luz", "A gravidade", "O magnetismo"],
+          "certa": 0,
+          "explicacao": "Aparece quando duas superfícies se tocam.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Se a força total sobre um corpo parado é zero, ele...",
+          "opcoes": [
+            "fica mais pesado",
+            "começa a andar",
+            "continua parado",
+            "sobe"
+          ],
+          "certa": 2,
+          "explicacao": "Sem força total, o movimento não muda.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Uma força de 1 N dá a um corpo de 1 kg uma aceleração de...",
+          "opcoes": ["100 m/s²", "1 m/s²", "0 m/s²", "10 m/s²"],
+          "certa": 1,
+          "explicacao": "É assim que se define o newton.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "F = m × a. Que força dá 3 m/s² a um corpo de 2 kg?",
+          "opcoes": ["1 N", "9 N", "6 N", "5 N"],
+          "certa": 2,
+          "explicacao": "2 × 3 = 6.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro": "quadro_fisica.png",
+      "descricao_do_quadro": "Uma seta a empurrar um bloco e outra a puxá-lo.",
+      "experimenta": {
+        "texto": "A força mede-se em",
+        "opcoes": ["Newton", "Watt", "Pascal", "Joule"],
+        "certa": 0,
+        "explicacao": "1 N acelera 1 kg a 1 m/s²."
+      },
+      "visual": "forca_bloco"
     },
     {
-     "pergunta": "Em que unidade se mede a força?",
-     "opcoes": [
-      "Joule",
-      "Newton",
-      "Watt",
-      "Pascal"
-     ],
-     "certa": 1,
-     "explicacao": "O símbolo é N.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 2,
+      "assunto": "A velocidade",
+      "dondo": "boa",
+      "fala": "Divide o caminho pelo tempo. É só isso.",
+      "perguntas": [
+        {
+          "pergunta": "O que diz a velocidade?",
+          "opcoes": [
+            "Que distância se faz em cada hora ou segundo",
+            "Quanto pesa um corpo",
+            "Que força se faz",
+            "Quanto tempo falta"
+          ],
+          "certa": 0,
+          "explicacao": "É a distância a dividir pelo tempo.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destas é uma unidade de velocidade?",
+          "opcoes": ["newton", "litro", "km/h", "kg"],
+          "certa": 2,
+          "explicacao": "Quilómetros em cada hora.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que aparelho mostra a velocidade de um carro?",
+          "opcoes": [
+            "O barómetro",
+            "O velocímetro",
+            "O termómetro",
+            "O dinamómetro"
+          ],
+          "certa": 1,
+          "explicacao": "Está à frente do condutor.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Um corpo parado tem que velocidade?",
+          "opcoes": ["0 m/s", "1 m/s", "10 m/s", "Não tem unidade"],
+          "certa": 0,
+          "explicacao": "Não faz distância nenhuma.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Um chapa faz 80 km em 2 horas. Qual é a velocidade média?",
+          "opcoes": ["160 km/h", "78 km/h", "40 km/h", "82 km/h"],
+          "certa": 2,
+          "explicacao": "80 ÷ 2 = 40.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "A 50 km/h, que distância fazes em 3 horas?",
+          "opcoes": ["47 km", "150 km", "17 km", "53 km"],
+          "certa": 1,
+          "explicacao": "50 × 3 = 150.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Quantos metros tem 1 km?",
+          "opcoes": ["10 000", "100", "10", "1000"],
+          "certa": 3,
+          "explicacao": "«Quilo» quer dizer mil.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Corres 100 m em 20 s. Qual é a tua velocidade média?",
+          "opcoes": ["120 m/s", "80 m/s", "2000 m/s", "5 m/s"],
+          "certa": 3,
+          "explicacao": "100 ÷ 20 = 5.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "A 60 km/h, quanto tempo demoras a fazer 180 km?",
+          "opcoes": ["3 h", "240 h", "2 h", "120 h"],
+          "certa": 0,
+          "explicacao": "180 ÷ 60 = 3.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Quem é mais rápido: quem faz 100 m em 12 s ou em 15 s?",
+          "opcoes": ["São iguais", "O dos 15 s", "O dos 12 s", "Não se sabe"],
+          "certa": 2,
+          "explicacao": "A mesma distância em menos tempo.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "v = d ÷ t",
+          "tamanho": "grande"
+        },
+        {
+          "texto": "distância a dividir pelo tempo",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "120 ÷ 2 = 60",
+          "tamanho": "grande",
+          "destaque": "60"
+        },
+        {
+          "texto": "120 km em 2 h são 60 km/h.",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "90 km em 3 horas são {r} km/h",
+        "opcoes": ["87", "270", "93", "30"],
+        "certa": 3,
+        "explicacao": "90 ÷ 3 = 30."
+      }
     },
     {
-     "pergunta": "Que força puxa os corpos para a Terra?",
-     "opcoes": [
-      "O atrito",
-      "O magnetismo",
-      "A impulsão",
-      "A gravidade"
-     ],
-     "certa": 3,
-     "explicacao": "É por isso que tudo cai.",
-     "revisto": true,
-     "dificuldade": 1
+      "nivel": "Iniciante",
+      "passo": 3,
+      "assunto": "Massa e peso",
+      "dondo": "pensa",
+      "fala": "Na Lua pesas menos, mas és o mesmo. A tua massa não muda!",
+      "perguntas": [
+        {
+          "pergunta": "Em que unidade se mede a massa?",
+          "opcoes": ["Metro", "Quilograma", "Segundo", "Newton"],
+          "certa": 1,
+          "explicacao": "O símbolo é kg.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Em que unidade se mede o peso?",
+          "opcoes": ["Newton", "Quilograma", "Metro", "Litro"],
+          "certa": 0,
+          "explicacao": "O peso é uma força.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Com que aparelho se mede a massa?",
+          "opcoes": ["Termómetro", "Cronómetro", "Dinamómetro", "Balança"],
+          "certa": 3,
+          "explicacao": "Mede em quilogramas ou gramas.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Quantos gramas tem 1 kg?",
+          "opcoes": ["1000", "100", "500", "10"],
+          "certa": 0,
+          "explicacao": "«Quilo» quer dizer mil.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "O que acontece à tua massa se fores à Lua?",
+          "opcoes": ["Desaparece", "Diminui", "Fica igual", "Aumenta"],
+          "certa": 2,
+          "explicacao": "A quantidade de matéria não muda.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "O que acontece ao teu peso na Lua?",
+          "opcoes": ["Passa a zero", "Diminui", "Aumenta", "Fica igual"],
+          "certa": 1,
+          "explicacao": "A Lua puxa menos do que a Terra.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Usa 10 N por kg. Quanto pesa um corpo de 3 kg na Terra?",
+          "opcoes": ["13 N", "3 N", "30 N", "300 N"],
+          "certa": 2,
+          "explicacao": "3 × 10 = 30.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Para onde aponta sempre o peso?",
+          "opcoes": [
+            "Para cima",
+            "Para norte",
+            "Para o lado",
+            "Para o centro da Terra"
+          ],
+          "certa": 3,
+          "explicacao": "Por isso tudo cai para baixo.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Usa 10 N por kg. Que massa tem um corpo que pesa 80 N?",
+          "opcoes": ["8 kg", "80 kg", "70 kg", "800 kg"],
+          "certa": 0,
+          "explicacao": "80 ÷ 10 = 8.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Um saco de arroz tem 25 kg. Isso é...",
+          "opcoes": ["o volume", "a massa", "o peso", "a força"],
+          "certa": 1,
+          "explicacao": "Está em quilogramas.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "massa em kg",
+          "tamanho": "grande",
+          "destaque": "massa"
+        },
+        {
+          "texto": "a quantidade de matéria",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "peso em N",
+          "tamanho": "grande",
+          "destaque": "peso"
+        },
+        {
+          "texto": "a força com que a Terra te puxa",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "peso = massa × 10",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Um corpo de 5 kg pesa cerca de {r} N",
+        "opcoes": ["500", "5", "15", "50"],
+        "certa": 3,
+        "explicacao": "5 × 10 = 50."
+      }
     },
     {
-     "pergunta": "Que aparelho mede a força?",
-     "opcoes": [
-      "Termómetro",
-      "Régua",
-      "Dinamómetro",
-      "Cronómetro"
-     ],
-     "certa": 2,
-     "explicacao": "Tem uma mola que estica.",
-     "revisto": true,
-     "dificuldade": 2
+      "nivel": "Iniciante",
+      "passo": 4,
+      "assunto": "A energia",
+      "dondo": "festa",
+      "fala": "A energia não se perde. Só muda de forma!",
+      "perguntas": [
+        {
+          "pergunta": "Em que transforma o painel solar a luz do Sol?",
+          "opcoes": ["Em som", "Em energia eléctrica", "Em água", "Em vento"],
+          "certa": 1,
+          "explicacao": "Serve para carregar baterias.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Que energia usa a barragem de Cahora Bassa?",
+          "opcoes": [
+            "A da água em queda",
+            "A do Sol",
+            "A do vento",
+            "A do carvão"
+          ],
+          "certa": 0,
+          "explicacao": "A água faz rodar as turbinas.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Uma ventoinha transforma energia eléctrica em...",
+          "opcoes": ["movimento", "carvão", "luz do Sol", "alimento"],
+          "certa": 0,
+          "explicacao": "E um pouco em som e calor.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Em que unidade se mede a energia?",
+          "opcoes": ["Metro", "Newton", "Litro", "Joule"],
+          "certa": 3,
+          "explicacao": "O símbolo é J.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que energia tem um corpo em movimento?",
+          "opcoes": ["Nuclear", "Sonora", "Cinética", "Química"],
+          "certa": 2,
+          "explicacao": "Quanto mais depressa vai, mais tem.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que energia guardam os alimentos?",
+          "opcoes": ["Química", "Eólica", "Cinética", "Sonora"],
+          "certa": 0,
+          "explicacao": "O teu corpo usa-a para se mexer.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destas fontes é renovável?",
+          "opcoes": ["O gás natural", "O carvão", "O vento", "O petróleo"],
+          "certa": 2,
+          "explicacao": "O vento não se gasta.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Qual destas fontes não é renovável?",
+          "opcoes": ["O vento", "O Sol", "A água dos rios", "O carvão"],
+          "certa": 3,
+          "explicacao": "Demora milhões de anos a formar-se.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Que energia tem uma pedra no cimo de um monte?",
+          "opcoes": ["Eléctrica", "Potencial", "Luminosa", "Sonora"],
+          "certa": 1,
+          "explicacao": "Se cair, transforma-se em movimento.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "O que diz a lei da conservação da energia?",
+          "opcoes": [
+            "A energia nasce do nada",
+            "A energia não se perde, transforma-se",
+            "A energia acaba sempre",
+            "Só o Sol tem energia"
+          ],
+          "certa": 1,
+          "explicacao": "A quantidade total fica igual.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "luz → calor",
+          "tamanho": "grande",
+          "destaque": "calor"
+        },
+        {
+          "texto": "A energia muda de forma.",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "lâmpada: eléctrica em luz",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "ventoinha: eléctrica em movimento",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "painel solar: luz em eléctrica",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Uma lâmpada transforma energia eléctrica em {r}",
+        "opcoes": ["som", "água", "luz", "alimento"],
+        "certa": 2,
+        "explicacao": "E também um pouco em calor."
+      }
     },
     {
-     "pergunta": "Empurras com 10 N e um amigo ajuda com 5 N para o mesmo lado. Qual é a força total?",
-     "opcoes": [
-      "15 N",
-      "2 N",
-      "5 N",
-      "50 N"
-     ],
-     "certa": 0,
-     "explicacao": "Para o mesmo lado, somam-se.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Dois amigos puxam uma corda para lados opostos, cada um com 20 N. Qual é a força total?",
-     "opcoes": [
-      "40 N",
-      "20 N",
-      "400 N",
-      "0 N"
-     ],
-     "certa": 3,
-     "explicacao": "Para lados opostos, uma anula a outra.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que força trava uma bola que rola na areia?",
-     "opcoes": [
-      "O atrito",
-      "A luz",
-      "A gravidade",
-      "O magnetismo"
-     ],
-     "certa": 0,
-     "explicacao": "Aparece quando duas superfícies se tocam.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Se a força total sobre um corpo parado é zero, ele...",
-     "opcoes": [
-      "fica mais pesado",
-      "começa a andar",
-      "continua parado",
-      "sobe"
-     ],
-     "certa": 2,
-     "explicacao": "Sem força total, o movimento não muda.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Uma força de 1 N dá a um corpo de 1 kg uma aceleração de...",
-     "opcoes": [
-      "100 m/s²",
-      "1 m/s²",
-      "0 m/s²",
-      "10 m/s²"
-     ],
-     "certa": 1,
-     "explicacao": "É assim que se define o newton.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "F = m × a. Que força dá 3 m/s² a um corpo de 2 kg?",
-     "opcoes": [
-      "1 N",
-      "9 N",
-      "6 N",
-      "5 N"
-     ],
-     "certa": 2,
-     "explicacao": "2 × 3 = 6.",
-     "revisto": true,
-     "dificuldade": 3
+      "nivel": "Iniciante",
+      "passo": 5,
+      "assunto": "O circuito eléctrico",
+      "dondo": "le",
+      "fala": "A corrente só passa se o caminho estiver fechado. Abriste? Apaga-se.",
+      "perguntas": [
+        {
+          "pergunta": "O que faz a pilha num circuito?",
+          "opcoes": [
+            "Corta a corrente",
+            "Mede o tempo",
+            "Gasta a luz",
+            "Dá energia"
+          ],
+          "certa": 3,
+          "explicacao": "É a fonte.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Para que serve o interruptor?",
+          "opcoes": [
+            "Aquecer o fio",
+            "Dar energia",
+            "Abrir e fechar o circuito",
+            "Medir a corrente"
+          ],
+          "certa": 2,
+          "explicacao": "Aberto, a corrente não passa.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destes materiais conduz bem a electricidade?",
+          "opcoes": ["O cobre", "O vidro", "A borracha", "O plástico"],
+          "certa": 0,
+          "explicacao": "Por isso os fios são de cobre.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Qual destes materiais não conduz a electricidade?",
+          "opcoes": ["O ferro", "A borracha", "O alumínio", "O cobre"],
+          "certa": 1,
+          "explicacao": "É um isolador.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Vês um cabo eléctrico caído no chão. O que fazes?",
+          "opcoes": [
+            "Afasto-me e aviso um adulto",
+            "Deito-lhe água",
+            "Puxo-o com a mão",
+            "Salto por cima"
+          ],
+          "certa": 0,
+          "explicacao": "Pode ter corrente, mesmo sem faíscas.",
+          "revisto": true,
+          "dificuldade": 1
+        },
+        {
+          "pergunta": "Em que unidade se mede a corrente eléctrica?",
+          "opcoes": ["Litro", "Newton", "Volt", "Ampere"],
+          "certa": 3,
+          "explicacao": "O símbolo é A.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Em que unidade se mede a tensão eléctrica?",
+          "opcoes": ["Grama", "Volt", "Ampere", "Metro"],
+          "certa": 1,
+          "explicacao": "O símbolo é V.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Porque são os fios cobertos de plástico?",
+          "opcoes": [
+            "Para gastarem menos",
+            "Para aquecerem",
+            "Para ficarem bonitos",
+            "Porque o plástico não conduz"
+          ],
+          "certa": 3,
+          "explicacao": "Protege-te de um choque.",
+          "revisto": true,
+          "dificuldade": 2
+        },
+        {
+          "pergunta": "Numa ligação em série, uma lâmpada funde-se. O que acontece às outras?",
+          "opcoes": [
+            "Ficam iguais",
+            "Mudam de cor",
+            "Apagam-se",
+            "Brilham mais"
+          ],
+          "certa": 2,
+          "explicacao": "O caminho ficou aberto.",
+          "revisto": true,
+          "dificuldade": 3
+        },
+        {
+          "pergunta": "Numa ligação em paralelo, uma lâmpada funde-se. O que acontece às outras?",
+          "opcoes": [
+            "Continuam acesas",
+            "Mudam de cor",
+            "Fundem-se também",
+            "Apagam-se todas"
+          ],
+          "certa": 0,
+          "explicacao": "Cada uma tem o seu caminho.",
+          "revisto": true,
+          "dificuldade": 3
+        }
+      ],
+      "quadro_linhas": [
+        {
+          "texto": "pilha → lâmpada",
+          "tamanho": "grande",
+          "destaque": "lâmpada"
+        },
+        {
+          "texto": "e de volta à pilha",
+          "tamanho": "pequeno"
+        },
+        {
+          "separador": true
+        },
+        {
+          "texto": "circuito fechado: acende",
+          "tamanho": "pequeno"
+        },
+        {
+          "texto": "circuito aberto: não acende",
+          "tamanho": "pequeno"
+        }
+      ],
+      "experimenta": {
+        "texto": "Para a lâmpada acender, o circuito tem de estar {r}",
+        "opcoes": ["aberto", "partido", "fechado", "molhado"],
+        "certa": 2,
+        "explicacao": "A corrente precisa de um caminho completo."
+      }
     }
-   ],
-   "quadro": "quadro_fisica.png",
-   "descricao_do_quadro": "Uma seta a empurrar um bloco e outra a puxá-lo.",
-   "experimenta": {
-    "texto": "A força mede-se em",
-    "opcoes": [
-     "Newton",
-     "Watt",
-     "Pascal",
-     "Joule"
-    ],
-    "certa": 0,
-    "explicacao": "1 N acelera 1 kg a 1 m/s²."
-   },
-   "visual": "forca_bloco"
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 2,
-   "assunto": "A velocidade",
-   "dondo": "boa",
-   "fala": "Divide o caminho pelo tempo. É só isso.",
-   "perguntas": [
-    {
-     "pergunta": "O que diz a velocidade?",
-     "opcoes": [
-      "Que distância se faz em cada hora ou segundo",
-      "Quanto pesa um corpo",
-      "Que força se faz",
-      "Quanto tempo falta"
-     ],
-     "certa": 0,
-     "explicacao": "É a distância a dividir pelo tempo.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destas é uma unidade de velocidade?",
-     "opcoes": [
-      "newton",
-      "litro",
-      "km/h",
-      "kg"
-     ],
-     "certa": 2,
-     "explicacao": "Quilómetros em cada hora.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que aparelho mostra a velocidade de um carro?",
-     "opcoes": [
-      "O barómetro",
-      "O velocímetro",
-      "O termómetro",
-      "O dinamómetro"
-     ],
-     "certa": 1,
-     "explicacao": "Está à frente do condutor.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Um corpo parado tem que velocidade?",
-     "opcoes": [
-      "0 m/s",
-      "1 m/s",
-      "10 m/s",
-      "Não tem unidade"
-     ],
-     "certa": 0,
-     "explicacao": "Não faz distância nenhuma.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Um chapa faz 80 km em 2 horas. Qual é a velocidade média?",
-     "opcoes": [
-      "160 km/h",
-      "78 km/h",
-      "40 km/h",
-      "82 km/h"
-     ],
-     "certa": 2,
-     "explicacao": "80 ÷ 2 = 40.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "A 50 km/h, que distância fazes em 3 horas?",
-     "opcoes": [
-      "47 km",
-      "150 km",
-      "17 km",
-      "53 km"
-     ],
-     "certa": 1,
-     "explicacao": "50 × 3 = 150.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Quantos metros tem 1 km?",
-     "opcoes": [
-      "10 000",
-      "100",
-      "10",
-      "1000"
-     ],
-     "certa": 3,
-     "explicacao": "«Quilo» quer dizer mil.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Corres 100 m em 20 s. Qual é a tua velocidade média?",
-     "opcoes": [
-      "120 m/s",
-      "80 m/s",
-      "2000 m/s",
-      "5 m/s"
-     ],
-     "certa": 3,
-     "explicacao": "100 ÷ 20 = 5.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "A 60 km/h, quanto tempo demoras a fazer 180 km?",
-     "opcoes": [
-      "3 h",
-      "240 h",
-      "2 h",
-      "120 h"
-     ],
-     "certa": 0,
-     "explicacao": "180 ÷ 60 = 3.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Quem é mais rápido: quem faz 100 m em 12 s ou em 15 s?",
-     "opcoes": [
-      "São iguais",
-      "O dos 15 s",
-      "O dos 12 s",
-      "Não se sabe"
-     ],
-     "certa": 2,
-     "explicacao": "A mesma distância em menos tempo.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "v = d ÷ t",
-     "tamanho": "grande"
-    },
-    {
-     "texto": "distância a dividir pelo tempo",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "120 ÷ 2 = 60",
-     "tamanho": "grande",
-     "destaque": "60"
-    },
-    {
-     "texto": "120 km em 2 h são 60 km/h.",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "90 km em 3 horas são {r} km/h",
-    "opcoes": [
-     "87",
-     "270",
-     "93",
-     "30"
-    ],
-    "certa": 3,
-    "explicacao": "90 ÷ 3 = 30."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 3,
-   "assunto": "Massa e peso",
-   "dondo": "pensa",
-   "fala": "Na Lua pesas menos, mas és o mesmo. A tua massa não muda!",
-   "perguntas": [
-    {
-     "pergunta": "Em que unidade se mede a massa?",
-     "opcoes": [
-      "Metro",
-      "Quilograma",
-      "Segundo",
-      "Newton"
-     ],
-     "certa": 1,
-     "explicacao": "O símbolo é kg.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Em que unidade se mede o peso?",
-     "opcoes": [
-      "Newton",
-      "Quilograma",
-      "Metro",
-      "Litro"
-     ],
-     "certa": 0,
-     "explicacao": "O peso é uma força.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Com que aparelho se mede a massa?",
-     "opcoes": [
-      "Termómetro",
-      "Cronómetro",
-      "Dinamómetro",
-      "Balança"
-     ],
-     "certa": 3,
-     "explicacao": "Mede em quilogramas ou gramas.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Quantos gramas tem 1 kg?",
-     "opcoes": [
-      "1000",
-      "100",
-      "500",
-      "10"
-     ],
-     "certa": 0,
-     "explicacao": "«Quilo» quer dizer mil.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "O que acontece à tua massa se fores à Lua?",
-     "opcoes": [
-      "Desaparece",
-      "Diminui",
-      "Fica igual",
-      "Aumenta"
-     ],
-     "certa": 2,
-     "explicacao": "A quantidade de matéria não muda.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "O que acontece ao teu peso na Lua?",
-     "opcoes": [
-      "Passa a zero",
-      "Diminui",
-      "Aumenta",
-      "Fica igual"
-     ],
-     "certa": 1,
-     "explicacao": "A Lua puxa menos do que a Terra.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Usa 10 N por kg. Quanto pesa um corpo de 3 kg na Terra?",
-     "opcoes": [
-      "13 N",
-      "3 N",
-      "30 N",
-      "300 N"
-     ],
-     "certa": 2,
-     "explicacao": "3 × 10 = 30.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Para onde aponta sempre o peso?",
-     "opcoes": [
-      "Para cima",
-      "Para norte",
-      "Para o lado",
-      "Para o centro da Terra"
-     ],
-     "certa": 3,
-     "explicacao": "Por isso tudo cai para baixo.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Usa 10 N por kg. Que massa tem um corpo que pesa 80 N?",
-     "opcoes": [
-      "8 kg",
-      "80 kg",
-      "70 kg",
-      "800 kg"
-     ],
-     "certa": 0,
-     "explicacao": "80 ÷ 10 = 8.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Um saco de arroz tem 25 kg. Isso é...",
-     "opcoes": [
-      "o volume",
-      "a massa",
-      "o peso",
-      "a força"
-     ],
-     "certa": 1,
-     "explicacao": "Está em quilogramas.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "massa em kg",
-     "tamanho": "grande",
-     "destaque": "massa"
-    },
-    {
-     "texto": "a quantidade de matéria",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "peso em N",
-     "tamanho": "grande",
-     "destaque": "peso"
-    },
-    {
-     "texto": "a força com que a Terra te puxa",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "peso = massa × 10",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Um corpo de 5 kg pesa cerca de {r} N",
-    "opcoes": [
-     "500",
-     "5",
-     "15",
-     "50"
-    ],
-    "certa": 3,
-    "explicacao": "5 × 10 = 50."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 4,
-   "assunto": "A energia",
-   "dondo": "festa",
-   "fala": "A energia não se perde. Só muda de forma!",
-   "perguntas": [
-    {
-     "pergunta": "Em que transforma o painel solar a luz do Sol?",
-     "opcoes": [
-      "Em som",
-      "Em energia eléctrica",
-      "Em água",
-      "Em vento"
-     ],
-     "certa": 1,
-     "explicacao": "Serve para carregar baterias.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Que energia usa a barragem de Cahora Bassa?",
-     "opcoes": [
-      "A da água em queda",
-      "A do Sol",
-      "A do vento",
-      "A do carvão"
-     ],
-     "certa": 0,
-     "explicacao": "A água faz rodar as turbinas.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Uma ventoinha transforma energia eléctrica em...",
-     "opcoes": [
-      "movimento",
-      "carvão",
-      "luz do Sol",
-      "alimento"
-     ],
-     "certa": 0,
-     "explicacao": "E um pouco em som e calor.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Em que unidade se mede a energia?",
-     "opcoes": [
-      "Metro",
-      "Newton",
-      "Litro",
-      "Joule"
-     ],
-     "certa": 3,
-     "explicacao": "O símbolo é J.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que energia tem um corpo em movimento?",
-     "opcoes": [
-      "Nuclear",
-      "Sonora",
-      "Cinética",
-      "Química"
-     ],
-     "certa": 2,
-     "explicacao": "Quanto mais depressa vai, mais tem.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que energia guardam os alimentos?",
-     "opcoes": [
-      "Química",
-      "Eólica",
-      "Cinética",
-      "Sonora"
-     ],
-     "certa": 0,
-     "explicacao": "O teu corpo usa-a para se mexer.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destas fontes é renovável?",
-     "opcoes": [
-      "O gás natural",
-      "O carvão",
-      "O vento",
-      "O petróleo"
-     ],
-     "certa": 2,
-     "explicacao": "O vento não se gasta.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Qual destas fontes não é renovável?",
-     "opcoes": [
-      "O vento",
-      "O Sol",
-      "A água dos rios",
-      "O carvão"
-     ],
-     "certa": 3,
-     "explicacao": "Demora milhões de anos a formar-se.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Que energia tem uma pedra no cimo de um monte?",
-     "opcoes": [
-      "Eléctrica",
-      "Potencial",
-      "Luminosa",
-      "Sonora"
-     ],
-     "certa": 1,
-     "explicacao": "Se cair, transforma-se em movimento.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "O que diz a lei da conservação da energia?",
-     "opcoes": [
-      "A energia nasce do nada",
-      "A energia não se perde, transforma-se",
-      "A energia acaba sempre",
-      "Só o Sol tem energia"
-     ],
-     "certa": 1,
-     "explicacao": "A quantidade total fica igual.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "luz → calor",
-     "tamanho": "grande",
-     "destaque": "calor"
-    },
-    {
-     "texto": "A energia muda de forma.",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "lâmpada: eléctrica em luz",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "ventoinha: eléctrica em movimento",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "painel solar: luz em eléctrica",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Uma lâmpada transforma energia eléctrica em {r}",
-    "opcoes": [
-     "som",
-     "água",
-     "luz",
-     "alimento"
-    ],
-    "certa": 2,
-    "explicacao": "E também um pouco em calor."
-   }
-  },
-  {
-   "nivel": "Iniciante",
-   "passo": 5,
-   "assunto": "O circuito eléctrico",
-   "dondo": "le",
-   "fala": "A corrente só passa se o caminho estiver fechado. Abriste? Apaga-se.",
-   "perguntas": [
-    {
-     "pergunta": "O que faz a pilha num circuito?",
-     "opcoes": [
-      "Corta a corrente",
-      "Mede o tempo",
-      "Gasta a luz",
-      "Dá energia"
-     ],
-     "certa": 3,
-     "explicacao": "É a fonte.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Para que serve o interruptor?",
-     "opcoes": [
-      "Aquecer o fio",
-      "Dar energia",
-      "Abrir e fechar o circuito",
-      "Medir a corrente"
-     ],
-     "certa": 2,
-     "explicacao": "Aberto, a corrente não passa.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destes materiais conduz bem a electricidade?",
-     "opcoes": [
-      "O cobre",
-      "O vidro",
-      "A borracha",
-      "O plástico"
-     ],
-     "certa": 0,
-     "explicacao": "Por isso os fios são de cobre.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Qual destes materiais não conduz a electricidade?",
-     "opcoes": [
-      "O ferro",
-      "A borracha",
-      "O alumínio",
-      "O cobre"
-     ],
-     "certa": 1,
-     "explicacao": "É um isolador.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Vês um cabo eléctrico caído no chão. O que fazes?",
-     "opcoes": [
-      "Afasto-me e aviso um adulto",
-      "Deito-lhe água",
-      "Puxo-o com a mão",
-      "Salto por cima"
-     ],
-     "certa": 0,
-     "explicacao": "Pode ter corrente, mesmo sem faíscas.",
-     "revisto": true,
-     "dificuldade": 1
-    },
-    {
-     "pergunta": "Em que unidade se mede a corrente eléctrica?",
-     "opcoes": [
-      "Litro",
-      "Newton",
-      "Volt",
-      "Ampere"
-     ],
-     "certa": 3,
-     "explicacao": "O símbolo é A.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Em que unidade se mede a tensão eléctrica?",
-     "opcoes": [
-      "Grama",
-      "Volt",
-      "Ampere",
-      "Metro"
-     ],
-     "certa": 1,
-     "explicacao": "O símbolo é V.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Porque são os fios cobertos de plástico?",
-     "opcoes": [
-      "Para gastarem menos",
-      "Para aquecerem",
-      "Para ficarem bonitos",
-      "Porque o plástico não conduz"
-     ],
-     "certa": 3,
-     "explicacao": "Protege-te de um choque.",
-     "revisto": true,
-     "dificuldade": 2
-    },
-    {
-     "pergunta": "Numa ligação em série, uma lâmpada funde-se. O que acontece às outras?",
-     "opcoes": [
-      "Ficam iguais",
-      "Mudam de cor",
-      "Apagam-se",
-      "Brilham mais"
-     ],
-     "certa": 2,
-     "explicacao": "O caminho ficou aberto.",
-     "revisto": true,
-     "dificuldade": 3
-    },
-    {
-     "pergunta": "Numa ligação em paralelo, uma lâmpada funde-se. O que acontece às outras?",
-     "opcoes": [
-      "Continuam acesas",
-      "Mudam de cor",
-      "Fundem-se também",
-      "Apagam-se todas"
-     ],
-     "certa": 0,
-     "explicacao": "Cada uma tem o seu caminho.",
-     "revisto": true,
-     "dificuldade": 3
-    }
-   ],
-   "quadro_linhas": [
-    {
-     "texto": "pilha → lâmpada",
-     "tamanho": "grande",
-     "destaque": "lâmpada"
-    },
-    {
-     "texto": "e de volta à pilha",
-     "tamanho": "pequeno"
-    },
-    {
-     "separador": true
-    },
-    {
-     "texto": "circuito fechado: acende",
-     "tamanho": "pequeno"
-    },
-    {
-     "texto": "circuito aberto: não acende",
-     "tamanho": "pequeno"
-    }
-   ],
-   "experimenta": {
-    "texto": "Para a lâmpada acender, o circuito tem de estar {r}",
-    "opcoes": [
-     "aberto",
-     "partido",
-     "fechado",
-     "molhado"
-    ],
-    "certa": 2,
-    "explicacao": "A corrente precisa de um caminho completo."
-   }
-  }
- ]
+  ]
 }

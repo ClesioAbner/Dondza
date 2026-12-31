@@ -49,7 +49,12 @@ class EcraQuiz extends ConsumerWidget {
       ),
       _ => Scaffold(
         backgroundColor: context.cores.cartao,
-        body: const SafeArea(child: ACarregar()),
+        body: SafeArea(
+          child: EsqueletoPergunta(
+            onSair: sair,
+            respostas: FormaRespostas.cartoes,
+          ),
+        ),
       ),
     };
   }

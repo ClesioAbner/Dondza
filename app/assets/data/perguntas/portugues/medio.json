@@ -11,7 +11,12 @@
           "id": "por-med-l1-q1",
           "tipo": "multipla",
           "enunciado": "Em «Amanhã viajarei para a Beira», em que tempo está o verbo?",
-          "opcoes": ["futuro", "presente", "pretérito perfeito", "pretérito imperfeito"],
+          "opcoes": [
+            "futuro",
+            "presente",
+            "pretérito perfeito",
+            "pretérito imperfeito"
+          ],
           "correta": 0,
           "explicacao": "«Viajarei» é o futuro do indicativo de «viajar»: a ação ainda vai acontecer.",
           "revisto": true

@@ -160,3 +160,46 @@ class LinhaSobem extends StatelessWidget {
     );
   }
 }
+
+/// Uma [LinhaLiga] a carregar: o lugar, a foto (com [foto]), o nome e o XP
+/// em cinzento, com a mesma altura.
+class EsqueletoLinhaLiga extends StatelessWidget {
+  const EsqueletoLinhaLiga({super.key, required this.indice, this.foto = true});
+
+  /// Para variar a largura do nome de linha para linha.
+  final int indice;
+  final bool foto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minHeight: LinhaLiga._altura),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Row(
+        children: [
+          const SizedBox(
+            width: 26,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Esqueleto.linha(largura: 10, altura: 14),
+            ),
+          ),
+          if (foto) ...[
+            const Esqueleto.circulo(LinhaLiga._foto),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Esqueleto.linha(
+                largura: Esqueleto.larguraDe(indice) * 0.6,
+                altura: 14,
+              ),
+            ),
+          ),
+          const Esqueleto.linha(largura: 64, altura: 14),
+        ],
+      ),
+    );
+  }
+}

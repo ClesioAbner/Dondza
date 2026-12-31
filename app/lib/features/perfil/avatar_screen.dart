@@ -111,7 +111,7 @@ class _EstadoAvatar extends ConsumerState<EcraAvatar> {
                 AsyncError() => ErroCarregar(
                   onTentar: () => ref.invalidate(catalogoAvataresProvider),
                 ),
-                _ => const ACarregar(),
+                _ => const _Esqueleto(),
               },
             ),
           ],
@@ -357,4 +357,104 @@ class _LinhaCores extends StatelessWidget {
       },
     );
   }
+}
+
+/// Os avatares a carregar: o avatar grande, os 12 desenhos, a pele, o fundo
+/// e os botões, nos mesmos sítios, em cinzento.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto();
+
+  /// Os do catálogo: 12 desenhos, 5 tons de pele e 6 fundos.
+  static const _desenhos = 12;
+  static const _peles = 5;
+  static const _fundos = 6;
+
+  @override
+  Widget build(BuildContext context) {
+    return ZonaEsqueleto(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(
+                Margem.ecra,
+                8,
+                Margem.ecra,
+                8,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Center(child: Esqueleto.circulo(128)),
+                  const SizedBox(height: 22),
+                  LayoutBuilder(
+                    builder: (context, limites) {
+                      const entre = _Grelha._entre;
+                      const porLinha = _Grelha._porLinha;
+                      final lado =
+                          (limites.maxWidth - entre * (porLinha - 1)) /
+                          porLinha;
+                      return Wrap(
+                        spacing: entre,
+                        runSpacing: entre,
+                        children: [
+                          for (var i = 0; i < _desenhos; i++)
+                            Esqueleto.circulo(lado),
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 22),
+                  _linha(context, 'Pele', _peles),
+                  const SizedBox(height: 8),
+                  _linha(context, 'Fundo', _fundos),
+                ],
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Esqueleto.botao(),
+                SizedBox(height: 4),
+                SizedBox(
+                  height: Altura.toque,
+                  child: Center(child: Esqueleto.linha(largura: 150)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// O nome (que não depende dos dados) e as cores em cinzento.
+  Widget _linha(BuildContext context, String rotulo, int cores) => Row(
+    children: [
+      Text(rotulo, style: context.letra.tituloCartao.copyWith(fontSize: 18)),
+      const SizedBox(width: 12),
+      // Num ecrã estreito, as cores encolhem em vez de transbordar.
+      Expanded(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerRight,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < cores; i++)
+                const SizedBox.square(
+                  dimension: Altura.toque,
+                  child: Center(child: Esqueleto.circulo(_LinhaCores._circulo)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
 }

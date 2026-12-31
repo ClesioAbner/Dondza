@@ -71,7 +71,7 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
               ),
             ],
           ),
-          _ => const ACarregar(),
+          _ => _esqueleto(context),
         },
       ),
     );
@@ -108,6 +108,75 @@ class _EstadoLista extends ConsumerState<EcraListaLugares> {
       ],
     ),
   );
+
+  /// A carregar: o topo fica; as zonas, o anel, os lugares e o botão vão
+  /// em cinzento.
+  Widget _esqueleto(BuildContext context) {
+    const espaco = 12.0;
+    const altura = 112.0;
+    const lugar = Esqueleto(altura: altura, raio: Raio.cartaoFoto);
+    const par = Row(
+      children: [
+        Expanded(child: lugar),
+        SizedBox(width: espaco),
+        Expanded(child: lugar),
+      ],
+    );
+    return ZonaEsqueleto(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _topo(context),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(Margem.ecra, 4, Margem.ecra, 0),
+            child: EsqueletoSegmentos(4),
+          ),
+          const Expanded(
+            child: SingleChildScrollView(
+              physics: NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(
+                Margem.ecra,
+                18,
+                Margem.ecra,
+                _folgaFundo,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Esqueleto.circulo(64),
+                      SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Esqueleto.linha(largura: 200, altura: 18),
+                            SizedBox(height: 10),
+                            Esqueleto.linha(largura: 150, altura: 12),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 14),
+                  lugar,
+                  SizedBox(height: espaco),
+                  par,
+                  SizedBox(height: espaco),
+                  par,
+                ],
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 16),
+            child: Esqueleto.botao(),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _conteudo(VoltaAoMundo volta) {
     final zonas = volta.zonasEm(mocambique: _mocambique);

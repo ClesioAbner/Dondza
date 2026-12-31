@@ -46,7 +46,12 @@
           "id": "ing-med-l1-q5",
           "tipo": "multipla",
           "enunciado": "Which question is correct?",
-          "opcoes": ["Did you saw the match?", "Do you saw the match?", "Did you seen the match?", "Did you see the match?"],
+          "opcoes": [
+            "Did you saw the match?",
+            "Do you saw the match?",
+            "Did you seen the match?",
+            "Did you see the match?"
+          ],
           "correta": 3,
           "explicacao": "Depois de «did», o verbo fica na forma base: Did you see…?",
           "revisto": true

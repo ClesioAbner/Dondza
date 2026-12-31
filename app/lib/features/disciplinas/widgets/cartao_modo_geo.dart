@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../../design/design.dart';
 
 /// Cartão de um jogo de Geografia (D_geo): a arte em cima, o nome e o
-/// detalhe em baixo.
+/// detalhe em baixo. Sem [detalhe] (ainda a carregar), uma linha cinzenta.
 class CartaoModoGeo extends StatelessWidget {
   const CartaoModoGeo({
     super.key,
@@ -16,7 +16,7 @@ class CartaoModoGeo extends StatelessWidget {
   });
 
   final String titulo;
-  final String detalhe;
+  final String? detalhe;
   final Widget arte;
   final VoidCallback onTap;
 
@@ -27,7 +27,7 @@ class CartaoModoGeo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tocavel(
       onTap: onTap,
-      rotulo: '$titulo. $detalhe',
+      rotulo: [titulo, ?detalhe].join('. '),
       // Altura mínima: com a letra grande, o texto cresce sem transbordar.
       child: Container(
         constraints: const BoxConstraints(minHeight: _altura),
@@ -54,7 +54,13 @@ class CartaoModoGeo extends StatelessWidget {
                   titulo,
                   style: context.letra.seccao.copyWith(fontSize: 14),
                 ),
-                Text(detalhe, style: context.letra.legenda),
+                if (detalhe case final detalhe?)
+                  Text(detalhe, style: context.letra.legenda)
+                else
+                  const Padding(
+                    padding: EdgeInsets.only(top: 5),
+                    child: Esqueleto.linha(largura: 64, altura: 11),
+                  ),
               ],
             ),
           ],

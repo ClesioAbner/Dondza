@@ -38,58 +38,57 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
     final marcas = ref.watch(linguasHistoriaProvider);
     final pronto = (mapa.value, volta.value, marcas.value);
     final erro = mapa.hasError || volta.hasError || marcas.hasError;
+    final aCarregar =
+        pronto.$1 == null || pronto.$2 == null || pronto.$3 == null;
+    final aCarregarSemErro = aCarregar && !erro;
+
+    final ecra = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Topo(
+          contagem: _vista == _Vista.lugares ? _contagem(volta.value) : null,
+          aCarregar: aCarregarSemErro && _vista == _Vista.lugares,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Margem.ecra, 4, Margem.ecra, 8),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Raio.botao),
+              boxShadow: Sombra.suave,
+            ),
+            child: Segmentos(
+              opcoes: const [
+                Segmento('Lugares'),
+                Segmento('Línguas'),
+                Segmento('História'),
+              ],
+              escolhida: _vista.index,
+              tamanhoLetra: 16,
+              onEscolher: (i) => setState(() => _vista = _Vista.values[i]),
+            ),
+          ),
+        ),
+        Expanded(
+          child: switch (pronto) {
+            (final m?, final v?, final lh?) => _corpo(m, v, lh),
+            _ when erro => ErroCarregar(
+              onTentar: () {
+                ref
+                  ..invalidate(mapaMocambiqueProvider)
+                  ..invalidate(voltaProvider)
+                  ..invalidate(linguasHistoriaProvider);
+              },
+            ),
+            _ => const _Esqueleto(),
+          },
+        ),
+      ],
+    );
 
     return Scaffold(
       backgroundColor: context.cores.mar.last,
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _Topo(
-              contagem: _vista == _Vista.lugares
-                  ? _contagem(volta.value)
-                  : null,
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                Margem.ecra,
-                4,
-                Margem.ecra,
-                8,
-              ),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Raio.botao),
-                  boxShadow: Sombra.suave,
-                ),
-                child: Segmentos(
-                  opcoes: const [
-                    Segmento('Lugares'),
-                    Segmento('Línguas'),
-                    Segmento('História'),
-                  ],
-                  escolhida: _vista.index,
-                  tamanhoLetra: 16,
-                  onEscolher: (i) => setState(() => _vista = _Vista.values[i]),
-                ),
-              ),
-            ),
-            Expanded(
-              child: switch (pronto) {
-                (final m?, final v?, final lh?) => _corpo(m, v, lh),
-                _ when erro => ErroCarregar(
-                  onTentar: () {
-                    ref
-                      ..invalidate(mapaMocambiqueProvider)
-                      ..invalidate(voltaProvider)
-                      ..invalidate(linguasHistoriaProvider);
-                  },
-                ),
-                _ => const ACarregar(),
-              },
-            ),
-          ],
-        ),
+        child: aCarregarSemErro ? ZonaEsqueleto(child: ecra) : ecra,
       ),
     );
   }
@@ -236,12 +235,48 @@ class _EstadoMapa extends ConsumerState<EcraMapa> {
   static const _prefixos = ['Ilha do ', 'Praia do ', 'Parque da ', 'Chá do '];
 }
 
+/// O mapa a carregar: o país e o cartão «A seguir» em cinzento. O país vai
+/// no tom de realce, para se ver no mar. A [ZonaEsqueleto] é a do ecrã.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto();
+
+  /// Moçambique é alto e estreito.
+  static const _proporcaoMapa = 0.6;
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Center(
+              child: AspectRatio(
+                aspectRatio: _proporcaoMapa,
+                child: Esqueleto(
+                  altura: double.infinity,
+                  raio: Raio.cartaoGrande,
+                  realce: true,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 16),
+          EsqueletoCartaoLinha(inicio: 56, alturaMinima: 76),
+        ],
+      ),
+    );
+  }
+}
+
 /// A seta, «Moçambique» e, à direita, quantos lugares estão feitos (nos
-/// lugares) ou a bandeira.
+/// lugares; em cinzento enquanto carregam) ou a bandeira.
 class _Topo extends StatelessWidget {
-  const _Topo({required this.contagem});
+  const _Topo({required this.contagem, required this.aCarregar});
 
   final String? contagem;
+  final bool aCarregar;
 
   @override
   Widget build(BuildContext context) {
@@ -271,7 +306,10 @@ class _Topo extends StatelessWidget {
               ),
             ),
           ),
-          if (contagem case final contagem?)
+          if (aCarregar)
+            // No mar, a linha vai no tom de realce para se ver.
+            const Esqueleto(largura: 112, altura: 16, raio: 8, realce: true)
+          else if (contagem case final contagem?)
             Text(
               contagem,
               style: context.letra.tituloCartao.copyWith(

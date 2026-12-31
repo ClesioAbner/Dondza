@@ -28,7 +28,12 @@
           "id": "geo-med-l1-q3",
           "tipo": "multipla",
           "enunciado": "Qual é o ponto mais alto de Moçambique?",
-          "opcoes": ["Monte Namuli", "Monte Binga", "Serra da Gorongosa", "Monte Mabu"],
+          "opcoes": [
+            "Monte Namuli",
+            "Monte Binga",
+            "Serra da Gorongosa",
+            "Monte Mabu"
+          ],
           "correta": 1,
           "explicacao": "O Monte Binga, em Manica, junto à fronteira com o Zimbabwe, é o ponto mais alto do país.",
           "revisto": true

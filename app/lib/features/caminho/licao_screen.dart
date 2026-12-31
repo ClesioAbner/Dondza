@@ -144,7 +144,8 @@ class _EstadoLicao extends ConsumerState<EcraLicao> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_aberto) return const Scaffold(body: ACarregar());
+    // Fechado: já vai a caminho do Caminho (initState).
+    if (!_aberto) return Scaffold(backgroundColor: context.cores.fundo);
     final ronda = ref.watch(controladorRondaProvider(_fonte));
     final nome =
         ref.watch(disciplinaProvider(widget.disciplina)).value?.nome ?? '';
@@ -170,7 +171,7 @@ class _EstadoLicao extends ConsumerState<EcraLicao> {
             AsyncError() => ErroCarregar(
               onTentar: () => ref.invalidate(controladorRondaProvider(_fonte)),
             ),
-            _ => const ACarregar(),
+            _ => EsqueletoPergunta(onSair: _pedirParar),
           },
         ),
       ),

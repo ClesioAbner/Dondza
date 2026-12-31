@@ -56,17 +56,22 @@ class EcraProgresso extends ConsumerWidget {
           ? _Comecar(mapa: mapa, viagem: viagem)
           : _Progresso(mapa: mapa, viagem: viagem);
     }
-    return const SafeArea(bottom: false, child: ACarregar());
+    return const _Esqueleto();
   }
 }
 
 /// O topo verde-mar com o título e o mapa; a viagem em curso leva ao lado
-/// «Chegaste à Beira», a barra e quanto falta.
+/// «Chegaste à Beira», a barra e quanto falta. Sem [mapa] (a carregar), o
+/// país em cinzento.
 class _TopoMapa extends StatelessWidget {
   const _TopoMapa({required this.mapa, required this.viagem});
 
-  final MapaMocambique mapa;
-  final Viagem viagem;
+  final MapaMocambique? mapa;
+  final Viagem? viagem;
+
+  /// O lugar do mapa enquanto carrega.
+  static const _larguraMapa = 250.0;
+  static const _alturaMapa = 452.0;
 
   /// O mapa a 1:1 começa 18 abaixo da barra de estado; o topo acaba 12
   /// abaixo dele.
@@ -76,7 +81,9 @@ class _TopoMapa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cima = MediaQuery.paddingOf(context).top;
-    final aComecar = viagem.porComecar;
+    final mapa = this.mapa;
+    final viagem = this.viagem;
+    final aComecar = viagem?.porComecar ?? false;
     return Container(
       height: cima + _altura,
       decoration: BoxDecoration(
@@ -95,7 +102,13 @@ class _TopoMapa extends StatelessWidget {
           Positioned(
             left: aComecar ? 34 : Margem.abas,
             top: cima + _cimaMapa,
-            child: MapaViagem(mapa: mapa, viagem: viagem),
+            child: mapa != null && viagem != null
+                ? MapaViagem(mapa: mapa, viagem: viagem)
+                : const Esqueleto(
+                    largura: _larguraMapa,
+                    altura: _alturaMapa,
+                    raio: Raio.cartaoGrande,
+                  ),
           ),
           Positioned(
             left: Margem.abas,
@@ -112,7 +125,7 @@ class _TopoMapa extends StatelessWidget {
               ),
             ),
           ),
-          if (!aComecar)
+          if (viagem != null && !aComecar)
             Positioned(
               right: 14,
               top: cima + 256,
@@ -260,6 +273,45 @@ class _EstadoProgresso extends ConsumerState<_Progresso> {
             child: _BoletimEDondo(),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// O Progresso a carregar: o mar e o título ficam; o mapa, a semana, os
+/// lápis e o boletim vão em cinzento.
+class _Esqueleto extends StatelessWidget {
+  const _Esqueleto();
+
+  @override
+  Widget build(BuildContext context) {
+    return const ZonaEsqueleto(
+      child: SingleChildScrollView(
+        physics: NeverScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _TopoMapa(mapa: null, viagem: null),
+            Padding(
+              padding: EdgeInsets.fromLTRB(Margem.abas, 20, Margem.abas, 0),
+              child: Row(
+                children: [
+                  Esqueleto.linha(largura: 220, altura: 22),
+                  Spacer(),
+                  Esqueleto.linha(largura: 64, altura: 16),
+                ],
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(Margem.abas, 18, Margem.abas, 0),
+              child: Esqueleto(altura: 150, raio: Raio.cartao),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(Margem.abas, 18, Margem.abas, 0),
+              child: Esqueleto(altura: 140, raio: Raio.cartaoFoto),
+            ),
+          ],
+        ),
       ),
     );
   }

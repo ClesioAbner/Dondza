@@ -10,6 +10,7 @@ import '../../design/design.dart';
 import 'documento_legal.dart';
 import 'texto_legal.dart';
 import 'widgets/capa_legal.dart';
+import 'widgets/esqueleto_pagina_legal.dart';
 import 'widgets/pagina_com_capa.dart';
 import 'widgets/partes_legais.dart';
 
@@ -90,7 +91,7 @@ class _EstadoDocumento extends ConsumerState<EcraDocumentoLegal> {
           onTentar: () => ref.invalidate(textoLegalProvider(widget.texto)),
         ),
       ),
-      _ => PaginaSimples(onVoltar: _voltar, child: const ACarregar()),
+      _ => EsqueletoPaginaLegal(onVoltar: _voltar),
     };
   }
 
