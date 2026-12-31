@@ -152,6 +152,8 @@ abstract final class Rotas {
   static const definicoes = '/perfil/definicoes'; // Definicoes
   static const privacidade = '/perfil/definicoes/privacidade'; // Privacidade
   static const creditos = '/perfil/definicoes/privacidade/creditos';
+  static const agradecimentos =
+      '/perfil/definicoes/privacidade/agradecimentos'; // Agradecimentos
   static const bloqueadas = '/perfil/definicoes/privacidade/bloqueadas';
   static const apagarConta = '/perfil/definicoes/apagar'; // ApagarConta
 

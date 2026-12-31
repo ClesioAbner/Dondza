@@ -69,6 +69,8 @@ void main() {
       (Rotas.legal(TextoLegal.regras), 'JogarComOutros'),
       (Rotas.legal(TextoLegal.encarregados), 'Encarregado'),
       (Rotas.legal(TextoLegal.creditos), 'CreditosLicencas'),
+      // 7-agradecimentos.
+      (Rotas.agradecimentos, 'Agradecimentos'),
       // Sem desenho no fluxo: seguem os cartões e os grupos do Perfil.
       (Rotas.medalhas, 'Medalhas'),
       (Rotas.creditos, 'Creditos'),

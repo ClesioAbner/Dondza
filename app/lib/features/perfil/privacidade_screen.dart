@@ -15,7 +15,7 @@ import 'widgets/cartoes_legais.dart';
 
 /// Privacidade e termos (`1-privacidade-e-termos`), aberta nas Definições:
 /// os quatro cartões dos textos, com o Dondo no canto; «Os teus dados» num
-/// cartão com contorno; o cartão dos Créditos; em baixo, a versão
+/// cartão com contorno; os cartões Khanimambo e Créditos; em baixo, a versão
 /// verdadeira da app.
 class EcraPrivacidade extends ConsumerStatefulWidget {
   const EcraPrivacidade({super.key});
@@ -127,10 +127,28 @@ class _EstadoPrivacidade extends ConsumerState<EcraPrivacidade> {
                     ),
                   ).entrar(context, atraso: const Duration(milliseconds: 60)),
                   const SizedBox(height: 12),
-                  CartaoContorno(
-                    titulo: 'Créditos',
-                    subtitulo: 'Fotografias e licenças',
-                    onTap: () => context.push(Rotas.legal(TextoLegal.creditos)),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: CartaoContorno(
+                            titulo: 'Khanimambo',
+                            subtitulo: 'A quem ajudou',
+                            onTap: () => context.push(Rotas.agradecimentos),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: CartaoContorno(
+                            titulo: 'Créditos',
+                            subtitulo: 'Fotografias e licenças',
+                            onTap: () =>
+                                context.push(Rotas.legal(TextoLegal.creditos)),
+                          ),
+                        ),
+                      ],
+                    ),
                   ).entrar(context, atraso: const Duration(milliseconds: 120)),
                   if (versao != null) ...[
                     const SizedBox(height: 14),

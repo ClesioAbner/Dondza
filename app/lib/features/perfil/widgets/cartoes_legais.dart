@@ -147,7 +147,7 @@ class CartaoContorno extends StatelessWidget {
       onTap: onTap,
       rotulo: '$titulo, $subtitulo',
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
         decoration: BoxDecoration(
           color: context.cores.cartao,
           borderRadius: BorderRadius.circular(CartaoTextoLegal.raio),
@@ -167,7 +167,8 @@ class CartaoContorno extends StatelessWidget {
             Text(
               subtitulo,
               style: context.letra.apoio.copyWith(
-                fontSize: 15,
+                fontSize: 14.5,
+                letterSpacing: -0.2,
                 color: context.cores.textoSecundario,
               ),
             ),

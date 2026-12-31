@@ -82,6 +82,8 @@ void main() {
       'Pessoas bloqueadas',
       'Pedir uma cópia dos meus dados',
       'Apagar a conta',
+      'Khanimambo',
+      'A quem ajudou',
       'Créditos',
       'Fotografias e licenças',
       'Versão 1.0.0',

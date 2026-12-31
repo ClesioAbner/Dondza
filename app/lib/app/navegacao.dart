@@ -39,6 +39,7 @@ import '../features/jogar/jogo_sozinho_screen.dart';
 import '../features/jogar/procurar_screen.dart';
 import '../features/jogar/rever_batalha_screen.dart';
 import '../features/jogar/sozinho_screen.dart';
+import '../features/legal/agradecimentos_screen.dart';
 import '../features/legal/documento_legal_screen.dart';
 import '../features/legal/texto_legal.dart';
 import '../features/lembretes/sem_permissao_screen.dart';
@@ -315,6 +316,7 @@ List<RouteBase> _perfil() => [
   _fade(Rotas.definicoes, const EcraDefinicoes()),
   _fade(Rotas.privacidade, const EcraPrivacidade()),
   _fade(Rotas.creditos, const EcraCreditos()),
+  _fade(Rotas.agradecimentos, const EcraAgradecimentos()),
   _fade(Rotas.bloqueadas, const EcraBloqueadas()),
   _fade(Rotas.apagarConta, const EcraApagarConta()),
 ];

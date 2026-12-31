@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dondza/core/apoio.dart';
+import 'package:dondza/features/legal/agradecimentos.dart';
 import 'package:dondza/features/legal/texto_legal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -34,6 +36,19 @@ void main() {
         isNot(contains('<mark>')),
         reason: pagina.path,
       );
+    }
+  }, skip: porPreencher);
+
+  test('os agradecimentos não têm nomes de exemplo entre [ ]', () {
+    final texto = File(Agradecimentos.ficheiro).readAsStringSync();
+    final agradecimentos = Agradecimentos.doJson(
+      jsonDecode(texto) as Map<String, Object?>,
+    );
+    for (final grupo in agradecimentos.grupos) {
+      for (final pessoa in grupo.pessoas) {
+        expect(pessoa.nome, isNot(contains('[')));
+        expect(pessoa.texto, isNot(contains('[')));
+      }
     }
   }, skip: porPreencher);
 
