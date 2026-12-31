@@ -46,7 +46,7 @@ class BolinhasPassos extends StatelessWidget {
                       height: 3,
                       decoration: BoxDecoration(
                         color: estados[i - 1] == EstadoNo.feito
-                            ? Cor.verde
+                            ? context.cores.verdeCheio
                             : context.cores.linha,
                         borderRadius: BorderRadius.circular(1.5),
                       ),
@@ -77,7 +77,7 @@ class _Bolinha extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: switch (estado) {
-          EstadoNo.feito => Cor.verde,
+          EstadoNo.feito => context.cores.verdeCheio,
           EstadoNo.atual => context.cores.cartao,
           EstadoNo.bloqueado => context.cores.contornoBloco,
         },

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import '../cores.dart';
 import '../cores_tema.dart';
 import '../movimento.dart';
 
@@ -15,7 +14,7 @@ class BarraProgresso extends StatelessWidget {
     required this.valor,
     required this.rotulo,
     this.altura = 12,
-    this.cor = Cor.verde,
+    this.cor,
     this.corFundo,
   });
 
@@ -26,12 +25,15 @@ class BarraProgresso extends StatelessWidget {
   final String rotulo;
 
   final double altura;
-  final Color cor;
+
+  /// O cheio: por omissão, o verde do tema.
+  final Color? cor;
   final Color? corFundo;
 
   @override
   Widget build(BuildContext context) {
     final corFundo = this.corFundo ?? context.cores.linha;
+    final cor = this.cor ?? context.cores.verdeCheio;
     final raio = BorderRadius.circular(altura);
     return Semantics(
       label: rotulo,

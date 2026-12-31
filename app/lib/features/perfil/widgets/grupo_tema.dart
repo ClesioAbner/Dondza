@@ -187,11 +187,7 @@ class _Miniatura extends CustomPainter {
       Paint()..color = cor,
     );
 
-    final claro = !cores.temaEscuro;
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = claro ? cores.menta : cores.fundo,
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = cores.miniatura);
     // O ponto e o título.
     canvas.drawCircle(
       Offset(14 * k, 13.5 * k),

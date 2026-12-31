@@ -9,7 +9,7 @@ abstract final class LetraLegal {
   static TextStyle rotulo(BuildContext context) => context.letra.botao.copyWith(
     fontSize: 15,
     height: 1.3,
-    color: CoresLegal.de(context).numero,
+    color: context.cores.legal.numero,
   );
 
   /// As frases de «O que mais importa» e o bloco `forte`: 20/700.
@@ -32,7 +32,7 @@ abstract final class LetraLegal {
         fontSize: 84,
         height: 0.9,
         letterSpacing: -5,
-        color: CoresLegal.de(context).numero,
+        color: context.cores.legal.numero,
       );
 
   /// O título de cada ponto: 29/800 (24 nos Créditos, sem número).
@@ -50,7 +50,7 @@ class _Traco extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColoredBox(
-    color: CoresLegal.de(context).linha,
+    color: context.cores.legal.linha,
     child: const SizedBox(height: 1),
   );
 }
@@ -139,7 +139,7 @@ class IndiceLegal extends StatelessWidget {
                       '${i + 1}',
                       style: texto.copyWith(
                         fontWeight: FontWeight.w800,
-                        color: CoresLegal.de(context).numero,
+                        color: context.cores.legal.numero,
                       ),
                     ),
                   ),
@@ -275,7 +275,7 @@ class BlocoLegalVista extends StatelessWidget {
                   child: TextoMarcado(
                     linha.explicacao,
                     estilo: texto.copyWith(
-                      color: CoresLegal.de(context).explicacao,
+                      color: context.cores.legal.explicacao,
                     ),
                     onLink: onLink,
                   ),

@@ -60,9 +60,7 @@ class EcraVoltaAoMundo extends ConsumerWidget {
           child: Material(
             color: context.cores.fundo,
             child: CapaVolta(
-              primeiraVez: !repositorio.embarcou,
-              sozinhaApos: ref.read(tempoCapaProvider)(!repositorio.embarcou),
-              onSeguir: () {
+              onEmbarcar: () {
                 if (!repositorio.embarcou) {
                   repositorio.marcarEmbarque().ignore();
                 }
@@ -183,8 +181,8 @@ class _CartaoEtapa extends StatelessWidget {
     void abrirLista() => context.push(Rotas.listaMundo(etapa.name));
 
     return FotoComVeu(
-      // A fotografia do primeiro lugar (a Ponte), como na referência.
-      foto: lugares.firstOrNull?.foto ?? etapa.capa,
+      // A fotografia do lugar a seguir; com tudo feito, a do primeiro.
+      foto: (seguinte ?? lugares.firstOrNull)?.foto ?? etapa.capa,
       altura: _altura,
       veuEmCima: true,
       padding: const EdgeInsets.fromLTRB(20, 20, 16, 16),

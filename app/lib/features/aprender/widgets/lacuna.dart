@@ -38,7 +38,7 @@ class Lacuna {
 
   Color get cor => switch ((resposta, certa, escuro)) {
     (null, _, _) => Cor.laranja,
-    (_, true, false) => Cor.verde,
+    (_, true, false) => tema.verdeCheio,
     (_, true, true) => CorExtra.certoNoite,
     (_, false, false) => tema.erro,
     (_, false, true) => CoresDondza.claro.perigoFundo,

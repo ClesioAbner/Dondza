@@ -216,14 +216,17 @@ enum _Estilo {
     CoresDondza tema,
   ) => (fundo: tema.apagado, texto: tema.textoApagado, contorno: null);
 
-  /// As cores no [tema]. O verde, o branco sobre os cartões verdes e o
-  /// vermelho de apagar são iguais nos dois temas.
+  /// As cores no [tema]. O vermelho de apagar é igual nos dois temas.
   ({Color? fundo, Color texto, Color? contorno}) cores(CoresDondza tema) =>
       switch (this) {
-        principal => (fundo: Cor.verde, texto: CorExtra.branco, contorno: null),
+        principal => (
+          fundo: tema.verdeCheio,
+          texto: CorExtra.branco,
+          contorno: null,
+        ),
         claro || branco => (
-          fundo: CorExtra.branco,
-          texto: Cor.verdeEscuro,
+          fundo: tema.botaoClaroFundo,
+          texto: tema.botaoClaroTexto,
           contorno: null,
         ),
         contorno => (

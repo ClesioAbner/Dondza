@@ -73,7 +73,7 @@ class CapaLegal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cores = CoresLegal.de(context);
+    final cores = context.cores.legal;
     final letra = cores.letra(cor);
     final dondo = this.dondo;
     final aoLadoDoDondo = EdgeInsets.only(

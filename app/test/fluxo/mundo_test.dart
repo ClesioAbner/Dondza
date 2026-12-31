@@ -70,7 +70,7 @@ void main() {
   }) => responderLugar(tester, lugar, certa: certa);
 
   group('capa', () {
-    testWidgets('a primeira vez fica 3 s, ou até «Embarcar»', (tester) async {
+    testWidgets('fica 1 minuto sem avançar, até «Embarcar»', (tester) async {
       final repo = RepositorioMundoLocal(null, null, false);
       await abrir(
         tester,
@@ -80,8 +80,11 @@ void main() {
       );
       expect(find.byType(CapaVolta), findsOneWidget);
       expect(find.text('Vamos juntos nessa viagem, bro.'), findsOneWidget);
-      await tester.pump(const Duration(seconds: 2));
+      // Tocar fora de «Embarcar» não a fecha.
+      await tester.tap(find.text('Vamos juntos nessa viagem, bro.'));
+      await tester.pump(const Duration(minutes: 1));
       expect(find.byType(CapaVolta), findsOneWidget);
+      expect(repo.embarcou, isFalse);
 
       await tocar(tester, 'Embarcar');
       expect(find.byType(CapaVolta), findsNothing);
@@ -92,42 +95,23 @@ void main() {
       expect(find.text('Passaporte'), findsOneWidget);
     });
 
-    testWidgets('a primeira vez, sem «Embarcar», segue sozinha em 3 s', (
+    testWidgets('quem já embarcou vê-a outra vez numa sessão nova', (
       tester,
     ) async {
-      final repo = RepositorioMundoLocal(null, null, false);
-      await abrir(
-        tester,
-        Rotas.mundo,
-        capa: CapaTeste.primeiraSozinha,
-        repositorio: repo,
-        esperar: false,
-      );
+      await abrir(tester, Rotas.mundo, capa: CapaTeste.depois);
+      await tester.pump(const Duration(seconds: 5));
       expect(find.byType(CapaVolta), findsOneWidget);
-      await tester.pump(const Duration(milliseconds: 2900));
-      expect(find.byType(CapaVolta), findsOneWidget);
-      await tester.pump(const Duration(milliseconds: 150));
-      await settleImages(tester);
-      expect(find.byType(CapaVolta), findsNothing);
-      expect(repo.embarcou, isTrue);
-    });
-
-    testWidgets('depois, segue sozinha em 900 ms; um toque salta-a', (
-      tester,
-    ) async {
-      await abrir(tester, Rotas.mundo, capa: CapaTeste.depois, esperar: false);
-      expect(find.byType(CapaVolta), findsOneWidget);
-      await tester.pump(const Duration(milliseconds: 950));
-      await settleImages(tester);
+      await tocar(tester, 'Embarcar');
       expect(find.byType(CapaVolta), findsNothing);
       expect(find.byType(EcraVoltaAoMundo), findsOneWidget);
     });
 
-    testWidgets('um toque na capa salta-a', (tester) async {
-      await abrir(tester, Rotas.mundo, capa: CapaTeste.depois, esperar: false);
-      await tester.tap(find.text('Vamos juntos nessa viagem, bro.'));
+    testWidgets('o × volta às Disciplinas', (tester) async {
+      await abrir(tester, Rotas.mundo, capa: CapaTeste.depois);
+      await tester.tap(find.bySemanticsLabel('Fechar'));
       await settleImages(tester);
       expect(find.byType(CapaVolta), findsNothing);
+      expect(find.byType(EcraVoltaAoMundo), findsNothing);
     });
   });
 
@@ -139,7 +123,7 @@ void main() {
     expect(find.byType(EcraLugar), findsOneWidget);
     expect(find.text('Ponte Maputo-Katembe'), findsOneWidget);
     // A licença pede o crédito.
-    expect(find.text('Foto: Jcornelius, CC BY-SA 4.0'), findsOneWidget);
+    expect(find.text('Foto: Julia Grahl, CC BY-SA 4.0'), findsOneWidget);
 
     await tocar(tester, 'Responder a 6 perguntas');
     expect(find.byType(EcraPerguntasLugar), findsOneWidget);
@@ -156,7 +140,8 @@ void main() {
   testWidgets('sem licença que o peça, a fotografia não leva crédito', (
     tester,
   ) async {
-    await abrir(tester, Rotas.lugar('catedral'));
+    // A Estação: domínio público.
+    await abrir(tester, Rotas.lugar('estacao'));
     expect(find.textContaining('Foto:'), findsNothing);
   });
 

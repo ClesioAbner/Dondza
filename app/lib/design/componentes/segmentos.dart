@@ -123,7 +123,7 @@ class _Aba extends StatelessWidget {
         ? null
         : claro
         ? context.cores.escolha
-        : Cor.verde;
+        : context.cores.verdeCheio;
     return Tocavel(
       onTap: onTap,
       escolhido: escolhida,

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Os avatares (design → 8.1): a letra de quem não escolheu e o catálogo
-/// dos 12 desenhos, 5 peles e 6 fundos.
+/// dos 36 desenhos, 8 peles e 8 fundos.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -31,10 +31,42 @@ void main() {
 
     setUpAll(() async => catalogo = await CatalogoAvatares.ler());
 
-    test('12 desenhos, 5 peles e 6 fundos: 360 combinações', () {
-      expect(catalogo.avatares, hasLength(12));
-      expect(catalogo.peles, hasLength(5));
-      expect(catalogo.fundos, hasLength(6));
+    test('36 desenhos, 8 peles e 8 fundos, cada um com a sua pele e fundo', () {
+      expect(catalogo.avatares, hasLength(36));
+      expect(catalogo.peles, hasLength(8));
+      expect(catalogo.fundos, hasLength(8));
+      expect(catalogo.avatares.map((d) => d.id).toSet(), hasLength(36));
+      for (final desenho in catalogo.avatares) {
+        expect(desenho.pele, inInclusiveRange(0, 7), reason: desenho.id);
+        expect(desenho.fundo, inInclusiveRange(0, 7), reason: desenho.id);
+      }
+    });
+
+    test('a ordem do ecrã mostra as 8 peles uma vez, com o seu nome', () {
+      expect(catalogo.ordemPeles.toSet(), {0, 1, 2, 3, 4, 5, 6, 7});
+      expect(catalogo.pelesNoEcra.first.$2.descricao, 'Muito escura');
+      expect(catalogo.pelesNoEcra.last.$2.descricao, 'Muito clara');
+    });
+
+    test('na lista, cada avatar com a sua pele e o fundo da lista', () {
+      final trancas = catalogo.desenho('trancas')!;
+      expect(
+        catalogo.naLista(trancas),
+        EscolhaAvatar(
+          avatar: 'trancas',
+          pele: trancas.pele,
+          fundo: catalogo.fundoDaLista,
+        ),
+      );
+    });
+
+    test('outro avatar larga o fundo antigo; outra pele guarda-o', () {
+      const antiga = EscolhaAvatar(avatar: 'curto', pele: 1, fundo: 4);
+      expect(
+        antiga.comPele(3),
+        const EscolhaAvatar(avatar: 'curto', pele: 3, fundo: 4),
+      );
+      expect(antiga.comAvatar('afro', pele: 0).fundo, isNull);
     });
 
     test('cada SVG existe e fica sem {PELE}, {SOMBRA} nem {FUNDO}', () async {

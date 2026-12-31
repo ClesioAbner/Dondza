@@ -81,7 +81,7 @@ class _EstadoPagina extends State<PaginaComCapa> {
 
   @override
   Widget build(BuildContext context) {
-    final letraCapa = CoresLegal.de(context).letra(widget.cor);
+    final letraCapa = context.cores.legal.letra(widget.cor);
     final iconesClaros = _tituloNoTopo
         ? context.escuro
         : letraCapa.computeLuminance() > 0.5;
@@ -221,7 +221,7 @@ class _BarraLeitura extends StatelessWidget {
           SizedBox(
             height: PaginaComCapa.alturaLinha,
             child: ColoredBox(
-              color: CoresLegal.de(context).linha,
+              color: context.cores.legal.linha,
               child: ListenableBuilder(
                 listenable: deslizar,
                 builder: (context, _) => Align(

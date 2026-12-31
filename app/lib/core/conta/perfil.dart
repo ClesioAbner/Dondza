@@ -47,7 +47,7 @@ class Perfil {
       final String id => EscolhaAvatar(
         avatar: id,
         pele: json['pele'] as int? ?? EscolhaAvatar.peleOmissao,
-        fundo: json['fundo'] as int? ?? 0,
+        fundo: json['fundo'] as int?,
       ),
       _ => null,
     },
@@ -96,7 +96,7 @@ class Perfil {
   final bool avisosDesafios;
 
   /// O avatar escolhido; `null` mostra a primeira letra do nome. Na conta
-  /// guardam-se só três valores: `avatar`, `pele` e `fundo`.
+  /// guardam-se `avatar` e `pele`; `fundo` só nas contas antigas, até mudarem de avatar.
   final EscolhaAvatar? avatar;
 
   /// A versão dos Termos que aceitou ao criar a conta ou ao entrar, e quando

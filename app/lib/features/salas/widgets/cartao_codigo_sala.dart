@@ -26,7 +26,7 @@ class CartaoCodigoSala extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
       decoration: BoxDecoration(
-        color: Cor.verdeEscuro,
+        color: context.cores.cartaoVerde,
         borderRadius: BorderRadius.circular(Raio.foco),
       ),
       child: Stack(

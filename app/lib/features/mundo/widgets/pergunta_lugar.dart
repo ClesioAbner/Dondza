@@ -98,7 +98,9 @@ class CorpoPerguntaLugar extends StatelessWidget {
     Widget imagem(ImagemPergunta foto) {
       final widget = FotoPergunta(
         foto,
-        afastar: sessao.verificada && sessao.certa,
+        revelada: sessao.verificada && sessao.certa
+            ? pergunta.imagemCerta
+            : null,
         rotulo: pergunta.tipo == TipoPerguntaLugar.perto
             // Nas `perto`, o nome do lugar não se diz.
             ? 'Um bocado de uma fotografia'
@@ -243,40 +245,45 @@ class CorpoPerguntaLugar extends StatelessWidget {
   ];
 }
 
-/// Uma fotografia de uma pergunta, cortada à volta de `x` e `y` e
-/// aproximada com o `zoom`. Com [afastar] (acertou numa `perto`), afasta em
-/// 500 ms até se ver tudo; sem movimento, logo.
+/// Uma fotografia de uma pergunta, inteira, a encher o espaço (só se
+/// corta, nunca se amplia), à volta de `x` e `y`. Com [revelada] (acertou
+/// numa `perto`), passa em 400 ms para a fotografia do lugar; sem
+/// movimento, logo.
 class FotoPergunta extends StatelessWidget {
   const FotoPergunta(
     this.foto, {
     super.key,
-    this.afastar = false,
+    this.revelada,
     this.raio = Raio.lista,
     required this.rotulo,
   });
 
   final ImagemPergunta foto;
-  final bool afastar;
+  final ImagemPergunta? revelada;
   final double raio;
 
   /// O que o leitor de ecrã diz; `null`, a imagem é decorativa.
   final String? rotulo;
 
-  static const _afastar = Duration(milliseconds: 500);
+  static const _passar = Duration(milliseconds: 400);
 
   @override
   Widget build(BuildContext context) {
-    final centro = Alignment(foto.x / 50 - 1, foto.y / 50 - 1);
+    final mostrada = revelada ?? foto;
+    final centro = Alignment(mostrada.x / 50 - 1, mostrada.y / 50 - 1);
     final imagem = ClipRRect(
       borderRadius: BorderRadius.circular(raio),
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(end: afastar ? 1 : foto.zoom),
-        duration: context.semMovimento ? Duration.zero : _afastar,
-        curve: Curves.easeOutCubic,
-        builder: (context, zoom, filho) =>
-            Transform.scale(scale: zoom, alignment: centro, child: filho),
+      child: AnimatedSwitcher(
+        duration: context.semMovimento ? Duration.zero : _passar,
+        layoutBuilder: (actual, anteriores) =>
+            Stack(fit: StackFit.expand, children: [...anteriores, ?actual]),
         child: SizedBox.expand(
-          child: Imagem(foto.foto, ajuste: BoxFit.cover, alinhamento: centro),
+          key: ValueKey(mostrada.ficheiro),
+          child: Imagem(
+            mostrada.foto,
+            ajuste: BoxFit.cover,
+            alinhamento: centro,
+          ),
         ),
       ),
     );
@@ -514,7 +521,7 @@ class _CartaoBandeira extends StatelessWidget {
   Widget build(BuildContext context) {
     final fundo = switch (estado) {
       EstadoOpcao.escolhida => context.cores.texto,
-      EstadoOpcao.certa => Cor.verde,
+      EstadoOpcao.certa => context.cores.verdeCheio,
       EstadoOpcao.errada => Cor.perigo,
       EstadoOpcao.normal => context.cores.cartao,
     };

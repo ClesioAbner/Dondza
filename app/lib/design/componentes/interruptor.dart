@@ -50,7 +50,9 @@ class Interruptor extends StatelessWidget {
               padding: const EdgeInsets.all(_margem),
               alignment: ligado ? Alignment.centerRight : Alignment.centerLeft,
               decoration: BoxDecoration(
-                color: ligado ? Cor.verde : context.cores.contorno,
+                color: ligado
+                    ? context.cores.verdeCheio
+                    : context.cores.contorno,
                 borderRadius: BorderRadius.circular(_altura / 2),
               ),
               child: const SizedBox.square(

@@ -1,17 +1,22 @@
-/// As cores que mudam entre o tema claro e o escuro.
+/// As cores que mudam entre o tema claro e o escuro: o único sítio onde se
+/// escolhe uma cor pelo tema. Nenhum ecrã pergunta se está no escuro.
 ///
-/// As do claro são as de sempre. As do escuro vêm da tabela do `PROMPT.md`
-/// (secção 8: fundo, cartões, texto, texto secundário, verde sobre fundo,
-/// separadores, apagar) e do pacote `menu-e-termos`. As que os desenhos não
-/// dão seguem a mesma regra: superfícies escuras esverdeadas, com o texto
-/// claro por cima.
+/// As do claro são as de sempre. As do escuro são as da tabela do pacote
+/// `actualizacoes-dondza` (secção 3), que substituem todas as anteriores:
+/// fundos quase pretos sem cor, um só verde (`#2F7A55` nos cheios,
+/// `#7CC79E` nas letras e ícones) e o laranja só no que interessa. As
+/// capas coloridas e os cartões verdes do claro são `#1B1F1C` no escuro.
 ///
-/// O verde dos botões e dos cartões e o laranja são iguais nos dois temas:
-/// ficam em [Cor] e [CorExtra]. Um ecrã lê estas com `context.cores`.
+/// O laranja e as cores dos desenhos (fotografias, Dondo, bandeiras) são
+/// iguais nos dois temas: ficam em [Cor] e [CorExtra]. Um ecrã lê estas com
+/// `context.cores`.
 library;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'cores.dart';
+import 'cores_legal.dart';
+import 'cores_menu.dart';
 import 'letra.dart';
 
 @immutable
@@ -57,6 +62,22 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     required this.sobreTexto,
     required this.escolha,
     required this.realce,
+    required this.verdeCheio,
+    required this.cartaoVerde,
+    required this.cartaoVerdeVivo,
+    required this.botaoClaroFundo,
+    required this.botaoClaroTexto,
+    required this.folha,
+    required this.fundoAvatar,
+    required this.avisoFeito,
+    required this.trilho,
+    required this.subtituloMenta,
+    required this.miniatura,
+    required this.topoPerfil,
+    required this.cartaoNoite,
+    required this.avisoFundo,
+    required this.menu,
+    required this.legal,
   });
 
   /// Claro ou escuro (para a barra de estado e o Material).
@@ -153,6 +174,54 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
   /// A linha que se destaca numa lista (a tua classe, tu na Liga).
   final Color realce;
 
+  /// O verde dos cheios: o botão principal, o interruptor ligado, a opção
+  /// certa, o passo feito, a província conquistada.
+  final Color verdeCheio;
+
+  /// Os cartões e as capas verdes (o Início, o Perfil, o código da sala).
+  final Color cartaoVerde;
+
+  /// Os cartões verdes mais vivos (enviar apontamentos, o fim da cultura);
+  /// no escuro, como os outros cartões.
+  final Color cartaoVerdeVivo;
+
+  /// O botão branco dentro de um cartão verde: o fundo e a letra.
+  final Color botaoClaroFundo;
+  final Color botaoClaroTexto;
+
+  /// As folhas que sobem de baixo e os diálogos.
+  final Color folha;
+
+  /// O fundo de todos os avatares; `null`: o de cada pessoa.
+  final Color? fundoAvatar;
+
+  /// O aviso de uma coisa feita («Treino guardado»).
+  final Color avisoFeito;
+
+  /// O trilho de uma barra sobre um fundo de cor (a viagem no Progresso).
+  final Color trilho;
+
+  /// O subtítulo sobre a cabeça menta do resultado.
+  final Color subtituloMenta;
+
+  /// O fundo da miniatura do tema nas Definições.
+  final Color miniatura;
+
+  /// O topo do Perfil, de cima para baixo.
+  final List<Color> topoPerfil;
+
+  /// O cartão verde-noite («Duelo de bandeiras»).
+  final Color cartaoNoite;
+
+  /// O aviso que aparece em baixo e desaparece.
+  final Color avisoFundo;
+
+  /// As cores do menu de baixo.
+  final CoresMenu menu;
+
+  /// As cores dos textos legais e das capas.
+  final CoresLegal legal;
+
   static const claro = CoresDondza._(
     brilho: Brightness.light,
     fundo: Color(0xFFF7F9F6),
@@ -194,50 +263,98 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     sobreTexto: Color(0xFFFFFFFF),
     escolha: Color(0xFFFFFFFF),
     realce: Color(0xFFD0E8D6),
+    verdeCheio: Cor.verde,
+    cartaoVerde: Cor.verdeEscuro,
+    cartaoVerdeVivo: Cor.verde,
+    botaoClaroFundo: Color(0xFFFFFFFF),
+    botaoClaroTexto: Cor.verdeEscuro,
+    folha: Color(0xFFFFFFFF),
+    fundoAvatar: null,
+    avisoFeito: Color(0xFF1F2A22),
+    trilho: Color(0xFFFFFFFF),
+    subtituloMenta: Color(0xFF3C4A40),
+    miniatura: Color(0xFFE7F0E9),
+    topoPerfil: [CorExtra.verdeTopo, Cor.verde],
+    cartaoNoite: CorExtra.verdeNoite,
+    avisoFundo: CorExtra.verdeNoite,
+    menu: CoresMenu.claro,
+    legal: CoresLegal.claro,
   );
 
+  // A tabela do escuro: fundo #111412, cartões #1B1F1C, botão secundário
+  // e linha da pessoa #282E2A, folhas #202521, linhas #2A302C, texto
+  // #F1F3F1 e #A3ABA5, apagado #3B433D, verde #2F7A55 e #7CC79E, letras
+  // laranja #F0813F, errado #F28B82, marcador #3F4741, avatares #5A655D.
   static const escuro = CoresDondza._(
     brilho: Brightness.dark,
-    fundo: Color(0xFF0F1A14),
-    cartao: Color(0xFF1A2820),
-    superficie: Color(0xFF16241C),
-    texto: Color(0xFFEDF4EF),
-    textoSecundario: Color(0xFFA9B8AD),
-    verde: Color(0xFF8CCBA3),
-    verdeEscuro: Color(0xFF8CCBA3),
-    linha: Color(0xFF33463B),
-    separador: Color(0xFF2B3C32),
-    contornoBloco: Color(0xFF2B3C32),
-    contorno: Color(0xFF3D5246),
-    perigo: Color(0xFFFFB4AB),
-    erro: Color(0xFFFFB4AB),
-    menta: Color(0xFF22362A),
-    mentaForte: Color(0xFF2C4437),
-    apagado: Color(0xFF2B3C32),
-    textoApagado: Color(0xFF9AA89E),
-    esqueleto: Color(0xFF22312A),
-    brilhoEsqueleto: Color(0xFF2C3D33),
-    laranjaFundo: Color(0xFF3A2416),
-    laranjaTexto: Color(0xFFFFB68A),
-    verdeCerto: Color(0xFF1F3B2A),
-    perigoFundo: Color(0xFF3B1D1A),
-    botaoSuave: Color(0xFF2B3C32),
-    radar: [Color(0xFF16241C), Color(0xFF1C2E23), Color(0xFF24392C)],
-    pauta: Color(0xFF2B3C32),
-    margemCaderno: Color(0xFF6B3A28),
-    mar: [Color(0xFF13211A), Color(0xFF0F1A14)],
-    onda: Color(0xFF2E4236),
-    provinciaPorAbrir: Color(0xFF22312A),
-    ladoPorAbrir: Color(0xFF3D5246),
-    pontilhado: Color(0xFF9AA89E),
-    linhaApontamentos: Color(0xFF33463B),
-    placarApagado: Color(0xFF5E6E63),
-    vaga: Color(0xFF6F7D73),
-    marcador: Color(0xFF8A4A1E),
-    sobreTexto: Color(0xFF0F1A14),
-    escolha: Color(0xFF33503F),
-    realce: Color(0xFF2C4437),
+    fundo: _fundoEscuro,
+    cartao: _cartaoEscuro,
+    superficie: _cartaoEscuro,
+    texto: _textoEscuro,
+    textoSecundario: _secundarioEscuro,
+    verde: _verdeLetra,
+    verdeEscuro: _verdeLetra,
+    linha: _linhaEscuro,
+    separador: _linhaEscuro,
+    contornoBloco: _linhaEscuro,
+    contorno: _linhaEscuro,
+    perigo: _erradoEscuro,
+    erro: _erradoEscuro,
+    menta: _cartaoEscuro,
+    mentaForte: _segundoEscuro,
+    apagado: _apagadoEscuro,
+    textoApagado: _secundarioEscuro,
+    esqueleto: _segundoEscuro,
+    brilhoEsqueleto: Color(0xFF333A35),
+    laranjaFundo: _segundoEscuro,
+    laranjaTexto: Color(0xFFF0813F),
+    verdeCerto: _segundoEscuro,
+    perigoFundo: _segundoEscuro,
+    botaoSuave: _segundoEscuro,
+    radar: [_cartaoEscuro, _folhaEscuro, _segundoEscuro],
+    pauta: _linhaEscuro,
+    margemCaderno: _apagadoEscuro,
+    mar: [_fundoEscuro, _fundoEscuro],
+    onda: _cartaoEscuro,
+    provinciaPorAbrir: _linhaEscuro,
+    ladoPorAbrir: Color(0xFF1F2421),
+    pontilhado: _secundarioEscuro,
+    linhaApontamentos: _linhaEscuro,
+    placarApagado: _apagadoEscuro,
+    vaga: _apagadoEscuro,
+    marcador: Color(0xFF3F4741),
+    sobreTexto: _fundoEscuro,
+    escolha: _segundoEscuro,
+    realce: _segundoEscuro,
+    verdeCheio: _verdeCheio,
+    cartaoVerde: _cartaoEscuro,
+    cartaoVerdeVivo: _cartaoEscuro,
+    botaoClaroFundo: _verdeCheio,
+    botaoClaroTexto: Color(0xFFFFFFFF),
+    folha: _folhaEscuro,
+    fundoAvatar: Color(0xFF5A655D),
+    avisoFeito: _segundoEscuro,
+    trilho: _linhaEscuro,
+    subtituloMenta: _secundarioEscuro,
+    miniatura: _fundoEscuro,
+    topoPerfil: [_cartaoEscuro, _cartaoEscuro],
+    cartaoNoite: _cartaoEscuro,
+    avisoFundo: _segundoEscuro,
+    menu: CoresMenu.escuro,
+    legal: CoresLegal.escuro,
   );
+
+  static const _fundoEscuro = Color(0xFF111412);
+  static const _cartaoEscuro = Color(0xFF1B1F1C);
+  static const _segundoEscuro = Color(0xFF282E2A);
+  static const _folhaEscuro = Color(0xFF202521);
+  static const _linhaEscuro = Color(0xFF2A302C);
+  static const _textoEscuro = Color(0xFFF1F3F1);
+  static const _secundarioEscuro = Color(0xFFA3ABA5);
+  static const _apagadoEscuro = Color(0xFF3B433D);
+  static const _verdeCheio = Color(0xFF2F7A55);
+  static const _verdeLetra = Color(0xFF7CC79E);
+  static const _erradoEscuro = Color(0xFFF28B82);
 
   /// É o tema escuro.
   bool get temaEscuro => brilho == Brightness.dark;

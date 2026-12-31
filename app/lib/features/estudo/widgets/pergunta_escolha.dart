@@ -198,7 +198,7 @@ class _Linha extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 56),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(
-          color: certa ? Cor.verde : Cor.perigo,
+          color: certa ? context.cores.verdeCheio : Cor.perigo,
           borderRadius: BorderRadius.circular(Raio.opcao),
         ),
         child: Row(

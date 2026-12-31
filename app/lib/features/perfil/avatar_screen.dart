@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,9 +18,16 @@ final catalogoAvataresProvider = FutureProvider<CatalogoAvatares>(
   retry: (_, _) => null,
 );
 
-/// «O teu avatar» (`6-escolher-avatar`): o avatar grande em cima, os 12
-/// desenhos, a pele (aplica-se aos 12) e o fundo. Tocar muda logo o de
-/// cima; só se guarda em «Guardar», e sair sem guardar não muda nada.
+/// «O teu avatar» (`1-o-teu-avatar`): uma só página, com tudo à vista. O
+/// avatar grande em cima, as 8 peles e os 36 avatares, que descem por baixo
+/// de «Guardar». A pessoa só escolhe o avatar e a pele; o cabelo, a roupa e
+/// o fundo vêm com cada avatar.
+///
+/// Tocar num avatar ou numa pele muda logo o de cima. Na lista, cada avatar
+/// aparece com a pele dele e o fundo da lista; só o escolhido mostra a pele
+/// escolhida. Depois de tocar numa pele, essa fica, mesmo mudando de
+/// avatar; antes disso, vale a de cada avatar. Abre na linha do avatar
+/// guardado; só se guarda em «Guardar», e sair sem guardar não muda nada.
 ///
 /// Por baixo, «Usar uma fotografia»; na primeira vez em Jogar
 /// ([primeiraVez]), «Agora não» no lugar dela.
@@ -34,6 +42,10 @@ class EcraAvatar extends ConsumerStatefulWidget {
 
 class _EstadoAvatar extends ConsumerState<EcraAvatar> {
   EscolhaAvatar? _escolha;
+
+  /// Já escolheu uma pele (agora ou numa vez anterior): fica ao mudar de
+  /// avatar.
+  late var _peleEscolhida = _perfil?.avatar != null;
 
   late final Perfil? _perfil = ref.read(contaProvider).perfil;
 
@@ -121,56 +133,67 @@ class _EstadoAvatar extends ConsumerState<EcraAvatar> {
   }
 
   Widget _escolher(CatalogoAvatares catalogo) {
+    final primeiro = catalogo.avatares.first;
     final escolha = _escolha ??=
-        _perfil?.avatar ?? EscolhaAvatar(avatar: catalogo.avatares.first.id);
-    void mudar(EscolhaAvatar nova) => setState(() => _escolha = nova);
+        _perfil?.avatar ??
+        EscolhaAvatar(avatar: primeiro.id, pele: primeiro.pele);
+    final guardado = _perfil?.avatar?.avatar ?? primeiro.id;
+
+    void escolherAvatar(DesenhoAvatar desenho) => setState(
+      () => _escolha = escolha.comAvatar(
+        desenho.id,
+        pele: _peleEscolhida ? escolha.pele : desenho.pele,
+      ),
+    );
+    void escolherPele(int pele) => setState(() {
+      _peleEscolhida = true;
+      _escolha = escolha.comPele(pele);
+    });
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Semantics(
-                    liveRegion: true,
-                    label:
-                        'O teu avatar: '
-                        '${catalogo.desenho(escolha.avatar)?.descricao ?? ''}',
-                    child: ExcludeSemantics(
-                      child: ClipOval(
-                        child: DesenhoDoAvatar(escolha, tamanho: 128),
+          child: LayoutBuilder(
+            builder: (context, limites) {
+              // Num ecrã baixo, o avatar grande encolhe até metade.
+              final grande = (limites.maxHeight * 0.3).clamp(
+                _Medidas.grande / 2,
+                _Medidas.grande,
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Semantics(
+                      liveRegion: true,
+                      label: _descricao(catalogo, escolha),
+                      child: ExcludeSemantics(
+                        child: ClipOval(
+                          child: DesenhoDoAvatar(escolha, tamanho: grande),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 22),
-                _Grelha(
-                  catalogo: catalogo,
-                  escolha: escolha,
-                  onEscolher: mudar,
-                ),
-                const SizedBox(height: 22),
-                _LinhaCores(
-                  rotulo: 'Pele',
-                  cores: [for (final p in catalogo.peles) p.pele],
-                  escolhida: escolha.pele,
-                  nome: (i) =>
-                      'Tom de pele ${i + 1} de ${catalogo.peles.length}',
-                  onEscolher: (i) => mudar(escolha.copyWith(pele: i)),
-                ),
-                const SizedBox(height: 8),
-                _LinhaCores(
-                  rotulo: 'Fundo',
-                  cores: catalogo.fundos,
-                  escolhida: escolha.fundo,
-                  nome: (i) => 'Fundo ${i + 1} de ${catalogo.fundos.length}',
-                  onEscolher: (i) => mudar(escolha.copyWith(fundo: i)),
-                ),
-              ],
-            ),
+                  const SizedBox(height: 16),
+                  _Peles(
+                    catalogo: catalogo,
+                    escolhida: escolha.pele,
+                    onEscolher: escolherPele,
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: _Lista(
+                      catalogo: catalogo,
+                      escolha: escolha,
+                      guardado: guardado,
+                      onEscolher: escolherAvatar,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
         Padding(
@@ -189,62 +212,157 @@ class _EstadoAvatar extends ConsumerState<EcraAvatar> {
       ],
     );
   }
+
+  /// «O teu avatar: Cabelo curto, pele castanha».
+  static String _descricao(CatalogoAvatares catalogo, EscolhaAvatar escolha) {
+    final desenho = catalogo.desenho(escolha.avatar)?.descricao ?? '';
+    final pele = catalogo.peles.elementAtOrNull(escolha.pele)?.descricao;
+    return ['O teu avatar: $desenho', ?pele?.toLowerCase()].join(', pele ');
+  }
 }
 
-/// Os 12 avatares, quatro por linha, com a pele escolhida. O escolhido tem
-/// o fundo escolhido e um anel verde (o estado não fica só na cor: o leitor
-/// de ecrã diz «escolhido»).
-class _Grelha extends StatelessWidget {
-  const _Grelha({
+/// As medidas do desenho, num ecrã de 393.
+abstract final class _Medidas {
+  static const grande = 164.0;
+  static const porLinha = 4;
+  static const entre = 16.0;
+
+  /// O círculo de uma pele, no meio de um toque de 48.
+  static const pele = 36.0;
+  static const anel = 3.0;
+}
+
+/// As 8 peles, pela ordem do ecrã, de ponta a ponta. Cada uma tem 48 de
+/// toque; num ecrã estreito, a linha desliza.
+class _Peles extends StatelessWidget {
+  const _Peles({
+    required this.catalogo,
+    required this.escolhida,
+    required this.onEscolher,
+  });
+
+  final CatalogoAvatares catalogo;
+  final int escolhida;
+  final ValueChanged<int> onEscolher;
+
+  @override
+  Widget build(BuildContext context) {
+    final peles = catalogo.pelesNoEcra;
+    return LayoutBuilder(
+      builder: (context, limites) {
+        // As oito cabem entre as margens; num telemóvel normal, os alvos de
+        // 48 entram um pouco nas margens; se nem assim cabem, a linha rola.
+        final lado = math.max(
+          Altura.toque,
+          (limites.maxWidth - 2 * Margem.ecra) / peles.length,
+        );
+        final cabe = lado * peles.length <= limites.maxWidth;
+        final linha = Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (i, pele) in peles)
+              _Opcao(
+                lado: lado,
+                recuo: (lado - _Medidas.pele) / 2,
+                escolhido: i == escolhida,
+                rotulo: 'Pele ${pele.descricao.toLowerCase()}',
+                onTap: () => onEscolher(i),
+                child: ColoredBox(color: pele.pele),
+              ),
+          ],
+        );
+        return cabe
+            ? Center(child: linha)
+            : SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
+                child: linha,
+              );
+      },
+    );
+  }
+}
+
+/// Os 36 avatares, quatro por linha. Só se constroem os que se vêem; abre
+/// na linha do [guardado]. O escolhido tem a pele escolhida, o fundo dele
+/// e um anel verde (o leitor de ecrã diz «escolhido»).
+class _Lista extends StatefulWidget {
+  const _Lista({
     required this.catalogo,
     required this.escolha,
+    required this.guardado,
     required this.onEscolher,
   });
 
   final CatalogoAvatares catalogo;
   final EscolhaAvatar escolha;
-  final ValueChanged<EscolhaAvatar> onEscolher;
+  final String guardado;
+  final ValueChanged<DesenhoAvatar> onEscolher;
 
-  /// Os que não estão escolhidos têm o fundo cinzento-verde.
-  static const _fundoNeutro = 3;
-  static const _porLinha = 4;
-  static const _entre = 12.0;
+  @override
+  State<_Lista> createState() => _EstadoLista();
+}
+
+class _EstadoLista extends State<_Lista> {
+  ScrollController? _deslizar;
+
+  @override
+  void dispose() {
+    _deslizar?.dispose();
+    super.dispose();
+  }
+
+  /// O deslocamento que põe a linha do avatar guardado em cima.
+  ScrollController _controlador(double altura) => _deslizar ??= () {
+    final i = widget.catalogo.avatares.indexWhere(
+      (a) => a.id == widget.guardado,
+    );
+    final linha = i < 0 ? 0 : i ~/ _Medidas.porLinha;
+    return ScrollController(initialScrollOffset: linha * altura);
+  }();
 
   @override
   Widget build(BuildContext context) {
+    final avatares = widget.catalogo.avatares;
     return LayoutBuilder(
       builder: (context, limites) {
-        final lado = (limites.maxWidth - _entre * (_porLinha - 1)) / _porLinha;
-        return Wrap(
-          spacing: _entre,
-          runSpacing: _entre,
-          children: [
-            for (final desenho in catalogo.avatares)
-              _Opcao(
-                lado: lado,
-                escolhido: desenho.id == escolha.avatar,
-                rotulo: desenho.descricao,
-                onTap: () => onEscolher(escolha.copyWith(avatar: desenho.id)),
-                child: DesenhoDoAvatar(
-                  EscolhaAvatar(
-                    avatar: desenho.id,
-                    pele: escolha.pele,
-                    fundo: desenho.id == escolha.avatar
-                        ? escolha.fundo
-                        : _fundoNeutro,
-                  ),
-                  tamanho: lado,
-                ),
+        const margem = Margem.ecra;
+        final lado =
+            (limites.maxWidth -
+                2 * margem -
+                _Medidas.entre * (_Medidas.porLinha - 1)) /
+            _Medidas.porLinha;
+        return GridView.builder(
+          controller: _controlador(lado + _Medidas.entre),
+          padding: const EdgeInsets.fromLTRB(margem, 8, margem, 16),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: _Medidas.porLinha,
+            mainAxisSpacing: _Medidas.entre,
+            crossAxisSpacing: _Medidas.entre,
+          ),
+          itemCount: avatares.length,
+          itemBuilder: (context, i) {
+            final desenho = avatares[i];
+            final escolhido = desenho.id == widget.escolha.avatar;
+            return _Opcao(
+              lado: lado,
+              escolhido: escolhido,
+              rotulo: desenho.descricao,
+              onTap: () => widget.onEscolher(desenho),
+              child: DesenhoDoAvatar(
+                escolhido ? widget.escolha : widget.catalogo.naLista(desenho),
+                tamanho: lado,
               ),
-          ],
+            );
+          },
         );
       },
     );
   }
 }
 
-/// Um círculo que se escolhe. Os outros ficam a [recuo] da borda; o
-/// escolhido encolhe para dentro de um anel verde de 3, com 3 de folga.
+/// Um círculo que se escolhe, a [recuo] da borda. O escolhido tem um anel
+/// verde por fora: 3 de folga e 3 de traço.
 class _Opcao extends StatelessWidget {
   const _Opcao({
     required this.lado,
@@ -261,10 +379,11 @@ class _Opcao extends StatelessWidget {
   final VoidCallback onTap;
   final Widget child;
 
-  /// O espaço à volta do círculo quando não está escolhido.
+  /// O espaço entre o círculo e a borda do toque.
   final double recuo;
 
-  static const _anel = 3.0;
+  /// A folga e o traço do anel, por fora do círculo.
+  static const _fora = 2 * _Medidas.anel;
 
   @override
   Widget build(BuildContext context) {
@@ -272,102 +391,46 @@ class _Opcao extends StatelessWidget {
       onTap: onTap,
       rotulo: rotulo,
       escolhido: escolhido,
-      child: Container(
-        width: lado,
-        height: lado,
-        padding: EdgeInsets.all(escolhido ? _anel : recuo),
-        decoration: escolhido
-            ? BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: context.cores.verde, width: _anel),
-              )
-            : null,
-        child: ClipOval(child: child),
+      child: SizedBox.square(
+        dimension: lado,
+        child: Padding(
+          padding: EdgeInsets.all(recuo),
+          child: Stack(
+            fit: StackFit.expand,
+            clipBehavior: Clip.none,
+            children: [
+              ClipOval(child: child),
+              if (escolhido)
+                Positioned.fill(
+                  left: -_fora,
+                  top: -_fora,
+                  right: -_fora,
+                  bottom: -_fora,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: context.cores.verdeCheio,
+                        width: _Medidas.anel,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
 
-/// «Pele» ou «Fundo» e os círculos das cores, com 48 de toque cada.
-class _LinhaCores extends StatelessWidget {
-  const _LinhaCores({
-    required this.rotulo,
-    required this.cores,
-    required this.escolhida,
-    required this.nome,
-    required this.onEscolher,
-  });
-
-  final String rotulo;
-  final List<Color> cores;
-  final int escolhida;
-  final String Function(int) nome;
-  final ValueChanged<int> onEscolher;
-
-  static const _circulo = 36.0;
-
-  /// O que o nome («Fundo») precisa ao lado das cores, à letra normal.
-  static const _nome = 72.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final nome = Text(
-      rotulo,
-      style: context.letra.tituloCartao.copyWith(fontSize: 18),
-    );
-    final opcoes = Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final (i, cor) in cores.indexed)
-          _Opcao(
-            lado: Altura.toque,
-            recuo: (Altura.toque - _circulo) / 2,
-            escolhido: i == escolhida,
-            rotulo: this.nome(i),
-            onTap: () => onEscolher(i),
-            child: SizedBox.square(
-              dimension: _circulo,
-              child: ColoredBox(color: cor),
-            ),
-          ),
-      ],
-    );
-    return LayoutBuilder(
-      builder: (context, espaco) {
-        final cabe =
-            espaco.maxWidth - cores.length * Altura.toque >=
-            MediaQuery.textScalerOf(context).scale(_nome);
-        if (cabe) {
-          return Row(
-            children: [
-              Expanded(child: nome),
-              opcoes,
-            ],
-          );
-        }
-        // Estreito ou letra grande: o nome em cima, as cores por baixo.
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            nome,
-            FittedBox(fit: BoxFit.scaleDown, child: opcoes),
-          ],
-        );
-      },
-    );
-  }
-}
-
-/// Os avatares a carregar: o avatar grande, os 12 desenhos, a pele, o fundo
-/// e os botões, nos mesmos sítios, em cinzento.
+/// Os avatares a carregar: o avatar grande, as peles, as primeiras linhas
+/// de avatares e os botões, nos mesmos sítios, em cinzento.
 class _Esqueleto extends StatelessWidget {
   const _Esqueleto();
 
-  /// Os do catálogo: 12 desenhos, 5 tons de pele e 6 fundos.
-  static const _desenhos = 12;
-  static const _peles = 5;
-  static const _fundos = 6;
+  static const _peles = 8;
+  static const _linhas = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -387,12 +450,23 @@ class _Esqueleto extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Center(child: Esqueleto.circulo(128)),
-                  const SizedBox(height: 22),
+                  const Center(child: Esqueleto.circulo(_Medidas.grande)),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    height: Altura.toque,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        for (var i = 0; i < _peles; i++)
+                          const Esqueleto.circulo(_Medidas.pele),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                   LayoutBuilder(
                     builder: (context, limites) {
-                      const entre = _Grelha._entre;
-                      const porLinha = _Grelha._porLinha;
+                      const entre = _Medidas.entre;
+                      const porLinha = _Medidas.porLinha;
                       final lado =
                           (limites.maxWidth - entre * (porLinha - 1)) /
                           porLinha;
@@ -400,16 +474,12 @@ class _Esqueleto extends StatelessWidget {
                         spacing: entre,
                         runSpacing: entre,
                         children: [
-                          for (var i = 0; i < _desenhos; i++)
+                          for (var i = 0; i < porLinha * _linhas; i++)
                             Esqueleto.circulo(lado),
                         ],
                       );
                     },
                   ),
-                  const SizedBox(height: 22),
-                  _linha(context, 'Pele', _peles),
-                  const SizedBox(height: 8),
-                  _linha(context, 'Fundo', _fundos),
                 ],
               ),
             ),
@@ -432,29 +502,4 @@ class _Esqueleto extends StatelessWidget {
       ),
     );
   }
-
-  /// O nome (que não depende dos dados) e as cores em cinzento.
-  Widget _linha(BuildContext context, String rotulo, int cores) => Row(
-    children: [
-      Text(rotulo, style: context.letra.tituloCartao.copyWith(fontSize: 18)),
-      const SizedBox(width: 12),
-      // Num ecrã estreito, as cores encolhem em vez de transbordar.
-      Expanded(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerRight,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var i = 0; i < cores; i++)
-                const SizedBox.square(
-                  dimension: Altura.toque,
-                  child: Center(child: Esqueleto.circulo(_LinhaCores._circulo)),
-                ),
-            ],
-          ),
-        ),
-      ),
-    ],
-  );
 }

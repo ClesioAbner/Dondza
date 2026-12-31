@@ -123,7 +123,7 @@ class _Resposta extends StatelessWidget {
     final fundo = switch (estado) {
       EstadoOpcao.normal => null,
       EstadoOpcao.escolhida => context.cores.texto,
-      EstadoOpcao.certa => Cor.verde,
+      EstadoOpcao.certa => context.cores.verdeCheio,
       EstadoOpcao.errada => Cor.perigo,
     };
     final cheia = fundo != null;

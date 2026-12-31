@@ -73,9 +73,9 @@ class FimDaCultura extends StatelessWidget {
                             child: Container(
                               padding: EdgeInsets.only(top: cimo + 48),
                               alignment: Alignment.topCenter,
-                              decoration: const BoxDecoration(
-                                color: Cor.verde,
-                                borderRadius: BorderRadius.vertical(
+                              decoration: BoxDecoration(
+                                color: context.cores.cartaoVerdeVivo,
+                                borderRadius: const BorderRadius.vertical(
                                   bottom: Radius.circular(Raio.folha),
                                 ),
                               ),

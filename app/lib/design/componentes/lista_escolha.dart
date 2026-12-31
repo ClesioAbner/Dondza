@@ -231,7 +231,10 @@ class _Marca extends StatelessWidget {
     return Container(
       width: _tamanho,
       height: _tamanho,
-      decoration: const BoxDecoration(color: Cor.verde, shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: context.cores.verdeCheio,
+        shape: BoxShape.circle,
+      ),
       alignment: Alignment.center,
       child: switch (marca) {
         MarcaEscolha.ponto => Container(

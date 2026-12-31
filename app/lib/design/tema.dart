@@ -11,8 +11,9 @@ import 'cores_tema.dart';
 import 'letra.dart';
 
 ThemeData temaDondza([CoresDondza cores = CoresDondza.claro]) {
-  final escuro = cores.brilho == Brightness.dark;
-  final base = escuro ? const ColorScheme.dark() : const ColorScheme.light();
+  final base = cores.brilho == Brightness.dark
+      ? const ColorScheme.dark()
+      : const ColorScheme.light();
   return ThemeData(
     useMaterial3: true,
     brightness: cores.brilho,
@@ -20,9 +21,9 @@ ThemeData temaDondza([CoresDondza cores = CoresDondza.claro]) {
     scaffoldBackgroundColor: cores.fundo,
     extensions: [cores],
     colorScheme: base.copyWith(
-      primary: escuro ? cores.verde : Cor.verde,
-      onPrimary: escuro ? CorExtra.noite : CorExtra.branco,
-      primaryContainer: escuro ? cores.mentaForte : CorExtra.verdeClaro,
+      primary: cores.verdeCheio,
+      onPrimary: CorExtra.branco,
+      primaryContainer: cores.realce,
       onPrimaryContainer: cores.texto,
       secondary: Cor.laranja,
       onSecondary: CoresDondza.claro.texto,
@@ -32,7 +33,7 @@ ThemeData temaDondza([CoresDondza cores = CoresDondza.claro]) {
       surfaceContainerLow: cores.superficie,
       outline: cores.linha,
       outlineVariant: cores.linha,
-      error: escuro ? cores.erro : null,
+      error: cores.erro,
     ),
     // O texto por omissão do Material traz altura 1,43 e espaçamento 0,25:
     // aqui fica como nos HTML (16 dp, altura normal, sem espaçamento).

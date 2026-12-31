@@ -41,7 +41,7 @@ class PaginaPassaporte extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(_capa),
       decoration: BoxDecoration(
-        color: Cor.verdeEscuro,
+        color: context.cores.cartaoVerde,
         borderRadius: BorderRadius.circular(Raio.cartaoGrande),
         boxShadow: Sombra.cartao,
       ),

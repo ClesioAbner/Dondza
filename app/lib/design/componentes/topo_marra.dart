@@ -51,7 +51,7 @@ class TopoMarra extends StatelessWidget {
 
   static Color _cor(BuildContext context, MarcaPergunta marca) =>
       switch (marca) {
-        MarcaPergunta.certa => Cor.verde,
+        MarcaPergunta.certa => context.cores.verdeCheio,
         MarcaPergunta.errada => Cor.perigo,
         MarcaPergunta.actual => Cor.laranja,
         MarcaPergunta.porFazer => context.cores.linha,

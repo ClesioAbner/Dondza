@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
 import 'cores.dart';
-import 'cores_tema.dart';
 
 /// As quatro cores das capas dos textos legais (`cor` em
 /// `assets/legal/textos.json`).
@@ -16,8 +15,9 @@ enum CorCapa {
       values.where((c) => c.name == nome).firstOrNull ?? menta;
 }
 
-/// As cores de «Privacidade e termos» e do leitor dos textos legais, no
-/// tema claro e no escuro, como estão no pacote `menu-e-termos`.
+/// As cores de «Privacidade e termos» e do leitor dos textos legais: no
+/// claro as do pacote `menu-e-termos`; no escuro as de `actualizacoes-dondza`
+/// (todas as capas em `#1B1F1C`). Um ecrã lê-as com `context.cores.legal`.
 @immutable
 class CoresLegal {
   const CoresLegal._({
@@ -28,6 +28,9 @@ class CoresLegal {
     required this.menta,
     required this.letraMenta,
     required this.escura,
+    required this.verde,
+    required this.laranja,
+    required this.letraCapa,
   });
 
   static const claro = CoresLegal._(
@@ -38,19 +41,26 @@ class CoresLegal {
     menta: Color(0xFFD3E8D8),
     letraMenta: Color(0xFF1F2A22),
     escura: Color(0xFF1F2A22),
+    verde: Cor.verdeEscuro,
+    laranja: Color(0xFFC94B0A),
+    letraCapa: CorExtra.branco,
   );
 
   static const escuro = CoresLegal._(
-    marcador: Color(0xFF8A4A1E),
-    numero: Color(0xFFA9D3B8),
-    linha: Color(0xFF2B3D32),
-    explicacao: Color(0xFFC3CEC6),
-    menta: Color(0xFF2C4437),
-    letraMenta: Color(0xFFEDF4EF),
-    escura: Color(0xFF1E2A23),
+    marcador: Color(0xFF3F4741),
+    numero: Color(0xFF7CC79E),
+    linha: Color(0xFF2A302C),
+    explicacao: Color(0xFFA3ABA5),
+    menta: _capaEscura,
+    letraMenta: _letraEscuro,
+    escura: _capaEscura,
+    verde: _capaEscura,
+    laranja: _capaEscura,
+    letraCapa: _letraEscuro,
   );
 
-  static CoresLegal de(BuildContext context) => context.escuro ? escuro : claro;
+  static const _capaEscura = Color(0xFF1B1F1C);
+  static const _letraEscuro = Color(0xFFF1F3F1);
 
   /// O traço de caneta por trás da metade de baixo das letras.
   final Color marcador;
@@ -71,25 +81,28 @@ class CoresLegal {
   /// A capa do texto para o encarregado.
   final Color escura;
 
+  /// As capas verde e laranja.
+  final Color verde;
+  final Color laranja;
+
+  /// A letra por cima das capas que não são menta.
+  final Color letraCapa;
+
   /// O fundo de uma capa (e do cartão que a abre).
   Color fundo(CorCapa cor) => switch (cor) {
-    CorCapa.verde => Cor.verdeEscuro,
+    CorCapa.verde => verde,
     CorCapa.menta => menta,
-    CorCapa.laranja => laranjaCapa,
+    CorCapa.laranja => laranja,
     CorCapa.escura => escura,
   };
 
   /// A letra por cima de uma capa.
-  Color letra(CorCapa cor) =>
-      cor == CorCapa.menta ? letraMenta : CorExtra.branco;
+  Color letra(CorCapa cor) => cor == CorCapa.menta ? letraMenta : letraCapa;
 
   /// Os espaços por preencher (`[[ASSIM]]`), em desenvolvimento: iguais
   /// nos dois temas, para se verem logo.
   static const porPreencherFundo = Color(0xFFFCE6D8);
   static const porPreencherLetra = Color(0xFF1F2A22);
-
-  /// A capa de «Jogar com os outros», a mesma nos dois temas.
-  static const laranjaCapa = Color(0xFFC94B0A);
 
   /// A linha que mostra quanto já se leu, e o trilho por baixo dela.
   static const progresso = Cor.laranja;

@@ -109,7 +109,7 @@ class _EstadoTextoMarcado extends State<TextoMarcado> {
 
   @override
   Widget build(BuildContext context) {
-    final cores = CoresLegal.de(context);
+    final cores = context.cores.legal;
     final estilo = DefaultTextStyle.of(context).style.merge(widget.estilo);
     final faixas = <TextRange>[];
     var posicao = 0;

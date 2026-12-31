@@ -64,7 +64,7 @@ class CapaPassaporte extends StatelessWidget {
       width: lado,
       height: lado,
       decoration: BoxDecoration(
-        color: Cor.verde,
+        color: context.cores.verdeCheio,
         borderRadius: BorderRadius.circular(lado / 5),
       ),
       child: Column(

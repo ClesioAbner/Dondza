@@ -164,13 +164,13 @@ class _Topo extends StatelessWidget {
     final branco = context.letra.tituloAba.copyWith(color: CorExtra.branco);
     return Container(
       padding: EdgeInsets.only(bottom: fundo),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [CorExtra.verdeTopo, Cor.verde],
+          colors: context.cores.topoPerfil,
         ),
-        borderRadius: BorderRadius.vertical(
+        borderRadius: const BorderRadius.vertical(
           bottom: Radius.circular(Raio.cartaoGrande),
         ),
       ),

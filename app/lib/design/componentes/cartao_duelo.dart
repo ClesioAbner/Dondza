@@ -27,7 +27,7 @@ class CartaoDuelo extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: _altura),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: CorExtra.verdeNoite,
+          color: context.cores.cartaoNoite,
           borderRadius: BorderRadius.circular(Raio.cartaoEscuro),
         ),
         child: Row(

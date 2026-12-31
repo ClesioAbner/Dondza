@@ -26,10 +26,7 @@ class AvisoFeito extends StatelessWidget {
         constraints: BoxConstraints(minHeight: visto ? 52 : 42),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: // No escuro, o verde da noite: a cor do texto seria clara.
-          context.escuro
-              ? CorExtra.verdeNoite
-              : context.cores.texto,
+          color: context.cores.avisoFeito,
           borderRadius: BorderRadius.circular(visto ? 16 : 12),
         ),
         child: Row(

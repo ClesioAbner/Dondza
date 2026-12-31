@@ -83,7 +83,7 @@
       "lat": -25.973,
       "lon": 32.558,
       "imagem": "v_ponte.jpg",
-      "credito": "Jcornelius, CC BY-SA 4.0",
+      "credito": "Julia Grahl, CC BY-SA 4.0",
       "factos": [
         {
           "destaque": "2018",
@@ -105,11 +105,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "q_ponte_vao.jpg",
-            "x": 24,
-            "y": 58,
-            "zoom": 3,
-            "credito": "Jcornelius, CC BY-SA 4.0"
+            "ficheiro": "p_ponte.jpg",
+            "x": 50,
+            "y": 50,
+            "zoom": 1,
+            "credito": "Julia Grahl, CC BY-SA 4.0"
           },
           "opcoes": [
             "Catedral de Maputo",
@@ -119,7 +119,11 @@
           ],
           "certa": 1,
           "dica": "Os cabos vermelhos seguram a estrada.",
-          "sabias": "Uma ponte segura por cabos chama-se ponte suspensa."
+          "sabias": "Uma ponte segura por cabos chama-se ponte suspensa.",
+          "imagemCerta": {
+            "ficheiro": "v_ponte.jpg",
+            "credito": "Julia Grahl, CC BY-SA 4.0"
+          }
         },
         {
           "id": "ponte-2",
@@ -148,10 +152,10 @@
           "pergunta": "Em que ano abriu a ponte?",
           "imagem": {
             "ficheiro": "v_ponte.jpg",
-            "x": 66,
-            "y": 40,
+            "x": 50,
+            "y": 35,
             "zoom": 1,
-            "credito": "Jcornelius, CC BY-SA 4.0"
+            "credito": "Julia Grahl, CC BY-SA 4.0"
           },
           "opcoes": ["1998", "2008", "2018", "2023"],
           "certa": 2,
@@ -198,9 +202,9 @@
             {
               "ficheiro": "v_catedral.jpg",
               "x": 50,
-              "y": 50,
+              "y": 24,
               "zoom": 1,
-              "credito": "ilf_, CC0",
+              "credito": "Themisterpaps, CC BY-SA 4.0",
               "nome": "Catedral de Maputo"
             },
             {
@@ -228,7 +232,7 @@
       "lat": -25.969,
       "lon": 32.575,
       "imagem": "v_catedral.jpg",
-      "credito": "ilf_, CC0",
+      "credito": "Themisterpaps, CC BY-SA 4.0",
       "factos": [
         {
           "destaque": "1944",
@@ -250,11 +254,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "q_catedral_frente.jpg",
+            "ficheiro": "p_catedral.jpg",
             "x": 50,
-            "y": 38,
-            "zoom": 2.6,
-            "credito": "Ajamophotography, CC BY-SA 4.0"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Themisterpaps, CC BY-SA 4.0"
           },
           "opcoes": [
             "Estação dos Caminhos de Ferro",
@@ -264,7 +268,11 @@
           ],
           "certa": 1,
           "dica": "É branca e tem um relógio na torre.",
-          "sabias": "A torre vê-se de muitos pontos da Baixa."
+          "sabias": "A torre vê-se de muitos pontos da Baixa.",
+          "imagemCerta": {
+            "ficheiro": "v_catedral.jpg",
+            "credito": "Themisterpaps, CC BY-SA 4.0"
+          }
         },
         {
           "id": "catedral-2",
@@ -329,7 +337,7 @@
             "x": 50,
             "y": 24,
             "zoom": 1,
-            "credito": "ilf_, CC0"
+            "credito": "Themisterpaps, CC BY-SA 4.0"
           },
           "opcoes": ["16 metros", "161 metros", "31 metros", "61 metros"],
           "certa": 3,
@@ -390,7 +398,7 @@
       "lat": -25.972,
       "lon": 32.566,
       "imagem": "v_estacao.jpg",
-      "credito": "Kateregga1, CC BY-SA 4.0",
+      "credito": "Dumplestilskin, domínio público",
       "factos": [
         {
           "destaque": "1916",
@@ -412,11 +420,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_estacao.jpg",
+            "ficheiro": "p_estacao.jpg",
             "x": 50,
-            "y": 18,
-            "zoom": 2.6,
-            "credito": "Kateregga1, CC BY-SA 4.0"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Petr Berka, domínio público"
           },
           "opcoes": [
             "Casa de Ferro",
@@ -426,7 +434,11 @@
           ],
           "certa": 3,
           "dica": "É por aqui que se apanha o comboio.",
-          "sabias": "A grande cúpula vê-se de longe."
+          "sabias": "A grande cúpula vê-se de longe.",
+          "imagemCerta": {
+            "ficheiro": "v_estacao.jpg",
+            "credito": "Dumplestilskin, domínio público"
+          }
         },
         {
           "id": "estacao-2",
@@ -435,18 +447,18 @@
           "imagens": [
             {
               "ficheiro": "v_ferro.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 45,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0",
+              "credito": "Ajamophotography, CC BY-SA 4.0",
               "nome": "Casa de Ferro"
             },
             {
               "ficheiro": "v_estacao.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 40,
               "zoom": 1,
-              "credito": "Kateregga1, CC BY-SA 4.0",
+              "credito": "Dumplestilskin, domínio público",
               "nome": "Estação dos Caminhos de Ferro"
             }
           ],
@@ -540,7 +552,7 @@
       "lat": -25.97,
       "lon": 32.573,
       "imagem": "v_ferro.jpg",
-      "credito": "Claus Wonnemann, CC BY-SA 4.0",
+      "credito": "Ajamophotography, CC BY-SA 4.0",
       "factos": [
         {
           "destaque": "1892",
@@ -562,11 +574,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "q_ferro_varanda.jpg",
-            "x": 88,
-            "y": 40,
-            "zoom": 2,
-            "credito": "Alexander Leisser, CC BY-SA 4.0"
+            "ficheiro": "p_casa_ferro.jpg",
+            "x": 50,
+            "y": 50,
+            "zoom": 1,
+            "credito": "Ajamophotography, CC BY-SA 4.0"
           },
           "opcoes": [
             "Casa de Ferro",
@@ -576,7 +588,11 @@
           ],
           "certa": 0,
           "dica": "As paredes são chapas.",
-          "sabias": "As chapas estão presas com parafusos, peça a peça."
+          "sabias": "As chapas estão presas com parafusos, peça a peça.",
+          "imagemCerta": {
+            "ficheiro": "v_ferro.jpg",
+            "credito": "Ajamophotography, CC BY-SA 4.0"
+          }
         },
         {
           "id": "casa_ferro-2",
@@ -586,23 +602,23 @@
             {
               "ficheiro": "v_catedral.jpg",
               "x": 50,
-              "y": 50,
+              "y": 24,
               "zoom": 1,
-              "credito": "ilf_, CC0"
+              "credito": "Themisterpaps, CC BY-SA 4.0"
             },
             {
               "ficheiro": "v_fortaleza.jpg",
               "x": 50,
               "y": 50,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
             },
             {
               "ficheiro": "v_estacao.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 40,
               "zoom": 1,
-              "credito": "Kateregga1, CC BY-SA 4.0"
+              "credito": "Dumplestilskin, domínio público"
             },
             {
               "ficheiro": "q_ferro_lado.jpg",
@@ -674,8 +690,8 @@
           "tipo": "facto",
           "pergunta": "Que jardim fica mesmo ao lado?",
           "imagem": {
-            "ficheiro": "v_ferro.jpg",
-            "x": 70,
+            "ficheiro": "q_ferro_jardim.jpg",
+            "x": 50,
             "y": 50,
             "zoom": 1,
             "credito": "Claus Wonnemann, CC BY-SA 4.0"
@@ -702,7 +718,7 @@
       "lat": -25.975,
       "lon": 32.571,
       "imagem": "v_fortaleza.jpg",
-      "credito": "Claus Wonnemann, CC BY-SA 4.0",
+      "credito": "Emilio e JotaCartas, CC BY-SA 2.0",
       "factos": [
         {
           "destaque": "Museu",
@@ -724,11 +740,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_fortaleza.jpg",
-            "x": 72,
-            "y": 66,
-            "zoom": 3,
-            "credito": "Claus Wonnemann, CC BY-SA 4.0"
+            "ficheiro": "p_fortaleza.jpg",
+            "x": 50,
+            "y": 50,
+            "zoom": 1,
+            "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
           },
           "opcoes": [
             "Estação dos Caminhos de Ferro",
@@ -738,7 +754,11 @@
           ],
           "certa": 2,
           "dica": "Servia para defender a baía.",
-          "sabias": "As muralhas são de pedra avermelhada."
+          "sabias": "As muralhas são de pedra avermelhada.",
+          "imagemCerta": {
+            "ficheiro": "v_fortaleza.jpg",
+            "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
+          }
         },
         {
           "id": "fortaleza-2",
@@ -764,7 +784,7 @@
               "x": 50,
               "y": 50,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
             },
             {
               "ficheiro": "q_estacao_vapor.jpg",
@@ -808,7 +828,7 @@
             "x": 60,
             "y": 60,
             "zoom": 1,
-            "credito": "Claus Wonnemann, CC BY-SA 4.0"
+            "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
           },
           "opcoes": ["1895", "1945", "1985", "2005"],
           "certa": 2,
@@ -874,23 +894,32 @@
           "texto": "Duas espécies põem ovos na praia, entre Outubro e Fevereiro."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "ponta_ouro-1",
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_ouro.jpg",
+            "ficheiro": "p_ponta_ouro.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Hein Waschefort, CC BY-SA 3.0"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Wisneyykarin, CC BY-SA 4.0"
           },
-          "opcoes": ["Chá do Gurúè", "Meponda", "Ponta do Ouro", "Embondeiro"],
+          "opcoes": [
+            "Chá do Gurúè",
+            "Casa de Ferro",
+            "Ponta do Ouro",
+            "Chimanimani"
+          ],
           "certa": 2,
           "dica": "Fica na província de Maputo.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_ouro.jpg",
+            "credito": "Hein Waschefort, CC BY-SA 3.0"
+          }
         },
         {
           "id": "ponta_ouro-2",
@@ -899,7 +928,7 @@
           "imagens": [
             {
               "ficheiro": "v_gurue.jpg",
-              "x": 50,
+              "x": 74,
               "y": 50,
               "zoom": 1,
               "credito": "Paulo Oliveira, domínio público"
@@ -1028,28 +1057,32 @@
           "texto": "É o nome da lagoa."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "bilene-1",
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_bilene.jpg",
+            "ficheiro": "p_bilene.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Meraj Chhaya, CC BY 2.0"
           },
           "opcoes": [
             "Fortaleza de Maputo",
             "Casa de Ferro",
             "Praia do Bilene",
-            "Ponta do Ouro"
+            "Chimanimani"
           ],
           "certa": 2,
           "dica": "Fica em Gaza.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_bilene.jpg",
+            "credito": "Meraj Chhaya, CC BY 2.0"
+          }
         },
         {
           "id": "bilene-2",
@@ -1065,8 +1098,8 @@
             },
             {
               "ficheiro": "mz_beira.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 34,
+              "y": 45,
               "zoom": 1,
               "credito": "mozmamavicki, CC BY-SA 2.0"
             },
@@ -1187,28 +1220,32 @@
           "texto": "É o maior peixe do mundo. A baleia é maior, mas é mamífero."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "tofo-1",
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_tofo.jpg",
+            "ficheiro": "p_tofo.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Erik Cleves Kristensen, CC BY 2.0"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Cornelius Kibelka, CC BY-SA 2.0"
           },
           "opcoes": [
-            "Praia do Bilene",
-            "Meponda",
+            "Parque da Gorongosa",
+            "Catedral de Maputo",
             "Chá do Gurúè",
             "Praia do Tofo"
           ],
           "certa": 3,
           "dica": "Fica em Inhambane.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_tofo.jpg",
+            "credito": "Erik Cleves Kristensen, CC BY 2.0"
+          }
         },
         {
           "id": "tofo-2",
@@ -1227,14 +1264,14 @@
               "x": 50,
               "y": 50,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
             },
             {
               "ficheiro": "v_estacao.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 40,
               "zoom": 1,
-              "credito": "Kateregga1, CC BY-SA 4.0"
+              "credito": "Dumplestilskin, domínio público"
             },
             {
               "ficheiro": "v_gorongosa.jpg",
@@ -1353,10 +1390,10 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_bazaruto.jpg",
+            "ficheiro": "p_bazaruto.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Tom Corser, CC BY-SA 3.0"
           },
           "opcoes": [
@@ -1367,7 +1404,11 @@
           ],
           "certa": 2,
           "dica": "Fica em Inhambane.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_bazaruto.jpg",
+            "credito": "Tom Corser, CC BY-SA 3.0"
+          }
         },
         {
           "id": "bazaruto-2",
@@ -1376,10 +1417,10 @@
           "imagens": [
             {
               "ficheiro": "v_ferro.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 45,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Ajamophotography, CC BY-SA 4.0"
             },
             {
               "ficheiro": "v_bazaruto.jpg",
@@ -1390,8 +1431,8 @@
             },
             {
               "ficheiro": "v_pemba.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 66,
+              "y": 45,
               "zoom": 1,
               "credito": "Ton Rulkens, CC BY-SA 2.0"
             },
@@ -1512,10 +1553,10 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "mz_beira.jpg",
+            "ficheiro": "p_macuti.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "mozmamavicki, CC BY-SA 2.0"
           },
           "opcoes": [
@@ -1526,7 +1567,11 @@
           ],
           "certa": 1,
           "dica": "Fica em Sofala.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "mz_beira.jpg",
+            "credito": "mozmamavicki, CC BY-SA 2.0"
+          }
         },
         {
           "id": "macuti-2",
@@ -1542,8 +1587,8 @@
             },
             {
               "ficheiro": "mz_beira.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 34,
+              "y": 45,
               "zoom": 1,
               "credito": "mozmamavicki, CC BY-SA 2.0"
             },
@@ -1572,8 +1617,8 @@
           "pergunta": "Onde fica o Farol do Macúti?",
           "imagem": {
             "ficheiro": "mz_beira.jpg",
-            "x": 50,
-            "y": 50,
+            "x": 34,
+            "y": 45,
             "zoom": 1,
             "credito": "mozmamavicki, CC BY-SA 2.0"
           },
@@ -1587,8 +1632,8 @@
           "pergunta": "Que ciclone atingiu a Beira em 2019?",
           "imagem": {
             "ficheiro": "mz_beira.jpg",
-            "x": 50,
-            "y": 50,
+            "x": 34,
+            "y": 45,
             "zoom": 1,
             "credito": "mozmamavicki, CC BY-SA 2.0",
             "falta_propria": true
@@ -1604,8 +1649,8 @@
           "pergunta": "Em que ano foi construído o farol?",
           "imagem": {
             "ficheiro": "mz_beira.jpg",
-            "x": 50,
-            "y": 50,
+            "x": 34,
+            "y": 45,
             "zoom": 1,
             "credito": "mozmamavicki, CC BY-SA 2.0",
             "falta_propria": true
@@ -1620,12 +1665,11 @@
           "tipo": "facto",
           "pergunta": "O que está encalhado em frente ao farol?",
           "imagem": {
-            "ficheiro": "mz_beira.jpg",
+            "ficheiro": "q_macuti_navio.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "mozmamavicki, CC BY-SA 2.0",
-            "falta_propria": true
+            "credito": "mozmamavicki, CC BY-SA 2.0"
           },
           "opcoes": ["Um avião", "Um navio", "Um comboio", "Uma baleia"],
           "certa": 1,
@@ -1666,10 +1710,10 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_chimanimani.jpg",
+            "ficheiro": "p_chimanimani.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Ton Rulkens, CC BY-SA 2.0"
           },
           "opcoes": [
@@ -1680,7 +1724,11 @@
           ],
           "certa": 1,
           "dica": "Fica em Manica.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_chimanimani.jpg",
+            "credito": "Ton Rulkens, CC BY-SA 2.0"
+          }
         },
         {
           "id": "chimanimani-2",
@@ -1703,7 +1751,7 @@
             },
             {
               "ficheiro": "v_gurue.jpg",
-              "x": 50,
+              "x": 74,
               "y": 50,
               "zoom": 1,
               "credito": "Paulo Oliveira, domínio público"
@@ -1823,28 +1871,23 @@
           "texto": "São os grandes mamíferos contados. A guerra tinha acabado com quase todos."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "gorongosa-1",
-          "tipo": "perto",
-          "pergunta": "Que lugar é este?",
+          "tipo": "facto",
+          "pergunta": "Que animal é este?",
           "imagem": {
-            "ficheiro": "v_gorongosa.jpg",
+            "ficheiro": "p_gorongosa.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Judy Gallagher, CC BY 2.0"
           },
-          "opcoes": [
-            "Embondeiro",
-            "Cahora Bassa",
-            "Ponta do Ouro",
-            "Parque da Gorongosa"
-          ],
-          "certa": 3,
-          "dica": "Fica em Sofala.",
-          "sabias": null
+          "opcoes": ["Zebra", "Girafa", "Antílope", "Búfalo"],
+          "certa": 2,
+          "dica": "É da família da impala e do cudu.",
+          "sabias": "Chama-se inhacoso. Em 2022 contaram-se mais de 63 mil na Gorongosa."
         },
         {
           "id": "gorongosa-2",
@@ -1874,10 +1917,10 @@
             },
             {
               "ficheiro": "v_ferro.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 45,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Ajamophotography, CC BY-SA 4.0"
             }
           ],
           "certa": 2,
@@ -1994,10 +2037,10 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_cahora.jpg",
+            "ficheiro": "p_cahora_bassa.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Martha Evans, domínio público"
           },
           "opcoes": [
@@ -2008,7 +2051,11 @@
           ],
           "certa": 2,
           "dica": "Fica em Tete.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_cahora.jpg",
+            "credito": "Martha Evans, domínio público"
+          }
         },
         {
           "id": "cahora_bassa-2",
@@ -2027,14 +2074,14 @@
               "x": 50,
               "y": 50,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
             },
             {
               "ficheiro": "v_ferro.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 45,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Ajamophotography, CC BY-SA 4.0"
             },
             {
               "ficheiro": "v_cahora.jpg",
@@ -2153,10 +2200,10 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_gurue.jpg",
+            "ficheiro": "p_gurue.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Paulo Oliveira, domínio público"
           },
           "opcoes": [
@@ -2167,7 +2214,11 @@
           ],
           "certa": 3,
           "dica": "Fica na Zambézia.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_gurue.jpg",
+            "credito": "Paulo Oliveira, domínio público"
+          }
         },
         {
           "id": "gurue-2",
@@ -2179,11 +2230,11 @@
               "x": 50,
               "y": 50,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
             },
             {
               "ficheiro": "v_gurue.jpg",
-              "x": 50,
+              "x": 74,
               "y": 50,
               "zoom": 1,
               "credito": "Paulo Oliveira, domínio público"
@@ -2197,8 +2248,8 @@
             },
             {
               "ficheiro": "mz_beira.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 34,
+              "y": 45,
               "zoom": 1,
               "credito": "mozmamavicki, CC BY-SA 2.0"
             }
@@ -2213,7 +2264,7 @@
           "pergunta": "Onde fica o Gurúè?",
           "imagem": {
             "ficheiro": "v_gurue.jpg",
-            "x": 50,
+            "x": 74,
             "y": 50,
             "zoom": 1,
             "credito": "Paulo Oliveira, domínio público"
@@ -2228,7 +2279,7 @@
           "pergunta": "Que planta tornou o Gurúè conhecido?",
           "imagem": {
             "ficheiro": "v_gurue.jpg",
-            "x": 50,
+            "x": 74,
             "y": 50,
             "zoom": 1,
             "credito": "Paulo Oliveira, domínio público",
@@ -2245,7 +2296,7 @@
           "pergunta": "Que monte fica perto do Gurúè?",
           "imagem": {
             "ficheiro": "v_gurue.jpg",
-            "x": 50,
+            "x": 74,
             "y": 50,
             "zoom": 1,
             "credito": "Paulo Oliveira, domínio público",
@@ -2262,7 +2313,7 @@
           "pergunta": "O Namuli é, em altura…",
           "imagem": {
             "ficheiro": "v_gurue.jpg",
-            "x": 50,
+            "x": 74,
             "y": 50,
             "zoom": 1,
             "credito": "Paulo Oliveira, domínio público",
@@ -2305,28 +2356,28 @@
           "texto": "É a língua mais falada na província, e no país."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "ilha-1",
-          "tipo": "perto",
-          "pergunta": "Que lugar é este?",
+          "tipo": "facto",
+          "pergunta": "Para que servia este canhão?",
           "imagem": {
-            "ficheiro": "mz_ilha.jpg",
+            "ficheiro": "p_ilha.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Rosino, CC BY-SA 2.0"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Stig Nygaard, CC BY 2.0"
           },
           "opcoes": [
-            "Ilha do Ibo",
-            "Ilha de Moçambique",
-            "Chá do Gurúè",
-            "Embondeiro"
+            "Para defender a ilha",
+            "Para dar as horas",
+            "Para chamar os barcos",
+            "Para pescar"
           ],
-          "certa": 1,
-          "dica": "Fica em Nampula.",
-          "sabias": null
+          "certa": 0,
+          "dica": "Está numa fortaleza, virado para o mar.",
+          "sabias": "É da Fortaleza de São Sebastião."
         },
         {
           "id": "ilha-2",
@@ -2342,24 +2393,24 @@
             },
             {
               "ficheiro": "v_estacao.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 40,
               "zoom": 1,
-              "credito": "Kateregga1, CC BY-SA 4.0"
+              "credito": "Dumplestilskin, domínio público"
             },
             {
               "ficheiro": "v_catedral.jpg",
               "x": 50,
-              "y": 50,
+              "y": 24,
               "zoom": 1,
-              "credito": "ilf_, CC0"
+              "credito": "Themisterpaps, CC BY-SA 4.0"
             },
             {
               "ficheiro": "v_ponte.jpg",
               "x": 50,
-              "y": 50,
+              "y": 35,
               "zoom": 1,
-              "credito": "Jcornelius, CC BY-SA 4.0"
+              "credito": "Julia Grahl, CC BY-SA 4.0"
             }
           ],
           "certa": 0,
@@ -2464,28 +2515,23 @@
           "texto": "Alguns embondeiros vivem mais do que isto."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "embondeiro-1",
-          "tipo": "perto",
-          "pergunta": "Que lugar é este?",
+          "tipo": "facto",
+          "pergunta": "Que árvore é esta?",
           "imagem": {
-            "ficheiro": "v_pemba.jpg",
+            "ficheiro": "p_embondeiro.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Ton Rulkens, CC BY-SA 2.0"
           },
-          "opcoes": [
-            "Catedral de Maputo",
-            "Embondeiro",
-            "Meponda",
-            "Casa de Ferro"
-          ],
+          "opcoes": ["Mangueira", "Embondeiro", "Coqueiro", "Cajueiro"],
           "certa": 1,
-          "dica": "Fica em Cabo Delgado.",
-          "sabias": null
+          "dica": "O tronco é muito grosso.",
+          "sabias": "Também se chama baobá."
         },
         {
           "id": "embondeiro-2",
@@ -2495,28 +2541,28 @@
             {
               "ficheiro": "v_ponte.jpg",
               "x": 50,
-              "y": 50,
+              "y": 35,
               "zoom": 1,
-              "credito": "Jcornelius, CC BY-SA 4.0"
+              "credito": "Julia Grahl, CC BY-SA 4.0"
             },
             {
               "ficheiro": "v_fortaleza.jpg",
               "x": 50,
               "y": 50,
               "zoom": 1,
-              "credito": "Claus Wonnemann, CC BY-SA 4.0"
+              "credito": "Emilio e JotaCartas, CC BY-SA 2.0"
             },
             {
               "ficheiro": "v_estacao.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 40,
               "zoom": 1,
-              "credito": "Kateregga1, CC BY-SA 4.0"
+              "credito": "Dumplestilskin, domínio público"
             },
             {
               "ficheiro": "v_pemba.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 66,
+              "y": 45,
               "zoom": 1,
               "credito": "Ton Rulkens, CC BY-SA 2.0"
             }
@@ -2531,8 +2577,8 @@
           "pergunta": "Onde fica este embondeiro?",
           "imagem": {
             "ficheiro": "v_pemba.jpg",
-            "x": 50,
-            "y": 50,
+            "x": 66,
+            "y": 45,
             "zoom": 1,
             "credito": "Ton Rulkens, CC BY-SA 2.0"
           },
@@ -2546,8 +2592,8 @@
           "pergunta": "Como se chama o fruto do embondeiro?",
           "imagem": {
             "ficheiro": "v_pemba.jpg",
-            "x": 50,
-            "y": 50,
+            "x": 66,
+            "y": 45,
             "zoom": 1,
             "credito": "Ton Rulkens, CC BY-SA 2.0",
             "falta_propria": true
@@ -2563,8 +2609,8 @@
           "pergunta": "O que guarda o embondeiro no tronco?",
           "imagem": {
             "ficheiro": "v_pemba.jpg",
-            "x": 50,
-            "y": 50,
+            "x": 66,
+            "y": 45,
             "zoom": 1,
             "credito": "Ton Rulkens, CC BY-SA 2.0",
             "falta_propria": true
@@ -2580,8 +2626,8 @@
           "pergunta": "Quanto tempo pode viver um embondeiro?",
           "imagem": {
             "ficheiro": "v_pemba.jpg",
-            "x": 50,
-            "y": 50,
+            "x": 66,
+            "y": 45,
             "zoom": 1,
             "credito": "Ton Rulkens, CC BY-SA 2.0",
             "falta_propria": true
@@ -2630,10 +2676,10 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_ibo.jpg",
+            "ficheiro": "p_ibo.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Rosino, CC BY-SA 2.0"
           },
           "opcoes": [
@@ -2644,7 +2690,11 @@
           ],
           "certa": 2,
           "dica": "Fica em Cabo Delgado.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_ibo.jpg",
+            "credito": "Rosino, CC BY-SA 2.0"
+          }
         },
         {
           "id": "ibo-2",
@@ -2660,14 +2710,14 @@
             },
             {
               "ficheiro": "v_estacao.jpg",
-              "x": 50,
-              "y": 50,
+              "x": 62,
+              "y": 40,
               "zoom": 1,
-              "credito": "Kateregga1, CC BY-SA 4.0"
+              "credito": "Dumplestilskin, domínio público"
             },
             {
               "ficheiro": "v_gurue.jpg",
-              "x": 50,
+              "x": 74,
               "y": 50,
               "zoom": 1,
               "credito": "Paulo Oliveira, domínio público"
@@ -2675,9 +2725,9 @@
             {
               "ficheiro": "v_ponte.jpg",
               "x": 50,
-              "y": 50,
+              "y": 35,
               "zoom": 1,
-              "credito": "Jcornelius, CC BY-SA 4.0"
+              "credito": "Julia Grahl, CC BY-SA 4.0"
             }
           ],
           "certa": 0,
@@ -2786,8 +2836,8 @@
           "imagem": {
             "ficheiro": "v_meponda.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Sting Driver, domínio público"
           },
           "opcoes": [
@@ -2798,7 +2848,11 @@
           ],
           "certa": 3,
           "dica": "Fica no Niassa.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_meponda.jpg",
+            "credito": "Sting Driver, domínio público"
+          }
         },
         {
           "id": "meponda-2",
@@ -2936,28 +2990,23 @@
           "texto": "Fica por cima da Cidade do Cabo."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "mesa-1",
-          "tipo": "perto",
-          "pergunta": "Que lugar é este?",
+          "tipo": "facto",
+          "pergunta": "Como se chama isto?",
           "imagem": {
-            "ficheiro": "v_cabo.jpg",
+            "ficheiro": "p_mesa.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 14890480"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Dietmar Rabich, CC BY-SA 4.0"
           },
-          "opcoes": [
-            "Zanzibar",
-            "Pirâmides de Gizé",
-            "Parque Tsavo",
-            "Montanha da Mesa"
-          ],
+          "opcoes": ["Elevador", "Balão", "Helicóptero", "Teleférico"],
           "certa": 3,
-          "dica": "Fica em África.",
-          "sabias": null
+          "dica": "Anda pendurado num cabo.",
+          "sabias": "O chão da cabine roda enquanto sobe. Assim todos vêem a vista."
         },
         {
           "id": "mesa-2",
@@ -3118,28 +3167,23 @@
           "texto": "É a língua da ilha. «Karibu» quer dizer bem-vindo."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "zanzibar-1",
-          "tipo": "perto",
-          "pergunta": "Que lugar é este?",
+          "tipo": "facto",
+          "pergunta": "Que barco usa esta vela?",
           "imagem": {
-            "ficheiro": "v_zanzibar.jpg",
+            "ficheiro": "p_zanzibar.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 17290271"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Fanny Schertzer, CC BY 2.5"
           },
-          "opcoes": [
-            "Zanzibar",
-            "Montanha da Mesa",
-            "Pirâmides de Gizé",
-            "Parque Tsavo"
-          ],
+          "opcoes": ["Dau", "Lancha", "Petroleiro", "Submarino"],
           "certa": 0,
-          "dica": "Fica em África.",
-          "sabias": null
+          "dica": "Também navega na Ilha de Moçambique e no Ibo.",
+          "sabias": "Os daus andam nesta costa há muitos séculos, só com o vento."
         },
         {
           "id": "zanzibar-2",
@@ -3297,11 +3341,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_gize.jpg",
+            "ficheiro": "p_gize.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 13123084"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Warren LeMay, CC0"
           },
           "opcoes": [
             "Zanzibar",
@@ -3311,7 +3355,11 @@
           ],
           "certa": 2,
           "dica": "Fica em África.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_gize.jpg",
+            "credito": "Magnific, foto 13123084"
+          }
         },
         {
           "id": "gize-2",
@@ -3467,28 +3515,28 @@
           "texto": "Não há duas zebras com riscas iguais."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "tsavo-1",
-          "tipo": "perto",
-          "pergunta": "Que lugar é este?",
+          "tipo": "facto",
+          "pergunta": "Porque se cobre de terra?",
           "imagem": {
-            "ficheiro": "pais_ke.jpg",
+            "ficheiro": "p_tsavo.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 13785214"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Byrdyak, CC BY-SA 4.0"
           },
           "opcoes": [
-            "Pirâmides de Gizé",
-            "Parque Tsavo",
-            "Montanha da Mesa",
-            "Zanzibar"
+            "Porque tem frio",
+            "Para se proteger do sol",
+            "Para parecer maior",
+            "Para assustar os leões"
           ],
           "certa": 1,
-          "dica": "Fica em África.",
-          "sabias": null
+          "dica": "Também o protege dos insectos.",
+          "sabias": "A terra do Tsavo é vermelha. É por isso que ele tem esta cor."
         },
         {
           "id": "tsavo-2",
@@ -3566,12 +3614,11 @@
           "tipo": "facto",
           "pergunta": "Porque parecem vermelhos os elefantes do Tsavo?",
           "imagem": {
-            "ficheiro": "pais_ke.jpg",
+            "ficheiro": "q_tsavo_elefante.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "Magnific, foto 13785214",
-            "falta_propria": true
+            "credito": "Byrdyak, CC BY-SA 4.0"
           },
           "opcoes": [
             "Porque comem cenouras",
@@ -3656,16 +3703,20 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_roma.jpg",
+            "ficheiro": "p_coliseu.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 8981252"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Wilfredo Rodríguez, CC0"
           },
           "opcoes": ["Big Ben", "Coliseu", "Torre Eiffel", "Torre de Belém"],
           "certa": 1,
           "dica": "Fica na Europa.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_roma.jpg",
+            "credito": "Magnific, foto 8981252"
+          }
         },
         {
           "id": "coliseu-2",
@@ -3828,16 +3879,20 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_paris.jpg",
+            "ficheiro": "p_eiffel.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 29453537"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Rijin S / Wikimedia Commons, CC BY-SA 4.0"
           },
           "opcoes": ["Torre Eiffel", "Big Ben", "Torre de Belém", "Coliseu"],
           "certa": 0,
           "dica": "Fica na Europa.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_paris.jpg",
+            "credito": "Magnific, foto 29453537"
+          }
         },
         {
           "id": "eiffel-2",
@@ -3954,12 +4009,11 @@
           "tipo": "facto",
           "pergunta": "Em que ano abriu?",
           "imagem": {
-            "ficheiro": "v_paris.jpg",
+            "ficheiro": "q_eiffel_inteira.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "Magnific, foto 29453537",
-            "falta_propria": true
+            "credito": "Rijin S / Wikimedia Commons, CC BY-SA 4.0"
           },
           "opcoes": ["1789", "1889", "1939", "1989"],
           "certa": 1,
@@ -4000,16 +4054,20 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_lisboa.jpg",
+            "ficheiro": "p_belem.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 10585472"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Diego Delso, CC BY-SA 3.0"
           },
           "opcoes": ["Big Ben", "Torre Eiffel", "Coliseu", "Torre de Belém"],
           "certa": 3,
           "dica": "Fica na Europa.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_lisboa.jpg",
+            "credito": "Magnific, foto 10585472"
+          }
         },
         {
           "id": "belem-2",
@@ -4087,12 +4145,11 @@
           "tipo": "facto",
           "pergunta": "À beira de que rio fica a torre?",
           "imagem": {
-            "ficheiro": "v_lisboa.jpg",
+            "ficheiro": "q_belem_rio.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "Magnific, foto 10585472",
-            "falta_propria": true
+            "credito": "Diego Delso, CC BY-SA 3.0"
           },
           "opcoes": ["Tamisa", "Sena", "Douro", "Tejo"],
           "certa": 3,
@@ -4167,16 +4224,20 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_londres.jpg",
+            "ficheiro": "p_bigben.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 10589985"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Colin / Wikimedia Commons, CC BY-SA 4.0"
           },
           "opcoes": ["Big Ben", "Torre de Belém", "Coliseu", "Torre Eiffel"],
           "certa": 0,
           "dica": "Fica na Europa.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_londres.jpg",
+            "credito": "Magnific, foto 10589985"
+          }
         },
         {
           "id": "bigben-2",
@@ -4254,12 +4315,11 @@
           "tipo": "facto",
           "pergunta": "Big Ben é o nome de quê?",
           "imagem": {
-            "ficheiro": "v_londres.jpg",
+            "ficheiro": "q_bigben_torre.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "Magnific, foto 10589985",
-            "falta_propria": true
+            "credito": "Colin / Wikimedia Commons, CC BY-SA 4.0"
           },
           "opcoes": ["Do arquitecto", "Da ponte", "Do sino", "De um rei"],
           "certa": 2,
@@ -4339,16 +4399,20 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_fuji.jpg",
+            "ficheiro": "p_fuji.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 10695384"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Guilhem Vellut, CC BY 2.0"
           },
           "opcoes": ["Petra", "Taj Mahal", "Grande Muralha", "Monte Fuji"],
           "certa": 3,
           "dica": "Fica na Ásia.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_fuji.jpg",
+            "credito": "Magnific, foto 10695384"
+          }
         },
         {
           "id": "fuji-2",
@@ -4506,16 +4570,20 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_muralha.jpg",
+            "ficheiro": "p_muralha.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 9852826"
+            "y": 50,
+            "zoom": 1,
+            "credito": "CEphoto, Uwe Aranas, CC BY-SA 3.0"
           },
           "opcoes": ["Taj Mahal", "Grande Muralha", "Monte Fuji", "Petra"],
           "certa": 1,
           "dica": "Fica na Ásia.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_muralha.jpg",
+            "credito": "Magnific, foto 9852826"
+          }
         },
         {
           "id": "muralha-2",
@@ -4632,12 +4700,11 @@
           "tipo": "facto",
           "pergunta": "Quanto medem todas as partes juntas?",
           "imagem": {
-            "ficheiro": "v_muralha.jpg",
+            "ficheiro": "q_muralha_vista.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "Magnific, foto 9852826",
-            "falta_propria": true
+            "credito": "CEphoto, Uwe Aranas, CC BY-SA 3.0"
           },
           "opcoes": [
             "210 quilómetros",
@@ -4683,16 +4750,20 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_petra.jpg",
+            "ficheiro": "p_petra.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
+            "y": 50,
+            "zoom": 1,
             "credito": "Magnific, foto 10399233"
           },
           "opcoes": ["Taj Mahal", "Monte Fuji", "Petra", "Grande Muralha"],
           "certa": 2,
           "dica": "Fica na Ásia.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_petra.jpg",
+            "credito": "Magnific, foto 10399233"
+          }
         },
         {
           "id": "petra-2",
@@ -4848,23 +4919,23 @@
           "texto": "Foi mais ou menos o tempo que levou a construir."
         }
       ],
-      "revisto": true,
+      "revisto": false,
       "perguntas": [
         {
           "id": "taj-1",
-          "tipo": "perto",
-          "pergunta": "Que lugar é este?",
+          "tipo": "facto",
+          "pergunta": "De que são estas flores?",
           "imagem": {
-            "ficheiro": "v_taj.jpg",
+            "ficheiro": "p_taj.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 9990919"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Adam Jones, CC BY-SA 2.0"
           },
-          "opcoes": ["Petra", "Monte Fuji", "Grande Muralha", "Taj Mahal"],
-          "certa": 3,
-          "dica": "Fica na Ásia.",
-          "sabias": null
+          "opcoes": ["De papel", "De tinta", "De pedra", "De pano"],
+          "certa": 2,
+          "dica": "Estão encaixadas no mármore.",
+          "sabias": "Cada pétala é uma pedra de cor, cortada à mão."
         },
         {
           "id": "taj-2",
@@ -5027,11 +5098,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_machu.jpg",
+            "ficheiro": "p_machu.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 10400933"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Diego Delso, CC BY-SA 4.0"
           },
           "opcoes": [
             "Chichén Itzá",
@@ -5041,7 +5112,11 @@
           ],
           "certa": 3,
           "dica": "Fica na América.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_machu.jpg",
+            "credito": "Magnific, foto 10400933"
+          }
         },
         {
           "id": "machu-2",
@@ -5119,12 +5194,11 @@
           "tipo": "facto",
           "pergunta": "Que povo construiu Machu Picchu?",
           "imagem": {
-            "ficheiro": "v_machu.jpg",
+            "ficheiro": "q_machu_muro.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "Magnific, foto 10400933",
-            "falta_propria": true
+            "credito": "Diego Delso, CC BY-SA 4.0"
           },
           "opcoes": ["Maias", "Gregos", "Incas", "Nabateus"],
           "certa": 2,
@@ -5204,11 +5278,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_rio.jpg",
+            "ficheiro": "p_cristo.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Emesbe, domínio público"
           },
           "opcoes": [
             "Machu Picchu",
@@ -5218,7 +5292,11 @@
           ],
           "certa": 2,
           "dica": "Fica na América.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_rio.jpg",
+            "credito": "Arne Müseler, CC BY-SA 3.0 DE"
+          }
         },
         {
           "id": "cristo-2",
@@ -5376,11 +5454,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_ny.jpg",
+            "ficheiro": "p_liberdade.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 10480176"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Dietmar Rabich, CC BY-SA 4.0"
           },
           "opcoes": [
             "Machu Picchu",
@@ -5390,7 +5468,11 @@
           ],
           "certa": 1,
           "dica": "Fica na América.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_ny.jpg",
+            "credito": "Magnific, foto 10480176"
+          }
         },
         {
           "id": "liberdade-2",
@@ -5548,11 +5630,11 @@
           "tipo": "perto",
           "pergunta": "Que lugar é este?",
           "imagem": {
-            "ficheiro": "v_chichen.jpg",
+            "ficheiro": "p_chichen.jpg",
             "x": 50,
-            "y": 45,
-            "zoom": 2.2,
-            "credito": "Magnific, foto 17416789"
+            "y": 50,
+            "zoom": 1,
+            "credito": "Daniel Schwen, CC BY-SA 4.0"
           },
           "opcoes": [
             "Cristo Redentor",
@@ -5562,7 +5644,11 @@
           ],
           "certa": 3,
           "dica": "Fica na América.",
-          "sabias": null
+          "sabias": null,
+          "imagemCerta": {
+            "ficheiro": "v_chichen.jpg",
+            "credito": "Magnific, foto 17416789"
+          }
         },
         {
           "id": "chichen-2",
@@ -5657,12 +5743,11 @@
           "tipo": "facto",
           "pergunta": "Que povo a construiu?",
           "imagem": {
-            "ficheiro": "v_chichen.jpg",
+            "ficheiro": "q_chichen_serpente.jpg",
             "x": 50,
             "y": 50,
             "zoom": 1,
-            "credito": "Magnific, foto 17416789",
-            "falta_propria": true
+            "credito": "Frank Kovalchek, CC BY 2.0"
           },
           "opcoes": ["Maias", "Egípcios", "Romanos", "Incas"],
           "certa": 0,

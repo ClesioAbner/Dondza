@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../letra.dart';
 import '../medidas.dart';
 
@@ -17,7 +18,7 @@ void avisarEm(ScaffoldMessengerState mensagens, String texto) {
     ..showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: CorExtra.verdeNoite,
+        backgroundColor: mensagens.context.cores.avisoFundo,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Raio.botaoCartao),
         ),

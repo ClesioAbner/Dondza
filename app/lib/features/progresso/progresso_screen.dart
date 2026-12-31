@@ -178,7 +178,7 @@ class _OndeEstas extends StatelessWidget {
             rotulo: viagem.textoFalta,
             altura: 8,
             cor: Cor.laranja,
-            corFundo: context.escuro ? context.cores.linha : CorExtra.branco,
+            corFundo: context.cores.trilho,
           ),
           const SizedBox(height: 12),
           Text(
@@ -426,7 +426,7 @@ class _BoletimEDondo extends ConsumerWidget {
             clipBehavior: Clip.antiAlias,
             padding: const EdgeInsets.fromLTRB(20, 14, 14, 0),
             decoration: BoxDecoration(
-              color: CoresMenu.de(context).activoFundo,
+              color: context.cores.menu.activoFundo,
               borderRadius: BorderRadius.circular(24),
             ),
             child: Row(

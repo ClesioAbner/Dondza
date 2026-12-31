@@ -58,7 +58,10 @@ class NoCaminho extends StatelessWidget {
   Widget build(BuildContext context) {
     // A estrela do fim acende quando o nível fica feito.
     final (fundo, frente) = switch (estado) {
-      EstadoNo.feito when numero != null => (Cor.verde, CorExtra.branco),
+      EstadoNo.feito when numero != null => (
+        context.cores.verdeCheio,
+        CorExtra.branco,
+      ),
       EstadoNo.bloqueado => (context.cores.apagado, context.cores.textoApagado),
       _ => (Cor.laranja, CorExtra.branco),
     };

@@ -114,7 +114,7 @@ class _Aviso extends StatelessWidget {
     if (!tentativa.respondeu) return const SizedBox.shrink();
     final certa = tentativa.acertou;
     final cor = switch ((certa, escuro)) {
-      (true, false) => Cor.verde,
+      (true, false) => context.cores.verdeCheio,
       (true, true) => CorExtra.certoNoite,
       (false, false) => context.cores.erro,
       (false, true) => context.cores.perigoFundo,

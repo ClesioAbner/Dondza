@@ -1,88 +1,311 @@
 {
-  "nota": "Os SVG em imagens-novas/avatares têm {PELE}, {SOMBRA} e {FUNDO}. Troca-os pelas cores antes de desenhar. Acrescentar avatares aqui, sem mudar código.",
+  "nota": "Os SVG têm {PELE}, {SOMBRA} e {FUNDO}: troca-os pelas cores antes de desenhar. `pele` e `fundo` são posições nestas listas e nunca mudam de número; `ordemPeles` é a ordem no ecrã. A lista de avatares já está na ordem do ecrã.",
   "peles": [
     {
       "pele": "#5B3A29",
-      "sombra": "#472C1E"
+      "sombra": "#472C1E",
+      "descricao": "Castanho-escuro"
     },
     {
       "pele": "#7A4E35",
-      "sombra": "#613C27"
+      "sombra": "#613C27",
+      "descricao": "Castanho"
     },
     {
       "pele": "#96643F",
-      "sombra": "#7B5031"
+      "sombra": "#7B5031",
+      "descricao": "Castanho-médio"
     },
     {
       "pele": "#B98255",
-      "sombra": "#9A6A43"
+      "sombra": "#9A6A43",
+      "descricao": "Castanho-claro"
     },
     {
       "pele": "#E3B48D",
-      "sombra": "#C6946C"
+      "sombra": "#C6946C",
+      "descricao": "Clara"
+    },
+    {
+      "pele": "#482D20",
+      "sombra": "#331F15",
+      "descricao": "Muito escura"
+    },
+    {
+      "pele": "#CF9C6E",
+      "sombra": "#B07F54",
+      "descricao": "Dourada"
+    },
+    {
+      "pele": "#F6D5BE",
+      "sombra": "#DDAF92",
+      "descricao": "Muito clara"
     }
   ],
-  "fundos": ["#D3E8D8", "#FBDDCB", "#F4E3B5", "#DDE4DC", "#A9CDB5", "#F6B48A"],
+  "ordemPeles": [5, 0, 1, 2, 3, 6, 4, 7],
+  "fundos": [
+    "#D3E8D8",
+    "#FBDDCB",
+    "#F4E3B5",
+    "#DDE4DC",
+    "#A9CDB5",
+    "#F6B48A",
+    "#C9DDE9",
+    "#EBD4DE"
+  ],
+  "fundoDaLista": 3,
   "avatares": [
     {
       "id": "curto",
       "descricao": "Cabelo curto",
-      "imagem": "curto.svg"
+      "imagem": "curto.svg",
+      "pele": 1,
+      "fundo": 0
     },
     {
       "id": "trancas",
       "descricao": "Tranças",
-      "imagem": "trancas.svg"
+      "imagem": "trancas.svg",
+      "pele": 2,
+      "fundo": 1
     },
     {
-      "id": "afro",
-      "descricao": "Afro e óculos",
-      "imagem": "afro.svg"
+      "id": "cachos",
+      "descricao": "Caracóis curtos",
+      "imagem": "cachos.svg",
+      "pele": 3,
+      "fundo": 6
+    },
+    {
+      "id": "comprido",
+      "descricao": "Liso comprido",
+      "imagem": "comprido.svg",
+      "pele": 6,
+      "fundo": 1
+    },
+    {
+      "id": "lado",
+      "descricao": "Risco ao lado",
+      "imagem": "lado.svg",
+      "pele": 4,
+      "fundo": 6
+    },
+    {
+      "id": "caracois",
+      "descricao": "Caracóis",
+      "imagem": "caracois.svg",
+      "pele": 3,
+      "fundo": 0
+    },
+    {
+      "id": "trancas_h",
+      "descricao": "Tranças de rapaz",
+      "imagem": "trancas_h.svg",
+      "pele": 2,
+      "fundo": 2
     },
     {
       "id": "puxo",
       "descricao": "Puxo",
-      "imagem": "puxo.svg"
+      "imagem": "puxo.svg",
+      "pele": 1,
+      "fundo": 3
     },
     {
-      "id": "alto",
-      "descricao": "Corte alto",
-      "imagem": "alto.svg"
+      "id": "afro",
+      "descricao": "Afro e óculos",
+      "imagem": "afro.svg",
+      "pele": 0,
+      "fundo": 2
+    },
+    {
+      "id": "franja",
+      "descricao": "Franja",
+      "imagem": "franja.svg",
+      "pele": 7,
+      "fundo": 0
+    },
+    {
+      "id": "cofio",
+      "descricao": "Cofió",
+      "imagem": "cofio.svg",
+      "pele": 5,
+      "fundo": 0
     },
     {
       "id": "lenco",
       "descricao": "Lenço",
-      "imagem": "lenco.svg"
+      "imagem": "lenco.svg",
+      "pele": 0,
+      "fundo": 0
+    },
+    {
+      "id": "alto",
+      "descricao": "Corte alto",
+      "imagem": "alto.svg",
+      "pele": 2,
+      "fundo": 0
+    },
+    {
+      "id": "box",
+      "descricao": "Tranças compridas",
+      "imagem": "box.svg",
+      "pele": 1,
+      "fundo": 0
+    },
+    {
+      "id": "crop",
+      "descricao": "Franja curta",
+      "imagem": "crop.svg",
+      "pele": 6,
+      "fundo": 5
+    },
+    {
+      "id": "ondas",
+      "descricao": "Ondas",
+      "imagem": "ondas.svg",
+      "pele": 4,
+      "fundo": 2
     },
     {
       "id": "rapado",
       "descricao": "Cabelo rapado",
-      "imagem": "rapado.svg"
+      "imagem": "rapado.svg",
+      "pele": 0,
+      "fundo": 1
     },
     {
       "id": "puxos",
       "descricao": "Dois puxos",
-      "imagem": "puxos.svg"
+      "imagem": "puxos.svg",
+      "pele": 2,
+      "fundo": 2
     },
     {
-      "id": "rastas",
-      "descricao": "Rastas",
-      "imagem": "rastas.svg"
+      "id": "degrade",
+      "descricao": "Degradê",
+      "imagem": "degrade.svg",
+      "pele": 7,
+      "fundo": 0
     },
     {
-      "id": "veu",
-      "descricao": "Véu",
-      "imagem": "veu.svg"
+      "id": "capulana",
+      "descricao": "Capulana",
+      "imagem": "capulana.svg",
+      "pele": 5,
+      "fundo": 1
+    },
+    {
+      "id": "nago_h",
+      "descricao": "Tranças coladas",
+      "imagem": "nago_h.svg",
+      "pele": 1,
+      "fundo": 3
+    },
+    {
+      "id": "sardas",
+      "descricao": "Sardas",
+      "imagem": "sardas.svg",
+      "pele": 7,
+      "fundo": 3
     },
     {
       "id": "bone",
       "descricao": "Boné",
-      "imagem": "bone.svg"
+      "imagem": "bone.svg",
+      "pele": 1,
+      "fundo": 3
+    },
+    {
+      "id": "veu",
+      "descricao": "Véu",
+      "imagem": "veu.svg",
+      "pele": 2,
+      "fundo": 3
+    },
+    {
+      "id": "turbante",
+      "descricao": "Turbante",
+      "imagem": "turbante.svg",
+      "pele": 3,
+      "fundo": 2
+    },
+    {
+      "id": "afro_m",
+      "descricao": "Afro com fita",
+      "imagem": "afro_m.svg",
+      "pele": 5,
+      "fundo": 1
+    },
+    {
+      "id": "barba",
+      "descricao": "Barba",
+      "imagem": "barba.svg",
+      "pele": 1,
+      "fundo": 2
+    },
+    {
+      "id": "tranca",
+      "descricao": "Trança ao lado",
+      "imagem": "tranca.svg",
+      "pele": 6,
+      "fundo": 6
+    },
+    {
+      "id": "rastas",
+      "descricao": "Rastas",
+      "imagem": "rastas.svg",
+      "pele": 1,
+      "fundo": 2
     },
     {
       "id": "natural",
       "descricao": "Natural e óculos",
-      "imagem": "natural.svg"
+      "imagem": "natural.svg",
+      "pele": 3,
+      "fundo": 1
+    },
+    {
+      "id": "vitiligo",
+      "descricao": "Vitiligo",
+      "imagem": "vitiligo.svg",
+      "pele": 1,
+      "fundo": 1
+    },
+    {
+      "id": "nago",
+      "descricao": "Tranças com puxo",
+      "imagem": "nago.svg",
+      "pele": 2,
+      "fundo": 7
+    },
+    {
+      "id": "coque",
+      "descricao": "Rastas presas",
+      "imagem": "coque.svg",
+      "pele": 3,
+      "fundo": 7
+    },
+    {
+      "id": "rabo",
+      "descricao": "Rabo de cavalo",
+      "imagem": "rabo.svg",
+      "pele": 4,
+      "fundo": 0
+    },
+    {
+      "id": "topete",
+      "descricao": "Topete",
+      "imagem": "topete.svg",
+      "pele": 7,
+      "fundo": 3
+    },
+    {
+      "id": "aparelho",
+      "descricao": "Aparelho auditivo",
+      "imagem": "aparelho.svg",
+      "pele": 2,
+      "fundo": 4
     }
   ]
 }

@@ -166,7 +166,7 @@ class _PintorViagem extends CustomPainter {
 
   EstiloProvincia _estilo(int? indice) {
     if (indice != null && viagem.conquistada(indice)) {
-      return (face: Cor.verde, lado: Cor.sombraBotao, padrao: true);
+      return (face: cores.verdeCheio, lado: Cor.sombraBotao, padrao: true);
     }
     if (indice != null && indice == viagem.indiceActual) {
       return (face: Cor.laranja, lado: CorExtra.ladoLaranja, padrao: false);

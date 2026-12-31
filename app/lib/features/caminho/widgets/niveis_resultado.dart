@@ -152,7 +152,7 @@ class _Circulo extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: switch (estado) {
-          EstadoNivelFim.feito => Cor.verde,
+          EstadoNivelFim.feito => context.cores.verdeCheio,
           EstadoNivelFim.aberto => context.cores.cartao,
           EstadoNivelFim.emBreve ||
           EstadoNivelFim.fechado => context.cores.contornoBloco,

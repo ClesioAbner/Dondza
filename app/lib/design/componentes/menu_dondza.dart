@@ -3,6 +3,7 @@ import 'dart:ui' show SemanticsRole;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../cores_menu.dart';
 import '../cores_tema.dart';
 import '../movimento.dart';
 import 'imagem.dart';
@@ -86,7 +87,7 @@ class MenuDondza extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cores = CoresMenu.de(context);
+    final cores = context.cores.menu;
     final duracao = context.semMovimento ? Duration.zero : Movimento.menu;
     final jogar = atual == Aba.jogar;
     final estreito = MediaQuery.sizeOf(context).width < 340;
@@ -144,75 +145,6 @@ class MenuDondza extends StatelessWidget {
       ),
     );
   }
-}
-
-/// As cores do menu, no claro e no escuro (`menu-e-termos`, secção 1).
-class CoresMenu {
-  const CoresMenu._({
-    required this.barra,
-    required this.contorno,
-    required this.activoFundo,
-    required this.activo,
-    required this.outros,
-    required this.jogar,
-    required this.jogarActivo,
-    required this.iconeJogarActivo,
-    required this.sombra,
-  });
-
-  final Color barra;
-  final Color contorno;
-  final Color activoFundo;
-
-  /// O ícone e o nome do separador activo.
-  final Color activo;
-  final Color outros;
-  final Color jogar;
-  final Color jogarActivo;
-  final Color iconeJogarActivo;
-  final List<BoxShadow> sombra;
-
-  static const _branco = Color(0xFFFFFFFF);
-
-  static const claro = CoresMenu._(
-    barra: _branco,
-    contorno: Color(0xFFE1E8E1),
-    activoFundo: Color(0xFFE1EFE5),
-    activo: Color(0xFF245C3F),
-    outros: Color(0xFF4F5B53),
-    jogar: Color(0xFF245C3F),
-    jogarActivo: Color(0xFF245C3F),
-    iconeJogarActivo: _branco,
-    sombra: [
-      BoxShadow(
-        color: Color(0x2E1F2A22),
-        offset: Offset(0, 12),
-        blurRadius: 28,
-      ),
-      BoxShadow(color: Color(0x2E1F2A22), offset: Offset(0, 2), blurRadius: 6),
-    ],
-  );
-
-  static const escuro = CoresMenu._(
-    barra: Color(0xFF1F2F26),
-    contorno: Color(0xFF33463B),
-    activoFundo: Color(0xFF33503F),
-    activo: Color(0xFFCFEBD8),
-    outros: Color(0xFFB4C2B8),
-    jogar: Color(0xFF33704F),
-    jogarActivo: Color(0xFFA9D9B9),
-    iconeJogarActivo: Color(0xFF12201A),
-    sombra: [
-      BoxShadow(
-        color: Color(0x66000000),
-        offset: Offset(0, 12),
-        blurRadius: 28,
-      ),
-      BoxShadow(color: Color(0x66000000), offset: Offset(0, 2), blurRadius: 6),
-    ],
-  );
-
-  static CoresMenu de(BuildContext context) => context.escuro ? escuro : claro;
 }
 
 /// O fundo de um separador: acende no escolhido e apaga no antigo, cada
@@ -305,7 +237,8 @@ class _Separador extends StatelessWidget {
                       // fundo activo.
                       _TrocaCores.verdeSvg: cores.activo,
                       _TrocaCores.cinzentoSvg: cores.outros,
-                      if (context.escuro) _TrocaCores.branco: cores.activoFundo,
+                      if (cores.trocarBranco)
+                        _TrocaCores.branco: cores.activoFundo,
                     },
                   ),
           ),
@@ -338,7 +271,7 @@ class _BotaoJogar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fundo = ativo ? cores.jogarActivo : cores.jogar;
-    final icone = ativo ? cores.iconeJogarActivo : CoresMenu._branco;
+    final icone = ativo ? cores.iconeJogarActivo : CoresMenu.branco;
     final pagina = context.cores.fundo;
     return _Premivel(
       aba: Aba.jogar,

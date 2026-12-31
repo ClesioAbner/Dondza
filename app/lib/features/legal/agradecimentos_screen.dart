@@ -81,7 +81,7 @@ class _EstadoAgradecimentos extends ConsumerState<EcraAgradecimentos> {
             for (final (j, pessoa) in grupo.pessoas.indexed) ...[
               if (j > 0)
                 ColoredBox(
-                  color: CoresLegal.de(context).linha,
+                  color: context.cores.legal.linha,
                   child: const SizedBox(height: 1),
                 ),
               Padding(
@@ -104,7 +104,7 @@ class _EstadoAgradecimentos extends ConsumerState<EcraAgradecimentos> {
                         style: texto.copyWith(
                           fontSize: 15.5,
                           height: 22 / 15.5,
-                          color: CoresLegal.de(context).explicacao,
+                          color: context.cores.legal.explicacao,
                         ),
                       ),
                     ],

@@ -78,7 +78,7 @@ class CartaoTextoLegal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cores = CoresLegal.de(context);
+    final cores = context.cores.legal;
     final dondo = this.dondo;
     return Tocavel(
       onTap: onTap,

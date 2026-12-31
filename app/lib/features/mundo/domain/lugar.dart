@@ -123,14 +123,15 @@ enum TipoPerguntaLugar {
       values.asNameMap()[id] ?? TipoPerguntaLugar.facto;
 }
 
-/// Uma imagem de uma pergunta: o ficheiro, o sítio que fica ao centro
-/// ([x] e [y], de 0 a 100) e quanto se aproxima ([zoom]).
+/// Uma imagem de uma pergunta: o ficheiro e o sítio que fica ao centro
+/// quando se corta ([x] e [y], de 0 a 100). As fotografias já vêm no
+/// tamanho certo: enchem o espaço, nunca se ampliam (o `zoom` do JSON é
+/// sempre 1 e não se lê).
 class ImagemPergunta {
   const ImagemPergunta({
     required this.ficheiro,
     this.x = 50,
     this.y = 50,
-    this.zoom = 1,
     this.credito = '',
     this.nome,
     this.faltaPropria = false,
@@ -140,7 +141,6 @@ class ImagemPergunta {
     ficheiro: json['ficheiro']! as String,
     x: (json['x'] as num? ?? 50).toDouble(),
     y: (json['y'] as num? ?? 50).toDouble(),
-    zoom: (json['zoom'] as num? ?? 1).toDouble(),
     credito: json['credito'] as String? ?? '',
     nome: json['nome'] as String?,
     faltaPropria: json['falta_propria'] as bool? ?? false,
@@ -149,7 +149,6 @@ class ImagemPergunta {
   final String ficheiro;
   final double x;
   final double y;
-  final double zoom;
   final String credito;
 
   /// O nome escrito na fotografia (`compara`): «Casa de Ferro».
@@ -180,6 +179,7 @@ class PerguntaLugar {
     this.provincia,
     required this.dica,
     this.sabias,
+    this.imagemCerta,
   });
 
   factory PerguntaLugar.fromJson(Map<String, Object?> json) {
@@ -208,6 +208,10 @@ class PerguntaLugar {
       provincia: certa is String ? certa : null,
       dica: json['dica'] as String? ?? '',
       sabias: json['sabias'] as String?,
+      imagemCerta: switch (json['imagemCerta']) {
+        final Map<String, Object?> imagem => ImagemPergunta.fromJson(imagem),
+        _ => null,
+      },
     );
   }
 
@@ -237,6 +241,9 @@ class PerguntaLugar {
 
   /// «Sabias?» depois de acertar; `null`, fica só «Certa.».
   final String? sabias;
+
+  /// Nas `perto`, a fotografia do lugar, que aparece ao acertar.
+  final ImagemPergunta? imagemCerta;
 
   bool get noMapa => tipo == TipoPerguntaLugar.mapa;
 
@@ -281,6 +288,7 @@ class PerguntaLugar {
       provincia: provincia,
       dica: dica,
       sabias: sabias,
+      imagemCerta: imagemCerta,
     );
   }
 }

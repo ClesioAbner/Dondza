@@ -10,7 +10,7 @@ import 'topo.dart';
 
 /// As três cores do cabeçalho do resultado.
 enum CorCabeca {
-  /// Passou um passo: verde-escuro, letra branca (igual nos dois temas).
+  /// Passou um passo: o cartão verde (no escuro, o cartão), letra branca.
   passou,
 
   /// Ainda não: menta, letra escura (no escuro, menta escura e letra clara).
@@ -20,7 +20,7 @@ enum CorCabeca {
   nivel;
 
   Color fundo(CoresDondza tema) => switch (this) {
-    passou => Cor.verdeEscuro,
+    passou => tema.cartaoVerde,
     aindaNao => tema.mentaForte,
     nivel => Cor.laranja,
   };
@@ -33,8 +33,7 @@ enum CorCabeca {
 
   Color subtitulo(CoresDondza tema) => switch (this) {
     passou => const Color(0xCCFFFFFF),
-    aindaNao =>
-      tema.temaEscuro ? tema.textoSecundario : const Color(0xFF3C4A40),
+    aindaNao => tema.subtituloMenta,
     nivel => const Color(0xBF1F2A22),
   };
 }

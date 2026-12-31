@@ -101,7 +101,7 @@ class _FolhaAgradecimentos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final linha = CoresLegal.de(context).linha;
+    final linha = context.cores.legal.linha;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -42,7 +42,7 @@ class BotaoEscolha extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
-          color: escolhido ? Cor.verde : context.cores.cartao,
+          color: escolhido ? context.cores.verdeCheio : context.cores.cartao,
           borderRadius: BorderRadius.circular(
             _pequeno ? Raio.botaoCartao : Raio.campo,
           ),

@@ -189,7 +189,7 @@ class _EstadoPergunta extends ConsumerState<_Pergunta> {
             ),
             Expanded(
               child: CorpoPerguntaLugar(
-                // Uma pergunta nova recomeça as animações (o afastar).
+                // Uma pergunta nova recomeça as animações (a fotografia do lugar).
                 key: ValueKey('${pergunta.id}-${sessao.indice}'),
                 sessao: sessao,
                 onEscolher: controlador.escolher,
@@ -260,7 +260,8 @@ class _Tracos extends StatelessWidget {
                 height: 7,
                 decoration: BoxDecoration(
                   color: switch (i) {
-                    _ when i < atual || (i == atual && verificada) => Cor.verde,
+                    _ when i < atual || (i == atual && verificada) =>
+                      context.cores.verdeCheio,
                     _ when i == atual => Cor.laranja,
                     _ => context.cores.linha,
                   },

@@ -59,7 +59,7 @@ class CartaoFoco extends StatelessWidget {
       height: altura,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Cor.verdeEscuro,
+        color: context.cores.cartaoVerde,
         borderRadius: BorderRadius.circular(Raio.foco),
       ),
       child: Stack(
@@ -71,12 +71,12 @@ class CartaoFoco extends StatelessWidget {
               child: Imagem(pose.imagem, largura: _dondo, altura: _dondo),
             ),
           ),
-          const Positioned(
+          Positioned(
             left: 0,
             right: 0,
             bottom: 0,
             height: _faixa,
-            child: ColoredBox(color: Cor.verdeEscuro),
+            child: ColoredBox(color: context.cores.cartaoVerde),
           ),
           Positioned(
             left: 22,

@@ -22,7 +22,7 @@ class CartaoEnviar extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(Raio.cartaoGrande),
         child: ColoredBox(
-          color: Cor.verde,
+          color: context.cores.cartaoVerdeVivo,
           child: Stack(
             children: [
               // Com letra grande, o título branco cairia sobre as folhas brancas.
@@ -97,7 +97,7 @@ class _Pilula extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 52),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
-        color: context.cores.cartao,
+        color: context.cores.botaoClaroFundo,
         borderRadius: BorderRadius.circular(Raio.botao),
         boxShadow: Sombra.cartao,
       ),
@@ -117,7 +117,7 @@ class _Pilula extends StatelessWidget {
               style: context.letra.botao.copyWith(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
-                color: context.cores.verdeEscuro,
+                color: context.cores.botaoClaroTexto,
               ),
             ),
           ),

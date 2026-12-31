@@ -54,7 +54,7 @@ class PassosDisciplina extends StatelessWidget {
                 height: _traco.height,
                 decoration: BoxDecoration(
                   color: switch (cada.index.compareTo(passo.index)) {
-                    < 0 => Cor.verde,
+                    < 0 => context.cores.verdeCheio,
                     0 => Cor.laranja,
                     _ => context.cores.linha,
                   },

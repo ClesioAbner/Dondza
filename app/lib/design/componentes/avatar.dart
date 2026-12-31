@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../avatares.dart';
 import '../cores.dart';
+import '../cores_tema.dart';
 import '../letra.dart';
 import 'imagem.dart';
 
@@ -150,7 +151,8 @@ class Avatar extends StatelessWidget {
 }
 
 /// Um avatar desenhado, quadrado, com as cores de [escolha] (o Perfil, o
-/// ecrã de escolher). Enquanto o SVG é lido, mostra [enquantoLe].
+/// ecrã de escolher). No escuro, o fundo é o do tema para todos; as cores
+/// da pessoa nunca mudam. Enquanto o SVG é lido, mostra [enquantoLe].
 class DesenhoDoAvatar extends StatefulWidget {
   const DesenhoDoAvatar(
     this.escolha, {
@@ -174,10 +176,19 @@ class _EstadoDesenho extends State<DesenhoDoAvatar> {
   String? _actual;
   Future<String?>? _aLer;
 
+  /// O fundo do tema (no escuro); `null`: o da escolha.
+  Color? _fundoTema;
+  var _primeira = true;
+
   @override
-  void initState() {
-    super.initState();
-    _escolher();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final fundo = context.cores.fundoAvatar;
+    if (_primeira || fundo != _fundoTema) {
+      _primeira = false;
+      _fundoTema = fundo;
+      _escolher();
+    }
   }
 
   @override
@@ -188,13 +199,17 @@ class _EstadoDesenho extends State<DesenhoDoAvatar> {
 
   /// Já lido ([CatalogoAvatares.preparar]): desenha logo. Senão, lê.
   void _escolher() {
-    final pronto = CatalogoAvatares.lido?.svgJa(widget.escolha);
+    final fundoTema = _fundoTema;
+    final pronto = CatalogoAvatares.lido?.svgJa(
+      widget.escolha,
+      fundoTema: fundoTema,
+    );
     if (pronto != null) {
       _mostrar(pronto);
       return;
     }
     final escolha = widget.escolha;
-    final leitura = _aLer = _ler(escolha);
+    final leitura = _aLer = _ler(escolha, fundoTema);
     leitura.then((svg) {
       if (!mounted || svg == null || leitura != _aLer) return;
       setState(() => _mostrar(svg));
@@ -208,13 +223,13 @@ class _EstadoDesenho extends State<DesenhoDoAvatar> {
     _aLer = null;
   }
 
-  Future<String?> _ler(EscolhaAvatar escolha) async {
+  Future<String?> _ler(EscolhaAvatar escolha, Color? fundoTema) async {
     // Sem dependência: também serve no initState.
     final bundle =
         context.getInheritedWidgetOfExactType<DefaultAssetBundle>()?.bundle ??
         rootBundle;
     final catalogo = await CatalogoAvatares.ler(bundle);
-    return catalogo.svg(escolha, bundle);
+    return catalogo.svg(escolha, fundoTema: fundoTema, bundle: bundle);
   }
 
   Widget _desenho(String svg) => SvgPicture.string(
