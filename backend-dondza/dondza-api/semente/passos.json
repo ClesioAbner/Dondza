@@ -1,0 +1,2998 @@
+[
+ {
+  "id": "artistas_mocambique_1-1",
+  "disciplina": "artistas_mocambique",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "As vozes de cá",
+  "dondo": "festa",
+  "fala": "A marrabenta nasceu no sul e fez dançar o país inteiro.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "marrabenta",
+    "tamanho": "grande",
+    "destaque": "marrabenta"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Fany Mpfumo, o «rei»",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Dilon Djindji, de Marracuene",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Wazimbo, a grande voz",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A marrabenta nasceu no {r} do país",
+   "opcoes": [
+    "norte",
+    "sul",
+    "centro",
+    "oeste"
+   ],
+   "certa": 1,
+   "explicacao": "Na zona de Maputo."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "artistas_mocambique_1-2",
+  "disciplina": "artistas_mocambique",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "Pintar e esculpir",
+  "dondo": "ola",
+  "fala": "Malangatana pintava, Chissano trabalhava a madeira e Reinata molda o barro.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "Malangatana",
+    "tamanho": "grande",
+    "destaque": "Malangatana"
+   },
+   {
+    "texto": "pintor, de Matalana",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Chissano",
+    "tamanho": "grande",
+    "destaque": "Chissano"
+   },
+   {
+    "texto": "escultor, de Manjacaze",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Reinata",
+    "tamanho": "grande",
+    "destaque": "Reinata"
+   },
+   {
+    "texto": "ceramista, de Mueda",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O pintor moçambicano mais conhecido no mundo é {r}",
+   "opcoes": [
+    "Craveirinha",
+    "Chissano",
+    "Malangatana",
+    "Rangel"
+   ],
+   "certa": 2,
+   "explicacao": "Chamava-se Malangatana Ngwenya."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "artistas_mocambique_1-3",
+  "disciplina": "artistas_mocambique",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Escritores de Moçambique",
+  "dondo": "ola",
+  "fala": "Um destes três escreveu sobre um menino e um velho num autocarro queimado.",
+  "quadroImagem": "quadro_artistas_mocambique.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Três livros: Mia Couto, da Beira; Paulina Chiziane, de Manjacaze; José Craveirinha, de Maputo. Os três ganharam o Prémio Camões.",
+  "experimenta": {
+   "texto": "Terra Sonâmbula, de {r}",
+   "opcoes": [
+    "Mia Couto",
+    "Paulina Chiziane",
+    "Ungulani",
+    "Craveirinha"
+   ],
+   "certa": 0,
+   "explicacao": "Mia Couto publicou-o em 1992."
+  },
+  "visual": "capa_livro",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "artistas_mocambique_1-4",
+  "disciplina": "artistas_mocambique",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "Fotografia e cinema",
+  "dondo": "le",
+  "fala": "Ricardo Rangel fotografou o que muitos não queriam que se visse.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "Ricardo Rangel",
+    "tamanho": "grande",
+    "destaque": "Rangel"
+   },
+   {
+    "texto": "fotógrafo, 1924 a 2009",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Kuxa Kanema: cinema nas aldeias",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Comboio de Sal e Açúcar: filme",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Ricardo Rangel foi um grande {r}",
+   "opcoes": [
+    "escultor",
+    "cantor",
+    "fotógrafo",
+    "pintor"
+   ],
+   "certa": 2,
+   "explicacao": "Mostrou a vida no tempo colonial."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "artistas_mocambique_1-5",
+  "disciplina": "artistas_mocambique",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Dentro dos livros",
+  "dondo": "pensa",
+  "fala": "«Karingana ua karingana!» E quem ouve responde: «Karingana!»",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "Terra Sonâmbula: Muidinga e Tuahir",
+    "tamanho": "pequeno",
+    "destaque": "Terra Sonâmbula"
+   },
+   {
+    "texto": "Niketche: a Rami e o Tony",
+    "tamanho": "pequeno",
+    "destaque": "Niketche"
+   },
+   {
+    "texto": "Nós Matámos o Cão-Tinhoso: o Ginho",
+    "tamanho": "pequeno",
+    "destaque": "Nós Matámos o Cão-Tinhoso"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Karingana ua karingana: era uma vez",
+    "tamanho": "pequeno",
+    "destaque": "Karingana ua karingana"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "«Karingana ua karingana» é como dizer {r}",
+   "opcoes": [
+    "era uma vez",
+    "boa noite",
+    "até amanhã",
+    "muito obrigado"
+   ],
+   "certa": 0,
+   "explicacao": "É assim que começam as histórias."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "biologia_1-1",
+  "disciplina": "biologia",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "Quem come quem",
+  "dondo": "pensa",
+  "fala": "A energia passa de uns para os outros. Tudo começa na planta.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "capim → impala",
+    "tamanho": "grande",
+    "destaque": "impala"
+   },
+   {
+    "texto": "impala → leão",
+    "tamanho": "grande",
+    "destaque": "leão"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "A seta aponta para quem come.",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Tudo começa numa planta.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Capim, impala, leão. O produtor é {r}",
+   "opcoes": [
+    "o capim",
+    "o leão",
+    "a impala",
+    "nenhum"
+   ],
+   "certa": 0,
+   "explicacao": "Faz o seu próprio alimento."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "biologia_1-2",
+  "disciplina": "biologia",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "A fotossíntese",
+  "dondo": "boa",
+  "fala": "A folha faz o alimento da planta com luz, água e ar. E ainda solta oxigénio!",
+  "quadroImagem": "quadro_biologia.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Uma folha recebe luz, água e dióxido de carbono do ar, e produz oxigénio e açúcar, que é o alimento da planta.",
+  "experimenta": {
+   "texto": "Que gás sai das folhas durante o dia? {r}",
+   "opcoes": [
+    "Azoto",
+    "Oxigénio",
+    "Hidrogénio",
+    "Hélio"
+   ],
+   "certa": 1,
+   "explicacao": "É o gás que nós respiramos."
+  },
+  "visual": "planta",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "biologia_1-3",
+  "disciplina": "biologia",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "A digestão",
+  "dondo": "le",
+  "fala": "A comida faz uma viagem longa. Pelo caminho, o corpo tira o que precisa.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "boca",
+    "tamanho": "grande",
+    "destaque": "boca"
+   },
+   {
+    "texto": "mastigar e juntar saliva",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "estômago",
+    "tamanho": "grande",
+    "destaque": "estômago"
+   },
+   {
+    "texto": "misturar com o suco gástrico",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "intestino",
+    "tamanho": "grande",
+    "destaque": "intestino"
+   },
+   {
+    "texto": "passar os nutrientes para o sangue",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Os nutrientes passam para o sangue no {r}",
+   "opcoes": [
+    "fígado",
+    "esófago",
+    "estômago",
+    "intestino delgado"
+   ],
+   "certa": 3,
+   "explicacao": "É aí que a maior parte é absorvida."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "biologia_1-4",
+  "disciplina": "biologia",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "O coração e o sangue",
+  "dondo": "boa",
+  "fala": "Fecha a mão: o teu coração é mais ou menos desse tamanho. E nunca pára.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "coração",
+    "tamanho": "grande",
+    "destaque": "coração"
+   },
+   {
+    "texto": "empurra o sangue para todo o corpo",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "artérias: levam o sangue do coração",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "veias: trazem o sangue ao coração",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Os vasos que levam o sangue do coração são {r}",
+   "opcoes": [
+    "os músculos",
+    "as veias",
+    "as artérias",
+    "os nervos"
+   ],
+   "certa": 2,
+   "explicacao": "As veias fazem o caminho de volta."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "biologia_1-5",
+  "disciplina": "biologia",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "A célula",
+  "dondo": "pensa",
+  "fala": "És feito de milhões de milhões delas. Cada parte tem o seu trabalho.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "célula",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "a peça mais pequena de um ser vivo",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "núcleo: guarda as instruções",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "membrana: decide o que entra",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "mitocôndria: dá energia",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A parte que guarda as instruções da célula é {r}",
+   "opcoes": [
+    "a mitocôndria",
+    "o núcleo",
+    "o citoplasma",
+    "a membrana"
+   ],
+   "certa": 1,
+   "explicacao": "É lá que está o ADN."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "cultura_geral_1-1",
+  "disciplina": "cultura_geral",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "Recordes da Terra",
+  "dondo": "boa",
+  "fala": "O animal mais rápido em terra vive em África: é a chita.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "Evereste",
+    "tamanho": "grande",
+    "destaque": "Evereste"
+   },
+   {
+    "texto": "a montanha mais alta: 8849 m",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "mais rápido em terra: a chita",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "maior animal: a baleia-azul",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "mais alto: a girafa",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A montanha mais alta do mundo é o {r}",
+   "opcoes": [
+    "Binga",
+    "Kilimanjaro",
+    "Monte Quénia",
+    "Evereste"
+   ],
+   "certa": 3,
+   "explicacao": "O Kilimanjaro é a mais alta de África."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "cultura_geral_1-2",
+  "disciplina": "cultura_geral",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "O Sistema Solar",
+  "dondo": "festa",
+  "fala": "São oito planetas. O nosso é o terceiro a contar do Sol.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "do mais perto ao mais longe do Sol",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Mercúrio Vénus",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "Terra Marte",
+    "tamanho": "grande",
+    "destaque": "Terra"
+   },
+   {
+    "texto": "Júpiter Saturno",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "Úrano Neptuno",
+    "tamanho": "grande"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A Terra é o {r} planeta a contar do Sol",
+   "opcoes": [
+    "primeiro",
+    "terceiro",
+    "segundo",
+    "quinto"
+   ],
+   "certa": 1,
+   "explicacao": "Antes vêm Mercúrio e Vénus."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "cultura_geral_1-3",
+  "disciplina": "cultura_geral",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Os anos bissextos",
+  "dondo": "boa",
+  "fala": "Todos os anos sobram 6 horas. Ao fim de quatro anos já são um dia inteiro!",
+  "quadroImagem": "quadro_cultura_geral.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "A Terra dá uma volta ao Sol em 365 dias e 6 horas. Quatro vezes 6 horas é um dia.",
+  "experimenta": {
+   "texto": "Este ano tem {r} dias",
+   "opcoes": [
+    "365",
+    "364",
+    "366",
+    "360"
+   ],
+   "certa": 2,
+   "explicacao": "O ano bissexto tem mais um dia."
+  },
+  "visual": "calendario",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "cultura_geral_1-4",
+  "disciplina": "cultura_geral",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "O que quer dizer a sigla?",
+  "dondo": "pensa",
+  "fala": "Cada letra é o começo de uma palavra. Moçambique está em todas estas.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "ONU: Nações Unidas",
+    "tamanho": "pequeno",
+    "destaque": "ONU"
+   },
+   {
+    "texto": "UA: União Africana",
+    "tamanho": "pequeno",
+    "destaque": "UA"
+   },
+   {
+    "texto": "SADC: países da África Austral",
+    "tamanho": "pequeno",
+    "destaque": "SADC"
+   },
+   {
+    "texto": "CPLP: países de língua portuguesa",
+    "tamanho": "pequeno",
+    "destaque": "CPLP"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Moçambique está nas quatro.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A sigla dos países de língua portuguesa é {r}",
+   "opcoes": [
+    "CPLP",
+    "UA",
+    "SADC",
+    "ONU"
+   ],
+   "certa": 0,
+   "explicacao": "Comunidade dos Países de Língua Portuguesa."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "cultura_geral_1-5",
+  "disciplina": "cultura_geral",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Quem inventou?",
+  "dondo": "le",
+  "fala": "Quase nenhuma invenção é de uma pessoa só. Mas alguns nomes ficaram na história.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "imprensa na Europa: Gutenberg",
+    "tamanho": "pequeno",
+    "destaque": "imprensa na Europa"
+   },
+   {
+    "texto": "telefone: Bell",
+    "tamanho": "pequeno",
+    "destaque": "telefone"
+   },
+   {
+    "texto": "vacina: Jenner",
+    "tamanho": "pequeno",
+    "destaque": "vacina"
+   },
+   {
+    "texto": "penicilina: Fleming",
+    "tamanho": "pequeno",
+    "destaque": "penicilina"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "papel: nasceu na China",
+    "tamanho": "pequeno",
+    "destaque": "papel"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A patente do telefone é de {r}",
+   "opcoes": [
+    "Bell",
+    "Fleming",
+    "Gutenberg",
+    "Newton"
+   ],
+   "certa": 0,
+   "explicacao": "Alexander Graham Bell, em 1876."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "fisica_1-1",
+  "disciplina": "fisica",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "O que é uma força?",
+  "dondo": "pensa",
+  "fala": "Empurrar ou puxar: isso é força. Mede-se numa unidade com o nome de Isaac Newton.",
+  "quadroImagem": "quadro_fisica.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Uma seta a empurrar um bloco e outra a puxá-lo.",
+  "experimenta": {
+   "texto": "A força mede-se em",
+   "opcoes": [
+    "Newton",
+    "Watt",
+    "Pascal",
+    "Joule"
+   ],
+   "certa": 0,
+   "explicacao": "1 N acelera 1 kg a 1 m/s²."
+  },
+  "visual": "forca_bloco",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "fisica_1-2",
+  "disciplina": "fisica",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "A velocidade",
+  "dondo": "boa",
+  "fala": "Divide o caminho pelo tempo. É só isso.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "v = d ÷ t",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "distância a dividir pelo tempo",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "120 ÷ 2 = 60",
+    "tamanho": "grande",
+    "destaque": "60"
+   },
+   {
+    "texto": "120 km em 2 h são 60 km/h.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "90 km em 3 horas são {r} km/h",
+   "opcoes": [
+    "87",
+    "270",
+    "93",
+    "30"
+   ],
+   "certa": 3,
+   "explicacao": "90 ÷ 3 = 30."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "fisica_1-3",
+  "disciplina": "fisica",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Massa e peso",
+  "dondo": "pensa",
+  "fala": "Na Lua pesas menos, mas és o mesmo. A tua massa não muda!",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "massa em kg",
+    "tamanho": "grande",
+    "destaque": "massa"
+   },
+   {
+    "texto": "a quantidade de matéria",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "peso em N",
+    "tamanho": "grande",
+    "destaque": "peso"
+   },
+   {
+    "texto": "a força com que a Terra te puxa",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "peso = massa × 10",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Um corpo de 5 kg pesa cerca de {r} N",
+   "opcoes": [
+    "500",
+    "5",
+    "15",
+    "50"
+   ],
+   "certa": 3,
+   "explicacao": "5 × 10 = 50."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "fisica_1-4",
+  "disciplina": "fisica",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "A energia",
+  "dondo": "festa",
+  "fala": "A energia não se perde. Só muda de forma!",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "luz → calor",
+    "tamanho": "grande",
+    "destaque": "calor"
+   },
+   {
+    "texto": "A energia muda de forma.",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "lâmpada: eléctrica em luz",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "ventoinha: eléctrica em movimento",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "painel solar: luz em eléctrica",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Uma lâmpada transforma energia eléctrica em {r}",
+   "opcoes": [
+    "som",
+    "água",
+    "luz",
+    "alimento"
+   ],
+   "certa": 2,
+   "explicacao": "E também um pouco em calor."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "fisica_1-5",
+  "disciplina": "fisica",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "O circuito eléctrico",
+  "dondo": "le",
+  "fala": "A corrente só passa se o caminho estiver fechado. Abriste? Apaga-se.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "pilha → lâmpada",
+    "tamanho": "grande",
+    "destaque": "lâmpada"
+   },
+   {
+    "texto": "e de volta à pilha",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "circuito fechado: acende",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "circuito aberto: não acende",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Para a lâmpada acender, o circuito tem de estar {r}",
+   "opcoes": [
+    "aberto",
+    "partido",
+    "fechado",
+    "molhado"
+   ],
+   "certa": 2,
+   "explicacao": "A corrente precisa de um caminho completo."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "geografia_1-1",
+  "disciplina": "geografia",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "Ler uma bandeira",
+  "dondo": "ola",
+  "fala": "Cada cor conta uma história. Os desenhos também: procura escudos, estrelas e armas.",
+  "quadroImagem": "quadro_geografia.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Bandeira de Moçambique. Verde, a terra. Preto, o continente. Amarelo, os minerais. Vermelho, a luta. Branco, a paz.",
+  "experimenta": {
+   "texto": "De que país é?",
+   "opcoes": [
+    "Quénia",
+    "Malawi",
+    "Gana",
+    "Angola"
+   ],
+   "certa": 0,
+   "explicacao": "O escudo é dos Masai."
+  },
+  "visual": "bandeira",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "geografia_1-2",
+  "disciplina": "geografia",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "Continentes e oceanos",
+  "dondo": "ola",
+  "fala": "Vivemos em África, à beira do oceano Índico.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "África",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "o nosso continente, com 54 países",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Ásia",
+    "tamanho": "grande",
+    "destaque": "Ásia"
+   },
+   {
+    "texto": "o maior continente",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Pacífico",
+    "tamanho": "grande",
+    "destaque": "Pacífico"
+   },
+   {
+    "texto": "o maior oceano",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O oceano que banha Moçambique é {r}",
+   "opcoes": [
+    "o Pacífico",
+    "o Índico",
+    "o Árctico",
+    "o Atlântico"
+   ],
+   "certa": 1,
+   "explicacao": "Fica a leste do país."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "geografia_1-3",
+  "disciplina": "geografia",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "As províncias",
+  "dondo": "boa",
+  "fala": "De Maputo a Cabo Delgado são 11, contando a cidade de Maputo.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "11 províncias",
+    "tamanho": "grande",
+    "destaque": "províncias"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Sul: Maputo, Gaza, Inhambane",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Centro: Sofala, Manica, Tete",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "e Zambézia",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Norte: Nampula, Niassa",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "e Cabo Delgado",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A capital da província de Sofala é {r}",
+   "opcoes": [
+    "Chimoio",
+    "Xai-Xai",
+    "Tete",
+    "Beira"
+   ],
+   "certa": 3,
+   "explicacao": "Fica à beira do Índico, na foz do Púnguè."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "geografia_1-4",
+  "disciplina": "geografia",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "Rios e vizinhos",
+  "dondo": "le",
+  "fala": "Seis países fazem fronteira connosco. Consegues dizê-los todos?",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "de norte para sul",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Tanzânia Malawi",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "Zâmbia Zimbabwe",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "África do Sul",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "Essuatíni",
+    "tamanho": "grande"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "A leste, o oceano Índico.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Moçambique tem fronteira com {r} países",
+   "opcoes": [
+    "4",
+    "6",
+    "8",
+    "5"
+   ],
+   "certa": 1,
+   "explicacao": "Tanzânia, Malawi, Zâmbia, Zimbabwe, África do Sul e Essuatíni."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "geografia_1-5",
+  "disciplina": "geografia",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Latitude e longitude",
+  "dondo": "pensa",
+  "fala": "Duas linhas que se cruzam chegam para encontrar qualquer sítio da Terra.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "latitude",
+    "tamanho": "grande",
+    "destaque": "latitude"
+   },
+   {
+    "texto": "para norte ou para sul",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "longitude",
+    "tamanho": "grande",
+    "destaque": "longitude"
+   },
+   {
+    "texto": "para este ou para oeste",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A distância ao equador chama-se {r}",
+   "opcoes": [
+    "escala",
+    "longitude",
+    "latitude",
+    "altitude"
+   ],
+   "certa": 2,
+   "explicacao": "Vai de 0° a 90°."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_mocambique_1-1",
+  "disciplina": "historia_mocambique",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "Antes da colónia",
+  "dondo": "ola",
+  "fala": "Muito antes dos barcos de Portugal, já havia aqui reinos, ferro e comércio.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "primeiro: caçadores khoisan",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "depois: povos bantu, com ferro",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Mwenemutapa",
+    "tamanho": "grande",
+    "destaque": "Mwenemutapa"
+   },
+   {
+    "texto": "um grande reino junto ao Zambeze",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Os povos que trouxeram o ferro e a agricultura foram os {r}",
+   "opcoes": [
+    "chineses",
+    "bantu",
+    "romanos",
+    "árabes"
+   ],
+   "certa": 1,
+   "explicacao": "Chegaram há perto de 2 mil anos."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_mocambique_1-2",
+  "disciplina": "historia_mocambique",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "O Estado de Gaza",
+  "dondo": "le",
+  "fala": "Foi um dos maiores estados da região. O último chefe chamava-se Ngungunhane.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "cerca de 1821: Soshangane funda-o",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "1895",
+    "tamanho": "grande",
+    "destaque": "1895"
+   },
+   {
+    "texto": "Ngungunhane é preso em Chaimite",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "1906",
+    "tamanho": "grande",
+    "destaque": "1906"
+   },
+   {
+    "texto": "morre longe, nos Açores",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O último imperador de Gaza foi {r}",
+   "opcoes": [
+    "Maguiguana",
+    "Mondlane",
+    "Soshangane",
+    "Ngungunhane"
+   ],
+   "certa": 3,
+   "explicacao": "Governou de 1884 a 1895."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_mocambique_1-3",
+  "disciplina": "historia_mocambique",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "O tempo colonial",
+  "dondo": "ups",
+  "fala": "Foi um tempo de trabalho forçado. Também foi um tempo de resistência.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "1885: a Europa reparte África",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "chibalo: trabalho forçado",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "16-6-1960",
+    "tamanho": "grande",
+    "destaque": "1960"
+   },
+   {
+    "texto": "massacre de Mueda",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O trabalho forçado no tempo colonial chamava-se {r}",
+   "opcoes": [
+    "marrabenta",
+    "lobolo",
+    "chibalo",
+    "xitique"
+   ],
+   "certa": 2,
+   "explicacao": "As pessoas eram obrigadas a ir."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_mocambique_1-4",
+  "disciplina": "historia_mocambique",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "Até à Independência",
+  "dondo": "le",
+  "fala": "Depois do Acordo de Lusaka, em Setembro, faltavam só uns meses.",
+  "quadroImagem": "quadro_historia_mocambique.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "1962, nasce a FRELIMO. 1964, começa a luta. 1974, Acordo de Lusaka. Depois, a Independência.",
+  "experimenta": {
+   "texto": "1962 Nasce a FRELIMO; 1974 Acordo de Lusaka; {r} Independência",
+   "opcoes": [
+    "1992",
+    "1986",
+    "1975",
+    "1964"
+   ],
+   "certa": 2,
+   "explicacao": "25 de Junho de 1975."
+  },
+  "visual": "linha_do_tempo",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_mocambique_1-5",
+  "disciplina": "historia_mocambique",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Depois de 1975",
+  "dondo": "boa",
+  "fala": "A Independência não trouxe logo a paz. Essa só chegou em 1992.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "1975",
+    "tamanho": "grande",
+    "destaque": "1975"
+   },
+   {
+    "texto": "Independência",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "1992",
+    "tamanho": "grande",
+    "destaque": "1992"
+   },
+   {
+    "texto": "Acordo Geral de Paz, em Roma",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "1994",
+    "tamanho": "grande",
+    "destaque": "1994"
+   },
+   {
+    "texto": "eleições com vários partidos",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O Acordo Geral de Paz foi assinado em {r}",
+   "opcoes": [
+    "1986",
+    "1992",
+    "1994",
+    "1975"
+   ],
+   "certa": 1,
+   "explicacao": "Foi a 4 de Outubro."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_universal_1-1",
+  "disciplina": "historia_universal",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "O Antigo Egipto",
+  "dondo": "pensa",
+  "fala": "Os faraós reinavam junto ao rio Nilo. Mandavam erguer túmulos gigantes de pedra.",
+  "quadroImagem": "quadro_historia_universal.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Uma pirâmide junto ao rio Nilo, com o túmulo do faraó lá dentro.",
+  "experimenta": {
+   "texto": "Que civilização as construiu?",
+   "opcoes": [
+    "Romana",
+    "Maia",
+    "Grega",
+    "Egípcia"
+   ],
+   "certa": 3,
+   "explicacao": "Foram túmulos de faraós."
+  },
+  "visual": "imagem",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_universal_1-2",
+  "disciplina": "historia_universal",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "A Grécia antiga",
+  "dondo": "boa",
+  "fala": "Em Atenas, os cidadãos votavam. Mas as mulheres e os escravos não podiam.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "demos",
+    "tamanho": "grande",
+    "destaque": "demos"
+   },
+   {
+    "texto": "o povo",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "kratos",
+    "tamanho": "grande",
+    "destaque": "kratos"
+   },
+   {
+    "texto": "o poder",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "democracia",
+    "tamanho": "grande",
+    "destaque": "democracia"
+   },
+   {
+    "texto": "o poder do povo",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A democracia nasceu em {r}",
+   "opcoes": [
+    "Esparta",
+    "Roma",
+    "Atenas",
+    "Cairo"
+   ],
+   "certa": 2,
+   "explicacao": "«Demos» é povo e «kratos» é poder."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_universal_1-3",
+  "disciplina": "historia_universal",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "O Império Romano",
+  "dondo": "le",
+  "fala": "O português nasceu do latim, a língua que se falava em Roma.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "Roma",
+    "tamanho": "grande",
+    "destaque": "Roma"
+   },
+   {
+    "texto": "de uma cidade a um império",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Júlio César: general e chefe",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Augusto: o primeiro imperador",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "476: cai o Império do Ocidente",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O primeiro imperador de Roma foi {r}",
+   "opcoes": [
+    "Augusto",
+    "Júlio César",
+    "Aníbal",
+    "Nero"
+   ],
+   "certa": 0,
+   "explicacao": "César nunca foi imperador."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_universal_1-4",
+  "disciplina": "historia_universal",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "As grandes viagens",
+  "dondo": "pensa",
+  "fala": "O Índico já tinha comércio muito antes de os europeus chegarem.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "1492: Colombo chega à América",
+    "tamanho": "pequeno",
+    "destaque": "1492"
+   },
+   {
+    "texto": "1498: Vasco da Gama chega à Índia",
+    "tamanho": "pequeno",
+    "destaque": "1498"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Procuravam ouro e especiarias.",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "Também levaram escravos.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Vasco da Gama chegou à {r} em 1498",
+   "opcoes": [
+    "Austrália",
+    "China",
+    "América",
+    "Índia"
+   ],
+   "certa": 3,
+   "explicacao": "Passou antes por Moçambique."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "historia_universal_1-5",
+  "disciplina": "historia_universal",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "As guerras mundiais",
+  "dondo": "ups",
+  "fala": "Foram duas em pouco mais de trinta anos. Depois da segunda nasceu a ONU.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "1914 → 1918",
+    "tamanho": "grande",
+    "destaque": "1918"
+   },
+   {
+    "texto": "Primeira Guerra Mundial",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "1939 → 1945",
+    "tamanho": "grande",
+    "destaque": "1945"
+   },
+   {
+    "texto": "Segunda Guerra Mundial",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "1945: nasce a ONU",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A Segunda Guerra Mundial acabou em {r}",
+   "opcoes": [
+    "1918",
+    "1939",
+    "1975",
+    "1945"
+   ],
+   "certa": 3,
+   "explicacao": "Começou em 1939."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "informatica_1-1",
+  "disciplina": "informatica",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "As peças do computador",
+  "dondo": "boa",
+  "fala": "Se podes tocar, é hardware. Se só corre lá dentro, é software.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "hardware",
+    "tamanho": "grande",
+    "destaque": "hardware"
+   },
+   {
+    "texto": "as peças: ecrã, teclado",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "software",
+    "tamanho": "grande",
+    "destaque": "software"
+   },
+   {
+    "texto": "os programas: Android, Word, jogos",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O teclado é {r}",
+   "opcoes": [
+    "um programa",
+    "software",
+    "hardware",
+    "uma app"
+   ],
+   "certa": 2,
+   "explicacao": "Podes tocar-lhe."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "informatica_1-2",
+  "disciplina": "informatica",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "A internet",
+  "dondo": "pensa",
+  "fala": "Milhões de aparelhos ligados uns aos outros. O teu é um deles.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "telemóvel → servidor",
+    "tamanho": "grande",
+    "destaque": "servidor"
+   },
+   {
+    "texto": "pedes a página",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "servidor → telemóvel",
+    "tamanho": "grande",
+    "destaque": "telemóvel"
+   },
+   {
+    "texto": "recebes a página",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "A internet é o caminho.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O programa que abre páginas da internet é {r}",
+   "opcoes": [
+    "o navegador",
+    "o servidor",
+    "o antivírus",
+    "o teclado"
+   ],
+   "certa": 0,
+   "explicacao": "Como o Chrome e o Firefox."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "informatica_1-3",
+  "disciplina": "informatica",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Palavra-passe forte",
+  "dondo": "ups",
+  "fala": "A tua data de nascimento não serve. É a primeira que tentam!",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "123456",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "fraca: todos a adivinham",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Coco!7chapa-Azul",
+    "tamanho": "grande",
+    "destaque": "Coco!7chapa-Azul"
+   },
+   {
+    "texto": "forte: comprida e misturada",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A palavra-passe mais forte é {r}",
+   "opcoes": [
+    "123456",
+    "nelson",
+    "2010",
+    "Rio!42manga-Sol"
+   ],
+   "certa": 3,
+   "explicacao": "É comprida e mistura letras, números e sinais."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "informatica_1-4",
+  "disciplina": "informatica",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "Bits e bytes",
+  "dondo": "le",
+  "fala": "O computador só conhece 0 e 1. Junta-os em grupos para guardar uma letra. Conta-os!",
+  "quadroImagem": "quadro_informatica.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Um bit só pode ser 0 ou 1. Um byte é um grupo de bits: 01000001 é a letra A.",
+  "experimenta": {
+   "texto": "1 byte = {r} bits",
+   "opcoes": [
+    "4",
+    "10",
+    "8",
+    "16"
+   ],
+   "certa": 2,
+   "explicacao": "Um byte são 8 bits."
+  },
+  "visual": "ecra_escuro",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "informatica_1-5",
+  "disciplina": "informatica",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Passo a passo",
+  "dondo": "boa",
+  "fala": "Um algoritmo é uma receita: passos claros, pela ordem certa.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "1. ferver água",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "2. juntar chá",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "3. servir",
+    "tamanho": "grande"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Se trocares a ordem, não resulta.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Um conjunto de passos por ordem chama-se {r}",
+   "opcoes": [
+    "ficheiro",
+    "servidor",
+    "vírus",
+    "algoritmo"
+   ],
+   "certa": 3,
+   "explicacao": "Como uma receita."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "ingles_1-1",
+  "disciplina": "ingles",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "O verbo «to be»",
+  "dondo": "ola",
+  "fala": "«To be» é ser ou estar. Muda conforme a pessoa: I am, you are.",
+  "quadroImagem": "quadro_ingles.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "I am, you are, he e she is, we are, they are.",
+  "experimenta": {
+   "texto": "I {r} a student.",
+   "opcoes": [
+    "is",
+    "be",
+    "am",
+    "are"
+   ],
+   "certa": 2,
+   "explicacao": "I am, you are, she is."
+  },
+  "visual": "balao",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "ingles_1-2",
+  "disciplina": "ingles",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "Um ou mais?",
+  "dondo": "boa",
+  "fala": "Quase sempre basta um S. Há uns teimosos que mudam por completo: esses aprendes de cor.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "book → books",
+    "tamanho": "grande",
+    "destaque": "books"
+   },
+   {
+    "texto": "box → boxes",
+    "tamanho": "grande",
+    "destaque": "boxes"
+   },
+   {
+    "texto": "city → cities",
+    "tamanho": "grande",
+    "destaque": "cities"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "man → men",
+    "tamanho": "grande",
+    "destaque": "man → men"
+   },
+   {
+    "texto": "Este é teimoso.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "One book, two {r}",
+   "opcoes": [
+    "bookies",
+    "books",
+    "book",
+    "bookes"
+   ],
+   "certa": 1,
+   "explicacao": "Quase sempre basta um S."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "ingles_1-3",
+  "disciplina": "ingles",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "He works",
+  "dondo": "le",
+  "fala": "Com he, she e it o verbo leva um S no fim.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "I work",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "You work",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "He works",
+    "tamanho": "grande",
+    "destaque": "works"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Com he, she e it entra um S.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "She {r} football.",
+   "opcoes": [
+    "play",
+    "playing",
+    "plays",
+    "plaies"
+   ],
+   "certa": 2,
+   "explicacao": "Com «she» o verbo leva S."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "ingles_1-4",
+  "disciplina": "ingles",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "Do ou does?",
+  "dondo": "pensa",
+  "fala": "Quando entra o «does», o verbo perde o S: Does he like, e não likes.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "Do you like tea?",
+    "tamanho": "grande",
+    "destaque": "Do"
+   },
+   {
+    "texto": "Does he like tea?",
+    "tamanho": "grande",
+    "destaque": "Does"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "I don't know.",
+    "tamanho": "grande",
+    "destaque": "don't"
+   },
+   {
+    "texto": "Com he, she e it: does.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "{r} she live here?",
+   "opcoes": [
+    "Does",
+    "Are",
+    "Is",
+    "Do"
+   ],
+   "certa": 0,
+   "explicacao": "Com «she» é «does»."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "ingles_1-5",
+  "disciplina": "ingles",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Ontem",
+  "dondo": "ola",
+  "fala": "Quase todos levam ED. Os mais usados mudam por completo: go, went.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "play → played",
+    "tamanho": "grande",
+    "destaque": "played"
+   },
+   {
+    "texto": "go → went",
+    "tamanho": "grande",
+    "destaque": "go → went"
+   },
+   {
+    "texto": "is → was",
+    "tamanho": "grande",
+    "destaque": "is → was"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Yesterday: ontem",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Yesterday I {r} football.",
+   "opcoes": [
+    "plays",
+    "playing",
+    "play",
+    "played"
+   ],
+   "certa": 3,
+   "explicacao": "No passado, «play» leva ED."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "jogos_tradicoes_1-1",
+  "disciplina": "jogos_tradicoes",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "Jogos da rua",
+  "dondo": "festa",
+  "fala": "Quase todos se jogam com o que há à mão: pedras, latas, uma corda.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "neca: saltar de casa em casa",
+    "tamanho": "pequeno",
+    "destaque": "neca"
+   },
+   {
+    "texto": "xindire: pião a rodar",
+    "tamanho": "pequeno",
+    "destaque": "xindire"
+   },
+   {
+    "texto": "mathacuzana: pedrinhas ao ar",
+    "tamanho": "pequeno",
+    "destaque": "mathacuzana"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "berlindes, corda, papagaio de papel",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "No jogo da neca, tens de {r}",
+   "opcoes": [
+    "nadar",
+    "saltar",
+    "cantar",
+    "remar"
+   ],
+   "certa": 1,
+   "explicacao": "As casas desenham-se no chão."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "jogos_tradicoes_1-2",
+  "disciplina": "jogos_tradicoes",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "À mesa",
+  "dondo": "ola",
+  "fala": "Farinha de milho, coco e amendoim. Com isto já fazes meio Moçambique.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "xima: farinha de milho",
+    "tamanho": "pequeno",
+    "destaque": "xima"
+   },
+   {
+    "texto": "matapa: folhas, amendoim e coco",
+    "tamanho": "pequeno",
+    "destaque": "matapa"
+   },
+   {
+    "texto": "badjia: feijão nhemba frito",
+    "tamanho": "pequeno",
+    "destaque": "badjia"
+   },
+   {
+    "texto": "mucapata: arroz, feijão e coco",
+    "tamanho": "pequeno",
+    "destaque": "mucapata"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A xima faz-se com {r}",
+   "opcoes": [
+    "farinha de milho",
+    "batata",
+    "massa de trigo",
+    "ovos"
+   ],
+   "certa": 0,
+   "explicacao": "Mexe-se até ficar firme."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "jogos_tradicoes_1-3",
+  "disciplina": "jogos_tradicoes",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Semear pedrinhas",
+  "dondo": "festa",
+  "fala": "Pegas nas pedras de uma cova e vais largando uma em cada. Joga-se a dois.",
+  "quadroImagem": "quadro_jogos_tradicoes.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Um tabuleiro com covas. Larga-se uma pedra em cada cova.",
+  "experimenta": {
+   "texto": "Como se chama este jogo?",
+   "opcoes": [
+    "Ntxuva",
+    "Neca",
+    "Xadrez",
+    "Damas"
+   ],
+   "certa": 0,
+   "explicacao": "Movem-se pedrinhas de cova em cova."
+  },
+  "visual": "imagem",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "jogos_tradicoes_1-4",
+  "disciplina": "jogos_tradicoes",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "Danças de cá",
+  "dondo": "boa",
+  "fala": "Cada região tem a sua. O tambor aparece em quase todas.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "xigubo: sul",
+    "tamanho": "pequeno",
+    "destaque": "xigubo"
+   },
+   {
+    "texto": "nyau: Tete, com máscaras",
+    "tamanho": "pequeno",
+    "destaque": "nyau"
+   },
+   {
+    "texto": "tufo: Nampula",
+    "tamanho": "pequeno",
+    "destaque": "tufo"
+   },
+   {
+    "texto": "mapiko: Cabo Delgado, com máscaras",
+    "tamanho": "pequeno",
+    "destaque": "mapiko"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "marrabenta: Maputo",
+    "tamanho": "pequeno",
+    "destaque": "marrabenta"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O xigubo é uma dança do {r}",
+   "opcoes": [
+    "sul",
+    "centro",
+    "norte",
+    "estrangeiro"
+   ],
+   "certa": 0,
+   "explicacao": "Dança-se em Maputo e Gaza."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "jogos_tradicoes_1-5",
+  "disciplina": "jogos_tradicoes",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Palavras e costumes",
+  "dondo": "le",
+  "fala": "Há coisas que só têm nome aqui. Experimenta explicar «xitique» a um estrangeiro!",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "xitique",
+    "tamanho": "grande",
+    "destaque": "xitique"
+   },
+   {
+    "texto": "poupar em grupo, à vez",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "lobolo",
+    "tamanho": "grande",
+    "destaque": "lobolo"
+   },
+   {
+    "texto": "cerimónia entre duas famílias",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "kanimambo: obrigado",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "«Kanimambo» quer dizer {r}",
+   "opcoes": [
+    "obrigado",
+    "amanhã",
+    "água",
+    "adeus"
+   ],
+   "certa": 0,
+   "explicacao": "Diz-se no sul do país."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "matematica_1-1",
+  "disciplina": "matematica",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "A ordem das contas",
+  "dondo": "boa",
+  "fala": "Vezes e dividir primeiro. Mais e menos depois.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "2 + 3 × 4",
+    "tamanho": "grande",
+    "destaque": "3 × 4"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "primeiro o vezes",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "2 + 12 = 14",
+    "tamanho": "grande",
+    "destaque": "14"
+   },
+   {
+    "texto": "Os parênteses vêm antes de tudo.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "10 − 2 × 3 = {r}",
+   "opcoes": [
+    "8",
+    "24",
+    "16",
+    "4"
+   ],
+   "certa": 3,
+   "explicacao": "2 × 3 = 6, e 10 − 6 = 4."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "matematica_1-2",
+  "disciplina": "matematica",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "Números negativos",
+  "dondo": "pensa",
+  "fala": "Pensa na temperatura: −3 é mais frio do que 0.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "−3 + 5 = 2",
+    "tamanho": "grande",
+    "destaque": "2"
+   },
+   {
+    "texto": "Parte de −3 e anda 5 para a frente.",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "4 − (−2) = 6",
+    "tamanho": "grande",
+    "destaque": "6"
+   },
+   {
+    "texto": "Menos com menos dá mais.",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "−4 + 6 = {r}",
+   "opcoes": [
+    "−10",
+    "−2",
+    "10",
+    "2"
+   ],
+   "certa": 3,
+   "explicacao": "Parte de −4 e anda 6 para a frente."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "matematica_1-3",
+  "disciplina": "matematica",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Ao quadrado",
+  "dondo": "boa",
+  "fala": "É o número vezes ele próprio. Dá mesmo para desenhar um quadrado!",
+  "quadroImagem": "quadro_matematica.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Nove quadradinhos em três filas de três. 3² = 3 × 3 = 9.",
+  "experimenta": {
+   "texto": "3² + 4² = {r}",
+   "opcoes": [
+    "12",
+    "49",
+    "25",
+    "14"
+   ],
+   "certa": 2,
+   "explicacao": "9 + 16 = 25"
+  },
+  "visual": "papel_quadriculado",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "matematica_1-4",
+  "disciplina": "matematica",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "A raiz quadrada",
+  "dondo": "boa",
+  "fala": "Pergunta sempre: que número vezes ele próprio dá este?",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "√25 = 5",
+    "tamanho": "grande",
+    "destaque": "5"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "porque",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "5 × 5 = 25",
+    "tamanho": "grande",
+    "destaque": "5 × 5 = 25"
+   },
+   {
+    "texto": "É o contrário de «ao quadrado».",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "√49 = {r}",
+   "opcoes": [
+    "7",
+    "5",
+    "6",
+    "9"
+   ],
+   "certa": 0,
+   "explicacao": "7 × 7 = 49."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "matematica_1-5",
+  "disciplina": "matematica",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Descobrir o x",
+  "dondo": "le",
+  "fala": "O x é um número escondido. Desfaz as contas até ele ficar sozinho.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "x + 3 = 10",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "tira 3 dos dois lados",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "x = 10 − 3",
+    "tamanho": "grande"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "x = 7",
+    "tamanho": "grande",
+    "destaque": "x = 7"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "x − 4 = 6. O x é {r}",
+   "opcoes": [
+    "10",
+    "24",
+    "2",
+    "−2"
+   ],
+   "certa": 0,
+   "explicacao": "Somas 4 dos dois lados: 6 + 4 = 10."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "portugues_1-1",
+  "disciplina": "portugues",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "O mesmo e o contrário",
+  "dondo": "pensa",
+  "fala": "Sinónimo diz o mesmo. Antónimo diz o contrário.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "alegre = contente",
+    "tamanho": "grande",
+    "destaque": "contente"
+   },
+   {
+    "texto": "sinónimos: dizem o mesmo",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "alegre ≠ triste",
+    "tamanho": "grande",
+    "destaque": "triste"
+   },
+   {
+    "texto": "antónimos: dizem o contrário",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Um sinónimo de «rápido» é {r}",
+   "opcoes": [
+    "alto",
+    "pesado",
+    "veloz",
+    "lento"
+   ],
+   "certa": 2,
+   "explicacao": "«Veloz» diz o mesmo que «rápido»."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "portugues_1-2",
+  "disciplina": "portugues",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "Nome, adjectivo e verbo",
+  "dondo": "boa",
+  "fala": "O nome diz quem ou o quê. O adjectivo diz como é. O verbo diz o que faz.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "O menino alto corre.",
+    "tamanho": "grande"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "menino: é o nome",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "alto: é o adjectivo",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "corre: é o verbo",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Em «A Mércia canta», o verbo é {r}",
+   "opcoes": [
+    "nenhum",
+    "A",
+    "canta",
+    "Mércia"
+   ],
+   "certa": 2,
+   "explicacao": "É o que a Mércia faz."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "portugues_1-3",
+  "disciplina": "portugues",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Há ou à?",
+  "dondo": "boa",
+  "fala": "«Há» é do verbo haver. Se já passou, escreve com H!",
+  "quadroImagem": "quadro_portugues.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "«Há dois anos»: tempo que já passou. «Vou à escola»: a + a, um sítio para onde vais.",
+  "experimenta": {
+   "nome": "Gramática",
+   "texto": "{r} três dias que não estudo.",
+   "opcoes": [
+    "Há",
+    "À"
+   ],
+   "certa": 0,
+   "explicacao": "«Há» marca tempo que já passou."
+  },
+  "visual": "caderno_linhas",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "portugues_1-4",
+  "disciplina": "portugues",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "A sílaba mais forte",
+  "dondo": "ola",
+  "fala": "Diz a palavra como se chamasses alguém ao longe. A sílaba que gritas é a tónica.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "ca-FÉ",
+    "tamanho": "grande",
+    "destaque": "FÉ"
+   },
+   {
+    "texto": "aguda, a última",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "ca-DEI-ra",
+    "tamanho": "grande",
+    "destaque": "DEI"
+   },
+   {
+    "texto": "grave, a penúltima",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "MÉ-di-co",
+    "tamanho": "grande",
+    "destaque": "MÉ"
+   },
+   {
+    "texto": "esdrúxula, a antepenúltima",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Em «caderno», a sílaba mais forte é {r}",
+   "opcoes": [
+    "cad",
+    "no",
+    "der",
+    "ca"
+   ],
+   "certa": 2,
+   "explicacao": "ca-DER-no."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "portugues_1-5",
+  "disciplina": "portugues",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Sujeito e predicado",
+  "dondo": "le",
+  "fala": "Pergunta quem faz. A resposta é o sujeito. O resto é o predicado.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "A Mércia lê um livro.",
+    "tamanho": "grande",
+    "destaque": "A Mércia"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "Quem lê? A Mércia: o sujeito",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "O que faz? Lê um livro: o predicado",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Em «Os alunos jogam», o sujeito é {r}",
+   "opcoes": [
+    "jogam",
+    "nenhum",
+    "alunos jogam",
+    "Os alunos"
+   ],
+   "certa": 3,
+   "explicacao": "Quem joga? Os alunos."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "quimica_1-1",
+  "disciplina": "quimica",
+  "nivel": 1,
+  "passo": 1,
+  "assunto": "Sólido, líquido e gás",
+  "dondo": "boa",
+  "fala": "Gelo, água e vapor são a mesma coisa. Só muda o estado!",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "gelo → água",
+    "tamanho": "grande",
+    "destaque": "água"
+   },
+   {
+    "texto": "fusão: derrete a 0 °C",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "água → vapor",
+    "tamanho": "grande",
+    "destaque": "vapor"
+   },
+   {
+    "texto": "ebulição: ferve a 100 °C",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Quando o gelo derrete, passa a {r}",
+   "opcoes": [
+    "vapor",
+    "gás",
+    "sólido",
+    "líquido"
+   ],
+   "certa": 3,
+   "explicacao": "Chama-se fusão."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "quimica_1-2",
+  "disciplina": "quimica",
+  "nivel": 1,
+  "passo": 2,
+  "assunto": "As misturas",
+  "dondo": "le",
+  "fala": "Às vezes vês as partes, às vezes não. É isso que as separa em dois grupos.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "água + sal",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "homogénea: não vês as partes",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "água + areia",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "heterogénea: vês as partes",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "Água com areia é uma mistura {r}",
+   "opcoes": [
+    "simples",
+    "homogénea",
+    "pura",
+    "heterogénea"
+   ],
+   "certa": 3,
+   "explicacao": "Vês a areia no fundo."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "quimica_1-3",
+  "disciplina": "quimica",
+  "nivel": 1,
+  "passo": 3,
+  "assunto": "Símbolos químicos",
+  "dondo": "boa",
+  "fala": "Alguns símbolos não parecem o nome em português. Vêm do latim!",
+  "quadroImagem": "quadro_quimica.png",
+  "quadroLinhas": null,
+  "descricaoDoQuadro": "Fe, ferro, ferrum. Ag, prata, argentum. Pb, chumbo, plumbum.",
+  "experimenta": {
+   "texto": "79 {r} Ouro",
+   "opcoes": [
+    "Ag",
+    "Fe",
+    "Au",
+    "Ou"
+   ],
+   "certa": 2,
+   "explicacao": "Au vem do latim «aurum»."
+  },
+  "visual": "tabela_periodica",
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "quimica_1-4",
+  "disciplina": "quimica",
+  "nivel": 1,
+  "passo": 4,
+  "assunto": "Dentro do átomo",
+  "dondo": "pensa",
+  "fala": "O núcleo é minúsculo, e os electrões andam à volta dele.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "no núcleo",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "protões +",
+    "tamanho": "grande",
+    "destaque": "+"
+   },
+   {
+    "texto": "neutrões 0",
+    "tamanho": "grande",
+    "destaque": "0"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "à volta do núcleo",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "electrões −",
+    "tamanho": "grande",
+    "destaque": "−"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "A partícula com carga negativa é {r}",
+   "opcoes": [
+    "o protão",
+    "o núcleo",
+    "o neutrão",
+    "o electrão"
+   ],
+   "certa": 3,
+   "explicacao": "Anda à volta do núcleo."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ },
+ {
+  "id": "quimica_1-5",
+  "disciplina": "quimica",
+  "nivel": 1,
+  "passo": 5,
+  "assunto": "Ácido ou base?",
+  "dondo": "ups",
+  "fala": "O limão é ácido e o sabão é básico. A água fica no meio.",
+  "quadroImagem": null,
+  "quadroLinhas": [
+   {
+    "texto": "0 — 7 — 14",
+    "tamanho": "grande"
+   },
+   {
+    "texto": "a escala de pH",
+    "tamanho": "pequeno"
+   },
+   {
+    "separador": true
+   },
+   {
+    "texto": "menos de 7: ácido, como o limão",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "7: neutro, como a água pura",
+    "tamanho": "pequeno"
+   },
+   {
+    "texto": "mais de 7: base, como o sabão",
+    "tamanho": "pequeno"
+   }
+  ],
+  "descricaoDoQuadro": null,
+  "experimenta": {
+   "texto": "O pH da água pura é {r}",
+   "opcoes": [
+    "7",
+    "1",
+    "14",
+    "0"
+   ],
+   "certa": 0,
+   "explicacao": "Nem ácida nem básica."
+  },
+  "visual": null,
+  "quadroAprovado": false,
+  "aprovadas": 0,
+  "aberto": false
+ }
+]

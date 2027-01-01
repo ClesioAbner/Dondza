@@ -30,6 +30,13 @@ abstract interface class Partilha {
 
   /// Abre [endereco] no navegador (os links dos textos legais).
   Future<void> abrirLink(String endereco);
+
+  /// Há uma app de e-mail no telemóvel («Abrir o e-mail» só aparece assim).
+  Future<bool> temAppEmail();
+
+  /// Abre a caixa de entrada da app de e-mail (o link da password, o de
+  /// confirmar o e-mail).
+  Future<void> abrirAppEmail();
 }
 
 /// A partilha do Android, pelo canal `dondza/partilhar` (`MainActivity.kt`).
@@ -62,6 +69,13 @@ class PartilhaAndroid implements Partilha {
   @override
   Future<void> abrirLink(String endereco) =>
       _canal.invokeMethod<void>('link', {'endereco': endereco});
+
+  @override
+  Future<bool> temAppEmail() async =>
+      await _canal.invokeMethod<bool>('temEmail') ?? false;
+
+  @override
+  Future<void> abrirAppEmail() => _canal.invokeMethod<void>('abrirEmail');
 }
 
 /// Para os testes: guarda o que se partilhou e quantas vezes se abriu a loja.
@@ -70,6 +84,16 @@ class PartilhaFalsa implements Partilha {
   var lojaAberta = 0;
   final emails = <({String para, String assunto, String? texto})>[];
   final links = <String>[];
+
+  /// Sem app de e-mail, «Abrir o e-mail» não aparece.
+  var comAppEmail = true;
+  var emailAberto = 0;
+
+  @override
+  Future<bool> temAppEmail() async => comAppEmail;
+
+  @override
+  Future<void> abrirAppEmail() async => emailAberto++;
 
   @override
   Future<void> escreverEmail({
@@ -90,3 +114,12 @@ class PartilhaFalsa implements Partilha {
 }
 
 final partilhaProvider = Provider<Partilha>((_) => const PartilhaAndroid());
+
+/// Há uma app de e-mail no telemóvel.
+final temAppEmailProvider = FutureProvider<bool>((ref) async {
+  try {
+    return await ref.watch(partilhaProvider).temAppEmail();
+  } on Object {
+    return false;
+  }
+});

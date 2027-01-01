@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/espera_dados.dart';
 import '../../../core/nivel_trilha.dart';
 import '../../caminho/data/repositorio_passos.dart';
 import '../../disciplinas/domain/disciplina.dart';
@@ -54,7 +55,7 @@ final repositorioAulasProvider = Provider<RepositorioAulas>(
 
 /// A aula de uma disciplina pelo id curto (`mat`).
 final aulaProvider = FutureProvider.family<Aula?, String>(
-  (ref, id) => ref.watch(repositorioAulasProvider).aula(id),
+  (ref, id) => comEspera(ref.watch(repositorioAulasProvider).aula(id)),
 );
 
 /// Um passo de uma disciplina: o id curto (`mat`), o nível e o número

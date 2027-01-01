@@ -53,7 +53,8 @@ final List<ProviderOrFamily> _estadosGuardados = [
 extension ApagarConta on WidgetRef {
   /// ApagarConta: apaga primeiro no servidor (sem rede, lança e não se
   /// apaga nada); depois desmarca o lembrete, apaga a fotografia e tudo o
-  /// que está guardado no telemóvel, e termina a sessão.
+  /// que está guardado no telemóvel (também quem usou o telemóvel da
+  /// última vez), e termina a sessão.
   Future<void> apagarConta() async {
     await read(repositorioContaProvider).apagar();
     await semFalhar(() => read(servicoLembretesProvider).marcar(const []));
@@ -65,7 +66,8 @@ extension ApagarConta on WidgetRef {
       }
     }
     await read(apagarDadosProvider)();
+    await read(repositorioContaProvider).lembrar(null);
     _estadosGuardados.forEach(invalidate);
-    read(contaProvider.notifier).sair();
+    read(contaProvider.notifier).sair(lembrar: false);
   }
 }

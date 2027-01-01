@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../relogio.dart';
 import 'perfil.dart';
 import 'repositorio_conta.dart';
+import 'servico_autenticacao.dart';
+import 'ultima_conta.dart';
 
 /// A sessão: [perfil] `null` = ainda não entrou (só vê a capa e o login).
 @immutable
@@ -24,11 +26,11 @@ class ControladorConta extends Notifier<EstadoConta> {
   EstadoConta build() =>
       EstadoConta(perfil: ref.watch(repositorioContaProvider).ler());
 
-  /// Criou a conta (Nome, no fim do registo). Por baixo dos botões da
-  /// entrada está «Ao continuar aceitas os Termos»: fica guardada a versão.
+  /// Criou a conta (Criar conta, ou o Nome). Por baixo do botão está «Ao
+  /// criar a conta aceitas os Termos»: fica guardada a versão.
   void criar(Perfil perfil) => _mudar(perfil.aceitouTermos(_agora()));
 
-  /// Entrou com uma conta que já existia (Google, Facebook, Codigo).
+  /// Entrou com uma conta que já existia (Google, Facebook, e-mail).
   void entrar(Perfil perfil) => _mudar(perfil.aceitouTermos(_agora()));
 
   /// Viu o aviso dos Termos novos no Início: não volta a aparecer.
@@ -39,8 +41,16 @@ class ControladorConta extends Notifier<EstadoConta> {
     if (state.perfil case final perfil?) _mudar(mudanca(perfil));
   }
 
-  /// Terminou a sessão ou apagou a conta (Definições, ApagarConta).
-  void sair() => _mudar(null);
+  /// Terminou a sessão (Definições): o telemóvel lembra-se de quem era,
+  /// para «Já tenho conta». Ao apagar a conta, [lembrar] é `false`.
+  void sair({bool lembrar = true}) {
+    final perfil = state.perfil;
+    if (lembrar && perfil != null) {
+      _repositorio.lembrar(UltimaConta.de(perfil)).ignore();
+    }
+    ref.read(servicoAutenticacaoProvider).sair().ignore();
+    _mudar(null);
+  }
 
   void _mudar(Perfil? perfil) {
     state = EstadoConta(perfil: perfil);

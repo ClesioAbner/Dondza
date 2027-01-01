@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/espera_dados.dart';
 import '../domain/numeros_perfil.dart';
 
 /// De onde vêm os números do Perfil. Com servidor, é ele que os conta.
@@ -29,6 +30,6 @@ final repositorioNumerosProvider = Provider<RepositorioNumeros>(
 /// Os números do Perfil. Não repete sozinho: o erro mostra logo
 /// «Tentar outra vez».
 final numerosPerfilProvider = FutureProvider<NumerosPerfil>(
-  (ref) => ref.watch(repositorioNumerosProvider).ler(),
+  (ref) => comEspera(ref.watch(repositorioNumerosProvider).ler()),
   retry: (_, _) => null,
 );

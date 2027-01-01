@@ -4,59 +4,81 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
 import '../../core/conta/controlador_conta.dart';
-import '../../core/conta/forma_entrada.dart';
+import '../../core/conta/lembretes.dart';
 import '../../core/conta/perfil.dart';
-import '../../core/conta/repositorio_conta.dart';
+import '../../core/conta/regras_conta.dart';
+import '../../core/conta/servico_autenticacao.dart';
 import '../../core/relogio.dart';
-import 'rascunho_conta.dart';
 
-/// Os passos de entrar que vários ecrãs partilham (Capa, Codigo, Nome).
+/// A sessão que entrou no serviço mas ainda não tem conta na app, porque o
+/// Google ou o Facebook não deram o nome: espera no «Como te chamas?».
+class ControladorSessaoSemNome extends Notifier<Sessao?> {
+  @override
+  Sessao? build() => null;
+
+  void guardar(Sessao? sessao) => state = sessao;
+}
+
+final sessaoSemNomeProvider =
+    NotifierProvider<ControladorSessaoSemNome, Sessao?>(
+      ControladorSessaoSemNome.new,
+    );
+
+/// Os passos de entrar que as páginas de conta partilham.
 extension AcoesConta on WidgetRef {
-  RepositorioConta get _repositorio => read(repositorioContaProvider);
-
-  /// Google ou Facebook (folha da Capa): com conta, entra e vai para o
-  /// Início; sem ela, o nome vem da rede social e segue para o Nome, onde
-  /// se confirma.
-  Future<void> entrarComRede(BuildContext context, RedeSocial rede) async {
-    final perfil = await perguntarRede(rede);
-    if (context.mounted) seguirRede(context, rede, perfil);
-  }
-
-  /// A primeira metade de [entrarComRede], com a folha ainda aberta: pergunta
-  /// à rede quem é a pessoa. Devolve o perfil se já tem conta; se não tem,
-  /// guarda o nome da rede no rascunho e devolve `null`.
-  Future<Perfil?> perguntarRede(RedeSocial rede) async {
-    final perfil = await _repositorio.procurarPorRede(rede);
-    if (perfil != null) return perfil;
-    final social = await _repositorio.perfilDaRede(rede);
-    read(rascunhoContaProvider.notifier).comRedeSocial(social, rede.forma);
-    return null;
-  }
-
-  /// A segunda metade: com [perfil] entra no Início; sem ele, segue para
-  /// o Nome.
-  void seguirRede(BuildContext context, RedeSocial rede, Perfil? perfil) {
-    if (perfil != null) {
-      entrar(context, perfil, rede.forma);
+  /// Depois de entrar no serviço: com conta, entra; sem ela, cria-a com o
+  /// nome que veio (Google, Facebook, Criar conta) ou pede o nome.
+  void seguirSessao(BuildContext context, Sessao sessao) {
+    if (sessao.perfil case final perfil?) {
+      read(contaProvider.notifier).entrar(
+        perfil.copyWith(
+          entrada: sessao.forma,
+          emailPorConfirmar: sessao.emailPorConfirmar,
+        ),
+      );
+      context.go(Rotas.inicio);
+      return;
+    }
+    final nome = sessao.nome?.trim() ?? '';
+    if (RegrasConta.nomeValido(nome)) {
+      criarConta(context, sessao, nome);
     } else {
-      context.push(Rotas.nome).ignore();
+      read(sessaoSemNomeProvider.notifier).guardar(sessao);
+      context.go(Rotas.nome);
     }
   }
 
-  /// Entra com uma conta que já existia, pela [forma] escolhida agora.
-  void entrar(BuildContext context, Perfil perfil, FormaEntrada forma) {
-    read(contaProvider.notifier).entrar(perfil.copyWith(entrada: forma));
-    read(rascunhoContaProvider.notifier).limpar();
+  /// Cria a conta na app (`PUT /v1/eu`) com o [nome] e abre o Início.
+  void criarConta(BuildContext context, Sessao sessao, String nome) {
+    read(contaProvider.notifier).criar(
+      Perfil(
+        nome: nome.trim(),
+        email: sessao.email,
+        entrada: sessao.forma,
+        metaDiaria: RegrasConta.perguntasPorDia,
+        lembretes: const Lembretes(hora: RegrasConta.horaLembrete),
+        criadaEm: read(relogioProvider)(),
+        emailPorConfirmar: sessao.emailPorConfirmar,
+      ),
+    );
+    read(sessaoSemNomeProvider.notifier).guardar(null);
     context.go(Rotas.inicio);
   }
 
-  /// Cria a conta com o [nome] escrito no Nome e abre o Início.
-  void criarConta(BuildContext context, String nome) {
-    final rascunho = read(rascunhoContaProvider.notifier)..comNome(nome);
-    read(contaProvider.notifier).criar(
-      read(rascunhoContaProvider).paraPerfil(em: read(relogioProvider)()),
-    );
-    rascunho.limpar();
-    context.go(Rotas.inicio);
+  /// Vê no serviço se o e-mail já foi confirmado (ao voltar à app, depois
+  /// do link). Se sim, o perfil deixa de o ter por confirmar. Sem rede,
+  /// fica como estava e responde `false`.
+  Future<bool> verSeConfirmou() async {
+    final bool confirmou;
+    try {
+      confirmou = await read(servicoAutenticacaoProvider).emailConfirmado();
+    } on Object {
+      return false;
+    }
+    if (confirmou) {
+      read(contaProvider.notifier)
+          .actualizar((perfil) => perfil.copyWith(emailPorConfirmar: false));
+    }
+    return confirmou;
   }
 }

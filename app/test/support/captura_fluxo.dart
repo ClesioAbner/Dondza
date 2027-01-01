@@ -5,6 +5,7 @@ library;
 
 import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/core/conta/repositorio_conta.dart';
+import 'package:dondza/core/conta/ultima_conta.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +18,7 @@ import 'sessao.dart';
 const gestosFluxo = 20.0;
 
 /// Abre [rota] e tira a captura [nome]. Antes da captura corre [preparar]
-/// (escrever, tocar). Os testes do Flutter desenham as sombras sem
+/// (escrever, tocar). [ultima] é quem terminou a sessão neste telemóvel. Os testes do Flutter desenham as sombras sem
 /// desfoque; aqui ligam-se as verdadeiras, para a captura se poder comparar
 /// com o PNG.
 Future<void> capturarFluxo(
@@ -25,6 +26,7 @@ Future<void> capturarFluxo(
   String rota,
   String nome, {
   Perfil? perfil = RepositorioContaFalso.exemplo,
+  UltimaConta? ultima,
   List<Override> extra = const [],
   Future<void> Function(WidgetTester tester)? preparar,
 }) async {
@@ -33,7 +35,7 @@ Future<void> capturarFluxo(
       tester,
       rota,
       overrides: [
-        ...sessao(perfil: perfil),
+        ...sessao(perfil: perfil, ultima: ultima),
         ...extra,
       ],
       bottomInset: gestosFluxo,

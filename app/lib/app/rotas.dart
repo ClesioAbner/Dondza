@@ -7,16 +7,21 @@ import '../features/legal/texto_legal.dart';
 /// Caminhos das rotas, num só sítio. O comentário diz o ID do ecrã no
 /// design (o mesmo nome dos goldens em `test/golden/goldens/`).
 abstract final class Rotas {
-  // Entrada (fluxo 1): Splash → Capa (com a folha «Cria a tua conta»)
+  // Entrada: Splash → Capa («Criar conta» ou «Já tenho conta»)
   // O arranque: vai logo para o Início (com sessão) ou para a Capa. A
   // entrada animada fica por cima ([EntradaDondza]).
   static const raiz = '/';
   static const capa = '/capa'; // Capa
 
-  // Entrar e registo (fluxo 1): Email → Codigo → (conta nova) Nome
-  static const email = '/entrar/email'; // Email
-  static const codigo = '/entrar/codigo'; // Codigo
-  static const nome = '/registo/nome'; // Nome
+  // Entrar e criar conta (autenticacao-dondza). O e-mail já escrito passa
+  // de uma página para a outra no `extra`.
+  static const criarConta = '/conta/criar'; // 1-criar-conta
+  static const entrar = '/conta/entrar'; // 2-entrar
+  static const deNovo = '/conta/de-novo'; // 2-ja-usou-este-telemovel
+  static const esqueciPassword = '/conta/esqueci'; // 3-esqueci-a-password
+  static const verEmail = '/conta/ver-email'; // 3-ver-o-e-mail
+  static const confirmarEmail = '/conta/confirmar'; // 4-confirmar-o-e-mail
+  static const nome = '/registo/nome'; // 1-se-faltar-o-nome
 
   // Textos legais (com ou sem sessão)
   static const termos = '/legal/termos'; // Termos

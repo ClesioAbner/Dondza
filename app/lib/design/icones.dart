@@ -41,6 +41,13 @@ abstract final class Icones {
   static const aviso =
       'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5v5M12 16.5h.01';
 
+  /// O olho da password: [verPassword] mostra-a, [esconderPassword] (o olho
+  /// riscado) esconde-a.
+  static const verPassword =
+      'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z';
+  static const esconderPassword =
+      'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 4l16 16';
+
   /// Dois quadrados, um por cima do outro (copiar o código da sala).
   static const copiar =
       'M10 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z'
@@ -75,6 +82,10 @@ abstract final class Icones {
       'M4 8h9M19 8h1M4 16h1M11 16h9M16 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z';
 
   /// Um envelope (Continuar com email).
+  /// Uma chave: «Mudar a password».
+  static const chave =
+      'M15 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12.2 11.8L4 20M7 17l2 2M9.5 14.5l2 2';
+
   static const email = 'M3 6h18v12H3zM3 7l9 6 9-6';
 
   /// A seta para baixo, sobre uma linha (pedir uma cópia dos dados).

@@ -8,7 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
 import 'core/conta/repositorio_conta.dart';
+import 'core/conta/servico_autenticacao.dart';
 import 'core/definicoes/repositorio_definicoes.dart';
+import 'core/espera_dados.dart';
 import 'design/avatares.dart';
 import 'features/avisos/data/repositorio_estado.dart';
 import 'features/bandeiras/data/repositorio_progresso_bandeiras.dart';
@@ -23,6 +25,8 @@ import 'features/progresso/data/repositorio_registo.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Sem servidor, os dados de exemplo esperam um pouco: vêem-se os esqueletos.
+  EsperaDados.tempo = EsperaDados.naApp;
 
   // As bandeiras são da flag-icons (MIT): a atribuição aparece nas licenças.
   LicenseRegistry.addLicense(() async* {
@@ -49,6 +53,8 @@ Future<void> main() async {
         RepositorioMundoLocal.chaveDicas,
         RepositorioMundoLocal.chaveEmbarque,
         RepositorioContaFalso.chave,
+        RepositorioContaFalso.chaveUltima,
+        ServicoAutenticacaoFalso.chave,
         RepositorioDefinicoesLocal.chave,
         RepositorioAvisosLocal.chave,
       },
@@ -68,6 +74,9 @@ Future<void> main() async {
       overrides: [
         repositorioContaProvider.overrideWithValue(
           RepositorioContaFalso(prefs),
+        ),
+        servicoAutenticacaoProvider.overrideWithValue(
+          ServicoAutenticacaoFalso(prefs),
         ),
         repositorioDefinicoesProvider.overrideWithValue(
           RepositorioDefinicoesLocal(prefs),

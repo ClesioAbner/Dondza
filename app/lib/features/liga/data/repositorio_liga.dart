@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/conta/controlador_conta.dart';
+import '../../../core/espera_dados.dart';
 import '../domain/classificacao.dart';
 
 /// A liga da semana e as classificações.
@@ -29,7 +30,7 @@ final repositorioLigaProvider = Provider<RepositorioLiga>(
 /// A liga carregada uma vez. Não repete sozinha: o erro mostra logo
 /// «Tentar outra vez».
 final ligaProvider = FutureProvider<Liga>(
-  (ref) => ref.watch(repositorioLigaProvider).ler(),
+  (ref) => comEspera(ref.watch(repositorioLigaProvider).ler()),
   retry: (_, _) => null,
 );
 

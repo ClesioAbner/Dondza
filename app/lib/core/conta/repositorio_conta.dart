@@ -4,11 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'email.dart';
 import 'forma_entrada.dart';
 import 'perfil.dart';
+import 'ultima_conta.dart';
 
-/// As contas sociais da folha de entrar.
+/// As contas sociais das páginas de entrar e de criar conta.
 enum RedeSocial {
   google,
   facebook;
@@ -17,26 +17,18 @@ enum RedeSocial {
   FormaEntrada get forma => FormaEntrada.values.byName(name);
 }
 
-/// Conta e autenticação. Sem backend: [RepositorioContaFalso].
+/// A conta no telemóvel e no servidor. Entrar e a password são do
+/// `ServicoAutenticacao`. Sem backend: [RepositorioContaFalso].
 abstract interface class RepositorioConta {
   /// O perfil guardado no telemóvel, ou `null` (sem sessão).
   Perfil? ler();
   Future<void> guardar(Perfil? perfil);
 
-  /// Envia o código de 6 números para o [email] (no servidor).
-  Future<void> enviarCodigo(String email);
+  /// Quem usou este telemóvel da última vez, ou `null`.
+  UltimaConta? ultima();
 
-  /// `true` se o [codigo] é o que foi enviado para [email].
-  Future<bool> confirmarCodigo(String email, String codigo);
-
-  /// O perfil já criado com este email (entrar), se existir.
-  Future<Perfil?> procurarPorEmail(String email);
-
-  /// A conta Google ou Facebook (nome e, no Google, o email).
-  Future<Perfil> perfilDaRede(RedeSocial rede);
-
-  /// O perfil já criado com esta conta social (entrar), se existir.
-  Future<Perfil?> procurarPorRede(RedeSocial rede);
+  /// Guarda quem terminou a sessão; `null` esquece («Usar outra conta»).
+  Future<void> lembrar(UltimaConta? conta);
 
   /// Apaga a conta no servidor (perfil, progresso, pontos, documentos).
   /// Sem rede, lança: a app não apaga nem finge que apagou.
@@ -47,13 +39,13 @@ abstract interface class RepositorioConta {
   Future<void> ligar(RedeSocial rede);
 }
 
-/// Sem servidor: qualquer código de 6 números serve; o email e as redes
-/// sociais da «Ana Macuácua» dos ecrãs já têm conta. O perfil fica em
-/// shared_preferences.
+/// Sem servidor: o perfil e a última conta ficam em shared_preferences.
+/// A «Ana Macuácua» é a conta de exemplo dos ecrãs.
 class RepositorioContaFalso implements RepositorioConta {
   RepositorioContaFalso(this._prefs);
 
   static const chave = 'dondza.account.v1';
+  static const chaveUltima = 'dondza.ultima-conta.v1';
   static const nomeExemplo = 'Ana Macuácua';
   static const emailExemplo = 'ana.macuacua@gmail.com';
 
@@ -69,9 +61,11 @@ class RepositorioContaFalso implements RepositorioConta {
 
   final SharedPreferencesWithCache? _prefs;
   Perfil? _memoria;
+  UltimaConta? _ultimaMemoria;
 
   /// Só em memória (testes).
-  RepositorioContaFalso.emMemoria([this._memoria]) : _prefs = null;
+  RepositorioContaFalso.emMemoria([this._memoria, this._ultimaMemoria])
+    : _prefs = null;
 
   @override
   Perfil? ler() {
@@ -100,31 +94,30 @@ class RepositorioContaFalso implements RepositorioConta {
   }
 
   @override
-  Future<void> enviarCodigo(String email) async {}
-
-  /// O código que os exemplos dão como errado (`12-conta/4-codigo-errado`);
-  /// qualquer outro de 6 números está certo.
-  static const codigoErrado = '481920';
-
-  @override
-  Future<bool> confirmarCodigo(String email, String codigo) async =>
-      codigo != codigoErrado && RegExp(r'^\d{6}$').hasMatch(codigo);
-
-  /// O email da Ana já tem conta e entra logo; qualquer outro é uma conta
-  /// nova (pede o nome).
-  @override
-  Future<Perfil?> procurarPorEmail(String email) async =>
-      Email.limpo(email) == emailExemplo ? exemplo : null;
+  UltimaConta? ultima() {
+    final prefs = _prefs;
+    if (prefs == null) return _ultimaMemoria;
+    final texto = prefs.getString(chaveUltima);
+    if (texto == null) return null;
+    try {
+      return UltimaConta.fromJson(jsonDecode(texto) as Map<String, Object?>);
+    } on Object catch (erro) {
+      debugPrint('Última conta inválida, a ignorar: $erro');
+      return null;
+    }
+  }
 
   @override
-  Future<Perfil> perfilDaRede(RedeSocial rede) async => switch (rede) {
-    RedeSocial.google => const Perfil(nome: nomeExemplo, email: emailExemplo),
-    RedeSocial.facebook => const Perfil(nome: nomeExemplo),
-  };
-
-  /// A conta de exemplo existe com as duas redes.
-  @override
-  Future<Perfil?> procurarPorRede(RedeSocial rede) async => exemplo;
+  Future<void> lembrar(UltimaConta? conta) async {
+    final prefs = _prefs;
+    if (prefs == null) {
+      _ultimaMemoria = conta;
+    } else if (conta == null) {
+      await prefs.remove(chaveUltima);
+    } else {
+      await prefs.setString(chaveUltima, jsonEncode(conta.toJson()));
+    }
+  }
 
   /// Sem servidor, não há nada para apagar lá.
   @override

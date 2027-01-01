@@ -11,7 +11,7 @@ import '../support/captura.dart';
 import '../support/sessao.dart';
 
 /// Os Termos e a Política de privacidade abrem-se antes de haver conta (na
-/// folha de entrar) e depois (nas Definições).
+/// página Criar conta) e depois (nas Definições).
 void main() {
   setUpAll(loadAppFonts);
 
@@ -22,49 +22,52 @@ void main() {
     await settleImages(tester);
   }
 
-  Future<void> abrirFolha(WidgetTester tester) async {
+  /// Criar conta: as ligações ficam por baixo do botão.
+  Future<void> abrirCriarConta(WidgetTester tester) async {
     await pumpDondza(tester, Rotas.capa, overrides: sessao(perfil: null));
     await settleImages(tester);
-    await tocar(tester, 'Começar');
+    await tocar(tester, 'Criar conta');
   }
 
-  testWidgets('sem conta, «Termos» abre o texto e voltar regressa à folha', (
-    tester,
-  ) async {
-    await abrirFolha(tester);
-    await tocar(tester, 'Termos');
-    expect(find.byType(EcraDocumentoLegal), findsOneWidget);
-    expect(find.text(TextoLegal.termos.titulo), findsWidgets);
+  testWidgets(
+    'sem conta, «Termos» abre o texto e voltar regressa a Criar conta',
+    (tester) async {
+      await abrirCriarConta(tester);
+      await tocar(tester, 'Termos');
+      expect(find.byType(EcraDocumentoLegal), findsOneWidget);
+      expect(find.text(TextoLegal.termos.titulo), findsWidgets);
 
-    await tester.tap(find.bySemanticsLabel('Voltar'));
-    await settleImages(tester);
-    expect(find.byType(EcraDocumentoLegal), findsNothing);
-    expect(find.text('Cria a tua conta'), findsOneWidget);
-  });
+      await tester.tap(find.bySemanticsLabel('Voltar'));
+      await settleImages(tester);
+      expect(find.byType(EcraDocumentoLegal), findsNothing);
+      expect(find.text('Cria a\ntua conta'), findsOneWidget);
+    },
+  );
 
   testWidgets('sem conta, «Política de privacidade» abre o texto', (
     tester,
   ) async {
-    await abrirFolha(tester);
+    await abrirCriarConta(tester);
     await tocar(tester, 'Política de privacidade');
     expect(find.text(TextoLegal.privacidade.titulo), findsWidgets);
   });
 
-  testWidgets('as ligações da folha têm 48 de altura e nome para o leitor', (
-    tester,
-  ) async {
-    await abrirFolha(tester);
-    for (final texto in ['Termos', 'Política de privacidade']) {
-      expect(find.bySemanticsLabel(texto), findsOneWidget, reason: texto);
-      // A caixa mais perto do texto: a área de toque da ligação.
-      final caixa = tester.getSize(
-        find
-            .ancestor(of: find.text(texto), matching: find.byType(SizedBox))
-            .first,
-      );
-      expect(caixa.height, greaterThanOrEqualTo(48), reason: texto);
-    }
-  });
+  testWidgets(
+    'as ligações de Criar conta têm 48 de altura e nome para o leitor',
+    (tester) async {
+      await abrirCriarConta(tester);
+      for (final texto in ['Termos', 'Política de privacidade']) {
+        expect(find.bySemanticsLabel(texto), findsOneWidget, reason: texto);
+        // A caixa mais perto do texto: a área de toque da ligação.
+        final caixa = tester.getSize(
+          find
+              .ancestor(of: find.text(texto), matching: find.byType(SizedBox))
+              .first,
+        );
+        expect(caixa.height, greaterThanOrEqualTo(48), reason: texto);
+      }
+    },
+  );
 
   testWidgets('com conta, «Privacidade e termos» abre os textos', (
     tester,

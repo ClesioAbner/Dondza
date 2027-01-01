@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/espera_dados.dart';
 import '../../../core/relogio.dart';
 import '../domain/amigo.dart';
 import '../domain/bloqueada.dart';
@@ -179,7 +180,7 @@ final repositorioAmigosProvider = Provider<RepositorioAmigos>(
 
 /// Os desafios por responder: o primeiro abre por cima de Jogar.
 final desafiosRecebidosProvider = FutureProvider.autoDispose<List<Desafio>>(
-  (ref) => ref.watch(repositorioAmigosProvider).recebidos(),
+  (ref) => comEspera(ref.watch(repositorioAmigosProvider).recebidos()),
   retry: (_, _) => null,
 );
 
@@ -212,8 +213,9 @@ final escondidasProvider = NotifierProvider<ControladorEscondidas, Set<String>>(
 
 /// Os amigos, já com quem te ganhou primeiro.
 final amigosProvider = FutureProvider.autoDispose<List<Amigo>>(
-  (ref) async =>
-      Amigo.ordenar(await ref.watch(repositorioAmigosProvider).amigos()),
+  (ref) async => Amigo.ordenar(
+    await comEspera(ref.watch(repositorioAmigosProvider).amigos()),
+  ),
   retry: (_, _) => null,
 );
 
@@ -225,7 +227,7 @@ final entreNosProvider = FutureProvider.autoDispose.family<EntreNos, String>(
 
 /// As pessoas bloqueadas (Privacidade e termos).
 final bloqueadasProvider = FutureProvider.autoDispose<List<Bloqueada>>(
-  (ref) => ref.watch(repositorioAmigosProvider).bloqueadas(),
+  (ref) => comEspera(ref.watch(repositorioAmigosProvider).bloqueadas()),
   retry: (_, _) => null,
 );
 

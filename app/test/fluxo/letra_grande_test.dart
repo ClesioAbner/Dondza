@@ -17,14 +17,16 @@ void main() {
     '/apresentacao/1',
     '/apresentacao/2',
     '/apresentacao/3',
-    Rotas.email,
-    Rotas.codigo,
+    Rotas.criarConta,
+    Rotas.entrar,
+    Rotas.esqueciPassword,
     Rotas.nome,
     Rotas.termos,
     Rotas.politicaPrivacidade,
   ];
   final comConta = [
     Rotas.inicio,
+    Rotas.confirmarEmail,
     Rotas.licao('mat', NivelTrilha.iniciante, 0),
     Rotas.caminho('mat'),
     Rotas.progresso,

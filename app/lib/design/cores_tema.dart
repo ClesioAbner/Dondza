@@ -15,6 +15,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import 'cores.dart';
+import 'cores_conta.dart';
 import 'cores_legal.dart';
 import 'cores_menu.dart';
 import 'letra.dart';
@@ -84,6 +85,7 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     required this.capaMenta,
     required this.menu,
     required this.legal,
+    required this.conta,
   });
 
   /// Claro ou escuro (para a barra de estado e o Material).
@@ -250,6 +252,9 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
   /// As cores dos textos legais e das capas.
   final CoresLegal legal;
 
+  /// As cores das páginas de entrar e de criar conta.
+  final CoresConta conta;
+
   static const claro = CoresDondza._(
     brilho: Brightness.light,
     fundo: Color(0xFFF7F9F6),
@@ -313,6 +318,7 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     capaMenta: Color(0xFFD3E8D8),
     menu: CoresMenu.claro,
     legal: CoresLegal.claro,
+    conta: CoresConta.claro,
   );
 
   // A tabela do escuro: fundo #111412, cartões #1B1F1C, botão secundário
@@ -382,6 +388,7 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     capaMenta: _cartaoEscuro,
     menu: CoresMenu.escuro,
     legal: CoresLegal.escuro,
+    conta: CoresConta.escuro,
   );
 
   static const _fundoEscuro = Color(0xFF111412);

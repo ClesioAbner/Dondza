@@ -8,6 +8,7 @@ import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/forma_entrada.dart';
 import '../../core/conta/perfil.dart';
 import '../../core/conta/repositorio_conta.dart';
+import '../../core/conta/servico_autenticacao.dart';
 import '../../core/relogio.dart';
 import '../../design/design.dart';
 import '../conta/widgets/simbolos_redes.dart';
@@ -22,6 +23,34 @@ class EcraConta extends ConsumerWidget {
   const EcraConta({super.key});
 
   static const _foto = 132.0;
+
+  static const mudarPassword = 'Mudar a password';
+
+  /// O aviso depois de mandar o link da password nova.
+  static String linkMandado(String email) =>
+      'Mandámos um link para $email. Abre-o para escolher a password nova.';
+
+  /// Manda o link do Firebase para escolher a password nova: a password
+  /// nunca se escreve nesta página.
+  Future<void> _mudarPassword(
+    BuildContext context,
+    WidgetRef ref,
+    Perfil perfil,
+  ) async {
+    final email = perfil.email;
+    if (email == null) return;
+    final mensagens = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(servicoAutenticacaoProvider).mandarLinkPassword(email);
+    } on ErroConta catch (erro) {
+      avisarEm(mensagens, erro.texto);
+      return;
+    } on Object {
+      avisarEm(mensagens, const ErroConta(FalhaConta.semInternet).texto);
+      return;
+    }
+    avisarEm(mensagens, linkMandado(email));
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,6 +97,12 @@ class EcraConta extends ConsumerWidget {
         GrupoLinhas(
           titulo: 'Os teus dados',
           linhas: [
+            if (perfil.formas.contains(FormaEntrada.email))
+              LinhaGrupo(
+                icone: Icones.chave,
+                titulo: EcraConta.mudarPassword,
+                onTap: () => _mudarPassword(context, ref, perfil),
+              ),
             LinhaGrupo(
               icone: Icones.descarregar,
               titulo: 'Pedir uma cópia',

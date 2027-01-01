@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/espera_dados.dart';
 import '../../disciplinas/domain/pergunta_quiz.dart';
 import '../domain/documento.dart';
 import '../domain/estudo.dart';
@@ -489,6 +490,6 @@ final repositorioEstudoProvider = Provider<RepositorioEstudo>(
 
 /// Os documentos de Estudar. Um erro mostra-se logo («Tentar outra vez»).
 final documentosProvider = FutureProvider<List<DocumentoEstudo>>(
-  (ref) => ref.watch(repositorioEstudoProvider).documentos(),
+  (ref) => comEspera(ref.watch(repositorioEstudoProvider).documentos()),
   retry: (_, _) => null,
 );

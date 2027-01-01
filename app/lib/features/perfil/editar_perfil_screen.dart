@@ -10,8 +10,8 @@ import '../../app/rotas.dart';
 import '../../core/conta/classes.dart';
 import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/perfil.dart';
+import '../../core/conta/regras_conta.dart';
 import '../../design/design.dart';
-import '../conta/rascunho_conta.dart';
 import '../conta/widgets/folha_classe.dart';
 import 'data/seletor_fotografia.dart';
 import 'widgets/foto_perfil.dart';
@@ -75,7 +75,7 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
       _classe != Classes.daGuardada(_inicio.classe) ||
       _fotografia != _inicio.fotografia;
 
-  bool get _nomeValido => _nome.text.trim().length >= RascunhoConta.minNome;
+  bool get _nomeValido => _nome.text.trim().length >= RegrasConta.minNome;
 
   /// Apaga a cópia escolhida aqui se ela não ficou no perfil.
   void _apagarEscolhida() {
@@ -219,9 +219,7 @@ class _EstadoEditarPerfil extends ConsumerState<EcraEditarPerfil> {
                           FilteringTextInputFormatter.allow(
                             RegExp(r"[\p{L}\p{M} '’-]", unicode: true),
                           ),
-                          LengthLimitingTextInputFormatter(
-                            RascunhoConta.maxNome,
-                          ),
+                          LengthLimitingTextInputFormatter(RegrasConta.maxNome),
                         ],
                       ),
                       const SizedBox(height: 18),

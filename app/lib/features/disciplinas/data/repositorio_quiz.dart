@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/espera_dados.dart';
 import '../../../core/nivel_trilha.dart';
 import '../../caminho/data/repositorio_passos.dart';
 import '../../caminho/domain/passo.dart';
@@ -470,7 +471,7 @@ final repositorioQuizProvider = Provider<RepositorioQuiz>(
 
 /// As 13 disciplinas.
 final disciplinasProvider = FutureProvider<List<Disciplina>>(
-  (ref) => ref.watch(repositorioQuizProvider).disciplinas(),
+  (ref) => comEspera(ref.watch(repositorioQuizProvider).disciplinas()),
 );
 
 /// Uma disciplina pelo id (D_xxx); `null` se não existe.
@@ -487,5 +488,5 @@ final disciplinaProvider = FutureProvider.family<Disciplina?, String>((
 
 /// Os números do menu de Geografia (D_geo).
 final geografiaProvider = FutureProvider<ResumoGeografia>(
-  (ref) => ref.watch(repositorioQuizProvider).geografia(),
+  (ref) => comEspera(ref.watch(repositorioQuizProvider).geografia()),
 );

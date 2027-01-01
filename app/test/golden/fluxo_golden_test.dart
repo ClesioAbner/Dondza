@@ -3,9 +3,13 @@
 // barra de estado e 20 dp de barra de gestos).
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/conta/forma_entrada.dart';
 import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/core/conta/repositorio_conta.dart';
+import 'package:dondza/core/conta/servico_autenticacao.dart';
+import 'package:dondza/core/conta/ultima_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
+import 'package:dondza/core/partilha.dart';
 import 'package:dondza/features/disciplinas/domain/disciplina.dart';
 import 'package:dondza/features/entrada/entrada_dondza.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -161,77 +165,41 @@ void main() {
   });
 
   group('etapa 2: conta', () {
-    // A folha «Cria a tua conta» por cima da Capa.
+    /// O nome, o e-mail e a password do Ayrton dos PNG.
+    Future<void> preencherCriar(WidgetTester tester, String email) async {
+      await _escrever(tester, 'Ayrton Macamo');
+      await _escrever(tester, email, campo: 1);
+      await _escrever(tester, 'marrar2027', campo: 2);
+    }
+
+    Future<void> preencherEntrar(WidgetTester tester, String password) async {
+      await _escrever(tester, 'ayrton@gmail.com');
+      await _escrever(tester, password, campo: 1);
+    }
+
     testWidgets(
-      'Conta',
+      'Criar_conta',
       (tester) => _capturar(
         tester,
-        Rotas.capa,
-        'Conta',
+        Rotas.criarConta,
+        'Criar_conta',
         perfil: null,
-        preparar: (tester) => _tocar(tester, 'Começar'),
+        preparar: (tester) => preencherCriar(tester, 'ayrton@gmail.com'),
       ),
     );
 
-    // A folha «Entra na tua conta» (Já tenho conta).
+    // O e-mail de exemplo já tem conta: «Entrar nela».
     testWidgets(
-      'Entrar',
+      'Criar_email_usado',
       (tester) => _capturar(
         tester,
-        Rotas.capa,
-        'Entrar',
-        perfil: null,
-        preparar: (tester) => _tocar(tester, 'Já tenho conta'),
-      ),
-    );
-
-    testWidgets(
-      'Email',
-      (tester) => _capturar(
-        tester,
-        Rotas.email,
-        'Email',
+        Rotas.criarConta,
+        'Criar_email_usado',
         perfil: null,
         preparar: (tester) async {
-          await _escrever(tester, 'ana.macuacua@gmail.com');
+          await preencherCriar(tester, RepositorioContaFalso.emailExemplo);
           FocusManager.instance.primaryFocus?.unfocus();
-        },
-      ),
-    );
-
-    testWidgets(
-      'Codigo',
-      (tester) => _capturar(
-        tester,
-        Rotas.email,
-        'Codigo',
-        perfil: null,
-        preparar: (tester) async {
-          await _escrever(tester, 'ana.macuacua@gmail.com');
-          await tester.pump();
-          await _tocar(tester, 'Mandar código');
-          await _escrever(tester, '481');
-          // O PNG mostra «0:42».
-          await tester.pump(const Duration(seconds: 12));
-        },
-      ),
-    );
-
-    // O código errado dos exemplos, depois dos 60 s: «Mandar outro código».
-    testWidgets(
-      'Codigo_errado',
-      (tester) => _capturar(
-        tester,
-        Rotas.email,
-        'Codigo_errado',
-        perfil: null,
-        preparar: (tester) async {
-          await _escrever(tester, 'ana.macuacua@gmail.com');
-          await tester.pump();
-          await _tocar(tester, 'Mandar código');
-          await tester.pump(const Duration(seconds: 61));
-          await _escrever(tester, RepositorioContaFalso.codigoErrado);
-          await tester.pump();
+          await _tocar(tester, 'Criar conta');
         },
       ),
     );
@@ -247,6 +215,127 @@ void main() {
           await _escrever(tester, 'Ayrton Macamo');
           FocusManager.instance.primaryFocus?.unfocus();
         },
+      ),
+    );
+
+    testWidgets(
+      'Entrar',
+      (tester) => _capturar(
+        tester,
+        Rotas.entrar,
+        'Entrar',
+        perfil: null,
+        preparar: (tester) async {
+          await preencherEntrar(tester, 'marrar2027');
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+      ),
+    );
+
+    testWidgets(
+      'Entrar_password_errada',
+      (tester) => _capturar(
+        tester,
+        Rotas.entrar,
+        'Entrar_password_errada',
+        perfil: null,
+        extra: [
+          servicoAutenticacaoProvider.overrideWithValue(
+            ServicoAutenticacaoFalso.emMemoria()
+              ..falhaSeguinte = FalhaConta.credenciais,
+          ),
+        ],
+        preparar: (tester) async {
+          await preencherEntrar(tester, 'marrar2026');
+          FocusManager.instance.primaryFocus?.unfocus();
+          await _tocar(tester, 'Entrar');
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+      ),
+    );
+
+    testWidgets(
+      'Entrar_sem_internet',
+      (tester) => _capturar(
+        tester,
+        Rotas.entrar,
+        'Entrar_sem_internet',
+        perfil: null,
+        extra: [
+          servicoAutenticacaoProvider.overrideWithValue(
+            ServicoAutenticacaoFalso.emMemoria()
+              ..falhaSeguinte = FalhaConta.semInternet,
+          ),
+        ],
+        preparar: (tester) async {
+          await preencherEntrar(tester, 'marrar2027');
+          FocusManager.instance.primaryFocus?.unfocus();
+          await _tocar(tester, 'Entrar');
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+      ),
+    );
+
+    // Já usou este telemóvel, com o Google.
+    testWidgets(
+      'De_novo',
+      (tester) => _capturar(
+        tester,
+        Rotas.deNovo,
+        'De_novo',
+        perfil: null,
+        ultima: const UltimaConta(nome: 'Ayrton', forma: FormaEntrada.google),
+      ),
+    );
+
+    testWidgets(
+      'Esqueci_password',
+      (tester) => _capturar(
+        tester,
+        Rotas.esqueciPassword,
+        'Esqueci_password',
+        perfil: null,
+        preparar: (tester) async {
+          await _escrever(tester, 'ayrton@gmail.com');
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+      ),
+    );
+
+    testWidgets(
+      'Ver_email',
+      (tester) => _capturar(
+        tester,
+        Rotas.esqueciPassword,
+        'Ver_email',
+        perfil: null,
+        extra: [partilhaProvider.overrideWithValue(PartilhaFalsa())],
+        preparar: (tester) async {
+          await _escrever(tester, 'ayrton@gmail.com');
+          FocusManager.instance.primaryFocus?.unfocus();
+          await _tocar(tester, 'Mandar o link');
+        },
+      ),
+    );
+
+    testWidgets(
+      'Confirmar_email',
+      (tester) => _capturar(
+        tester,
+        Rotas.confirmarEmail,
+        'Confirmar_email',
+        perfil: _porConfirmar,
+        extra: [partilhaProvider.overrideWithValue(PartilhaFalsa())],
+      ),
+    );
+
+    testWidgets(
+      'Inicio_confirmar_email',
+      (tester) => _capturar(
+        tester,
+        Rotas.inicio,
+        'Inicio_confirmar_email',
+        perfil: _porConfirmar,
       ),
     );
   });
@@ -443,3 +532,11 @@ void main() {
     );
   });
 }
+
+/// O Ayrton dos PNG da conta: entrou com e-mail e ainda não o confirmou.
+const _porConfirmar = Perfil(
+  nome: 'Ayrton Macamo',
+  email: 'ayrton@gmail.com',
+  entrada: FormaEntrada.email,
+  emailPorConfirmar: true,
+);

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/espera_dados.dart';
 import '../domain/bandeiras.dart';
 
 /// Os 46 países do jogo (`assets/data/jogar/bandeiras.json`), das mais
@@ -44,5 +45,5 @@ final bancoBandeirasProvider = Provider<BancoBandeiras>(
 );
 
 final paisesBandeirasProvider = FutureProvider<List<PaisBandeira>>(
-  (ref) => ref.watch(bancoBandeirasProvider).paises(),
+  (ref) => comEspera(ref.watch(bancoBandeirasProvider).paises()),
 );

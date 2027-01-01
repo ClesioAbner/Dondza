@@ -106,6 +106,13 @@ class MainActivity : FlutterActivity() {
                         abrirLink(chamada.argument<String>("endereco") ?: "")
                         resposta.success(null)
                     }
+                    "temEmail" -> resposta.success(
+                        caixaDoEmail().resolveActivity(packageManager) != null,
+                    )
+                    "abrirEmail" -> {
+                        abrirEmail()
+                        resposta.success(null)
+                    }
                     else -> resposta.notImplemented()
                 }
             }
@@ -206,6 +213,20 @@ class MainActivity : FlutterActivity() {
             startActivity(intencao)
         } catch (semEmail: ActivityNotFoundException) {
             // Sem app de e-mail: não há nada a abrir.
+        }
+    }
+
+    /** A caixa de entrada da app de e-mail, sem escrever mensagem nova. */
+    private fun caixaDoEmail(): Intent =
+        Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_EMAIL)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    /** «Abrir o e-mail» (Esqueci a password, Confirmar o e-mail). */
+    private fun abrirEmail() {
+        try {
+            startActivity(caixaDoEmail())
+        } catch (semEmail: ActivityNotFoundException) {
+            // Sem app de e-mail: o botão nem devia aparecer.
         }
     }
 

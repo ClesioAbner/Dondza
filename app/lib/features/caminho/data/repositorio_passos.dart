@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/espera_dados.dart';
 import '../../disciplinas/domain/disciplina.dart';
 import '../domain/passo.dart';
 
@@ -57,7 +58,9 @@ final regrasPassosProvider = FutureProvider<RegrasPassos>(
 
 /// Os passos da disciplina com o id da app (`ing`).
 final conteudoProvider = FutureProvider.family<ConteudoDisciplina, String>(
-  (ref, id) => ref
-      .watch(repositorioPassosProvider)
-      .disciplina(Disciplina.idsFluxo[id] ?? id),
+  (ref, id) => comEspera(
+    ref
+        .watch(repositorioPassosProvider)
+        .disciplina(Disciplina.idsFluxo[id] ?? id),
+  ),
 );

@@ -7,10 +7,10 @@ import 'package:dondza/core/conta/controlador_conta.dart';
 import 'package:dondza/core/conta/forma_entrada.dart';
 import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/core/conta/repositorio_conta.dart';
+import 'package:dondza/core/conta/servico_autenticacao.dart';
 import 'package:dondza/core/partilha.dart';
 import 'package:dondza/design/design.dart';
 import 'package:dondza/features/conta/apagar_conta.dart';
-import 'package:dondza/features/conta/codigo_screen.dart';
 import 'package:dondza/features/entrada/capa_screen.dart';
 import 'package:dondza/features/lembretes/lembretes_screen.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
@@ -521,7 +521,7 @@ void main() {
       expect(dadosApagados, isFalse);
     });
 
-    testWidgets('com e-mail, pede o código antes de apagar', (tester) async {
+    testWidgets('com e-mail, pede a password antes de apagar', (tester) async {
       await abrir(
         tester,
         Rotas.apagarConta,
@@ -531,13 +531,18 @@ void main() {
       expect(find.text('Confirma que és tu'), findsOneWidget);
       await tester.enterText(
         find.byType(EditableText),
-        RepositorioContaFalso.codigoErrado,
+        ServicoAutenticacaoFalso.passwordErrada,
       );
+      await tocarSemImagens(tester, 'Confirmar');
       await esperar(tester);
-      expect(find.text(EcraCodigo.avisoErrado), findsOneWidget);
+      expect(
+        find.text(const ErroConta(FalhaConta.credenciais).texto),
+        findsOneWidget,
+      );
       expect(dadosApagados, isFalse);
 
-      await tester.enterText(find.byType(EditableText), '123456');
+      await tester.enterText(find.byType(EditableText), 'marrar-e-nice');
+      await tocarSemImagens(tester, 'Confirmar');
       await esperar(tester);
       await settleImages(tester);
       expect(find.text(EcraApagarConta.confirmar), findsOneWidget);

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/espera_dados.dart';
 import '../../design/design.dart';
 import 'texto_legal.dart';
 
@@ -322,7 +323,7 @@ final textosLegaisProvider = FutureProvider<Map<String, DocumentoLegal>>((
   ref,
 ) async {
   final lista = jsonDecode(
-    await rootBundle.loadString(TextoLegal.ficheiroTextos),
+    await comEspera(rootBundle.loadString(TextoLegal.ficheiroTextos)),
   ) as List;
   return {
     for (final texto in lista.cast<Map<String, Object?>>())
@@ -337,7 +338,7 @@ final textoLegalProvider = FutureProvider.family<DocumentoLegal, TextoLegal>((
 ) async {
   if (texto == TextoLegal.creditos) {
     return DocumentoLegal.doHtml(
-      await rootBundle.loadString(TextoLegal.ficheiroCreditos),
+      await comEspera(rootBundle.loadString(TextoLegal.ficheiroCreditos)),
     );
   }
   final todos = await ref.watch(textosLegaisProvider.future);

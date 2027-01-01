@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
 import '../../core/conta/controlador_conta.dart';
+import '../../core/conta/forma_entrada.dart';
+import '../../core/conta/perfil.dart';
 import '../../design/design.dart';
 import '../caminho/domain/caminho.dart';
 import '../caminho/passo_em_curso.dart';
@@ -13,6 +15,7 @@ import 'controlador_inicio.dart';
 import 'domain/resumo_inicio.dart';
 import 'widgets/aviso_termos.dart';
 import 'widgets/cabecalho_inicio.dart';
+import 'widgets/cartao_confirmar_email.dart';
 import 'widgets/cartao_sala.dart';
 
 /// Início (design → 1-inicio): a raiz da aba Início. O menu
@@ -20,6 +23,12 @@ import 'widgets/cartao_sala.dart';
 /// conteúdo, com scroll quando não cabe.
 class EcraInicio extends ConsumerWidget {
   const EcraInicio({super.key});
+
+  /// O e-mail das contas com e-mail e password ainda por confirmar.
+  static String? _porConfirmar(Perfil perfil) =>
+      perfil.emailPorConfirmar && perfil.entrada == FormaEntrada.email
+      ? perfil.email
+      : null;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,6 +45,7 @@ class EcraInicio extends ConsumerWidget {
         AsyncValue(:final value?) => _Conteudo(
           resumo: value,
           avisoTermos: perfil.termosMudaram,
+          emailPorConfirmar: _porConfirmar(perfil),
           cabecalho: cabecalho,
         ),
         // Tenta ler outra vez o catálogo; o resto recalcula-se a partir dele.
@@ -47,6 +57,7 @@ class EcraInicio extends ConsumerWidget {
           child: _Conteudo(
             resumo: null,
             avisoTermos: perfil.termosMudaram,
+            emailPorConfirmar: _porConfirmar(perfil),
             cabecalho: cabecalho,
           ),
         ),
@@ -60,6 +71,7 @@ class _Conteudo extends ConsumerWidget {
     required this.resumo,
     required this.cabecalho,
     required this.avisoTermos,
+    required this.emailPorConfirmar,
   });
 
   /// `null`: ainda a carregar.
@@ -68,6 +80,9 @@ class _Conteudo extends ConsumerWidget {
 
   /// Os Termos mudaram desde que a pessoa os aceitou.
   final bool avisoTermos;
+
+  /// O e-mail por confirmar: mostra o cartão «Confirma o teu e-mail».
+  final String? emailPorConfirmar;
 
   /// O `--d` de cada bloco que entra a subir.
   static const _atrasoCartao = Duration(milliseconds: 80);
@@ -105,6 +120,13 @@ class _Conteudo extends ConsumerWidget {
         children: [
           cabecalho.entrar(context),
           const SizedBox(height: 18),
+          if (emailPorConfirmar case final email?) ...[
+            CartaoConfirmarEmail(
+              email: email,
+              onTap: () => context.push(Rotas.confirmarEmail),
+            ),
+            const SizedBox(height: 18),
+          ],
           if (avisoTermos) ...[
             AvisoTermos(
               onVer: () {

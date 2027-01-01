@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/espera_dados.dart';
 import '../../core/relogio.dart';
 import '../progresso/data/repositorio_mapa.dart';
 import '../progresso/domain/mapa_mocambique.dart';
@@ -20,10 +21,9 @@ class ControladorVolta extends AsyncNotifier<VoltaAoMundo> {
   @override
   Future<VoltaAoMundo> build() async {
     final repositorio = ref.watch(repositorioMundoProvider);
-    final (lugares, zonas) = await (
-      repositorio.lugares(),
-      repositorio.zonas(),
-    ).wait;
+    final (lugares, zonas) = await comEspera(
+      (repositorio.lugares(), repositorio.zonas()).wait,
+    );
     final progresso = repositorio.progresso();
     return VoltaAoMundo(
       lugares: lugares,

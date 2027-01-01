@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/espera_dados.dart';
+
 /// Uma pessoa a quem se agradece: o nome e uma frase a dizer o que fez.
 @immutable
 class PessoaAgradecida {
@@ -67,7 +69,7 @@ class Agradecimentos {
 /// Os agradecimentos, lidos uma vez.
 final agradecimentosProvider = FutureProvider<Agradecimentos>(
   (ref) async => Agradecimentos.doJson(
-    jsonDecode(await rootBundle.loadString(Agradecimentos.ficheiro))
+    jsonDecode(await comEspera(rootBundle.loadString(Agradecimentos.ficheiro)))
         as Map<String, Object?>,
   ),
   retry: (_, _) => null,

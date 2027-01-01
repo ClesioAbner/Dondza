@@ -20,9 +20,13 @@ import '../features/caminho/domain/caminho.dart';
 import '../features/caminho/licao_screen.dart';
 import '../features/caminho/resultado_screen.dart';
 import '../features/caminho/rever_screen.dart';
-import '../features/conta/codigo_screen.dart';
-import '../features/conta/email_screen.dart';
+import '../features/conta/confirmar_email_screen.dart';
+import '../features/conta/criar_conta_screen.dart';
+import '../features/conta/de_novo_screen.dart';
+import '../features/conta/entrar_screen.dart';
+import '../features/conta/esqueci_password_screen.dart';
 import '../features/conta/nome_screen.dart';
+import '../features/conta/ver_email_screen.dart';
 import '../features/disciplinas/disciplina_screen.dart';
 import '../features/disciplinas/disciplinas_screen.dart';
 import '../features/disciplinas/domain/disciplina.dart';
@@ -135,13 +139,31 @@ List<RouteBase> _entrada(bool Function() entrou) => [
   _fade(Rotas.capa, const EcraCapa()),
 ];
 
-/// Fluxo 1, entrar e registo: Email → Codigo → (conta nova) Nome. Google e
-/// Facebook saltam do Capa para o Nome, ou logo para o Início.
+/// Entrar e criar conta: Criar conta ⇄ Entrar (levam o e-mail escrito),
+/// Já usou este telemóvel, Esqueci a password → Vê o teu e-mail, e o Nome
+/// quando o Google ou o Facebook não o dão. Confirmar o e-mail abre do
+/// Início, com sessão.
 List<RouteBase> _registo() => [
-  _fade(Rotas.email, const EcraEmail()),
-  _fade(Rotas.codigo, const EcraCodigo()),
+  _comEmail(Rotas.criarConta, (email) => EcraCriarConta(email: email)),
+  _comEmail(Rotas.entrar, (email) => EcraEntrar(email: email)),
+  _fade(Rotas.deNovo, const EcraDeNovo()),
+  _comEmail(
+    Rotas.esqueciPassword,
+    (email) => EcraEsqueciPassword(email: email),
+  ),
+  _comEmail(Rotas.verEmail, (email) => EcraVerEmail(email: email ?? '')),
+  _fade(Rotas.confirmarEmail, const EcraConfirmarEmail()),
   _fade(Rotas.nome, const EcraNome()),
 ];
+
+/// Uma página de conta que recebe o e-mail já escrito no `extra`.
+GoRoute _comEmail(String path, Widget Function(String? email) ecra) => GoRoute(
+  path: path,
+  pageBuilder: (_, state) => paginaSuave(
+    state,
+    ecra(state.extra is String ? state.extra! as String : null),
+  ),
+);
 
 /// Os textos legais (Termos, Política, Regras…), com ou sem sessão. Um
 /// nome que não existe abre a Política, em vez de um ecrã partido.

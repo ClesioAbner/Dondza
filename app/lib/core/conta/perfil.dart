@@ -5,7 +5,7 @@ import 'forma_entrada.dart';
 import 'lembretes.dart';
 import 'versao_termos.dart';
 
-/// O perfil de quem criou conta (Nome) ou entrou (Google, Facebook, email).
+/// O perfil de quem criou conta ou entrou (Google, Facebook, e-mail).
 ///
 /// As chaves do JSON ficam como as primeiras versões as guardaram
 /// (`name`, `grade`, …), para não se perderem os perfis já guardados.
@@ -29,6 +29,7 @@ class Perfil {
     this.ligadas = const {},
     this.criadaEm,
     this.copiaPedida = false,
+    this.emailPorConfirmar = false,
   });
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
@@ -65,6 +66,7 @@ class Perfil {
       _ => null,
     },
     copiaPedida: json['copyRequested'] as bool? ?? false,
+    emailPorConfirmar: json['emailUnverified'] as bool? ?? false,
   );
 
   /// Nome completo (ex.: «Ana Macuácua»).
@@ -79,7 +81,7 @@ class Perfil {
   /// Foto de exemplo em `assets/img/<foto>.jpg`; `null` mostra as iniciais.
   final String? foto;
 
-  /// O email com que entrou (Google, Facebook ou o código por email).
+  /// O email com que entrou (Google, Facebook ou e-mail e password).
   final String? email;
 
   /// Os lembretes: a hora, os dias e os outros avisos (`2-lembretes`).
@@ -120,6 +122,10 @@ class Perfil {
   /// Já pediu a cópia dos dados («Os teus dados»).
   final bool copiaPedida;
 
+  /// Criou a conta com e-mail e password e ainda não carregou no link do
+  /// e-mail: o Início mostra «Confirma o teu e-mail». Não impede nada.
+  final bool emailPorConfirmar;
+
   /// Todas as formas com que pode entrar: a desta sessão e as ligadas.
   Set<FormaEntrada> get formas => {?entrada, ...ligadas};
 
@@ -158,6 +164,7 @@ class Perfil {
     Set<FormaEntrada>? ligadas,
     DateTime? criadaEm,
     bool? copiaPedida,
+    bool? emailPorConfirmar,
   }) {
     return Perfil(
       nome: nome ?? this.nome,
@@ -177,6 +184,7 @@ class Perfil {
       ligadas: ligadas ?? this.ligadas,
       criadaEm: criadaEm ?? this.criadaEm,
       copiaPedida: copiaPedida ?? this.copiaPedida,
+      emailPorConfirmar: emailPorConfirmar ?? this.emailPorConfirmar,
     );
   }
 
@@ -225,6 +233,7 @@ class Perfil {
     ligadas: ligadas,
     criadaEm: criadaEm,
     copiaPedida: copiaPedida,
+    emailPorConfirmar: emailPorConfirmar,
   );
 
   /// O que se escreve no EditarPerfil substitui o que havia, também o que
@@ -255,6 +264,7 @@ class Perfil {
     ligadas: ligadas,
     criadaEm: criadaEm,
     copiaPedida: copiaPedida,
+    emailPorConfirmar: emailPorConfirmar,
   );
 
   Map<String, Object?> toJson() => {
@@ -277,5 +287,6 @@ class Perfil {
     'linked': [for (final forma in ligadas) forma.name],
     'createdAt': criadaEm?.toIso8601String(),
     'copyRequested': copiaPedida,
+    'emailUnverified': emailPorConfirmar,
   };
 }

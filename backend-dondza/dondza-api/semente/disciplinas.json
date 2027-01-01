@@ -1,0 +1,80 @@
+[
+ {
+  "id": "portugues",
+  "nome": "Português",
+  "imagem": "disc_portugues.png",
+  "ordem": 1
+ },
+ {
+  "id": "matematica",
+  "nome": "Matemática",
+  "imagem": "disc_matematica.png",
+  "ordem": 2
+ },
+ {
+  "id": "ingles",
+  "nome": "Inglês",
+  "imagem": "disc_ingles.png",
+  "ordem": 3
+ },
+ {
+  "id": "biologia",
+  "nome": "Biologia",
+  "imagem": "disc_biologia.png",
+  "ordem": 4
+ },
+ {
+  "id": "fisica",
+  "nome": "Física",
+  "imagem": "disc_fisica.png",
+  "ordem": 5
+ },
+ {
+  "id": "quimica",
+  "nome": "Química",
+  "imagem": "disc_quimica.png",
+  "ordem": 6
+ },
+ {
+  "id": "informatica",
+  "nome": "Informática",
+  "imagem": "disc_informatica.png",
+  "ordem": 7
+ },
+ {
+  "id": "geografia",
+  "nome": "Geografia",
+  "imagem": "disc_geografia.png",
+  "ordem": 8
+ },
+ {
+  "id": "historia_mocambique",
+  "nome": "História de Moçambique",
+  "imagem": "disc_historia_mocambique.png",
+  "ordem": 9
+ },
+ {
+  "id": "historia_universal",
+  "nome": "História Universal",
+  "imagem": "disc_historia_universal.png",
+  "ordem": 10
+ },
+ {
+  "id": "cultura_geral",
+  "nome": "Cultura geral",
+  "imagem": "disc_cultura_geral.png",
+  "ordem": 11
+ },
+ {
+  "id": "artistas_mocambique",
+  "nome": "Artistas de Moçambique",
+  "imagem": "disc_artistas_mocambique.png",
+  "ordem": 12
+ },
+ {
+  "id": "jogos_tradicoes",
+  "nome": "Jogos e tradições",
+  "imagem": "disc_jogos_tradicoes.png",
+  "ordem": 13
+ }
+]

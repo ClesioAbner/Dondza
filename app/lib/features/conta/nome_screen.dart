@@ -1,16 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../design/design.dart';
+import '../../core/conta/regras_conta.dart';
+import '../../core/conta/servico_autenticacao.dart';
 import 'acoes_conta.dart';
-import 'rascunho_conta.dart';
-import 'widgets/painel_conta.dart';
+import 'criar_conta_screen.dart';
+import 'widgets/campos_conta.dart';
+import 'widgets/pagina_conta.dart';
 
-/// Nome: o último passo de uma conta nova. «Começar a marrar» cria a conta
-/// e abre o Início. Com Google ou Facebook o nome já vem escrito. De 2 a 40
-/// letras, com acentos e apóstrofo.
+/// Como te chamas? (`1-se-faltar-o-nome`): quando o Google ou o Facebook
+/// não dão o nome. «Começar a marrar» cria a conta e abre o Início. De 2 a
+/// 40 letras, com acentos e apóstrofo.
 class EcraNome extends ConsumerStatefulWidget {
   const EcraNome({super.key});
 
@@ -19,9 +21,8 @@ class EcraNome extends ConsumerStatefulWidget {
 }
 
 class _EstadoNome extends ConsumerState<EcraNome> {
-  late final _nome = TextEditingController(
-    text: ref.read(rascunhoContaProvider).nome,
-  );
+  final _nome = TextEditingController();
+  var _tentou = false;
 
   @override
   void dispose() {
@@ -29,28 +30,51 @@ class _EstadoNome extends ConsumerState<EcraNome> {
     super.dispose();
   }
 
-  bool get _pronto => _nome.text.trim().length >= RascunhoConta.minNome;
-
   void _continuar() {
-    if (!_pronto) return;
-    ref.criarConta(context, _nome.text);
+    setState(() => _tentou = true);
+    if (!RegrasConta.nomeValido(_nome.text)) return;
+    final sessao = ref.read(sessaoSemNomeProvider);
+    if (sessao == null) {
+      context.go(Rotas.capa);
+      return;
+    }
+    ref.criarConta(context, sessao, _nome.text);
+  }
+
+  /// Voltar sai da sessão: sem nome, a conta não fica criada.
+  void _voltar() {
+    ref.read(sessaoSemNomeProvider.notifier).guardar(null);
+    ref.read(servicoAutenticacaoProvider).sair().ignore();
+    context.go(Rotas.capa);
   }
 
   @override
   Widget build(BuildContext context) {
-    return PainelConta(
-      onVoltar: () => context.voltarOuIr(Rotas.capa),
+    return PaginaConta(
       titulo: 'Como te chamas?',
-      texto: 'É o nome que os teus colegas vão ver.',
+      compacta: true,
+      onVoltar: _voltar,
       corpo: [
-        CampoNome(
+        Text(
+          'É o nome que os teus colegas vão ver.',
+          style: LetraConta.texto(context),
+        ),
+        const SizedBox(height: 18),
+        CampoConta(
+          rotulo: 'Nome',
           controller: _nome,
-          maximo: RascunhoConta.maxNome,
+          tipo: TipoCampo.nome,
+          autofocus: true,
+          erro: _tentou && !RegrasConta.nomeValido(_nome.text)
+              ? EcraCriarConta.erroNome
+              : null,
+          accaoTeclado: TextInputAction.done,
           onChanged: (_) => setState(() {}),
           onEnviar: _continuar,
         ),
+        const SizedBox(height: 24),
+        BotaoConta('Começar a marrar', onTap: _continuar),
       ],
-      botao: Botao('Começar a marrar', onTap: _pronto ? _continuar : null),
     );
   }
 }

@@ -63,6 +63,7 @@ export 'componentes/topo_jogo.dart';
 export 'componentes/topo_marra.dart';
 export 'componentes/tracos_respostas.dart';
 export 'cores.dart';
+export 'cores_conta.dart';
 export 'cores_legal.dart';
 export 'cores_tema.dart';
 export 'icones.dart';

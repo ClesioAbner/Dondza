@@ -6,19 +6,20 @@ import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/email.dart';
 import '../../core/conta/forma_entrada.dart';
 import '../../core/conta/repositorio_conta.dart';
+import '../../core/conta/servico_autenticacao.dart';
 import '../../design/design.dart';
-import 'codigo_screen.dart';
+import 'widgets/campos_conta.dart';
 
-/// Antes de apagar a conta, a pessoa entra outra vez, da forma com que
-/// entrou: o Google ou o Facebook pedem a conta de novo; o e-mail recebe
-/// um código, escrito numa folha.
+/// Antes de apagar a conta, a pessoa entra outra vez (o servidor pede uma
+/// sessão com menos de 5 minutos), da forma com que entrou: o Google ou o
+/// Facebook pedem a conta de novo; com e-mail, pede-se a password numa
+/// folha.
 ///
 /// `true` se é a mesma pessoa; `false` se desistiu ou escolheu outra
 /// conta. Sem rede, lança (quem chama avisa e não apaga).
 Future<bool> entrarOutraVez(BuildContext context, WidgetRef ref) async {
   final perfil = ref.read(contaProvider).perfil;
   if (perfil == null) return false;
-  final repositorio = ref.read(repositorioContaProvider);
   final email = perfil.email;
   final forma =
       perfil.entrada ??
@@ -26,91 +27,72 @@ Future<bool> entrarOutraVez(BuildContext context, WidgetRef ref) async {
   switch (forma) {
     case FormaEntrada.google || FormaEntrada.facebook:
       final rede = RedeSocial.values.byName(forma.name);
-      final outra = await repositorio.perfilDaRede(rede);
+      final sessao = await ref
+          .read(servicoAutenticacaoProvider)
+          .entrarComRede(rede);
+      if (sessao == null) return false;
+      final outro = sessao.email;
       final mesma =
           email == null ||
-          outra.email == null ||
-          Email.limpo(outra.email!) == Email.limpo(email);
+          outro == null ||
+          Email.limpo(outro) == Email.limpo(email);
       if (!mesma && context.mounted) {
         avisarFalha(context, 'Essa não é a conta com que entraste.');
       }
       return mesma;
     case FormaEntrada.email:
-      if (email == null) return false;
-      await repositorio.enviarCodigo(email);
-      if (!context.mounted) return false;
       final certo = await abrirFolha<bool>(
         context,
         titulo: 'Confirma que és tu',
-        conteudo: (_) => _FolhaCodigo(email),
+        conteudo: (_) => const _FolhaPassword(),
       );
       return certo ?? false;
   }
 }
 
-/// O código de 6 números, como no `4-codigo`: ao sexto número confirma
-/// sozinho; errado, as casas ficam vermelhas.
-class _FolhaCodigo extends ConsumerStatefulWidget {
-  const _FolhaCodigo(this.email);
-
-  final String email;
+/// A password outra vez, numa folha. Sem rede, o aviso fica na folha.
+class _FolhaPassword extends ConsumerStatefulWidget {
+  const _FolhaPassword();
 
   @override
-  ConsumerState<_FolhaCodigo> createState() => _EstadoFolhaCodigo();
+  ConsumerState<_FolhaPassword> createState() => _EstadoFolhaPassword();
 }
 
-class _EstadoFolhaCodigo extends ConsumerState<_FolhaCodigo> {
-  final _codigo = TextEditingController();
-  bool _errado = false;
-  bool _semRede = false;
-  bool _aConfirmar = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _codigo.addListener(() {
-      if ((_errado || _semRede) && _codigo.text.length < EcraCodigo.casas) {
-        setState(() => _errado = _semRede = false);
-      }
-    });
-  }
+class _EstadoFolhaPassword extends ConsumerState<_FolhaPassword> {
+  final _password = TextEditingController();
+  var _tentou = false;
+  var _aConfirmar = false;
+  ErroConta? _falha;
 
   @override
   void dispose() {
-    _codigo.dispose();
+    _password.dispose();
     super.dispose();
   }
 
-  Future<void> _confirmar(String codigo) async {
-    if (_aConfirmar) return;
-    setState(() => _aConfirmar = true);
-    final bool certo;
+  Future<void> _confirmar() async {
+    setState(() => _tentou = true);
+    if (_password.text.isEmpty || _aConfirmar) return;
+    setState(() {
+      _aConfirmar = true;
+      _falha = null;
+    });
     try {
-      certo = await ref
-          .read(repositorioContaProvider)
-          .confirmarCodigo(widget.email, codigo);
-    } on Object {
+      await ref
+          .read(servicoAutenticacaoProvider)
+          .confirmarPassword(_password.text);
+    } on Object catch (erro) {
       if (mounted) {
         setState(() {
           _aConfirmar = false;
-          _semRede = true;
+          _falha = erro is ErroConta
+              ? erro
+              : const ErroConta(FalhaConta.semInternet);
         });
       }
       return;
     }
-    if (!mounted) return;
-    if (certo) {
-      context.pop(true);
-      return;
-    }
-    setState(() {
-      _aConfirmar = false;
-      _errado = true;
-    });
-    _codigo.selection = TextSelection(
-      baseOffset: 0,
-      extentOffset: _codigo.text.length,
-    );
+    if (mounted) context.pop(true);
   }
 
   @override
@@ -119,25 +101,39 @@ class _EstadoFolhaCodigo extends ConsumerState<_FolhaCodigo> {
       padding: EdgeInsets.only(
         bottom: MediaQuery.viewInsetsOf(context).bottom + 24,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            'Para apagar a conta, escreve o código que mandámos para '
-            '${Email.escondido(widget.email)}.',
-            style: context.letra.corpo.copyWith(fontSize: 16, height: 1.45),
-          ),
-          const SizedBox(height: 18),
-          CampoCodigo(
-            controller: _codigo,
-            casas: EcraCodigo.casas,
-            errado: _errado,
-            onCompleto: _confirmar,
-          ),
-          if (_errado) const AvisoErro(EcraCodigo.avisoErrado),
-          if (_semRede) const AvisoErro(AvisoErro.semInternet),
-        ],
+      child: AutofillGroup(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Para apagar a conta, escreve a tua password.',
+              style: context.letra.corpo.copyWith(fontSize: 16, height: 1.45),
+            ),
+            const SizedBox(height: 18),
+            CampoConta(
+              rotulo: 'Password',
+              controller: _password,
+              tipo: TipoCampo.password,
+              autofocus: true,
+              erro:
+                  _falha?.texto ??
+                  (_tentou && _password.text.isEmpty
+                      ? 'Escreve a password.'
+                      : null),
+              accaoTeclado: TextInputAction.done,
+              onChanged: (_) => setState(() => _falha = null),
+              onEnviar: _confirmar,
+            ),
+            const SizedBox(height: 24),
+            BotaoConta(
+              'Confirmar',
+              aEspera: _aConfirmar,
+              textoEspera: 'A confirmar',
+              onTap: _confirmar,
+            ),
+          ],
+        ),
       ),
     );
   }
