@@ -61,83 +61,81 @@ void main() {
   });
 
   group('Relatório do dia', () {
-    test('o do PNG: 110%, Matemática «Muito bem», Português a praticar', () {
-      final relatorio = RelatorioDia.de(
+    String? assunto(ChavePasso passo) =>
+        passo.disciplina == 'por' ? 'Há ou à?' : null;
+
+    RelatorioDia relatorio(DiaEstudo? dia) => RelatorioDia.de(
+      dia,
+      hoje: hoje,
+      meta: 10,
+      catalogo: catalogo,
+      assuntoDe: assunto,
+    );
+
+    test('o do PNG: meta feita, Matemática primeiro, amanhã Português', () {
+      final dia = relatorio(
         DiaEstudo(
           dia: hoje,
           respostas: 11,
           certas: 8,
+          segundos: 7 * 60,
           disciplinas: const {
             'por': Contagem(respostas: 3, certas: 1),
             'mat': Contagem(respostas: 8, certas: 7),
           },
-        ),
-        meta: 10,
-        catalogo: catalogo,
-      );
-      expect(relatorio.textoPercentagem, '110%');
-      expect(relatorio.linhas.map((l) => l.nome), ['Matemática', 'Português']);
-      expect(relatorio.linhas.first.avaliacao, Avaliacao.muitoBem);
-      expect(relatorio.linhas.first.textoPerguntas, '8 perguntas');
-      expect(relatorio.linhas.last.avaliacao, Avaliacao.praticarMais);
-      expect(
-        relatorio.dica,
-        'Amanhã, faz uma lição de Português antes das batalhas.',
-      );
-    });
-
-    test('a dica fala da disciplina mais fraca', () {
-      final relatorio = RelatorioDia.de(
-        DiaEstudo(
-          dia: hoje,
-          respostas: 8,
-          certas: 3,
-          disciplinas: const {
-            'por': Contagem(respostas: 4, certas: 2),
-            'his': Contagem(respostas: 4, certas: 1),
+          passos: const {
+            'por/basico/2': Contagem(respostas: 3, certas: 1),
+            'mat/basico/0': Contagem(respostas: 8, certas: 7),
           },
         ),
-        meta: 10,
-        catalogo: catalogo,
       );
-      expect(relatorio.dica, contains('História'));
+      expect(dia.titulo, 'Meta feita');
+      expect(dia.resumo, '11 de 10, em 7 minutos');
+      expect(dia.diaSemana, 'domingo');
+      expect(dia.linhas.map((l) => l.nome), ['Matemática', 'Português']);
+      expect(dia.linhas.first.texto, '7 certas em 8');
+      expect(dia.linhas.last.texto, '1 certa em 3');
+      expect(dia.disciplinaAmanha, 'por');
+      expect(
+        dia.conselho,
+        'Começa por «Há ou à?». Falhaste duas perguntas neste passo.',
+      );
     });
 
-    test('tudo bem: dica de continuar; sem respostas: 0% e um convite', () {
-      final bom = RelatorioDia.de(
+    test('falta para a meta; sem falhas, segue em frente', () {
+      final dia = relatorio(
         DiaEstudo(
           dia: hoje,
-          respostas: 1,
-          certas: 1,
-          disciplinas: const {'mat': Contagem(respostas: 1, certas: 1)},
+          respostas: 9,
+          certas: 9,
+          disciplinas: const {'mat': Contagem(respostas: 9, certas: 9)},
         ),
-        meta: 10,
-        catalogo: catalogo,
       );
-      expect(bom.textoPercentagem, '10%');
-      expect(bom.linhas.single.textoPerguntas, '1 pergunta');
-      expect(bom.dica, startsWith('Bom trabalho'));
-
-      final vazio = RelatorioDia.de(null, meta: 10, catalogo: catalogo);
-      expect(vazio.textoPercentagem, '0%');
-      expect(vazio.linhas, isEmpty);
-      expect(vazio.dica, startsWith('Ainda não respondeste'));
+      expect(dia.titulo, 'Falta 1 para a meta');
+      expect(dia.resumo, '9 de 10');
+      expect(dia.amanha, isNull);
+      expect(dia.conselho, startsWith('Hoje acertaste tudo'));
     });
 
-    test('disciplinas fora do catálogo e respostas sem disciplina', () {
-      final relatorio = RelatorioDia.de(
+    test('sem respostas: ainda não marraste, sem conselho', () {
+      final vazio = relatorio(null);
+      expect(vazio.titulo, 'Hoje ainda não marraste.');
+      expect(vazio.linhas, isEmpty);
+      expect(vazio.conselho, isNull);
+    });
+
+    test('disciplinas fora do catálogo ficam de fora', () {
+      final dia = relatorio(
         DiaEstudo(
           dia: hoje,
           respostas: 5,
           certas: 5,
           disciplinas: const {'xyz': Contagem(respostas: 2, certas: 2)},
         ),
-        meta: 10,
-        catalogo: catalogo,
       );
       // As 5 contam na meta; a disciplina desconhecida não aparece.
-      expect(relatorio.textoPercentagem, '50%');
-      expect(relatorio.linhas, isEmpty);
+      expect(dia.titulo, 'Faltam 5 para a meta');
+      expect(dia.linhas, isEmpty);
     });
   });
 

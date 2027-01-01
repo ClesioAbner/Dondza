@@ -13,3 +13,19 @@ int diasEntre(DateTime de, DateTime ate) {
   final b = DateTime.utc(ate.year, ate.month, ate.day);
   return b.difference(a).inDays;
 }
+
+/// Os meses, com maiúscula («Dezembro»).
+const nomesMeses = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+];

@@ -18,6 +18,7 @@ class EcraPasso extends StatelessWidget {
     required this.onVoltar,
     required this.filhos,
     this.titulo,
+    this.tituloGrande = false,
     this.rodape,
     this.fundo,
     this.iconeTopo,
@@ -32,6 +33,9 @@ class EcraPasso extends StatelessWidget {
 
   /// O título pequeno ao centro do topo.
   final String? titulo;
+
+  /// O [titulo] grande, à esquerda, ao lado da seta (ErroFicheiro).
+  final bool tituloGrande;
 
   /// O botão de baixo.
   final Widget? rodape;
@@ -60,6 +64,7 @@ class EcraPasso extends StatelessWidget {
                 Topo(
                   onVoltar: onVoltar,
                   titulo: titulo,
+                  grande: tituloGrande,
                   icone: iconeTopo ?? Icones.voltar,
                   rotulo: rotuloTopo,
                   direita: direitaTopo,

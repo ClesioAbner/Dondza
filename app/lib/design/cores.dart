@@ -56,6 +56,10 @@ abstract final class CorExtra {
     Color(0x000B1A12),
   ];
 
+  /// O fundo da fotografia desfocada de um ficheiro que não se leu
+  /// (ErroFicheiro), de cima para baixo: escuro nos dois temas.
+  static const fotoEscura = [Color(0xFF2D322E), Color(0xFF171B18)];
+
   /// Brancos transparentes sobre verde e sobre foto (Home, Capa).
   static const brancoCirculo = Color(0x14FFFFFF);
   static const brancoVidro = Color(0x2EFFFFFF);
@@ -153,4 +157,14 @@ abstract final class CorExtra {
 
   /// As tintas dos carimbos do passaporte, uma a seguir à outra.
   static const tintas = [Cor.laranja, Cor.verde, azulJogador, tijolo];
+
+  /// A faixa de capulana por cima do cartão do Relatório do dia: cinco
+  /// cores que se repetem.
+  static const capulana = [
+    Cor.verdeEscuro,
+    Cor.laranja,
+    folhaClara,
+    Cor.verdeEscuro,
+    Color(0xFFF8C4A4),
+  ];
 }

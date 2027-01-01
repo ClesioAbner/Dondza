@@ -11,6 +11,7 @@ import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/perfil.dart';
 import '../../core/partilha.dart';
 import '../../design/design.dart';
+import '../avisos/nao_existe_screen.dart';
 import '../denuncias/widgets/folha_denuncia.dart';
 import '../jogar/data/repositorio_amigos.dart';
 import '../jogar/domain/jogador.dart';
@@ -138,6 +139,10 @@ class _EstadoSala extends ConsumerState<EcraSala> {
       AsyncData(:final value) => 'Sala de ${_nome(value.anfitriao, perfil)}',
       _ => 'Sala',
     };
+    // A sala já fechou (ou o código não existe): a página de 1-404.
+    if (sala case AsyncError(error: SalaNaoEncontrada())) {
+      return const EcraNaoExiste(sala: true);
+    }
     final aCarregar = sala is AsyncLoading;
     final ecra = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -154,10 +159,9 @@ class _EstadoSala extends ConsumerState<EcraSala> {
         Expanded(
           child: switch (sala) {
             AsyncData(:final value) => _corpo(value, perfil),
-            AsyncError(:final error) =>
-              error is SalaNaoEncontrada
-                  ? const _SalaFechada()
-                  : ErroCarregar(onTentar: () => ref.invalidate(provider)),
+            AsyncError() => ErroCarregar(
+              onTentar: () => ref.invalidate(provider),
+            ),
             _ => const SingleChildScrollView(
               physics: NeverScrollableScrollPhysics(),
               padding: EdgeInsets.fromLTRB(Margem.abas, 0, Margem.abas, 24),
@@ -367,31 +371,6 @@ class _AEspera extends StatelessWidget {
             color: context.cores.textoSecundario,
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Quem criou a sala fechou-a (ou o código já não existe).
-class _SalaFechada extends StatelessWidget {
-  const _SalaFechada();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: Margem.ecra),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Imagem('masc_pensa.png', largura: 120, altura: 120),
-          SizedBox(height: 16),
-          TituloEcra('Esta sala já fechou', centrado: true),
-          SizedBox(height: 8),
-          SubtituloEcra(
-            'Cria outra ou entra com um código novo.',
-            centrado: true,
-          ),
-        ],
       ),
     );
   }

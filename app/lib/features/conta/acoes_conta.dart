@@ -7,6 +7,7 @@ import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/forma_entrada.dart';
 import '../../core/conta/perfil.dart';
 import '../../core/conta/repositorio_conta.dart';
+import '../../core/relogio.dart';
 import 'rascunho_conta.dart';
 
 /// Os passos de entrar que vários ecrãs partilham (Capa, Codigo, Nome).
@@ -52,8 +53,9 @@ extension AcoesConta on WidgetRef {
   /// Cria a conta com o [nome] escrito no Nome e abre o Início.
   void criarConta(BuildContext context, String nome) {
     final rascunho = read(rascunhoContaProvider.notifier)..comNome(nome);
-    read(contaProvider.notifier)
-        .criar(read(rascunhoContaProvider).paraPerfil());
+    read(contaProvider.notifier).criar(
+      read(rascunhoContaProvider).paraPerfil(em: read(relogioProvider)()),
+    );
     rascunho.limpar();
     context.go(Rotas.inicio);
   }

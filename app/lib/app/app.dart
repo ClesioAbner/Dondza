@@ -8,8 +8,10 @@ import '../core/definicoes/definicoes.dart';
 import '../core/definicoes/repositorio_definicoes.dart';
 import '../design/cores_tema.dart';
 import '../design/tema.dart';
+import '../features/avisos/controlador_avisos.dart';
 import '../features/entrada/capa_screen.dart';
 import '../features/entrada/entrada_dondza.dart';
+import '../features/lembretes/controlador_lembretes.dart';
 import 'navegacao.dart';
 import 'rotas.dart';
 import 'scroll_dondza.dart';
@@ -36,6 +38,16 @@ class _EstadoApp extends ConsumerState<DondzaApp> {
   /// `main`, antes do primeiro fotograma.
   late final bool _rapida = ref.read(contaProvider).entrou;
 
+  /// Os avisos do telemóvel, sempre em dia; «Marrar agora» abre o passo.
+  late final _lembretes = SincroniaLembretes(ref, abrir: _router.go);
+
+  /// O `estado.json`: a manutenção e a versão nova abrem por cima.
+  late final _avisos = SincroniaAvisos(
+    ref,
+    abrir: (rota) => _router.push(rota),
+    ondeEsta: () => _router.state.uri.path,
+  );
+
   static final _temaClaro = temaDondza();
   static final _temaEscuro = temaDondza(CoresDondza.escuro);
 
@@ -46,7 +58,16 @@ class _EstadoApp extends ConsumerState<DondzaApp> {
       : precacheImage(AssetImage(EcraCapa.fotografia), context);
 
   @override
+  void initState() {
+    super.initState();
+    _lembretes.iniciar();
+    _avisos.iniciar();
+  }
+
+  @override
   void dispose() {
+    _lembretes.dispose();
+    _avisos.dispose();
     _router.dispose();
     super.dispose();
   }

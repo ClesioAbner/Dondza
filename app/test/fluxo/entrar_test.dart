@@ -188,7 +188,7 @@ void main() {
     expect(perfil.classe, isNull);
     expect(perfil.escola, isNull);
     expect(perfil.metaDiaria, RascunhoConta.perguntasPorDia);
-    expect(perfil.horaLembrete, RascunhoConta.horaLembrete);
+    expect(perfil.lembretes.hora, RascunhoConta.horaLembrete);
     // O rascunho já não é preciso.
     expect(contentor(tester).read(rascunhoContaProvider).email, isNull);
   });

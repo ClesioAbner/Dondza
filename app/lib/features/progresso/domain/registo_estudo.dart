@@ -11,6 +11,9 @@ class DiaEstudo {
     required this.respostas,
     required this.certas,
     this.disciplinas = const {},
+    this.passos = const {},
+    this.horas = const {},
+    this.segundos = 0,
   });
 
   factory DiaEstudo.fromJson(Map<String, Object?> json) => DiaEstudo(
@@ -23,6 +26,17 @@ class DiaEstudo {
           in (json['disciplinas'] as Map<String, Object?>? ?? {}).entries)
         key: Contagem.fromJson(value! as Map<String, Object?>),
     },
+    passos: {
+      for (final MapEntry(:key, :value)
+          in (json['passos'] as Map<String, Object?>? ?? {}).entries)
+        key: Contagem.fromJson(value! as Map<String, Object?>),
+    },
+    horas: {
+      for (final MapEntry(:key, :value)
+          in (json['horas'] as Map<String, Object?>? ?? {}).entries)
+        int.parse(key): value! as int,
+    },
+    segundos: json['segundos'] as int? ?? 0,
   );
 
   /// Só a data, sem horas.
@@ -36,21 +50,48 @@ class DiaEstudo {
   /// A ordem é a do uso: a última jogada fica no fim (o Início abre-a).
   final Map<String, Contagem> disciplinas;
 
-  DiaEstudo mais({required bool certa, String? disciplina}) => DiaEstudo(
+  /// As respostas de cada passo do caminho ([ChavePasso]), para o «Para
+  /// amanhã» do Relatório: o passo onde falhou mais.
+  final Map<String, Contagem> passos;
+
+  /// Quantas respostas em cada hora do dia (0–23), para «Quando mais
+  /// marras».
+  final Map<int, int> horas;
+
+  /// O tempo a responder, em segundos (o Relatório e a Meta diária).
+  final int segundos;
+
+  int get falhadas => respostas - certas;
+
+  DiaEstudo mais({
+    required bool certa,
+    String? disciplina,
+    String? passo,
+    int? hora,
+    int segundos = 0,
+  }) => DiaEstudo(
     dia: dia,
     respostas: respostas + 1,
     certas: certas + (certa ? 1 : 0),
     disciplinas: disciplina == null
         ? disciplinas
-        : {
-            // Sai e volta a entrar no fim: a mais recente é a última.
-            for (final MapEntry(:key, :value) in disciplinas.entries)
-              if (key != disciplina) key: value,
-            disciplina: (disciplinas[disciplina] ?? const Contagem()).mais(
-              certa: certa,
-            ),
-          },
+        : _contar(disciplinas, disciplina, certa: certa),
+    passos: passo == null ? passos : _contar(passos, passo, certa: certa),
+    horas: hora == null ? horas : {...horas, hora: (horas[hora] ?? 0) + 1},
+    segundos: this.segundos + segundos,
   );
+
+  /// Conta mais uma em [chave]; sai e volta a entrar no fim, para a mais
+  /// recente ser a última.
+  static Map<String, Contagem> _contar(
+    Map<String, Contagem> contagens,
+    String chave, {
+    required bool certa,
+  }) => {
+    for (final MapEntry(:key, :value) in contagens.entries)
+      if (key != chave) key: value,
+    chave: (contagens[chave] ?? const Contagem()).mais(certa: certa),
+  };
 
   Map<String, Object?> toJson() => {
     'dia':
@@ -64,6 +105,16 @@ class DiaEstudo {
         for (final MapEntry(:key, :value) in disciplinas.entries)
           key: value.toJson(),
       },
+    if (passos.isNotEmpty)
+      'passos': {
+        for (final MapEntry(:key, :value) in passos.entries)
+          key: value.toJson(),
+      },
+    if (horas.isNotEmpty)
+      'horas': {
+        for (final MapEntry(:key, :value) in horas.entries) '$key': value,
+      },
+    if (segundos > 0) 'segundos': segundos,
   };
 }
 
@@ -79,10 +130,23 @@ class Contagem {
   final int respostas;
   final int certas;
 
+  int get falhadas => respostas - certas;
+
   Contagem mais({required bool certa}) =>
       Contagem(respostas: respostas + 1, certas: certas + (certa ? 1 : 0));
 
   Map<String, Object?> toJson() => {'respostas': respostas, 'certas': certas};
+}
+
+/// A chave de um passo do caminho no registo: `mat/basico/2` (o passo 3
+/// do nível básico de Matemática).
+extension type const ChavePasso(String valor) {
+  ChavePasso.de(String disciplina, String nivel, int passo)
+    : valor = '$disciplina/$nivel/$passo';
+
+  String get disciplina => valor.split('/').first;
+  String get nivel => valor.split('/')[1];
+  int get passo => int.parse(valor.split('/').last);
 }
 
 /// Os dois períodos do Progresso.

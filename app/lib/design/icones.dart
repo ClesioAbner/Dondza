@@ -76,6 +76,18 @@ abstract final class Icones {
 
   /// Um envelope (Continuar com email).
   static const email = 'M3 6h18v12H3zM3 7l9 6 9-6';
+
+  /// A seta para baixo, sobre uma linha (pedir uma cópia dos dados).
+  static const descarregar = 'M12 4v11M7 10l5 5 5-5M5 20h14';
+
+  /// A porta com a seta para fora (terminar sessão).
+  static const sair = 'M10 4H5v16h5M15 8l4 4-4 4M19 12H9';
+
+  /// Uma folha com o canto dobrado (os documentos).
+  static const documento = 'M6 3h8l4 4v14H6zM14 3v4h4';
+
+  /// O caixote do lixo (apaga e desaparece).
+  static const lixo = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3';
   static const definicoes =
       'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2';
 }

@@ -28,7 +28,12 @@ void main() {
     Rotas.licao('mat', NivelTrilha.iniciante, 0),
     Rotas.caminho('mat'),
     Rotas.progresso,
-    Rotas.lembretesDepois(Rotas.caminho('mat')),
+    Rotas.lembretes,
+    Rotas.primeiroLembrete(
+      depois: Rotas.caminho('mat'),
+      disciplina: 'mat',
+      passo: 1,
+    ),
     Rotas.disciplinas,
     Rotas.disciplina('his'),
     Rotas.disciplina('geo'),

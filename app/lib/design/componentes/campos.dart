@@ -400,10 +400,15 @@ class CampoCodigo extends StatefulWidget {
     this.sobreFoto = false,
     this.errado = false,
     this.rotulo,
+    this.grupo,
   });
 
   final TextEditingController controller;
   final int casas;
+
+  /// Casas por grupo, com mais espaço entre grupos («4829 1570»);
+  /// `null`, todas seguidas.
+  final int? grupo;
   final ValueChanged<String>? onCompleto;
   final bool autofocus;
   final bool sobreFoto;
@@ -479,7 +484,9 @@ class _EstadoCampoCodigo extends State<CampoCodigo> {
             Row(
               spacing: widget.sobreFoto ? 7 : 8,
               children: [
-                for (var i = 0; i < widget.casas; i++)
+                for (var i = 0; i < widget.casas; i++) ...[
+                  if (widget.grupo case final g? when i > 0 && i % g == 0)
+                    const SizedBox(width: 4),
                   Expanded(
                     child: _Casa(
                       digito: i < codigo.length ? codigo[i] : null,
@@ -488,6 +495,7 @@ class _EstadoCampoCodigo extends State<CampoCodigo> {
                       errado: widget.errado,
                     ),
                   ),
+                ],
               ],
             ),
           ],

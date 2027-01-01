@@ -14,7 +14,11 @@ class Interruptor extends StatelessWidget {
     required this.ligado,
     required this.onChanged,
     required this.rotulo,
+    this.sobreCartao = false,
   });
+
+  /// Dentro de um cartão verde: o ligado é mais claro, para se ver.
+  final bool sobreCartao;
 
   final bool ligado;
 
@@ -50,9 +54,12 @@ class Interruptor extends StatelessWidget {
               padding: const EdgeInsets.all(_margem),
               alignment: ligado ? Alignment.centerRight : Alignment.centerLeft,
               decoration: BoxDecoration(
-                color: ligado
-                    ? context.cores.verdeCheio
-                    : context.cores.contorno,
+                color: switch ((ligado, sobreCartao)) {
+                  (true, true) => context.cores.interruptorCartao,
+                  (true, false) => context.cores.verdeCheio,
+                  (false, true) => CorExtra.brancoTrilho,
+                  (false, false) => context.cores.contorno,
+                },
                 borderRadius: BorderRadius.circular(_altura / 2),
               ),
               child: const SizedBox.square(

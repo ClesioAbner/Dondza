@@ -84,7 +84,7 @@ class _Lapis extends StatelessWidget {
             width: _largura,
             height: _ponta + madeira,
             child: CustomPaint(
-              painter: _PintorLapis(
+              painter: PintorLapis(
                 cores: barra.atual
                     ? CorExtra.lapisLaranja
                     : CorExtra.lapisVerde,
@@ -108,8 +108,8 @@ class _Lapis extends StatelessWidget {
 }
 
 /// A ponta afiada (madeira e grafite) e o corpo com três faces.
-class _PintorLapis extends CustomPainter {
-  const _PintorLapis({required this.cores, required this.ponta});
+class PintorLapis extends CustomPainter {
+  const PintorLapis({required this.cores, required this.ponta});
 
   /// A face esquerda, a do meio (mais clara) e a direita.
   final List<Color> cores;
@@ -152,6 +152,6 @@ class _PintorLapis extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PintorLapis antigo) =>
+  bool shouldRepaint(PintorLapis antigo) =>
       antigo.cores != cores || antigo.ponta != ponta;
 }

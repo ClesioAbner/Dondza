@@ -154,10 +154,11 @@ void main() {
     });
   });
 
-  group('Definições', () {
-    testWidgets('as Definições mostram o email escondido', (tester) async {
-      await abrir(tester, Rotas.definicoes);
-      expect(find.text('ay•••@gmail.com'), findsOneWidget);
+  group('A tua conta', () {
+    testWidgets('«Como entras» mostra o email da conta', (tester) async {
+      await abrir(tester, Rotas.conta);
+      expect(find.text('Como entras'), findsOneWidget);
+      expect(find.textContaining('@gmail.com'), findsWidgets);
     });
   });
 }

@@ -1,6 +1,7 @@
 import 'package:dondza/core/conta/controlador_conta.dart';
 import 'package:dondza/core/conta/email.dart';
 import 'package:dondza/core/conta/forma_entrada.dart';
+import 'package:dondza/core/conta/lembretes.dart';
 import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,16 +37,15 @@ void main() {
       const ana = Perfil(
         nome: 'Ana Macuácua',
         email: 'ana@gmail.com',
-        lembrete: false,
+        lembretes: Lembretes(ligado: false, desafios: false),
         entrada: FormaEntrada.facebook,
-        avisosDesafios: false,
       );
       final copy = Perfil.fromJson(ana.toJson());
       expect(copy.nome, ana.nome);
       expect(copy.email, ana.email);
-      expect(copy.lembrete, isFalse);
+      expect(copy.lembretes.ligado, isFalse);
       expect(copy.entrada, FormaEntrada.facebook);
-      expect(copy.avisosDesafios, isFalse);
+      expect(copy.lembretes.desafios, isFalse);
     });
 
     test('um perfil guardado antes destas definições abre na mesma', () {
@@ -54,7 +54,7 @@ void main() {
         'email': 'ana@gmail.com',
       });
       expect(antigo.entrada, isNull);
-      expect(antigo.avisosDesafios, isTrue);
+      expect(antigo.lembretes.desafios, isTrue);
       expect(FormaEntrada.deNome('pombo'), isNull);
     });
   });

@@ -7,6 +7,11 @@ import '../features/abas/estrutura_abas.dart';
 import '../features/abas/rolagem_abas.dart';
 import '../features/aprender/experimenta_screen.dart';
 import '../features/aprender/percebe_screen.dart';
+import '../features/avisos/erro_nosso_screen.dart';
+import '../features/avisos/manutencao_screen.dart';
+import '../features/avisos/nao_existe_screen.dart';
+import '../features/avisos/sem_internet_screen.dart';
+import '../features/avisos/versao_nova_screen.dart';
 import '../features/bandeiras/bandeiras_screen.dart';
 import '../features/bandeiras/controlador_bandeiras.dart';
 import '../features/bandeiras/jogo_bandeiras_screen.dart';
@@ -42,15 +47,21 @@ import '../features/jogar/sozinho_screen.dart';
 import '../features/legal/agradecimentos_screen.dart';
 import '../features/legal/documento_legal_screen.dart';
 import '../features/legal/texto_legal.dart';
-import '../features/lembretes/sem_permissao_screen.dart';
+import '../features/lembretes/lembretes_screen.dart';
+import '../features/lembretes/primeiro_lembrete_screen.dart';
+import '../features/liga/domain/classificacao.dart';
 import '../features/liga/liga_screen.dart';
+import '../features/perfil/ajuda_screen.dart';
 import '../features/perfil/apagar_conta_screen.dart';
 import '../features/perfil/avatar_screen.dart';
 import '../features/perfil/bloqueadas_screen.dart';
+import '../features/perfil/conta_screen.dart';
 import '../features/perfil/creditos_screen.dart';
 import '../features/perfil/definicoes_screen.dart';
 import '../features/perfil/editar_perfil_screen.dart';
 import '../features/perfil/medalhas_screen.dart';
+import '../features/perfil/meta_diaria_screen.dart';
+import '../features/perfil/os_teus_dados_screen.dart';
 import '../features/perfil/perfil_screen.dart';
 import '../features/perfil/privacidade_screen.dart';
 import '../features/perfil/relatorio_screen.dart';
@@ -62,6 +73,7 @@ import '../features/salas/domain/sala.dart';
 import '../features/salas/entrar_sala_screen.dart';
 import '../features/salas/jogo_grupo_screen.dart';
 import '../features/salas/sala_screen.dart';
+import '../features/turmas/entrar_turma_screen.dart';
 import 'guarda_conta.dart';
 import 'navegacao_estudo.dart';
 import 'navegacao_mundo.dart';
@@ -83,6 +95,8 @@ GoRouter criarNavegacao({
     initialLocation: inicio,
     redirect: (_, state) =>
         GuardaConta.destino(entrou: entrou(), caminho: state.uri.path),
+    // Um ecrã que a app não conhece (um link velho ou errado): 1-404.
+    errorPageBuilder: (_, state) => paginaSuave(state, const EcraNaoExiste()),
     routes: [
       ..._entrada(entrou),
       ..._registo(),
@@ -90,11 +104,23 @@ GoRouter criarNavegacao({
       ..._perfil(),
       ..._jogar(),
       _caminho(),
-      _lembretes(),
+      ..._lembretes(),
+      ..._avisos(),
       _disciplinas(),
       ...rotasEstudo(),
       rotaMundo(),
-      _fade(Rotas.liga, const EcraLiga()),
+      GoRoute(
+        path: Rotas.liga,
+        pageBuilder: (_, state) => paginaSuave(
+          state,
+          EcraLiga(
+            inicial: state.uri.queryParameters['aba'] == 'turma'
+                ? Ambito.turma
+                : Ambito.liga,
+          ),
+        ),
+      ),
+      ..._turmas(),
       _abas(),
     ],
   );
@@ -225,22 +251,37 @@ String? _passoValido(BuildContext _, GoRouterState state) =>
   return (nivel, no);
 }
 
-/// SemPermissao, depois de recusar as notificações.
-GoRoute _lembretes() => GoRoute(
-  path: Rotas.lembretes,
-  pageBuilder: (_, state) {
-    final depois = state.uri.queryParameters['depois'];
-    return paginaSuave(
-      state,
+/// Lembretes (`2-lembretes`) e o pedido depois do primeiro passo.
+/// Os avisos: o que não existe, a manutenção, o erro do servidor, a versão
+/// nova e a falta de rede. Abrem por cima de tudo.
+List<RouteBase> _avisos() => [
+  _fade(Rotas.naoExiste, const EcraNaoExiste()),
+  _fade(Rotas.manutencao, const EcraManutencao()),
+  _fade(Rotas.erroNosso, const EcraErroNosso()),
+  _fade(Rotas.versaoNova, const EcraVersaoNova()),
+  _fade(Rotas.semInternet, const EcraSemInternet()),
+];
 
-      EcraSemPermissao(
-        depois: depois != null && depois.startsWith('/')
-            ? depois
-            : Rotas.inicio,
-      ),
-    );
-  },
-);
+List<RouteBase> _lembretes() => [
+  _fade(Rotas.lembretes, const EcraLembretes()),
+  GoRoute(
+    path: Rotas.primeiroLembreteSegmento,
+    pageBuilder: (_, state) {
+      final parametros = state.uri.queryParameters;
+      final depois = parametros['depois'];
+      return paginaSuave(
+        state,
+        EcraPrimeiroLembrete(
+          depois: depois != null && depois.startsWith('/')
+              ? depois
+              : Rotas.inicio,
+          disciplina: parametros['disciplina'] ?? '',
+          passo: int.tryParse(parametros['passo'] ?? '') ?? 1,
+        ),
+      );
+    },
+  ),
+];
 
 /// Fluxo 3, disciplinas: Outras → D_xxx → Q_xxx e o menu de Geografia
 /// (D_geo) com os seus 4 jogos. Em ecrã inteiro, sem a barra das abas.
@@ -314,6 +355,10 @@ List<RouteBase> _perfil() => [
   ),
   _fade(Rotas.relatorio, const EcraRelatorio()),
   _fade(Rotas.definicoes, const EcraDefinicoes()),
+  _fade(Rotas.metaDiaria, const EcraMetaDiaria()),
+  _fade(Rotas.conta, const EcraConta()),
+  _fade(Rotas.osTeusDados, const EcraOsTeusDados()),
+  _fade(Rotas.ajuda, const EcraAjuda()),
   _fade(Rotas.privacidade, const EcraPrivacidade()),
   _fade(Rotas.creditos, const EcraCreditos()),
   _fade(Rotas.agradecimentos, const EcraAgradecimentos()),
@@ -429,6 +474,21 @@ StatefulShellBranch _aba(Aba aba, String caminho, Widget ecra) =>
     StatefulShellBranch(
       routes: [_instant(caminho, RolagemDaAba(aba: aba, child: ecra))],
     );
+
+/// Turmas: entrar com o código (escrito ou do link do convite).
+List<RouteBase> _turmas() => [
+  GoRoute(
+    path: Rotas.entrarTurmaCaminho,
+    pageBuilder: (_, state) => paginaSuave(
+      state,
+      EcraEntrarTurma(codigo: state.uri.queryParameters['codigo']),
+    ),
+  ),
+  GoRoute(
+    path: Rotas.conviteTurma,
+    redirect: (_, state) => Rotas.entrarTurma(state.pathParameters['codigo']),
+  ),
+];
 
 GoRoute _fade(String path, Widget screen) =>
     GoRoute(path: path, pageBuilder: (_, state) => paginaSuave(state, screen));

@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/conta/lembretes.dart';
 import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/design/movimento.dart';
@@ -174,14 +175,17 @@ void main() {
       );
     });
 
-    // O lembrete às 18h, da primeira vez que passa um passo.
-    testWidgets('Permissoes', (tester) {
+    // 1-depois-do-primeiro-passo: «A que horas te lembro de marrar?», da
+    // primeira vez que passa um passo.
+    testWidgets('PrimeiroLembrete', (tester) {
       final (fim, progresso) = finsReferencia['5-passaste']!;
       return capturarFluxo(
         tester,
         Rotas.resultadoLicao('mat'),
-        'Permissoes',
-        perfil: RepositorioContaFalso.exemplo.copyWith(horaLembrete: 18),
+        'PrimeiroLembrete',
+        perfil: RepositorioContaFalso.exemplo.copyWith(
+          lembretes: const Lembretes(hora: 18),
+        ),
         extra: [
           ...quizPng(),
           ...comFim(fim),
@@ -195,12 +199,14 @@ void main() {
       );
     });
 
+    // 2-lembretes-avisos-desligados: sem licença, o cartão laranja.
     testWidgets(
-      'SemPermissao',
+      'Lembretes_Desligados',
       (tester) => capturarFluxo(
         tester,
-        Rotas.lembretesDepois(Rotas.caminho('mat')),
-        'SemPermissao',
+        Rotas.lembretes,
+        'Lembretes_Desligados',
+        extra: lembretes(ServicoLembretesFalso(deixa: false)),
       ),
     );
   });

@@ -3,150 +3,211 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
+import '../../core/conta/controlador_conta.dart';
+import '../../core/por_extenso.dart';
+import '../../core/relogio.dart';
 import '../../design/design.dart';
 import '../jogar/data/repositorio_amigos.dart';
-import '../jogar/domain/jogador.dart';
+import '../jogar/domain/bloqueada.dart';
+import 'widgets/desenho_bloqueio.dart';
 
-/// «Pessoas bloqueadas» (Privacidade e termos): uma linha por pessoa, com
-/// «Desbloquear». Vazia: «Não bloqueaste ninguém.»
+/// Pessoas bloqueadas (`5-pessoas-bloqueadas`): o desenho, uma linha por
+/// pessoa com «Desbloquear» (sem confirmar: o aviso traz «Anular» durante
+/// 5 segundos) e «O que quer dizer». Vazia: «Não bloqueaste ninguém».
 class EcraBloqueadas extends ConsumerWidget {
   const EcraBloqueadas({super.key});
 
-  static const vazio = 'Não bloqueaste ninguém.';
+  static const vazio = 'Não bloqueaste ninguém';
+
+  /// Quanto tempo fica o «Anular».
+  static const tempoAnular = Duration(seconds: 5);
 
   Future<void> _desbloquear(
     BuildContext context,
     WidgetRef ref,
-    Jogador pessoa,
+    Bloqueada bloqueada,
   ) async {
+    final repositorio = ref.read(repositorioAmigosProvider);
+    final mensagens = ScaffoldMessenger.of(context);
     try {
-      await ref.read(repositorioAmigosProvider).desbloquear(pessoa.id);
+      await repositorio.desbloquear(bloqueada.pessoa.id);
     } on Object {
-      if (context.mounted) {
-        avisarFalha(context, AvisoErro.semInternet);
-      }
+      avisarEm(mensagens, AvisoErro.semInternet);
       return;
     }
     ref.invalidate(bloqueadasProvider);
-    if (context.mounted) avisarFalha(context, 'Desbloqueaste ${pessoa.nome}.');
+    avisarEm(
+      mensagens,
+      'Desbloqueaste ${bloqueada.pessoa.nome}.',
+      accao: 'Anular',
+      duracao: tempoAnular,
+      onAccao: () async {
+        await repositorio.bloquear(bloqueada.pessoa, desde: bloqueada.desde);
+        ref.invalidate(bloqueadasProvider);
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pessoas = ref.watch(bloqueadasProvider);
-    return Scaffold(
-      backgroundColor: context.cores.fundo,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TopoTitulo(
-              'Pessoas bloqueadas',
-              onVoltar: () => context.voltarOuIr(Rotas.privacidade),
+    final perfil = ref.watch(contaProvider).perfil;
+    final agora = ref.watch(relogioProvider)();
+    final ecra = EcraPasso(
+      titulo: 'Pessoas bloqueadas',
+      onVoltar: () => context.voltarOuIr(Rotas.privacidade),
+      filhos: [
+        const SizedBox(height: 8),
+        DesenhoBloqueio(perfil: perfil),
+        ...switch (pessoas) {
+          AsyncData(value: []) => [
+            const SizedBox(height: 28),
+            const TituloEcra(vazio),
+            const SizedBox(height: 8),
+            const SubtituloEcra(
+              'Se alguém te incomodar, carrega no nome dessa pessoa e '
+              'escolhe Bloquear.',
             ),
-            Expanded(
-              child: switch (pessoas) {
-                AsyncData(value: []) => const _Vazio(),
-                AsyncData(:final value) => ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    Margem.abas,
-                    16,
-                    Margem.abas,
-                    24,
+            const SizedBox(height: 20),
+            const _QueQuerDizer(),
+          ],
+          AsyncData(:final value) => [
+            const SizedBox(height: 28),
+            GrupoLinhas(
+              titulo:
+                  'Bloqueaste ${numeroPorExtenso(value.length, feminino: true)}',
+              linhas: [
+                for (final (i, bloqueada) in value.indexed) ...[
+                  if (i > 0) const _Separador(inicio: 74),
+                  _LinhaBloqueada(
+                    bloqueada,
+                    agora: agora,
+                    onDesbloquear: () => _desbloquear(context, ref, bloqueada),
                   ),
-                  children: [
-                    ListaFina(
-                      linhas: [
-                        for (final pessoa in value)
-                          LinhaFina(
-                            pessoa.nome,
-                            fim: _Desbloquear(
-                              nome: pessoa.nome,
-                              onTap: () => _desbloquear(context, ref, pessoa),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-                AsyncError() => ErroCarregar(
-                  onTentar: () => ref.invalidate(bloqueadasProvider),
-                ),
-                _ => const _Esqueleto(),
-              },
+                ],
+              ],
+            ),
+            const SizedBox(height: 28),
+            const TituloGrupo('O que quer dizer'),
+            const _QueQuerDizer(),
+          ],
+          AsyncError() => [
+            Expanded(
+              child: ErroCarregar(
+                onTentar: () => ref.invalidate(bloqueadasProvider),
+              ),
             ),
           ],
-        ),
-      ),
+          _ => [
+            const SizedBox(height: 28),
+            const Esqueleto.linha(largura: 140, altura: 16),
+            const SizedBox(height: 10),
+            const EsqueletoCartaoLinha(fim: true),
+          ],
+        },
+        const SizedBox(height: 16),
+        const Spacer(),
+      ],
     );
+    return pessoas is AsyncLoading ? ZonaEsqueleto(child: ecra) : ecra;
   }
 }
 
-/// «Desbloquear», em texto verde, com 48 de altura para o dedo.
-class _Desbloquear extends StatelessWidget {
-  const _Desbloquear({required this.nome, required this.onTap});
+/// «Hélder, Há 18 dias», e «Desbloquear».
+class _LinhaBloqueada extends StatelessWidget {
+  const _LinhaBloqueada(
+    this.bloqueada, {
+    required this.agora,
+    required this.onDesbloquear,
+  });
 
-  final String nome;
-  final VoidCallback onTap;
+  final Bloqueada bloqueada;
+  final DateTime agora;
+  final VoidCallback onDesbloquear;
 
   @override
   Widget build(BuildContext context) {
-    return Tocavel(
-      onTap: onTap,
-      rotulo: 'Desbloquear $nome',
-      child: SizedBox(
-        height: Altura.toque,
-        child: Center(
-          widthFactor: 1,
-          child: Text(
-            'Desbloquear',
-            style: context.letra.botao.copyWith(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: context.cores.verdeEscuro,
+    final pessoa = bloqueada.pessoa;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+      child: Row(
+        children: [
+          Avatar(
+            id: pessoa.id,
+            nome: pessoa.nome,
+            foto: pessoa.foto,
+            tamanho: 44,
+            descricao: '',
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: MergeSemantics(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(pessoa.nome, style: context.letra.tituloCartao),
+                  Text(
+                    bloqueada.quando(agora),
+                    style: context.letra.corpo.copyWith(fontSize: 16),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Vazio extends StatelessWidget {
-  const _Vazio();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Margem.abas),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Imagem('masc_boa.png', largura: 120, altura: 120),
-          const SizedBox(height: 16),
-          Text(
-            EcraBloqueadas.vazio,
-            textAlign: TextAlign.center,
-            style: context.letra.corpo.copyWith(fontSize: 17),
+          const SizedBox(width: 8),
+          BotaoNaLinha(
+            'Desbloquear',
+            rotulo: 'Desbloquear ${pessoa.nome}',
+            onTap: onDesbloquear,
           ),
-          const SizedBox(height: 48),
         ],
       ),
     );
   }
 }
 
-/// A carregar: três linhas com o nome e «Desbloquear» em cinzento.
-class _Esqueleto extends StatelessWidget {
-  const _Esqueleto();
+/// «O que quer dizer»: as três consequências de bloquear.
+class _QueQuerDizer extends StatelessWidget {
+  const _QueQuerDizer();
 
   @override
   Widget build(BuildContext context) {
-    return const ZonaEsqueleto(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(Margem.abas, 16, Margem.abas, 0),
-        child: EsqueletoListaFina(linhas: 3, fim: true),
-      ),
+    return const GrupoLinhas(
+      linhas: [
+        LinhaGrupo(
+          icone: Icones.desafio,
+          titulo: 'Não te podem desafiar',
+          subtitulo: 'Nem entrar nas tuas salas.',
+        ),
+        _Separador(inicio: 54),
+        LinhaGrupo(
+          icone: Icones.pessoas,
+          titulo: 'Na turma não se vêem',
+          subtitulo: 'Aparecem como «Colega».',
+        ),
+        _Separador(inicio: 54),
+        LinhaGrupo(
+          icone: Icones.sino,
+          titulo: 'Ninguém é avisado',
+          subtitulo: 'Podes voltar atrás quando quiseres.',
+        ),
+      ],
+    );
+  }
+}
+
+class _Separador extends StatelessWidget {
+  const _Separador({required this.inicio});
+
+  final double inicio;
+
+  @override
+  Widget build(BuildContext context) {
+    return Divider(
+      height: 1,
+      thickness: 1,
+      indent: inicio,
+      color: context.cores.separador,
     );
   }
 }

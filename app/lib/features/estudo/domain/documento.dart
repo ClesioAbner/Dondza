@@ -99,7 +99,7 @@ enum ProblemaFicheiro {
   /// Sem texto para ler: fotografias (o servidor tenta a leitura de
   /// imagem antes, quando a tiver).
   fotografias(
-    'sem texto legível',
+    'escuras e tremidas',
     'As páginas são fotografias escuras ou tremidas. Tira-as outra vez '
         'com luz, ou envia o PDF original.',
   ),
@@ -147,7 +147,7 @@ final class FicheiroInvalido extends ErroDocumento {
 final class PdfSemTexto extends ErroDocumento {
   const PdfSemTexto({this.paginas});
 
-  /// As páginas do PDF, para «6 páginas, sem texto legível».
+  /// As páginas do PDF, para «6 páginas, escuras e tremidas».
   final int? paginas;
 
   @override

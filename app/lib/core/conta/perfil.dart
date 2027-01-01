@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../design/avatares.dart';
 import 'forma_entrada.dart';
+import 'lembretes.dart';
 import 'versao_termos.dart';
 
 /// O perfil de quem criou conta (Nome) ou entrou (Google, Facebook, email).
@@ -16,17 +17,18 @@ class Perfil {
     this.provincia,
     this.foto,
     this.email,
-    this.lembrete = true,
-    this.horaLembrete = 19,
+    this.lembretes = const Lembretes(),
     this.escola,
     this.cidade,
     this.metaDiaria = 10,
     this.fotografia,
     this.entrada,
-    this.avisosDesafios = true,
     this.avatar,
     this.termosVersao,
     this.termosAceitesEm,
+    this.ligadas = const {},
+    this.criadaEm,
+    this.copiaPedida = false,
   });
 
   factory Perfil.fromJson(Map<String, Object?> json) => Perfil(
@@ -35,14 +37,12 @@ class Perfil {
     provincia: json['province'] as String?,
     foto: json['photo'] as String?,
     email: json['email'] as String?,
-    lembrete: json['reminder'] as bool? ?? true,
-    horaLembrete: json['reminderHour'] as int? ?? 19,
+    lembretes: Lembretes.fromJson(json),
     escola: json['school'] as String?,
     cidade: json['city'] as String?,
     metaDiaria: json['dailyQuestions'] as int? ?? 10,
     fotografia: json['photoPath'] as String?,
     entrada: FormaEntrada.deNome(json['entrada'] as String?),
-    avisosDesafios: json['avisosDesafios'] as bool? ?? true,
     avatar: switch (json['avatar']) {
       final String id => EscolhaAvatar(
         avatar: id,
@@ -56,6 +56,15 @@ class Perfil {
       final String data => DateTime.tryParse(data),
       _ => null,
     },
+    ligadas: {
+      for (final nome in json['linked'] as List<Object?>? ?? const [])
+        ?FormaEntrada.deNome(nome as String?),
+    },
+    criadaEm: switch (json['createdAt']) {
+      final String data => DateTime.tryParse(data),
+      _ => null,
+    },
+    copiaPedida: json['copyRequested'] as bool? ?? false,
   );
 
   /// Nome completo (ex.: «Ana Macuácua»).
@@ -73,9 +82,8 @@ class Perfil {
   /// O email com que entrou (Google, Facebook ou o código por email).
   final String? email;
 
-  /// Lembrete diário ligado (Definições) e a hora dele.
-  final bool lembrete;
-  final int horaLembrete;
+  /// Os lembretes: a hora, os dias e os outros avisos (`2-lembretes`).
+  final Lembretes lembretes;
 
   /// Escola (opcional) e cidade, escritas no EditarPerfil.
   final String? escola;
@@ -92,9 +100,6 @@ class Perfil {
   /// perfis guardados antes de se saber.
   final FormaEntrada? entrada;
 
-  /// Avisar quando um amigo o desafia (Definições → «Desafios dos amigos»).
-  final bool avisosDesafios;
-
   /// O avatar escolhido; `null` mostra a primeira letra do nome. Na conta
   /// guardam-se `avatar` e `pele`; `fundo` só nas contas antigas, até mudarem de avatar.
   final EscolhaAvatar? avatar;
@@ -103,6 +108,20 @@ class Perfil {
   /// ([VersaoTermos]). `null` nos perfis guardados antes de se contar.
   final int? termosVersao;
   final DateTime? termosAceitesEm;
+
+  /// As outras formas de entrar ligadas à conta («A tua conta»), além de
+  /// [entrada]. A última que fica não se pode desligar.
+  final Set<FormaEntrada> ligadas;
+
+  /// Quando criou a conta («No Dondza desde Dezembro»); `null` nas contas
+  /// de antes de se guardar.
+  final DateTime? criadaEm;
+
+  /// Já pediu a cópia dos dados («Os teus dados»).
+  final bool copiaPedida;
+
+  /// Todas as formas com que pode entrar: a desta sessão e as ligadas.
+  Set<FormaEntrada> get formas => {?entrada, ...ligadas};
 
   /// Os Termos mudaram desde que os aceitou: o Início avisa uma vez.
   bool get termosMudaram => switch (termosVersao) {
@@ -127,17 +146,18 @@ class Perfil {
     String? provincia,
     String? foto,
     String? email,
-    bool? lembrete,
-    int? horaLembrete,
+    Lembretes? lembretes,
     String? escola,
     String? cidade,
     int? metaDiaria,
     String? fotografia,
     FormaEntrada? entrada,
-    bool? avisosDesafios,
     EscolhaAvatar? avatar,
     int? termosVersao,
     DateTime? termosAceitesEm,
+    Set<FormaEntrada>? ligadas,
+    DateTime? criadaEm,
+    bool? copiaPedida,
   }) {
     return Perfil(
       nome: nome ?? this.nome,
@@ -145,18 +165,36 @@ class Perfil {
       provincia: provincia ?? this.provincia,
       foto: foto ?? this.foto,
       email: email ?? this.email,
-      lembrete: lembrete ?? this.lembrete,
-      horaLembrete: horaLembrete ?? this.horaLembrete,
+      lembretes: lembretes ?? this.lembretes,
       escola: escola ?? this.escola,
       cidade: cidade ?? this.cidade,
       metaDiaria: metaDiaria ?? this.metaDiaria,
       fotografia: fotografia ?? this.fotografia,
       entrada: entrada ?? this.entrada,
-      avisosDesafios: avisosDesafios ?? this.avisosDesafios,
       avatar: avatar ?? this.avatar,
       termosVersao: termosVersao ?? this.termosVersao,
       termosAceitesEm: termosAceitesEm ?? this.termosAceitesEm,
+      ligadas: ligadas ?? this.ligadas,
+      criadaEm: criadaEm ?? this.criadaEm,
+      copiaPedida: copiaPedida ?? this.copiaPedida,
     );
+  }
+
+  /// Desligou [forma] da conta («A tua conta»). Se era a desta sessão,
+  /// passa a valer outra das ligadas.
+  Perfil semForma(FormaEntrada forma) {
+    final restantes = formas.difference({forma});
+    final entrada = this.entrada == forma
+        ? restantes.firstOrNull
+        : this.entrada;
+    return Perfil.fromJson({
+      ...toJson(),
+      'entrada': entrada?.name,
+      'linked': [
+        for (final f in restantes)
+          if (f != entrada) f.name,
+      ],
+    });
   }
 
   /// Aceitou os Termos de agora (criou a conta, entrou ou viu o aviso).
@@ -175,17 +213,18 @@ class Perfil {
     provincia: provincia,
     foto: fotografia == null ? null : foto,
     email: email,
-    lembrete: lembrete,
-    horaLembrete: horaLembrete,
+    lembretes: lembretes,
     escola: escola,
     cidade: cidade,
     metaDiaria: metaDiaria,
     fotografia: fotografia,
     entrada: entrada,
-    avisosDesafios: avisosDesafios,
     avatar: avatar,
     termosVersao: termosVersao,
     termosAceitesEm: termosAceitesEm,
+    ligadas: ligadas,
+    criadaEm: criadaEm,
+    copiaPedida: copiaPedida,
   );
 
   /// O que se escreve no EditarPerfil substitui o que havia, também o que
@@ -204,17 +243,18 @@ class Perfil {
     provincia: provincia,
     foto: foto,
     email: email,
-    lembrete: lembrete,
-    horaLembrete: horaLembrete,
+    lembretes: lembretes,
     escola: escola,
     cidade: cidade,
     metaDiaria: metaDiaria,
     fotografia: fotografia,
     entrada: entrada,
-    avisosDesafios: avisosDesafios,
     avatar: avatar,
     termosVersao: termosVersao,
     termosAceitesEm: termosAceitesEm,
+    ligadas: ligadas,
+    criadaEm: criadaEm,
+    copiaPedida: copiaPedida,
   );
 
   Map<String, Object?> toJson() => {
@@ -223,18 +263,19 @@ class Perfil {
     'province': provincia,
     'photo': foto,
     'email': email,
-    'reminder': lembrete,
-    'reminderHour': horaLembrete,
+    ...lembretes.toJson(),
     'school': escola,
     'city': cidade,
     'dailyQuestions': metaDiaria,
     'photoPath': fotografia,
     'entrada': entrada?.name,
-    'avisosDesafios': avisosDesafios,
     'avatar': avatar?.avatar,
     'pele': avatar?.pele,
     'fundo': avatar?.fundo,
     'termsVersion': termosVersao,
     'termsAcceptedAt': termosAceitesEm?.toIso8601String(),
+    'linked': [for (final forma in ligadas) forma.name],
+    'createdAt': criadaEm?.toIso8601String(),
+    'copyRequested': copiaPedida,
   };
 }

@@ -14,9 +14,29 @@ class ControladorRegisto extends Notifier<List<DiaEstudo>> {
   @override
   List<DiaEstudo> build() => ref.watch(repositorioRegistoProvider).ler();
 
-  /// Conta uma resposta de hoje; com [disciplina], também no Relatório.
-  Future<void> registar({required bool certa, String? disciplina}) async {
-    final hoje = diaDe(ref.read(relogioProvider)());
+  /// O tempo de uma pergunta quando não se sabe (a primeira de cada vez).
+  static const segundosPorOmissao = 35;
+
+  /// Mais do que isto entre duas respostas é uma pausa, não a pergunta.
+  static const pausa = Duration(minutes: 3);
+
+  DateTime? _ultima;
+
+  /// Conta uma resposta de hoje; com [disciplina], também no Relatório, e
+  /// com [passo] ([ChavePasso]) no «Para amanhã». O tempo é o que passou
+  /// desde a resposta anterior (sem as pausas).
+  Future<void> registar({
+    required bool certa,
+    String? disciplina,
+    String? passo,
+  }) async {
+    final agora = ref.read(relogioProvider)();
+    final hoje = diaDe(agora);
+    final desde = _ultima == null ? null : agora.difference(_ultima!);
+    _ultima = agora;
+    final segundos = desde == null || desde > pausa || desde.isNegative
+        ? segundosPorOmissao
+        : desde.inSeconds;
     final limite = DateTime(hoje.year, hoje.month, hoje.day - diasGuardados);
     final outros = [
       for (final dia in state)
@@ -28,6 +48,9 @@ class ControladorRegisto extends Notifier<List<DiaEstudo>> {
       (deHoje ?? DiaEstudo(dia: hoje, respostas: 0, certas: 0)).mais(
         certa: certa,
         disciplina: disciplina,
+        passo: passo,
+        hora: agora.hour,
+        segundos: segundos,
       ),
     ];
     try {

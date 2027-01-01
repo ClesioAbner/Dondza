@@ -4,11 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/rotas.dart';
-import '../../core/apoio.dart';
 import '../../core/conta/classes.dart';
 import '../../core/conta/controlador_conta.dart';
 import '../../core/conta/perfil.dart';
-import '../../core/partilha.dart';
 import '../../core/relogio.dart';
 import '../../design/design.dart';
 import '../progresso/controlador_registo.dart';
@@ -122,12 +120,7 @@ class _Conteudo extends ConsumerWidget {
                         icone: Icones.ajuda,
                         titulo: 'Ajuda',
                         detalhe: 'Fala connosco',
-                        onTap: () => ref
-                            .read(partilhaProvider)
-                            .escreverEmail(
-                              para: Apoio.email,
-                              assunto: Apoio.assuntoAjuda,
-                            ),
+                        onTap: () => context.push(Rotas.ajuda),
                       ),
                     ]).entrar(context, atraso: _atraso(0.2)),
                   ],

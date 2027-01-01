@@ -1,12 +1,18 @@
+import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
+import 'package:dondza/core/conta/controlador_conta.dart';
+import 'package:dondza/core/conta/lembretes.dart';
 import 'package:dondza/core/conta/repositorio_conta.dart';
 import 'package:dondza/core/nivel_trilha.dart';
 import 'package:dondza/design/movimento.dart';
 import 'package:dondza/features/caminho/caminho_screen.dart';
 import 'package:dondza/features/caminho/data/repositorio_caminho.dart';
 import 'package:dondza/features/caminho/domain/caminho.dart';
+import 'package:dondza/features/lembretes/lembretes_screen.dart';
+import 'package:dondza/features/lembretes/primeiro_lembrete_screen.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
 import 'package:dondza/features/progresso/data/repositorio_registo.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +30,9 @@ void main() {
   late RepositorioRegistoMemoria registo;
   late ServicoLembretesFalso servico;
 
+  ProviderContainer contentor(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(DondzaApp)));
+
   setUp(() {
     caminhos = RepositorioCaminhoMemoria();
     registo = RepositorioRegistoMemoria();
@@ -40,7 +49,9 @@ void main() {
       rota,
       overrides: [
         ...sessao(
-          perfil: RepositorioContaFalso.exemplo.copyWith(horaLembrete: 18),
+          perfil: RepositorioContaFalso.exemplo.copyWith(
+            lembretes: const Lembretes(hora: 18),
+          ),
         ),
         ...quizPng(),
         repositorioCaminhoProvider.overrideWithValue(caminhos),
@@ -164,11 +175,9 @@ void main() {
       expect(registo.ler().single.respostas, 10);
 
       await tocar(tester, 'Ir para o passo 2');
-      expect(find.text('Queres um lembrete diário?'), findsOneWidget);
-      expect(
-        find.text('Avisamos-te às 18:00 para não perderes a sequência.'),
-        findsOneWidget,
-      );
+      expect(find.byType(EcraPrimeiroLembrete), findsOneWidget);
+      expect(find.text('A que horas te lembro de marrar?'), findsOneWidget);
+      expect(find.text('Lembra-me às 18:00'), findsOneWidget);
       await tocar(tester, 'Agora não');
       await settleImages(tester);
 
@@ -182,7 +191,8 @@ void main() {
         find.bySemanticsLabel(RegExp(r'^Passo 2, .*, actual$')),
         findsOneWidget,
       );
-      expect(servico.horaAgendada, isNull);
+      // «Agora não» desliga o lembrete: nada fica marcado.
+      expect(servico.avisos, isEmpty);
     },
   );
 
@@ -200,20 +210,26 @@ void main() {
     await fazerMarra(tester);
     await tocar(tester, 'Ir para o passo 3');
     await settleImages(tester);
-    expect(find.text('Queres um lembrete diário?'), findsNothing);
+    expect(find.byType(EcraPrimeiroLembrete), findsNothing);
     expect(find.text('Começar o passo 3'), findsOneWidget);
   });
 
-  testWidgets('activar o lembrete com licença marca-o às 18h', (tester) async {
+  testWidgets('«Ao fim da tarde» com licença marca o lembrete às 18h', (
+    tester,
+  ) async {
     await abrir(
       tester,
       Rotas.resultadoLicao('mat'),
       extra: comFim(fimMarra(TipoFim.passaste)),
     );
     await tocar(tester, 'Ir para o passo 4');
-    await tocar(tester, 'Ativar lembrete');
+    await tocar(tester, 'Ao fim da tarde');
+    await tocar(tester, 'Lembra-me às 18:00');
     await settleImages(tester);
-    expect(servico.horaAgendada, 18);
+    final lembrete = contentor(tester).read(contaProvider).perfil!.lembretes;
+    expect((lembrete.ligado, lembrete.hora), (true, 18));
+    expect(servico.avisos, isNotEmpty);
+    expect(servico.avisos.every((a) => a.quando.hour == 18), isTrue);
     expect(find.text('Começar o passo 1'), findsOneWidget);
   });
 
@@ -225,30 +241,16 @@ void main() {
       extra: comFim(fimMarra(TipoFim.passaste)),
     );
     await tocar(tester, 'Ir para o passo 4');
-    await tocar(tester, 'Ativar lembrete');
+    await tocar(tester, 'Lembra-me às 18:00');
     await settleImages(tester);
-    expect(find.text('Lembretes desligados'), findsOneWidget);
-
-    await tocar(tester, 'Abrir definições');
-    expect(servico.definicoesAbertas, 1);
-
-    await tocar(tester, 'Continuar sem lembretes');
-    await settleImages(tester);
-    expect(find.text('Começar o passo 1'), findsOneWidget);
-    expect(servico.horaAgendada, isNull);
-  });
-
-  testWidgets('fechar a folha fica no resultado', (tester) async {
-    await abrir(
-      tester,
-      Rotas.resultadoLicao('mat'),
-      extra: comFim(fimMarra(TipoFim.passaste)),
+    expect(find.byType(EcraLembretes), findsOneWidget);
+    expect(
+      find.text('Os avisos estão desligados no telemóvel'),
+      findsOneWidget,
     );
-    await tocar(tester, 'Ir para o passo 4');
-    await tester.tap(find.bySemanticsLabel('Fechar').last);
-    await esperar(tester);
-    expect(find.text('Passaste!'), findsOneWidget);
-    expect(find.text('Queres um lembrete diário?'), findsNothing);
+
+    await tocar(tester, 'Ligar os avisos');
+    expect(servico.definicoesAbertas, 1);
   });
 
   testWidgets('o passo 5 sem Médio escrito: «Acabaste o Iniciante!»', (

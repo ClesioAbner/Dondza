@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/conta/forma_entrada.dart';
+import '../../core/conta/lembretes.dart';
 import '../../core/conta/perfil.dart';
 
 /// O que já se sabe de uma conta nova, entre ecrãs (Email → Codigo → Nome,
@@ -31,12 +32,14 @@ class RascunhoConta {
   static const minNome = 2;
   static const maxNome = 40;
 
-  Perfil paraPerfil() => Perfil(
+  /// O perfil da conta nova, criada [em].
+  Perfil paraPerfil({required DateTime em}) => Perfil(
     nome: nome.trim(),
     email: email,
     entrada: entrada,
     metaDiaria: perguntasPorDia,
-    horaLembrete: horaLembrete,
+    lembretes: const Lembretes(hora: horaLembrete),
+    criadaEm: em,
   );
 }
 

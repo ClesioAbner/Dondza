@@ -5,8 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
 import '../../design/design.dart';
+import '../caminho/data/repositorio_passos.dart';
+import '../caminho/domain/passo.dart';
+import '../caminho/passo_em_curso.dart';
 import 'controlador_sozinho.dart';
 import 'domain/sozinho.dart';
+import 'primeiros_passos.dart';
 
 /// O Sozinho (`11-sozinho`): só as disciplinas com passos passados, e só
 /// com perguntas desses passos. Escolhe-se uma (ou «Tudo misturado») e
@@ -29,6 +33,8 @@ class _EstadoSozinho extends ConsumerState<EcraSozinho> {
   @override
   Widget build(BuildContext context) {
     final opcoes = ref.watch(opcoesSozinhoProvider);
+    // Ainda sem passos passados: uma página inteira (1-sozinho-sem-passos).
+    if (opcoes case AsyncData(value: [])) return const _SemPassos();
     return Scaffold(
       backgroundColor: context.cores.fundo,
       body: SafeArea(
@@ -45,7 +51,6 @@ class _EstadoSozinho extends ConsumerState<EcraSozinho> {
             ),
             Expanded(
               child: switch (opcoes) {
-                AsyncData(value: []) => const _SemPassos(),
                 AsyncData(:final value) => _Escolhas(
                   opcoes: value,
                   escolhida: _escolhida.clamp(0, value.length - 1),
@@ -216,58 +221,104 @@ class _Pagina extends StatelessWidget {
   }
 }
 
-/// Ainda sem passos passados (`11-sozinho-sem-passos`).
-class _SemPassos extends StatelessWidget {
+/// Ainda sem passos passados (`1-sozinho-sem-passos`): a capa, os passos
+/// 1 das disciplinas mais usadas, cada um com «Começar», e «Ver todas as
+/// disciplinas».
+class _SemPassos extends ConsumerWidget {
   const _SemPassos();
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, limites) => SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: Margem.ecra),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: limites.maxHeight),
-                // Um pouco acima do meio: um terço por cima, dois por baixo.
-                child: IntrinsicHeight(
-                  child: Column(
-                    children: [
-                      const Spacer(),
-                      const DondoReaccao(EstadoDondo.recebe, tamanho: 190),
-                      const SizedBox(height: 44),
-                      const TituloEcra(
-                        'Passa primeiro um passo',
-                        centrado: true,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Aqui treinas o que já aprendeste. Escolhe uma '
-                        'disciplina e começa pelo passo 1.',
-                        textAlign: TextAlign.center,
-                        style: context.letra.corpo.copyWith(
-                          fontSize: 17,
-                          color: context.cores.textoSecundario,
-                        ),
-                      ),
-                      const Spacer(flex: 2),
-                    ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final passos = ref.watch(primeirosPassosProvider).value ?? const [];
+    final regras =
+        ref.watch(regrasPassosProvider).value ?? const RegrasPassos();
+    return PaginaAviso(
+      topo: CapaPagina(
+        titulo: 'Sozinho',
+        texto: 'Aqui treinas o que já passaste.',
+        pose: PoseDondo.ola,
+        onFechar: () => context.voltarOuIr(Rotas.jogar),
+      ),
+      filhos: [
+        const SizedBox(height: 28),
+        if (passos.isNotEmpty) ...[
+          GrupoLinhas(
+            titulo: 'Passa um destes e abre já',
+            linhas: [
+              for (final (i, passo) in passos.indexed) ...[
+                if (i > 0)
+                  Divider(
+                    height: 1,
+                    thickness: 1,
+                    indent: 70,
+                    color: context.cores.separador,
                   ),
+                _LinhaPrimeiroPasso(
+                  passo,
+                  onComecar: () =>
+                      context.push(ref.passoEmCurso(passo.disciplina)),
                 ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text(
+              'São ${regras.perguntasPorPasso} perguntas. Passas com '
+              '${regras.certasParaPassar} certas.',
+              style: context.letra.corpo.copyWith(fontSize: 16),
+            ),
+          ),
+        ],
+      ],
+      principal: Botao(
+        'Ver todas as disciplinas',
+        onTap: () => context.go(Rotas.disciplinas),
+      ),
+    );
+  }
+}
+
+/// «A ordem das contas, Matemática, passo 1», com «Começar».
+class _LinhaPrimeiroPasso extends StatelessWidget {
+  const _LinhaPrimeiroPasso(this.passo, {required this.onComecar});
+
+  final PrimeiroPasso passo;
+  final VoidCallback onComecar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+      child: Row(
+        children: [
+          ExcludeSemantics(
+            child: Imagem(passo.imagem, largura: 40, altura: 40),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: MergeSemantics(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(passo.assunto, style: context.letra.tituloCartao),
+                  Text(
+                    '${passo.nomeDisciplina}, passo 1',
+                    style: context.letra.corpo.copyWith(fontSize: 16),
+                  ),
+                ],
               ),
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(Margem.ecra, 8, Margem.ecra, 8),
-          child: Botao(
-            'Escolher uma disciplina',
-            onTap: () => context.go(Rotas.disciplinas),
+          const SizedBox(width: 8),
+          BotaoNaLinha(
+            'Começar',
+            rotulo: 'Começar ${passo.assunto}',
+            onTap: onComecar,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

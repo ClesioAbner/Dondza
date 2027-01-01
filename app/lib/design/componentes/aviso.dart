@@ -12,7 +12,16 @@ void avisarFalha(BuildContext context, String texto) =>
 
 /// Como [avisarFalha], quando o ecrã que avisa já saiu (apagar a conta e
 /// voltar à Capa): quem chama guarda as [mensagens] antes.
-void avisarEm(ScaffoldMessengerState mensagens, String texto) {
+///
+/// Com [accao] (Pessoas bloqueadas: «Anular»), o aviso traz esse botão e
+/// fica [duracao]; tocar nele faz [onAccao].
+void avisarEm(
+  ScaffoldMessengerState mensagens,
+  String texto, {
+  String? accao,
+  VoidCallback? onAccao,
+  Duration duracao = const Duration(milliseconds: 4000),
+}) {
   mensagens
     ..hideCurrentSnackBar()
     ..showSnackBar(
@@ -22,6 +31,14 @@ void avisarEm(ScaffoldMessengerState mensagens, String texto) {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Raio.botaoCartao),
         ),
+        duration: duracao,
+        action: accao == null
+            ? null
+            : SnackBarAction(
+                label: accao,
+                textColor: CorExtra.gizVerde,
+                onPressed: onAccao ?? () {},
+              ),
         content: Text(
           texto,
           style: Letra.corpo.copyWith(color: CorExtra.branco),

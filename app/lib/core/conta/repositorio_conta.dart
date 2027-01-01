@@ -41,6 +41,10 @@ abstract interface class RepositorioConta {
   /// Apaga a conta no servidor (perfil, progresso, pontos, documentos).
   /// Sem rede, lança: a app não apaga nem finge que apagou.
   Future<void> apagar();
+
+  /// Liga outra forma de entrar à conta (`linkWithCredential`): abre a
+  /// conta da [rede] e junta-a. Lança se a pessoa desistir.
+  Future<void> ligar(RedeSocial rede);
 }
 
 /// Sem servidor: qualquer código de 6 números serve; o email e as redes
@@ -125,6 +129,10 @@ class RepositorioContaFalso implements RepositorioConta {
   /// Sem servidor, não há nada para apagar lá.
   @override
   Future<void> apagar() async {}
+
+  /// Sem servidor, ligar dá sempre certo.
+  @override
+  Future<void> ligar(RedeSocial rede) async {}
 }
 
 /// Tem de ser substituído no arranque (ver `main.dart`).

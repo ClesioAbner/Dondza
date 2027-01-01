@@ -7,24 +7,32 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * A actividade da app. Atende quatro canais:
  * - `dondza/lembretes` (`servico_lembretes.dart`): pedir a licença das
- *   notificações, marcar ou desmarcar o lembrete diário e abrir as definições;
+ *   notificações, marcar os próximos avisos, abrir as definições e dizer se
+ *   a app abriu por «Marrar agora»;
  * - `dondza/ficheiros`: o selector de ficheiros (`seletor_ficheiros.dart`) e
  *   o de fotografias (`seletor_fotografia.dart`).
  * - `dondza/partilhar` (`partilha.dart`): partilhar um texto (o código de uma
  *   sala, a app) e abrir a página da app na Play Store.
- * - `dondza/app` (`versao_app.dart`): a versão instalada («1.0.0»).
+ * - `dondza/app` (`versao_app.dart`): a versão instalada («1.0.0») e o
+ *   modelo do telemóvel.
  */
 class MainActivity : FlutterActivity() {
     /** A resposta ao pedido de licença que está no ecrã. */
     private var pedido: MethodChannel.Result? = null
+
+    /** A app abriu por «Marrar agora» e a app ainda não perguntou. */
+    private var abertura: String? = null
 
     private val ficheiros = SeletorFicheiros(this)
     private val fotografias = SeletorFotografia(this)
@@ -36,13 +44,14 @@ class MainActivity : FlutterActivity() {
                 when (chamada.method) {
                     "pedirPermissao" -> pedirPermissao(resposta)
                     "temPermissao" -> resposta.success(temPermissao())
-                    "agendar" -> {
-                        Lembretes.agendar(this, chamada.argument<Int>("hora") ?: 18)
+                    "marcar" -> {
+                        val avisos = chamada.argument<List<Map<String, Any?>>>("avisos").orEmpty()
+                        Lembretes.marcar(this, JSONArray(avisos.map { JSONObject(it) }).toString())
                         resposta.success(null)
                     }
-                    "cancelar" -> {
-                        Lembretes.cancelar(this)
-                        resposta.success(null)
+                    "abertura" -> {
+                        resposta.success(abertura)
+                        abertura = null
                     }
                     "abrirDefinicoes" -> {
                         abrirDefinicoes()
@@ -66,6 +75,8 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { chamada, resposta ->
                 when (chamada.method) {
                     "versao" -> resposta.success(versao())
+                    "numeroVersao" -> resposta.success(numeroVersao())
+                    "modelo" -> resposta.success("${Build.MANUFACTURER} ${Build.MODEL}")
                     else -> resposta.notImplemented()
                 }
             }
@@ -98,6 +109,16 @@ class MainActivity : FlutterActivity() {
                     else -> resposta.notImplemented()
                 }
             }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        abertura = intent?.getStringExtra(Lembretes.EXTRA_ABRIR)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        abertura = intent.getStringExtra(Lembretes.EXTRA_ABRIR) ?: abertura
     }
 
     /** Se a app pode mostrar notificações agora (sem perguntar nada). */
@@ -209,6 +230,20 @@ class MainActivity : FlutterActivity() {
         }
         startActivity(intencao)
     }
+
+    /** O `versionCode` instalado (o +número do pubspec), para o estado.json. */
+    private fun numeroVersao(): Long? =
+        try {
+            val info = packageManager.getPackageInfo(packageName, 0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                info.longVersionCode
+            } else {
+                @Suppress("DEPRECATION")
+                info.versionCode.toLong()
+            }
+        } catch (erro: PackageManager.NameNotFoundException) {
+            null
+        }
 
     /** O `versionName` instalado (o `version` do pubspec, sem o +número). */
     private fun versao(): String? =

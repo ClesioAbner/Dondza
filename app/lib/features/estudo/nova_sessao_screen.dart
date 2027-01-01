@@ -9,6 +9,7 @@ import '../../app/rotas.dart';
 import '../../design/design.dart';
 import 'controlador_criacao.dart';
 import 'controlador_envio.dart';
+import 'data/primeira_pagina.dart';
 import 'data/repositorio_estudo.dart';
 import 'domain/documento.dart';
 import 'domain/estudo.dart';
@@ -44,6 +45,10 @@ class _EstadoNovaSessao extends ConsumerState<EcraNovaSessao> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final envio = ref.read(envioProvider);
+      // Só de fotografias: o erro mostra a primeira, desfocada.
+      ref
+          .read(pdfIlegivelProvider.notifier)
+          .guardar(erro is PdfSemTexto ? envio?.ficheiro.bytes : null);
       context.pushReplacement(
         Rotas.estudoErro(
           erro is ErroDocumento ? erro.problema : ProblemaFicheiro.outro,

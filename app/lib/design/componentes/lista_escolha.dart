@@ -49,6 +49,7 @@ class ListaEscolha extends StatelessWidget {
     this.marca = MarcaEscolha.ponto,
     this.alturaLinha = 64,
     this.tamanhoLetra = 19,
+    this.direitaForte = false,
   });
 
   final List<LinhaEscolha> opcoes;
@@ -57,6 +58,10 @@ class ListaEscolha extends StatelessWidget {
   final MarcaEscolha marca;
   final double alturaLinha;
   final double tamanhoLetra;
+
+  /// O texto da direita a negrito, verde na escolhida (as horas do
+  /// lembrete); senão, pequeno e cinzento.
+  final bool direitaForte;
 
   static const _margem = 18.0;
   static const _icone = 34.0;
@@ -95,6 +100,7 @@ class ListaEscolha extends StatelessWidget {
                   altura: alturaLinha,
                   tamanhoLetra: tamanhoLetra,
                   marca: marca,
+                  direitaForte: direitaForte,
                   onTap: opcao.apagada ? null : () => onEscolher(i),
                 ),
               ],
@@ -113,6 +119,7 @@ class _Linha extends StatelessWidget {
     required this.comIcone,
     required this.altura,
     required this.tamanhoLetra,
+    required this.direitaForte,
     required this.marca,
     required this.onTap,
   });
@@ -122,6 +129,7 @@ class _Linha extends StatelessWidget {
   final bool comIcone;
   final double altura;
   final double tamanhoLetra;
+  final bool direitaForte;
   final MarcaEscolha marca;
   final VoidCallback? onTap;
 
@@ -190,10 +198,16 @@ class _Linha extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   direita,
-                  style: context.letra.apoio.copyWith(
-                    fontSize: 14,
-                    color: context.cores.textoSecundario,
-                  ),
+                  style: direitaForte
+                      ? context.letra.tituloCartao.copyWith(
+                          color: escolhida
+                              ? context.cores.verde
+                              : context.cores.texto,
+                        )
+                      : context.letra.apoio.copyWith(
+                          fontSize: 14,
+                          color: context.cores.textoSecundario,
+                        ),
                 ),
               ],
               const SizedBox(width: 14),

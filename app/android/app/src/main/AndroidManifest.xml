@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- O lembrete diário (Permissoes): avisar e voltar a marcar depois de reiniciar. -->
+    <!-- Os lembretes: avisar e voltar a marcar depois de reiniciar (alarmes inexactos, sem a licença de alarme exacto). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
@@ -29,9 +29,12 @@
             </intent-filter>
         </activity>
         <receiver android:name=".LembreteReceiver" android:exported="false"/>
+        <receiver android:name=".AdiarReceiver" android:exported="false"/>
         <receiver android:name=".ArranqueReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
             </intent-filter>
         </receiver>
         <!-- Don't delete the meta-data below.

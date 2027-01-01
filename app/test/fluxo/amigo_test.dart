@@ -6,7 +6,9 @@ import 'package:dondza/features/jogar/amigo_screen.dart';
 import 'package:dondza/features/jogar/data/repositorio_amigos.dart';
 import 'package:dondza/features/jogar/desafio_recebido_screen.dart';
 import 'package:dondza/features/jogar/domain/amigo.dart';
+import 'package:dondza/features/jogar/domain/bloqueada.dart';
 import 'package:dondza/features/jogar/domain/duelo.dart';
+import 'package:dondza/features/jogar/domain/entre_nos.dart';
 import 'package:dondza/features/jogar/duelo_screen.dart';
 import 'package:dondza/features/jogar/falta_amigo_screen.dart';
 import 'package:dondza/features/jogar/fim_duelo_screen.dart';
@@ -268,10 +270,10 @@ void main() {
         extra: [repositorioAmigosProvider.overrideWithValue(comDesafio)],
       );
       expect(find.byType(EcraDesafioRecebido), findsOneWidget);
-      expect(find.text('Nelson\ndesafiou-te'), findsOneWidget);
-      expect(find.text('«Quero jogar outra vez!»'), findsOneWidget);
+      expect(find.text('Nelson desafiou-te'), findsOneWidget);
+      expect(find.text('Quero jogar outra vez!'), findsOneWidget);
       expect(
-        find.text('10 perguntas misturadas.\nTens até amanhã às 18:40.'),
+        find.text('10 perguntas misturadas. Tens até amanhã às 18:40.'),
         findsOneWidget,
       );
       await tocar(tester, 'Agora não');
@@ -357,10 +359,13 @@ class _AmigosQueFalham implements RepositorioAmigos {
   Future<void> tirar(String pessoa) async {}
 
   @override
-  Future<void> bloquear(Jogador pessoa) async {}
+  Future<void> bloquear(Jogador pessoa, {DateTime? desde}) async {}
 
   @override
-  Future<List<Jogador>> bloqueadas() async => const [];
+  Future<List<Bloqueada>> bloqueadas() async => const [];
+
+  @override
+  Future<EntreNos> entreNos(String pessoa) async => EntreNos.nenhum;
 
   @override
   Future<void> desbloquear(String pessoa) async {}

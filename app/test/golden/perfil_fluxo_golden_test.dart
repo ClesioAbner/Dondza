@@ -3,6 +3,7 @@
 import 'package:dondza/app/rotas.dart';
 import 'package:dondza/core/conta/versao_termos.dart';
 import 'package:dondza/features/jogar/data/repositorio_amigos.dart';
+import 'package:dondza/features/jogar/domain/bloqueada.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/legal/texto_legal.dart';
 import 'package:dondza/features/lembretes/servico_lembretes.dart';
@@ -135,9 +136,15 @@ void main() {
           ...extra,
           repositorioAmigosProvider.overrideWithValue(
             RepositorioAmigosFalso(
-              bloqueadas: const [
-                Jogador(id: 'ce', nome: 'Célia', iniciais: 'CE'),
-                Jogador(id: 'ne', nome: 'Nelson', iniciais: 'NE'),
+              bloqueadas: [
+                Bloqueada(
+                  const Jogador(id: 'ne', nome: 'Nelson', iniciais: 'NE'),
+                  desde: DateTime(2026, 11, 28),
+                ),
+                Bloqueada(
+                  const Jogador(id: 'ce', nome: 'Célia', iniciais: 'CE'),
+                  desde: DateTime(2026, 12, 17),
+                ),
               ],
             ),
           ),

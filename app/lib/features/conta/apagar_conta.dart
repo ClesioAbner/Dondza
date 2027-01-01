@@ -56,7 +56,7 @@ extension ApagarConta on WidgetRef {
   /// que está guardado no telemóvel, e termina a sessão.
   Future<void> apagarConta() async {
     await read(repositorioContaProvider).apagar();
-    await semFalhar(read(servicoLembretesProvider).cancelar);
+    await semFalhar(() => read(servicoLembretesProvider).marcar(const []));
     if (read(contaProvider).perfil?.fotografia case final foto?) {
       try {
         await File(foto).delete();

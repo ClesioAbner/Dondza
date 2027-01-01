@@ -87,13 +87,13 @@ void main() {
     );
   });
 
-  testWidgets('sem passos: «Passa primeiro um passo» → Disciplinas', (
-    tester,
-  ) async {
+  testWidgets('sem passos: «Passa um destes» → Disciplinas', (tester) async {
     await abrir(tester, Rotas.sozinho, extra: passados(mat: 0, por: 0));
-    expect(find.text('Passa primeiro um passo'), findsOneWidget);
-    expect(find.text('Começar'), findsNothing);
-    await tocar(tester, 'Escolher uma disciplina');
+    expect(find.text('Aqui treinas o que já passaste.'), findsOneWidget);
+    expect(find.text('Passa um destes e abre já'), findsOneWidget);
+    // O passo 1 dos cadernos mais usados, cada um com «Começar».
+    expect(find.text('Começar'), findsWidgets);
+    await tocar(tester, 'Ver todas as disciplinas');
     await settleImages(tester);
     expect(find.byType(EcraDisciplinas), findsOneWidget);
   });
@@ -262,7 +262,7 @@ void main() {
 
     testWidgets('sem passos', (tester) async {
       await abrir(tester, Rotas.sozinho, extra: passados(mat: 0, por: 0));
-      expect(find.text('Passa primeiro um passo'), findsOneWidget);
+      expect(find.text('Passa um destes e abre já'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

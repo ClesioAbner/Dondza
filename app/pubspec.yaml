@@ -43,7 +43,10 @@ flutter:
     # Da actualização de 2026-12-28: fotografias da Volta ao mundo (lugares
     # reais, só cortadas; créditos em lugares.json).
     - assets/img/lugares/
-    # Os 12 avatares (com {PELE}, {SOMBRA} e {FUNDO}) e as cores deles.
+    # As ilustrações das páginas (avisos, os teus dados, estudar), com a
+    # versão _escuro.
+    - assets/img/paginas/
+    # Os 36 avatares (com {PELE}, {SOMBRA} e {FUNDO}) e as cores deles.
     - assets/img/avatares/
     - assets/data/avatares.json
     # O ícone da Dondza dentro da app (gerado por marca/preparar_marca.ps1).

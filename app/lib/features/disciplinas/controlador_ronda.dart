@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../caminho/data/repositorio_marra.dart';
 import '../progresso/controlador_registo.dart';
+import '../progresso/domain/registo_estudo.dart';
 import 'data/repositorio_quiz.dart';
 import 'domain/fonte_ronda.dart';
 import 'domain/ronda.dart';
@@ -74,7 +75,18 @@ class ControladorRonda extends AsyncNotifier<Ronda> {
       unawaited(
         ref
             .read(registoProvider.notifier)
-            .registar(certa: correcao.certa, disciplina: fonte.disciplina),
+            .registar(
+              certa: correcao.certa,
+              disciplina: fonte.disciplina,
+              passo: switch (fonte) {
+                final FonteLicao licao => ChavePasso.de(
+                  licao.disciplina,
+                  licao.nivel.name,
+                  licao.passo,
+                ).valor,
+                _ => null,
+              },
+            ),
       );
     } finally {
       _aVerificar = false;

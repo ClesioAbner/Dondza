@@ -107,22 +107,8 @@ class Boletim {
   NotaDisciplina get maisFraca => notas.last;
 
   /// «Dezembro, de 0 a 20».
-  String get subtitulo => '${_meses[mes - 1]}, de 0 a ${RegrasBoletim.escala}';
-
-  static const _meses = [
-    'Janeiro',
-    'Fevereiro',
-    'Março',
-    'Abril',
-    'Maio',
-    'Junho',
-    'Julho',
-    'Agosto',
-    'Setembro',
-    'Outubro',
-    'Novembro',
-    'Dezembro',
-  ];
+  String get subtitulo =>
+      '${nomesMeses[mes - 1]}, de 0 a ${RegrasBoletim.escala}';
 }
 
 /// A frase do Dondo para a disciplina mais fraca: «O Português está a

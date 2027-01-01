@@ -27,6 +27,9 @@ abstract interface class RepositorioSalas {
   /// [SalaNaoEncontrada]; sem lugar: [SalaCheia].
   Future<Sala> entrar(String codigo);
 
+  /// A sala que a tua turma tem aberta agora; `null` se não há nenhuma.
+  Future<SalaTurma?> salaDaTurma();
+
   /// A sala ao vivo: quem entra, quem sai e quando o jogo começa.
   Stream<Sala> acompanhar(String codigo);
 
@@ -155,6 +158,12 @@ class RepositorioSalasFalso implements RepositorioSalas {
   );
 
   final _salas = <String, _SalaViva>{};
+
+  /// A sala aberta da turma (nos testes); por omissão, nenhuma.
+  SalaTurma? turmaAJogar;
+
+  @override
+  Future<SalaTurma?> salaDaTurma() async => turmaAJogar;
 
   /// O que se reportou e quem se bloqueou (para os testes).
   final reportados = <String>[];
@@ -494,6 +503,13 @@ class _Jogo {
 
 final repositorioSalasProvider = Provider<RepositorioSalas>(
   (ref) => RepositorioSalasFalso(quiz: ref.watch(repositorioQuizProvider)),
+);
+
+/// «A tua turma está a jogar»: a sala aberta da turma, se houver. Se
+/// falhar, não aparece.
+final salaDaTurmaProvider = FutureProvider.autoDispose<SalaTurma?>(
+  (ref) => ref.watch(repositorioSalasProvider).salaDaTurma(),
+  retry: (_, _) => null,
 );
 
 /// A sala de espera de [codigo], ao vivo.

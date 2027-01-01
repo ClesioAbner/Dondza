@@ -10,6 +10,7 @@ import 'app/app.dart';
 import 'core/conta/repositorio_conta.dart';
 import 'core/definicoes/repositorio_definicoes.dart';
 import 'design/avatares.dart';
+import 'features/avisos/data/repositorio_estado.dart';
 import 'features/bandeiras/data/repositorio_progresso_bandeiras.dart';
 import 'features/caminho/data/repositorio_caminho.dart';
 import 'features/caminho/data/repositorio_marra.dart';
@@ -49,6 +50,7 @@ Future<void> main() async {
         RepositorioMundoLocal.chaveEmbarque,
         RepositorioContaFalso.chave,
         RepositorioDefinicoesLocal.chave,
+        RepositorioAvisosLocal.chave,
       },
     ),
   );
@@ -84,6 +86,9 @@ Future<void> main() async {
         ),
         repositorioLembretesProvider.overrideWithValue(
           RepositorioLembretesLocal(prefs),
+        ),
+        repositorioAvisosProvider.overrideWithValue(
+          RepositorioAvisosLocal(prefs),
         ),
         repositorioMundoProvider.overrideWithValue(
           RepositorioMundoLocal(prefs),

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
@@ -13,14 +14,17 @@ import 'widgets/linha_liga.dart';
 /// a linha «Sobem para Diamante» fica a seguir ao último deles. O fluxo não
 /// a desenha: usa os cartões brancos do Perfil.
 class EcraLiga extends ConsumerStatefulWidget {
-  const EcraLiga({super.key});
+  const EcraLiga({super.key, this.inicial = Ambito.liga});
+
+  /// A aba aberta ao chegar (a Turma, depois de entrar numa).
+  final Ambito inicial;
 
   @override
   ConsumerState<EcraLiga> createState() => _EstadoLiga();
 }
 
 class _EstadoLiga extends ConsumerState<EcraLiga> {
-  var _ambito = Ambito.liga;
+  late var _ambito = widget.inicial;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +110,15 @@ class _EstadoLiga extends ConsumerState<EcraLiga> {
           ],
         ),
       ).entrar(context, atraso: const Duration(milliseconds: 60)),
+      if (_ambito == Ambito.turma) ...[
+        const SizedBox(height: 14),
+        Center(
+          child: BotaoNaLinha(
+            'Entrar noutra turma',
+            onTap: () => context.push(Rotas.entrarTurma()),
+          ),
+        ),
+      ],
       const SizedBox(height: 16),
     ];
   }

@@ -7,6 +7,8 @@ class NumerosPerfil {
   const NumerosPerfil({
     required this.diasSeguidos,
     this.batalhasGanhas = 0,
+    this.batalhas = 0,
+    this.turmas = 0,
     required this.xp,
     required this.lugarLiga,
     required this.medalhas,
@@ -15,6 +17,8 @@ class NumerosPerfil {
   factory NumerosPerfil.fromJson(Map<String, Object?> json) => NumerosPerfil(
     diasSeguidos: json['diasSeguidos']! as int,
     batalhasGanhas: json['batalhasGanhas'] as int? ?? 0,
+    batalhas: json['batalhas'] as int? ?? 0,
+    turmas: json['turmas'] as int? ?? 0,
     xp: json['xp']! as int,
     lugarLiga: json['lugarLiga']! as int,
     medalhas: [
@@ -26,6 +30,12 @@ class NumerosPerfil {
   /// Um dia conta com 10 perguntas respondidas ou com a meta diária.
   final int diasSeguidos;
   final int batalhasGanhas;
+
+  /// Todas as batalhas jogadas («Os teus dados»).
+  final int batalhas;
+
+  /// As turmas em que está.
+  final int turmas;
   final int xp;
 
   /// 1 é o primeiro.

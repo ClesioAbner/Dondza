@@ -4,9 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/paginas.dart';
 import '../../app/rotas.dart';
-import '../../core/apoio.dart';
-import '../../core/conta/controlador_conta.dart';
-import '../../core/partilha.dart';
 import '../../core/versao_app.dart';
 import '../../design/design.dart';
 import '../estudo/data/repositorio_estudo.dart';
@@ -43,22 +40,8 @@ class _EstadoPrivacidade extends ConsumerState<EcraPrivacidade> {
     if (mounted) setState(() => _ia = true);
   }
 
-  /// Sem servidor que mande o ficheiro, abre um e-mail para o apoio já
-  /// escrito.
-  Future<void> _pedirCopia() async {
-    final email = ref.read(contaProvider).perfil?.email;
-    try {
-      await ref
-          .read(partilhaProvider)
-          .escreverEmail(
-            para: Apoio.email,
-            assunto: PedidosDados.assuntoCopia,
-            texto: PedidosDados.textoCopia(email),
-          );
-    } on Object {
-      if (mounted) avisarFalha(context, 'Não foi possível abrir o e-mail.');
-    }
-  }
+  /// «Pedir uma cópia dos meus dados» abre «Os teus dados».
+  void _pedirCopia() => context.push(Rotas.osTeusDados);
 
   @override
   Widget build(BuildContext context) {

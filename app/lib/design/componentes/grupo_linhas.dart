@@ -8,17 +8,20 @@ import 'tocavel.dart';
 /// Um grupo de definições: o título da secção («Geral», «Ajuda», «Sobre»)
 /// e, por baixo, um só cartão branco com as [linhas] umas sobre as outras.
 class GrupoLinhas extends StatelessWidget {
-  const GrupoLinhas({super.key, required this.titulo, required this.linhas});
+  const GrupoLinhas({super.key, this.titulo, required this.linhas});
 
-  final String titulo;
-  final List<LinhaGrupo> linhas;
+  /// `null`: o cartão sozinho, sem título por cima.
+  final String? titulo;
+
+  /// Em geral [LinhaGrupo]; uma linha diferente («Como entras») também serve.
+  final List<Widget> linhas;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TituloGrupo(titulo),
+        if (titulo case final titulo?) TituloGrupo(titulo),
         Container(
           padding: const EdgeInsets.symmetric(vertical: 4),
           decoration: BoxDecoration(

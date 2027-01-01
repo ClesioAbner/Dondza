@@ -5,6 +5,7 @@ library;
 import 'dart:async';
 
 import 'package:dondza/core/conta/forma_entrada.dart';
+import 'package:dondza/core/conta/lembretes.dart';
 import 'package:dondza/core/conta/perfil.dart';
 import 'package:dondza/features/perfil/data/repositorio_numeros.dart';
 import 'package:dondza/features/perfil/data/seletor_fotografia.dart';
@@ -24,7 +25,7 @@ const ayrton = Perfil(
   escola: 'Escola Secundária Josina Machel',
   foto: 's_aluno',
   email: 'ayrton.macamo@gmail.com',
-  horaLembrete: 18,
+  lembretes: Lembretes(hora: 18),
   entrada: FormaEntrada.google,
 );
 

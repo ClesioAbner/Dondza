@@ -250,7 +250,14 @@ class EcraResultado extends ConsumerWidget {
     // O botão principal, da primeira vez que passa um passo: o lembrete
     // (uma só vez).
     if (fim.avancou && principal) {
-      perguntarLembrete(context, ref, depois: destino);
+      seguirComLembrete(
+        context,
+        ref,
+        depois: destino,
+        disciplina: disciplina,
+        // O `no` começa em 0; o passo 1 é o 0.
+        passo: fim.resultado.no + 1,
+      );
     } else {
       context.go(destino);
     }

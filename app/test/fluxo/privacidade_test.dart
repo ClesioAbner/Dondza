@@ -1,11 +1,11 @@
 import 'package:dondza/app/app.dart';
 import 'package:dondza/app/rotas.dart';
-import 'package:dondza/core/apoio.dart';
 import 'package:dondza/core/partilha.dart';
 import 'package:dondza/core/versao_app.dart';
 import 'package:dondza/features/estudo/antes_de_enviar_screen.dart';
 import 'package:dondza/features/estudo/data/repositorio_estudo.dart';
 import 'package:dondza/features/jogar/data/repositorio_amigos.dart';
+import 'package:dondza/features/jogar/domain/bloqueada.dart';
 import 'package:dondza/features/jogar/domain/jogador.dart';
 import 'package:dondza/features/legal/documento_legal_screen.dart';
 import 'package:dondza/features/perfil/apagar_conta_screen.dart';
@@ -32,7 +32,9 @@ void main() {
 
   setUp(() {
     partilha = PartilhaFalsa();
-    amigos = RepositorioAmigosFalso(bloqueadas: [celia]);
+    amigos = RepositorioAmigosFalso(
+      bloqueadas: [Bloqueada(celia, desde: DateTime(2026, 12, 10))],
+    );
   });
 
   Future<void> abrir(
@@ -158,18 +160,21 @@ void main() {
     await amigos.bloquear(
       const Jogador(id: 'ne', nome: 'Nelson', iniciais: 'NE'),
     );
-    expect([for (final p in await amigos.bloqueadas()) p.id], ['ne', 'ce']);
+    expect(
+      [for (final b in await amigos.bloqueadas()) b.pessoa.id],
+      ['ne', 'ce'],
+    );
   });
 
-  testWidgets('«Pedir uma cópia dos meus dados» abre um e-mail já escrito', (
+  testWidgets('«Pedir uma cópia dos meus dados» → «Os teus dados» → pedir', (
     tester,
   ) async {
     await abrir(tester);
     await tocarTexto(tester, 'Pedir uma cópia dos meus dados');
-    final email = partilha.emails.single;
-    expect(email.para, Apoio.email);
-    expect(email.assunto, PedidosDados.assuntoCopia);
-    expect(email.texto, contains(ayrton.email));
+    await settleImages(tester);
+    expect(find.text('Leva tudo contigo'), findsOneWidget);
+    await tocarTexto(tester, 'Pedir a cópia');
+    expect(find.text('Já pediste a cópia'), findsOneWidget);
   });
 
   testWidgets('«Apagar a conta» e «Créditos»', (tester) async {

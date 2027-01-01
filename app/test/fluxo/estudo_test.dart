@@ -228,9 +228,14 @@ void main() {
       await tocar(tester, 'Enviar PDF ou Word');
       await tocar(tester, 'Escolher no telemóvel');
       await settleImages(tester);
-      expect(find.text('Não consegui ler este ficheiro.'), findsOneWidget);
-      expect(find.text(ProblemaFicheiro.fotografias.texto), findsOneWidget);
-      expect(find.textContaining('6 páginas'), findsOneWidget);
+      expect(find.text('Não consegui ler este ficheiro'), findsOneWidget);
+      expect(find.text('6 páginas, escuras e tremidas'), findsOneWidget);
+      // Tira outra vez: com luz, direito, de perto.
+      expect(find.text('Tira outra vez, assim'), findsOneWidget);
+      for (final dica in ['Com luz', 'Direito', 'De perto']) {
+        expect(find.text(dica), findsOneWidget);
+      }
+      expect(find.text('Tenho o PDF original'), findsOneWidget);
 
       // «Enviar outro» volta a abrir a escolha do ficheiro.
       await tocar(tester, 'Enviar outro');

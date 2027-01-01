@@ -21,9 +21,13 @@ class Topo extends StatelessWidget {
     this.rotulo = 'Voltar',
     this.direita,
     this.grande = false,
+    this.corIcone,
   });
 
   final VoidCallback onVoltar;
+
+  /// A cor da seta ou do ×: branca sobre um cabeçalho verde.
+  final Color? corIcone;
   final String? titulo;
 
   /// A seta por omissão; o × nos ecrãs que se fecham.
@@ -82,7 +86,12 @@ class Topo extends StatelessWidget {
             ),
           Positioned(
             left: -recuo,
-            child: BotaoIcone(icone: icone, rotulo: rotulo, onTap: onVoltar),
+            child: BotaoIcone(
+              icone: icone,
+              rotulo: rotulo,
+              onTap: onVoltar,
+              cor: corIcone,
+            ),
           ),
           if (direita case final direita?) Positioned(right: 0, child: direita),
         ],

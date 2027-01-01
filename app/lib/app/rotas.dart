@@ -103,10 +103,41 @@ abstract final class Rotas {
   static String rever(String id) =>
       '${resultadoLicao(id)}/$reverSegmento'; // Rever
 
-  /// SemPermissao. «Continuar sem lembretes» vai para [depois].
+  // Avisos: o que não existe, a manutenção, os erros do servidor, a
+  // versão nova e a falta de rede. Abrem por cima de tudo.
+  static const naoExiste = '/avisos/nao-existe'; // 1-404
+  static const manutencao = '/avisos/manutencao'; // 2-manutencao
+  static const erroNosso = '/avisos/erro'; // 3-erro-nosso
+  static const versaoNova = '/avisos/versao-nova'; // 4-versao-nova
+  static const semInternet = '/avisos/sem-internet'; // 5-sem-internet
+
+  /// Se [caminho] é um passo ou um quiz a meio: a manutenção e a falta de
+  /// rede não o tapam.
+  static bool aMeioDeUmQuiz(String caminho) =>
+      (caminho.startsWith('/caminho/') &&
+          caminho.split('/').length > 3 &&
+          !caminho.contains('/$resultadoSegmento')) ||
+      caminho.contains('/$jogoSegmento') ||
+      caminho.endsWith('/$perguntasSegmento');
+
+  /// Lembretes: a hora, os dias e os outros avisos (`2-lembretes`).
   static const lembretes = '/lembretes';
-  static String lembretesDepois(String depois) =>
-      Uri(path: lembretes, queryParameters: {'depois': depois}).toString();
+
+  /// Depois do primeiro passo passado (`1-depois-do-primeiro-passo`):
+  /// segue para [depois].
+  static const primeiroLembreteSegmento = '/lembretes/primeiro';
+  static String primeiroLembrete({
+    required String depois,
+    required String disciplina,
+    required int passo,
+  }) => Uri(
+    path: primeiroLembreteSegmento,
+    queryParameters: {
+      'depois': depois,
+      'disciplina': disciplina,
+      'passo': '$passo',
+    },
+  ).toString();
 
   // Fluxo 5, estudar com documentos (ecrã inteiro, sem barra inferior)
   static const estudoSessao = '/estudo/nova-sessao'; // Nova sessão
@@ -138,6 +169,21 @@ abstract final class Rotas {
 
   static const jogar = '/jogar'; // Jogar
   static const liga = '/liga'; // Liga (Liga, Turma, Escola)
+
+  /// A Liga já na aba Turma (depois de entrar numa turma).
+  static const ligaTurma = '/liga?aba=turma';
+
+  // Turmas
+  static const entrarTurmaCaminho = '/turmas/entrar'; // 4-entrar-com-codigo
+
+  /// Entrar numa turma; com o [codigo] do convite, já escrito.
+  static String entrarTurma([String? codigo]) => Uri(
+    path: entrarTurmaCaminho,
+    queryParameters: {'codigo': ?codigo},
+  ).toString();
+
+  /// O link do convite para uma turma: abre Entrar numa turma.
+  static const conviteTurma = '/turma/:codigo';
   static const perfil = '/perfil'; // Perfil, SkPerfil
 
   // Perfil (ecrã inteiro, por cima das abas)
@@ -150,6 +196,11 @@ abstract final class Rotas {
   static const avatarPrimeiraVez = '$avatar?$primeiraVez=1';
   static const relatorio = '/perfil/relatorio'; // Relatorio
   static const definicoes = '/perfil/definicoes'; // Definicoes
+  static const metaDiaria = '/perfil/definicoes/meta'; // 2-meta-diaria
+  static const conta = '/perfil/definicoes/conta'; // 4-a-tua-conta
+  static const osTeusDados =
+      '/perfil/definicoes/conta/dados'; // 6-os-teus-dados
+  static const ajuda = '/perfil/ajuda'; // 8-ajuda
   static const privacidade = '/perfil/definicoes/privacidade'; // Privacidade
   static const creditos = '/perfil/definicoes/privacidade/creditos';
   static const agradecimentos =

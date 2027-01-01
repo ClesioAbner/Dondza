@@ -198,3 +198,23 @@ class SalaCheia implements Exception {
   @override
   String toString() => 'A sala $codigo já está cheia.';
 }
+
+/// A sala que a turma tem aberta («A tua turma está a jogar», em Entrar
+/// numa sala): o nome da turma, o código e quem já lá está.
+class SalaTurma {
+  const SalaTurma({
+    required this.turma,
+    required this.codigo,
+    required this.jogadores,
+    this.lugares = Sala.lugaresOmissao,
+  });
+
+  /// «12.ª B».
+  final String turma;
+  final String codigo;
+  final List<Jogador> jogadores;
+  final int lugares;
+
+  /// «4 de 10 na sala».
+  String get ocupacao => '${jogadores.length} de $lugares na sala';
+}

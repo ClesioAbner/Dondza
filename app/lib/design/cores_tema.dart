@@ -65,6 +65,7 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     required this.verdeCheio,
     required this.cartaoVerde,
     required this.cartaoVerdeVivo,
+    required this.interruptorCartao,
     required this.botaoClaroFundo,
     required this.botaoClaroTexto,
     required this.folha,
@@ -76,6 +77,11 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     required this.topoPerfil,
     required this.cartaoNoite,
     required this.avisoFundo,
+    required this.capulana,
+    required this.contornoCartao,
+    required this.diaRelatorio,
+    required this.cartaoConselho,
+    required this.capaMenta,
     required this.menu,
     required this.legal,
   });
@@ -185,6 +191,10 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
   /// no escuro, como os outros cartões.
   final Color cartaoVerdeVivo;
 
+  /// O interruptor ligado dentro de um cartão verde (o cartão da hora dos
+  /// Lembretes).
+  final Color interruptorCartao;
+
   /// O botão branco dentro de um cartão verde: o fundo e a letra.
   final Color botaoClaroFundo;
   final Color botaoClaroTexto;
@@ -215,6 +225,24 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
 
   /// O aviso que aparece em baixo e desaparece.
   final Color avisoFundo;
+
+  /// A faixa de capulana por cima dos cartões (Relatório do dia); no
+  /// escuro não há.
+  final bool capulana;
+
+  /// O contorno dos cartões com sombra: nenhum no claro (chega a sombra);
+  /// a linha no escuro, onde a sombra não se vê.
+  final Color contornoCartao;
+
+  /// O dia da semana no Relatório do dia.
+  final Color diaRelatorio;
+
+  /// O cartão «Para amanhã» do Relatório do dia.
+  final Color cartaoConselho;
+
+  /// As capas verde-claras das páginas (Sem internet); no escuro, como os
+  /// cartões.
+  final Color capaMenta;
 
   /// As cores do menu de baixo.
   final CoresMenu menu;
@@ -266,6 +294,7 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     verdeCheio: Cor.verde,
     cartaoVerde: Cor.verdeEscuro,
     cartaoVerdeVivo: Cor.verde,
+    interruptorCartao: Color(0xFF79B08F),
     botaoClaroFundo: Color(0xFFFFFFFF),
     botaoClaroTexto: Cor.verdeEscuro,
     folha: Color(0xFFFFFFFF),
@@ -277,6 +306,11 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     topoPerfil: [CorExtra.verdeTopo, Cor.verde],
     cartaoNoite: CorExtra.verdeNoite,
     avisoFundo: CorExtra.verdeNoite,
+    capulana: true,
+    contornoCartao: Color(0x00000000),
+    diaRelatorio: Color(0xFFC2410C),
+    cartaoConselho: Color(0xFFFDEBDF),
+    capaMenta: Color(0xFFD3E8D8),
     menu: CoresMenu.claro,
     legal: CoresLegal.claro,
   );
@@ -329,6 +363,7 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     verdeCheio: _verdeCheio,
     cartaoVerde: _cartaoEscuro,
     cartaoVerdeVivo: _cartaoEscuro,
+    interruptorCartao: _verdeCheio,
     botaoClaroFundo: _verdeCheio,
     botaoClaroTexto: Color(0xFFFFFFFF),
     folha: _folhaEscuro,
@@ -340,6 +375,11 @@ class CoresDondza extends ThemeExtension<CoresDondza> {
     topoPerfil: [_cartaoEscuro, _cartaoEscuro],
     cartaoNoite: _cartaoEscuro,
     avisoFundo: _segundoEscuro,
+    capulana: false,
+    contornoCartao: _linhaEscuro,
+    diaRelatorio: _secundarioEscuro,
+    cartaoConselho: _cartaoEscuro,
+    capaMenta: _cartaoEscuro,
     menu: CoresMenu.escuro,
     legal: CoresLegal.escuro,
   );
